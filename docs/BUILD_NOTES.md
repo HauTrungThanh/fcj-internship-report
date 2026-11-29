@@ -2,28 +2,41 @@
 
 Ngày 30/11/2026, Asia/Ho_Chi_Minh.
 
-## Công bố bản đầu
+## Hugo và GitHub Pages
 
-- Source commit: 1aea60091263c920d7c25ad39b164b285924f22a.
-- Hugo extended 0.134.3, workflow giữ nguyên template.
-- Hugo build/deploy: success, https://github.com/HauTrungThanh/fcj-internship-report/actions/runs/46318626922
-- GitHub Pages: success, https://github.com/HauTrungThanh/fcj-internship-report/actions/runs/46318706335
-- Đã mở trang chủ EN/VI và dùng bộ chọn ngôn ngữ chuyển EN sang VI thành công.
+- Phiên bản: Hugo extended 0.134.3, workflow gốc của template.
+- Source nội dung đã kiểm tra: a903dbc43f3dc521ec196864184676dadf45fd3b.
+- Output gh-pages: df4746a170958c17857167ac286df088f1998984.
+- Hugo build/deploy: success, https://github.com/HauTrungThanh/fcj-internship-report/actions/runs/46321917357
+- GitHub Pages: success, https://github.com/HauTrungThanh/fcj-internship-report/actions/runs/46321945824
+- Website VI: https://hautrungthanh.github.io/fcj-internship-report/vi/
+- Website EN: https://hautrungthanh.github.io/fcj-internship-report/
 
-## Rà nội dung theo phản hồi
+Binary Hugo local bị Windows Application Control chặn. Không sửa policy hoặc dùng renderer thay thế. Build thật chạy trên GitHub Actions Linux; kiểm tra local bên dưới chỉ đọc source và output Git của lần build đó.
 
-node scripts/Test-ReportSource.mjs: PASS_SOURCE_CHECK_ONLY, 64 trang (32 EN + 32 VI), 50 relrefs, 10 lần chèn ảnh; 335 file template được bảo vệ không đổi. Đã bỏ hai trang tổng kết tự thêm ngoài 12 tuần.
+## Kiểm tra nguồn
 
-Kiểm tra: cặp ngôn ngữ/front matter, 7 nhóm, 12 tuần/bảng 5 cột/4 nhóm nội dung template, link/ảnh, email/class, không ghi chú biên soạn công khai, ba blog nhóm khớp source adaptation, tác giả/link gốc và mô tả self-assessment nguyên văn template.
+node scripts/Test-ReportSource.mjs: PASS_SOURCE_CHECK_ONLY, 64 trang (32 EN + 32 VI), 50 relrefs, 10 lần chèn ảnh; 335 file template được bảo vệ không đổi. Bảy nhóm và 12 tuần giữ nguyên; hai trang tổng kết tự thêm đã bỏ.
 
-Hai khoảng trắng cuối dòng metadata blog giữ theo nguồn để tạo Markdown hard break. Không đổi theme, layout, CSS/JS, config hoặc workflow trong lần rà này.
+Kiểm tra cặp ngôn ngữ/front matter, bảng Worklog 5 cột, link/ảnh nguồn, email/class, tác giả/permalink blog nhóm và 12 mô tả tự đánh giá nguyên văn template mỗi ngôn ngữ. Ba blog chỉ đổi URL ảnh và chữ hoa/thường của đường dẫn index để chạy dưới subpath Pages. Hai khoảng trắng cuối metadata bài blog giữ theo nguồn để tạo Markdown hard break.
 
-## Local và cloud
+## Kiểm tra HTML được dựng
 
-Binary Hugo local vẫn bị Windows Application Control chặn; không sửa policy hoặc thay renderer. Source checker không phải Hugo parser, browser test hoặc phép đo AWS. HTML build trên GitHub Actions Linux theo workflow đã duyệt; bằng chứng bản sửa sẽ ghi sau khi workflow hoàn tất.
+Sau khi git fetch origin gh-pages hoàn tất, chạy node scripts/Test-ReportRendered.mjs. Script cố định commit trước khi đọc để tránh trộn output nếu có fetch khác.
 
-Kiểm tra browser không thay thế so sánh pixel với baseline. Chưa tuyên bố visual regression đầy đủ mọi thiết bị hoặc kiểm tra toàn bộ link ngoài. Test JD Match CV khác test website báo cáo.
+Kết quả: PASS_RENDERED_TREE_CHECK, 71 file HTML, 4.225 tham chiếu href/src nội bộ, 80 tham chiếu ảnh; không có target nội bộ thiếu, shortcode placeholder hoặc trang tổng kết đã bỏ. Bằng chứng máy đọc: docs/verification/2026-11-30-rendered-report-check.json.
 
-## Sửa liên kết trong tiêu đề
+Build 07a6aa7 phát hiện relref placeholder trong TOC của heading Blog/Event. Build 5f037d6 phát hiện đường dẫn chữ hoa không khớp URL chữ thường của Hugo. Bản a903dbc sửa hai lỗi này, giữ nguyên theme. Source checker có kiểm tra chống lặp lỗi.
 
-Hugo build source 07a6aa7 thành công, nhưng kiểm tra output phát hiện shortcode placeholder trong TOC của tiêu đề có relref tại Blog/Event index. Đổi sang link tương đối, giữ theme nguyên vẹn. Lần kiểm tra tiếp theo trên output 41b03fd phát hiện đường dẫn chữ hoa không khớp output chữ thường của Hugo; đã sửa cả EN/VI và thêm kiểm tra nguồn chống lặp lỗi. Kết quả dựng lại được xác minh trước bàn giao bằng scripts/Test-ReportRendered.mjs.
+## Kiểm tra trình duyệt
+
+Mở website công khai bằng trình duyệt ngày 30/11/2026:
+
+- Home VI hiển thị tên, điện thoại, email, trường, ngành, class và duration đúng; không còn giải thích sau class hoặc mục ảnh tạm.
+- Chuyển EN sang VI bằng select-language thành công.
+- Xem screenshot home tại viewport mặc định: sidebar, font, màu, bố cục gốc còn nguyên.
+- Mở Blog index, nhấn tiêu đề Blog 2 và tới đúng trang; tác giả, ngày, link bài gốc và ảnh kiến trúc hiện diện.
+- Mở Workshop 5.5: bảng usage, 0,00 USD và Estimated cùng giới hạn kỳ dữ liệu hiển thị.
+- Mở Self-assessment: bảng 12 tiêu chí/mô tả và ô đánh giá trống hiển thị.
+
+Đây là kiểm tra mẫu trên desktop; chưa so sánh pixel với baseline, chưa kiểm tra mọi thiết bị, mọi link ngoài hoặc nội dung trực tiếp trên Facebook. 80 tham chiếu ảnh được kiểm tra target trong Git tree, không phải 80 ảnh được mở thủ công. Test báo cáo không thay thế test JD Match CV hoặc cloud E2E.

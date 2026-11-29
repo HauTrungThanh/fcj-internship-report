@@ -34,7 +34,7 @@ Mục 2 tham khảo vẫn IoT Weather Platform; mục 5 vẫn S3 VPC Endpoints; 
 
 ## Dự án
 
-Đọc source/tài liệu local và đối chiếu Git, không gọi lại AWS trong task:
+Nguồn dự án được đọc từ source/tài liệu local và đối chiếu Git. Lần rà ngày 30/11 bổ sung ba truy vấn Cost Explorer cùng metadata stack chỉ đọc; không thay hạ tầng AWS:
 
 - https://github.com/HauTrungThanh/JD-Match-Cv/commit/2390f6897a3f830c53497370ea0a9df41a280e0e
 - https://github.com/HauTrungThanh/JD-Match-Cv/actions/runs/46308106292
@@ -48,7 +48,7 @@ Mục 2 tham khảo vẫn IoT Weather Platform; mục 5 vẫn S3 VPC Endpoints; 
 
 ## Người dùng và công cụ
 
-Tên Hấu Trung Thành, 0382654367, UMT, Information Technology, duration 21/09–21/12/2026; class AWS082025 giữ theo yêu cầu. Công ty/vị trí metadata mẫu được yêu cầu giữ. Email/avatar chưa xác nhận; không lấy email AWS trong chat làm email báo cáo.
+Tên Hấu Trung Thành, 0382654367, UMT, Information Technology, duration 21/09–21/12/2026; class AWS082025 giữ theo yêu cầu. Công ty/vị trí metadata mẫu được yêu cầu giữ. Email trungthanhh0410@gmail.com được người dùng xác nhận cho báo cáo; ảnh đại diện cập nhật sau.
 
 - https://github.com/gohugoio/hugo/releases/tag/v0.134.3
 - https://aws.amazon.com/architecture/icons/
@@ -58,4 +58,4 @@ SVG draft dùng nguyên bytes icon từ docs/blog/assets/aws-icons của dự á
 
 ## Bổ sung theo phản hồi ngày 30/11/2026
 
-Người dùng xác nhận ba blog là bài nhóm và yêu cầu giữ nội dung/tác giả từ nguồn Kiệt e5fb44c1417f9a6f991f9e5639bc6e9dcaf69964. Đã đọc AWS Cost Explorer trực tiếp bằng CLI; phần giới hạn không đọc AWS ở trên chỉ mô tả lần soạn trước. Chi tiết mới tại REPORT_REVIEW_2026-11-30.md. Ghi chú biên soạn chỉ giữ ở docs, không đưa vào report.
+Người dùng xác nhận ba blog là bài nhóm và yêu cầu giữ nội dung/tác giả từ nguồn Kiệt e5fb44c1417f9a6f991f9e5639bc6e9dcaf69964. Đã đọc AWS Cost Explorer trực tiếp bằng CLI; phản hồi CE công bố không chứa account ID hoặc credentials. Chi tiết mới tại REPORT_REVIEW_2026-11-30.md. Ghi chú biên soạn chỉ giữ ở docs, không đưa vào report.

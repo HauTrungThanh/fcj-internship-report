@@ -1,34 +1,29 @@
 # Changed files and preservation audit
 
-Date: 30/11/2026 (Asia/Ho_Chi_Minh). Branch: content/personalize-fcaj-report. HEAD remains c49d6013b9339beee033cfb09bf97e6690180511. No commit/push/publish/deploy performed.
+Ngày 30/11/2026. Baseline template c49d6013b9339beee033cfb09bf97e6690180511; nhánh soạn content/refine-report-for-submission. Nội dung đã push origin/main và xuất bản trên GitHub Pages theo xác nhận công khai của người dùng. Bản nội dung đã kiểm tra: a903dbc.
 
-## Summary
+## Phạm vi thay đổi
 
-- Content: 66 Markdown pages, 33 per language; seven original group names/order. Workshop sample VPC pages replaced by six project-specific chapters; 12 weekly pairs retained; event3 added; future wrap-up retained.
-- Sections2/5: original JD Match CV technical content, actual/local/target/future boundaries, dated cost assumptions with exclusions, reproducible commands and cleanup guidance.
-- Sections6/7: unselected template-style assessment and personal reflection prompts. No copied ratings/mentor/team/benefit experiences. Events use empty personal forms; no copied pictures.
-- Config: only author and temporary local baseURL metadata changed against template HEAD. The user must confirm personal Pages URL before publication.
-- Supporting files outside content: compliance/evidence/mapping/readme; offline source validation/export scripts; baseline manifest and raw result. These do not render or redesign the website. .gitignore excludes local caches/tools/retired Node dependencies/output.
-- New static assets: only images/jd-match-cv/current-architecture-draft.svg and its README. Draft uses AWS icons from project assets and is not a personally completed final diagram or deployment proof.
-- Original .github/workflows/hugo.yml restored. No diff in tracked themes/layouts/static/default graphics/workflow. Source check compares335protected files with checkout LF/CRLF normalization. Git diff --check passed.
+- 64 trang Markdown: 32 EN + 32 VI, bảy nhóm và 12 tuần. Bỏ tổng kết tự thêm ngoài tuần 12.
+- Thông tin cá nhân dùng dữ liệu xác nhận; bỏ giải thích class, placeholder ảnh và ghi chú biên soạn công khai.
+- Ba blog nhóm lấy từ nguồn Kiệt e5fb44c, giữ tác giả/ngày/bài gốc/nội dung và ảnh. Chỉ sửa URL ảnh và chữ hoa/thường đường dẫn index.
+- Proposal/Workshop mô tả JD Match CV; chi phí lấy từ phản hồi CE trực tiếp, ghi kỳ dữ liệu, Estimated và giới hạn phân bổ. Không thay hạ tầng AWS.
+- Mô tả tự đánh giá nguyên văn template, không chọn điểm thay người dùng. Feedback dựa trên vấn đề kỹ thuật trong dự án. Event chưa có minh chứng để trống; tuần chưa có ngày để ở mức kế hoạch.
+- Config chỉ đổi metadata author/baseURL. .gitignore loại output/cache và nguồn tham khảo tải về. Các script/docs kiểm tra không xuất hiện trong navigation.
 
-## Preservation evidence
+## Bảo toàn và kiểm tra
 
-Protected tracked diff: **EMPTY**.
+335 file được bảo vệ không đổi: themes, layouts, CSS/JS, logo/graphic mặc định và workflow. Chỉ thêm tài sản nội dung dưới static/images/jd-match-cv. Không sửa output public/ thủ công. Không chỉnh repository ứng dụng JD-Match-Cv trong nhiệm vụ báo cáo.
 
-Original theme/layout/CSS/JS/logo/sidebar/header/footer/table/navigation/language-switcher source preserved. Visual equivalence is NOT VERIFIED until a permitted Hugo build/browser comparison runs. public gitlink restored; no generated public content edited. JD-Match-Cv application repository was not edited in this task.
+Hugo 0.134.3 trên GitHub Actions và Pages thành công; HTML kiểm tra 4.225 tham chiếu nội bộ không thiếu target. Browser home, switcher, blog, chi phí và tự đánh giá đạt kiểm tra mẫu desktop. Chưa so sánh pixel hoặc kiểm tra mọi thiết bị. Bằng chứng chi tiết tại BUILD_NOTES.md.
 
-## Backup and runtime
-
-Before edits, source/diff/status/hashes were backed up under .local/checkpoints/before-hugo-content-only-20261130. The Node renderer from the prior turn was moved into retired-runtime; its preview stopped. No alternate renderer is used for Hugo output. Hugo0.134.3version is blocked by Application Control; build/server/screenshots NOT VERIFIED.
-
-## File list
-
-Statuses are relative to template HEAD; new files remain untracked because no commit was requested. D denotes removal of sample Workshop content, not deletion of project evidence.
+## Danh sách so với template
 
 | Status | File |
 |---|---|
 | M | `.gitignore` |
+| A | `FCAJ_COMPLIANCE_REPORT.md` |
+| A | `README.md` |
 | M | `config.toml` |
 | M | `content/1-Worklog/1.1-Week1/_index.md` |
 | M | `content/1-Worklog/1.1-Week1/_index.vi.md` |
@@ -70,18 +65,28 @@ Statuses are relative to template HEAD; new files remain untracked because no co
 | M | `content/4-EventParticipated/4.1-Event1/_index.vi.md` |
 | M | `content/4-EventParticipated/4.2-Event2/_index.md` |
 | M | `content/4-EventParticipated/4.2-Event2/_index.vi.md` |
+| A | `content/4-EventParticipated/4.3-Event3/_index.md` |
+| A | `content/4-EventParticipated/4.3-Event3/_index.vi.md` |
 | M | `content/4-EventParticipated/_index.md` |
 | M | `content/4-EventParticipated/_index.vi.md` |
+| A | `content/5-Workshop/5.1-Overview/_index.md` |
+| A | `content/5-Workshop/5.1-Overview/_index.vi.md` |
 | D | `content/5-Workshop/5.1-Workshop-overview/_index.md` |
 | D | `content/5-Workshop/5.1-Workshop-overview/_index.vi.md` |
+| A | `content/5-Workshop/5.2-Prerequisites/_index.md` |
+| A | `content/5-Workshop/5.2-Prerequisites/_index.vi.md` |
 | D | `content/5-Workshop/5.2-Prerequiste/_index.md` |
 | D | `content/5-Workshop/5.2-Prerequiste/_index.vi.md` |
+| A | `content/5-Workshop/5.3-Local/_index.md` |
+| A | `content/5-Workshop/5.3-Local/_index.vi.md` |
 | D | `content/5-Workshop/5.3-S3-vpc/5.3.1-create-gwe/_index.md` |
 | D | `content/5-Workshop/5.3-S3-vpc/5.3.1-create-gwe/_index.vi.md` |
 | D | `content/5-Workshop/5.3-S3-vpc/5.3.2-test-gwe/_index.md` |
 | D | `content/5-Workshop/5.3-S3-vpc/5.3.2-test-gwe/_index.vi.md` |
 | D | `content/5-Workshop/5.3-S3-vpc/_index.md` |
 | D | `content/5-Workshop/5.3-S3-vpc/_index.vi.md` |
+| A | `content/5-Workshop/5.4-AWS/_index.md` |
+| A | `content/5-Workshop/5.4-AWS/_index.vi.md` |
 | D | `content/5-Workshop/5.4-S3-onprem/5.4.1-prepare/_index.md` |
 | D | `content/5-Workshop/5.4-S3-onprem/5.4.1-prepare/_index.vi.md` |
 | D | `content/5-Workshop/5.4-S3-onprem/5.4.2-create-interface-enpoint/_index.md` |
@@ -94,6 +99,8 @@ Statuses are relative to template HEAD; new files remain untracked because no co
 | D | `content/5-Workshop/5.4-S3-onprem/_index.vi.md` |
 | D | `content/5-Workshop/5.5-Policy/_index.md` |
 | D | `content/5-Workshop/5.5-Policy/_index.vi.md` |
+| A | `content/5-Workshop/5.5-Verification/_index.md` |
+| A | `content/5-Workshop/5.5-Verification/_index.vi.md` |
 | M | `content/5-Workshop/5.6-Cleanup/_index.md` |
 | M | `content/5-Workshop/5.6-Cleanup/_index.vi.md` |
 | M | `content/5-Workshop/_index.md` |
@@ -104,31 +111,25 @@ Statuses are relative to template HEAD; new files remain untracked because no co
 | M | `content/7-Feedback/_index.vi.md` |
 | M | `content/_index.md` |
 | M | `content/_index.vi.md` |
-| Untracked/new | `FCAJ_COMPLIANCE_REPORT.md` |
-| Untracked/new | `README.md` |
-| Untracked/new | `content/1-Worklog/summary/_index.md` |
-| Untracked/new | `content/1-Worklog/summary/_index.vi.md` |
-| Untracked/new | `content/4-EventParticipated/4.3-Event3/_index.md` |
-| Untracked/new | `content/4-EventParticipated/4.3-Event3/_index.vi.md` |
-| Untracked/new | `content/5-Workshop/5.1-Overview/_index.md` |
-| Untracked/new | `content/5-Workshop/5.1-Overview/_index.vi.md` |
-| Untracked/new | `content/5-Workshop/5.2-Prerequisites/_index.md` |
-| Untracked/new | `content/5-Workshop/5.2-Prerequisites/_index.vi.md` |
-| Untracked/new | `content/5-Workshop/5.3-Local/_index.md` |
-| Untracked/new | `content/5-Workshop/5.3-Local/_index.vi.md` |
-| Untracked/new | `content/5-Workshop/5.4-AWS/_index.md` |
-| Untracked/new | `content/5-Workshop/5.4-AWS/_index.vi.md` |
-| Untracked/new | `content/5-Workshop/5.5-Verification/_index.md` |
-| Untracked/new | `content/5-Workshop/5.5-Verification/_index.vi.md` |
-| Untracked/new | `docs/BUILD_NOTES.md` |
-| Untracked/new | `docs/CONTENT_MAPPING.md` |
-| Untracked/new | `docs/CONTENT_STATUS.md` |
-| Untracked/new | `docs/DESIGN.md` |
-| Untracked/new | `docs/SOURCES.md` |
-| Untracked/new | `docs/verification/report-source-check.json` |
-| Untracked/new | `docs/verification/template-baseline.json` |
-| Untracked/new | `scripts/Export-HugoReport.ps1` |
-| Untracked/new | `scripts/Test-ReportSource.mjs` |
-| Untracked/new | `static/images/jd-match-cv/README.md` |
-| Untracked/new | `static/images/jd-match-cv/current-architecture-draft.svg` |
-| Untracked/new | `docs/CHANGED_FILES.md` |
+| A | `docs/BUILD_NOTES.md` |
+| A | `docs/CHANGED_FILES.md` |
+| A | `docs/CONTENT_MAPPING.md` |
+| A | `docs/CONTENT_STATUS.md` |
+| A | `docs/DESIGN.md` |
+| A | `docs/REPORT_REVIEW_2026-11-30.md` |
+| A | `docs/SOURCES.md` |
+| A | `docs/verification/2026-11-30-group-blog-source.json` |
+| A | `docs/verification/2026-11-30-singapore-project-tag-cost.json` |
+| A | `docs/verification/2026-11-30-singapore-service-usage-daily.json` |
+| A | `docs/verification/report-source-check.json` |
+| A | `docs/verification/template-baseline.json` |
+| A | `docs/verification/template-self-assessment.json` |
+| A | `scripts/Export-HugoReport.ps1` |
+| A | `scripts/Test-ReportRendered.mjs` |
+| A | `scripts/Test-ReportSource.mjs` |
+| A | `static/images/jd-match-cv/README.md` |
+| A | `static/images/jd-match-cv/current-architecture-draft.svg` |
+| A | `static/images/jd-match-cv/group-blogs/blog1-flashsale-architecture.jpg` |
+| A | `static/images/jd-match-cv/group-blogs/blog2-iam-governance-architecture.jpg` |
+| A | `static/images/jd-match-cv/group-blogs/blog3-bedrock-harness-architecture.jpg` |
+| A | `docs/verification/2026-11-30-rendered-report-check.json` |

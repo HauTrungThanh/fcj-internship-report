@@ -23,12 +23,14 @@ Cost Explorer hiện trả chi phí làm tròn 0,00 USD, dữ liệu ngày 29/11
 
 ```powershell
 node scripts/Test-ReportSource.mjs
+git fetch origin gh-pages
+node scripts/Test-ReportRendered.mjs
 hugo version
 hugo --minify --destination .local/hugo-build
 hugo server --bind 127.0.0.1 --port 1314 --baseURL http://localhost:1314/ --disableFastRender
 ```
 
-Dùng Hugo extended 0.134.3 đã được máy cho phép. Binary local hiện bị Windows Application Control chặn; không thay policy hoặc renderer. GitHub Actions đã build và xuất bản bản đầu thành công bằng đúng Hugo 0.134.3. Bằng chứng tại [docs/BUILD_NOTES.md](docs/BUILD_NOTES.md).
+Dùng Hugo extended 0.134.3 đã được máy cho phép. Binary local hiện bị Windows Application Control chặn; không thay policy hoặc renderer. GitHub Actions đã build và xuất bản bản sửa a903dbc thành công bằng đúng Hugo 0.134.3. Kiểm tra output đạt 71 file HTML, 4.225 tham chiếu nội bộ và 80 tham chiếu ảnh. Bằng chứng tại [docs/BUILD_NOTES.md](docs/BUILD_NOTES.md).
 
 Output local dùng .local/hugo-build; không chỉnh public/. Chỉnh đồng thời cặp _index.md / _index.vi.md; ảnh nội dung dùng đường dẫn tương đối để chạy đúng dưới subpath Pages.
 

@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-11-29T23:10:23.315Z",
+  "checkedAt": "2026-11-29T23:15:44.583Z",
   "clientReviewDate": "2026-11-30",
   "baseline": "c49d6013b9339beee033cfb09bf97e6690180511",
   "scope": "Offline source checks only; not Hugo build, rendered link/network validation, visual regression, or AWS verification.",

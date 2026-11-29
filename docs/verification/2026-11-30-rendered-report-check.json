@@ -1,0 +1,13 @@
+{
+  "reviewDate": "2026-11-30",
+  "checkedAt": "2026-11-29T23:13:56.112Z",
+  "sourceCommit": "a903dbc43f3dc521ec196864184676dadf45fd3b",
+  "pagesCommit": "df4746a170958c17857167ac286df088f1998984",
+  "method": "Read the actual Hugo-generated gh-pages Git tree. Check project-subpath href/src targets, public editorial markers, metadata, billing content and removed wrap-up.",
+  "limits": "No network availability, external URL, browser rendering or pixel comparison is inferred. Original root-level template logo link is outside the project subpath and excluded.",
+  "htmlFiles": 71,
+  "linksChecked": 4225,
+  "imageReferences": 80,
+  "status": "PASS_RENDERED_TREE_CHECK",
+  "findings": []
+}
