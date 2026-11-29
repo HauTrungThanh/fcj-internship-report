@@ -8,7 +8,7 @@ pre: " <b> 5.4. </b> "
 
 ### Bước 1 — Rà phạm vi triển khai
 
-**Chỉ hướng dẫn; task báo cáo này không chạy lệnh AWS.** Không tạo lại, seed lại hoặc xóa stack đang dùng để làm theo ví dụ lab mới. Rà account/region/tên tài nguyên/IAM/quota/backup/ngân sách trước duyệt.
+Xác định account, region, tên tài nguyên và ngân sách cho môi trường lab. Với stack đang hoạt động, tạo change set cập nhật và giữ dữ liệu hiện có; không tạo lại hoặc seed lại như một lab mới.
 
 W62 ghi jd-match-cv-demo và stack artifact tại ap-southeast-1. API 512 MB/30 s, worker 512 MB/60 s, Node22/x86_64; hai GSI scope/secondary, projection ALL; Streams KEYS_ONLY. Bucket CV/logo private, artifact lifecycle 30 ngày, logs 7 ngày, ba alarm chưa có actions. Quota account ghi nhận 10 tại lúc quan sát; chưa chứng minh phục vụ 500 người đồng thời.
 

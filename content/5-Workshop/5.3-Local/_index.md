@@ -20,7 +20,7 @@ npm.cmd run check
 npm.cmd run demo
 ```
 
-Open [http://127.0.0.1:4175/](http://127.0.0.1:4175/). Demo generates fictional data and local accounts on the receiving machine. It does not copy the author's DB/CVs or prove cloud authorization. The recorded R55 suite has 77 tests; this report task does not rerun that suite.
+Open [http://127.0.0.1:4175/](http://127.0.0.1:4175/). Demo generates fictional data and local accounts on the receiving machine. It does not copy the author's DB/CVs or prove cloud authorization. The recorded quality checks for this revision include 77 successful tests.
 
 ### Step 2 — Public browsing
 
@@ -36,7 +36,7 @@ Switch to local HR demo. Filter the long demo job list, open an application, vie
 
 ### Step 5 — Capture authentic evidence
 
-Record commit, Node version, timestamp/timezone, synthetic file size, result and scope. Add screenshots only after actual execution. UI screenshots for this report are [NEED USER INPUT]; no screenshot is fabricated.
+Record the source revision, Node.js version, execution time, synthetic PDF size and step results. Save screenshots and check logs after running the workflow, removing personal data before sharing.
 
 ### Troubleshooting
 

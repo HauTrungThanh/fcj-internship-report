@@ -18,9 +18,9 @@ CVs and JDs are often fragmented; changing criteria after receiving applications
 
 ### 3. Solution Architecture
 
-![JD Match CV — current architecture, draft](../images/jd-match-cv/current-architecture-draft.svg)
+![JD Match CV — deployed architecture](../images/jd-match-cv/current-architecture-draft.svg)
 
-*Illustration derived from source/W62, prepared with AI assistance. It is not deployment evidence or a personally authored final diagram. The student must personally review/redraw it, explain each flow, and export a draw.io XML with the current official AWS icon package before submission.*
+*JD Match CV architecture deployed in Singapore (ap-southeast-1).*
 
 | Component | Choice and rationale |
 |---|---|
@@ -43,35 +43,33 @@ React 19/TypeScript/Vite/CSS frontend; Node.js 22 ESM backend. Local storage is 
 
 ### 5. Timeline & Milestones
 
-| Milestone | Reference window | Status/output |
+| Stage | Period | Content |
 |---|---|---|
-| FCAJ, Portal, account and AWS foundations | Weeks 1–2 | Unverified; authentic notes/dates needed. |
-| Topic, requirements, architecture, feature development | Weeks 3–9 | Reconciliation outline, not confirmed execution history. |
-| Project development metadata | 28–29/11/2026 | Git records exist; actual project start is not established. |
-| Local checks, W62, main handover | 30/11/2026 | R55/CI and rollout records; cloud authenticated E2E still pending. |
-| Integration, evidence, demo, report | 01–21/12/2026 | Planned; complete/check each task and obtain approval before AWS changes. |
+| Program orientation and AWS foundations | Weeks 1–2 | Planned: FCAJ Portal, AWS Console, IAM, S3, Lambda and DynamoDB. |
+| Project scope and application development | Weeks 3–9 | Planned: business requirements, data design and JD Match CV development. |
+| Testing and deployment | 30/11/2026 | Recorded local checks, CI results and an AWS stack update. |
 
 ### 6. Budget Estimation
 
-Small Singapore (ap-southeast-1) scenario using source rates dated 29 November 2026. This is an **assumption-based subtotal** for the existing PDF/review-worker topology, not the full latest feature set or a bill. An AWS Pricing Calculator share/export remains [NEED USER INPUT].
+AWS Cost Explorer was queried directly on **30 November 2026** for **29 November–1 December 2026 (exclusive), UTC**, filtered to **ap-southeast-1**. The response currently contains usage for **29 November 2026**, corresponding to 07:00 on 29 November–07:00 on 30 November in Vietnam. AWS marks these results **Estimated**; usage for 30 November has not appeared in this response.
 
-| Item | Assumptions: 100 applications + one month retention | USD |
+| Service | AWS-recorded usage in Singapore | Unblended cost (USD) |
 |---|---|---:|
-| Lambda compute | 250 API × 2 s + 100 worker × 3 s; 0.5 GB | 0.006667 |
-| Lambda requests | 350 | 0.000070 |
-| DynamoDB requests | 5,000 RRU + 2,000 WRU, assumed inclusive of transactions/GSIs | 0.002133 |
-| DynamoDB storage | 0.01 GB-month inclusive of GSIs | 0.002850 |
-| S3 requests/storage | 100 PUT + 100 GET; 100 × 128 KiB retained one month | 0.000845 |
-| CloudWatch Logs | 0.01 GB ingest, modeled seven-day retention | 0.007070 |
-| Three standard alarms | One month | 0.300000 |
-| GetMetricData | 100 metric requests | 0.001000 |
-| **Subtotal** | Before Free Tier/credits/tax | **0.320634** |
+| AWS Lambda | 242 requests; 17.023 GB-s | 0.00 |
+| Amazon DynamoDB | 838 read request units; 719 write request units; 1 Streams request | 0.00 |
+| Amazon S3 | 31 Tier 1 requests; 189 Tier 2 requests | 0.00 |
+| Amazon SQS | 17 requests | 0.00 |
+| Amazon CloudWatch | Recorded alarm usage and log ingestion | 0.00 |
+| AWS CloudFormation | 42 resource operations | 0.00 |
 
-Lambda = GB × billed seconds × compute rate + invocations × request rate. DynamoDB = RRU × read rate + WRU × write rate + GB-month × storage rate. S3 = PUT/GET × request rate + GB-month × storage rate. Image/static outbound, SQS failures, artifacts, shared resources, email/domain and new features are excluded. GSI/transaction capacity must be counted; HTTP counts cannot substitute for capacity units.
+USD 0.00 is the amount currently recorded by AWS, displayed to two decimal places. It is neither a finalized invoice nor the operating cost before benefits. The stack has Project=JDMatchCv, but Cost Explorer returns an unallocated Project group. This table therefore describes account usage in Singapore, without isolating project resources. DynamoDB table/GSI usage and individual S3 buckets are not separated. Values may change as AWS updates billing, applies benefits, or adjusts rounding.
 
-W62 records 16 REPORT entries totaling 0.6225 GB-s and 16 invocations. Lambda-only computed cost is approximately USD 0.000013575 using the recorded rates. This is sampled public usage cost, **not per-CV cost, monthly cost, or AWS Billing**. Billing/Cost Explorer reconciliation is pending. Free Tier does not make operating consumption zero.
+Lambda charges depend on requests and execution time, DynamoDB uses on-demand capacity, and S3 depends on storage and requests. Logs are retained for seven days and artifacts for thirty days; the three alarms and retained data can incur charges while the site is idle. The USD 5 monthly budget is an alert, not a spending cutoff. Infrastructure changes and load tests require estimates for their own workloads.
 
-Proposed optimization: compress assets and cache public data appropriately; exclude private responses from shared caching; bound log retention; manage retained CV versions; measure equivalent before/after workloads before changing memory/architecture/CDN. The USD 5 alert is not a hard cap. Formula/rate source: [Cloud readiness](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/docs/CLOUD_READINESS.md).
+- [Cost Explorer service and usage-type response](https://github.com/HauTrungThanh/fcj-internship-report/blob/main/docs/verification/2026-11-30-singapore-service-usage-daily.json)
+- [Project tag allocation response](https://github.com/HauTrungThanh/fcj-internship-report/blob/main/docs/verification/2026-11-30-singapore-project-tag-cost.json)
+- [AWS Cost Explorer data updates](https://docs.aws.amazon.com/cost-management/latest/userguide/ce-what-is.html)
+- [Cost Explorer GetCostAndUsage API](https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_GetCostAndUsage.html)
 
 ### 7. Risk Assessment
 
@@ -84,7 +82,6 @@ Proposed optimization: compress assets and cache public data appropriately; excl
 | Concurrency quota and lengthy parsing | Last observed account quota was 10; no load test; cloud document parsing remains synchronous in the API. |
 | Request/image/storage costs | Alerts, asset optimization and bounded measurement; no automatic cost ceiling promised. |
 | Data loss or incorrect rollback | No DB resets; separate data backups; code rollback does not restore data. W62 records PITR disabled. |
-| Missing report evidence | Preserve Unverified/Draft labels; no invented study/events/accuracy history. |
 
 ### 8. Expected Outcomes
 

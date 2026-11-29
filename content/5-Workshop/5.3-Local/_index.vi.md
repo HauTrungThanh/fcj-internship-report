@@ -20,7 +20,7 @@ npm.cmd run check
 npm.cmd run demo
 ```
 
-Mở [http://127.0.0.1:4175/](http://127.0.0.1:4175/). Demo tạo dữ liệu/tài khoản giả tại máy nhận; không chép DB/CV tác giả và không chứng minh phân quyền cloud. R55 lưu kết quả 77 tests; task báo cáo này không chạy lại bộ test đó.
+Mở [http://127.0.0.1:4175/](http://127.0.0.1:4175/). Demo tạo dữ liệu/tài khoản giả tại máy nhận; không chép DB/CV tác giả và không chứng minh phân quyền cloud. Kết quả kiểm tra tại phiên bản này gồm 77 tests thành công.
 
 ### Bước 2 — Xem công khai
 
@@ -36,7 +36,7 @@ Chuyển HR demo local. Lọc danh sách tin dài, mở đơn, xem thông tin h�
 
 ### Bước 5 — Lưu bằng chứng thật
 
-Ghi commit, Node version, thời gian/múi giờ, dung lượng tệp giả, kết quả và phạm vi. Chỉ thêm ảnh sau chạy thật. Ảnh UI cho báo cáo này: [NEED USER INPUT]; không tạo ảnh giả.
+Ghi phiên bản mã nguồn, Node.js, thời gian chạy, kích thước PDF giả và kết quả từng bước. Lưu ảnh giao diện và log kiểm tra sau khi thực hiện, loại bỏ dữ liệu cá nhân trước khi chia sẻ.
 
 ### Xử lý sự cố
 

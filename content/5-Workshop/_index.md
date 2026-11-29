@@ -8,18 +8,13 @@ pre: " <b> 5. </b> "
 
 # JD Match CV
 
-{{% notice warning %}}
-Guide based on real source and existing records; the complete cloud workflow is not accepted. This documentation task does not deploy AWS.
-{{% /notice %}}
+This workshop covers an AWS recruitment system where visitors browse jobs, candidates submit and manage CVs, and recruiters review applications against job requirements. It covers architecture, setup, deployment, validation, cost monitoring and resource cleanup.
 
-
-The workshop covers the problem, architecture, controlled local/cloud implementation, validation, security, cost and cleanup. It does not reuse the template’s VPC/S3 lab or uncustomized reference report content.
-
-### Content
+### Contents
 
 1. [Workshop overview]({{< relref "5-Workshop/5.1-Overview" >}})
 2. [Prerequisites]({{< relref "5-Workshop/5.2-Prerequisites" >}})
-3. [Local implementation]({{< relref "5-Workshop/5.3-Local" >}})
-4. [AWS deployment guide]({{< relref "5-Workshop/5.4-AWS" >}})
-5. [Validation, monitoring and cost]({{< relref "5-Workshop/5.5-Verification" >}})
-6. [Clean up]({{< relref "5-Workshop/5.6-Cleanup" >}})
+3. [Local deployment]({{< relref "5-Workshop/5.3-Local" >}})
+4. [AWS deployment]({{< relref "5-Workshop/5.4-AWS" >}})
+5. [Testing, monitoring and cost]({{< relref "5-Workshop/5.5-Verification" >}})
+6. [Cleanup]({{< relref "5-Workshop/5.6-Cleanup" >}})

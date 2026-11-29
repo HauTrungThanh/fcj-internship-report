@@ -9,6 +9,8 @@ const app = path.resolve(root, '../JD-Match-Cv');
 const baseline = 'c49d6013b9339beee033cfb09bf97e6690180511';
 const findings = [], counts = {};
 const baselineManifest = JSON.parse(fs.readFileSync(path.join(root, 'docs/verification/template-baseline.json'), 'utf8'));
+const groupBlogs = JSON.parse(fs.readFileSync(path.join(root, 'docs/verification/2026-11-30-group-blog-source.json'), 'utf8'));
+const assessmentTemplate = JSON.parse(fs.readFileSync(path.join(root, 'docs/verification/template-self-assessment.json'), 'utf8'));
 const gitBlob = bytes => createHash('sha1').update(`blob ${bytes.length}\0`).update(bytes).digest('hex');
 const matchesBlob = (bytes, expected) => gitBlob(bytes) === expected ||
   (!bytes.includes(0) && gitBlob(Buffer.from(bytes.toString('utf8').replaceAll('\r\n', '\n'))) === expected);
@@ -28,6 +30,7 @@ for (const [file, text] of texts) {
   check(/^---\r?\n[\s\S]*?\r?\n---\r?\n/.test(text), 'front matter delimiters', file);
   for (const field of ['title', 'date', 'weight', 'chapter']) check(new RegExp(`^${field}: .+`, 'm').test(text), `front matter ${field}`, file);
   check(!text.includes('\ufffd'), 'UTF-8 replacement character', file);
+  check(!/\[NEED USER INPUT\]|{{% notice warning %}}|This is an editorial objective|Đây là mục tiêu biên tập|Task báo cáo|report task|AI-assisted illustration|Sinh viên cần tự/.test(text), 'no public editing instructions', file);
   check(!/<(?:style|script)\b|\bstyle\s*=/.test(text), 'no content UI overrides', file);
   check(!/Nguyen Van A|Anguyenvan@gmail|IoT Weather Platform|ITea Lab|09:00, August 13, 2025|Secure Hybrid Access to S3/.test(text), 'no sample personal/project content', file);
   check(!/(AKIA|ASIA)[A-Z0-9]{16}|-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----/.test(text), 'high confidence secret guard', file);
@@ -81,21 +84,34 @@ for (const lang of ['en', 'vi']) {
     const file = `content/1-Worklog/1.${week}-Week${week}/_index${suffix}.md`, text = texts.get(file) || '';
     check(text.includes('| Day | Task | Start Date | Completion Date | Reference Material |'), 'five-column header', file);
     for (const row of text.split('\n').filter(line => line.startsWith('|'))) check(row.split('|').length === 7, 'five-column row', file, row);
-    check((text.match(/^### /gm) || []).length === 5, 'weekly objectives/tasks/achievements/evidence/references', file);
+    check((text.match(/^### /gm) || []).length === 4, 'template weekly objectives/tasks/achievements/references', file);
   }
   const proposal = `content/2-Proposal/_index${suffix}.md`;
   check((texts.get(proposal)?.match(/^### [1-8]\. /gm) || []).length === 8, 'eight proposal sections', proposal);
   for (let i = 1; i <= 3; i++) {
     const blog = `content/3-BlogsPosted/3.${i}-Blog${i}/_index${suffix}.md`;
-    check(texts.get(blog)?.includes('Draft') && texts.get(blog)?.includes('[NEED USER INPUT]'), 'unpublished blog label', blog);
+    const post = texts.get(blog) || '';
+    check(/\*\*(?:Author|Tác giả):\*\*/.test(post), 'group blog author attribution', blog);
+    check(/https:\/\/www\.facebook\.com\/groups\/awsstudygroupfcj\/permalink\/\d+\//.test(post), 'group blog original post URL', blog);
     const event = `content/4-EventParticipated/4.${i}-Event${i}/_index${suffix}.md`;
-    check(texts.get(event)?.includes('Unverified') && texts.get(event)?.includes('[NEED USER INPUT]'), 'unconfirmed personal event', event);
+    check(texts.get(event)?.includes('| — |'), 'unconfirmed event fields remain blank', event);
     check(!/!\[/.test(texts.get(event) || ''), 'no copied attendance pictures', event);
   }
   const self = `content/6-Self-evaluation/_index${suffix}.md`;
   check(!/✅|☑/.test(texts.get(self) || ''), 'self ratings unselected', self);
   check((texts.get(self)?.match(/\| ☐ \| ☐ \| ☐ \|/g) || []).length === 12, '12 unselected rating rows', self);
+  const actualCriteria = (texts.get(self) || '').split('\n').filter(row => /^\| \d+ \|/.test(row)).map(row => row.split('|').slice(1, 4).map(cell => cell.trim()));
+  check(JSON.stringify(actualCriteria) === JSON.stringify(assessmentTemplate[lang]), 'original template criteria and descriptions verbatim', self);
+  const home = texts.get(`content/_index${suffix}.md`) || '';
+  check(home.includes('**Email:** trungthanhh0410@gmail.com'), 'confirmed contact email', `content/_index${suffix}.md`);
+  check(/\*\*(?:Class|Lớp):\*\* AWS082025\s*\n/.test(home), 'class without editorial suffix', `content/_index${suffix}.md`);
+  check(!/Profile Picture|Ảnh đại diện/.test(home), 'photo deferred without public placeholder', `content/_index${suffix}.md`);
 }
+for (const entry of groupBlogs.files) {
+  const current = (texts.get(entry.path) || '').replaceAll('\r\n', '\n');
+  check(createHash('sha256').update(current).digest('hex') === entry.publishedSha256, 'shared blog content matches approved source adaptation', entry.path);
+}
+check(!files.some(file => file.includes('/summary/')) && !texts.get('content/1-Worklog/_index.md')?.includes('summary'), 'no unsolicited wrap-up page', 'content/1-Worklog');
 const config = fs.readFileSync(path.join(root, 'config.toml'), 'utf8');
 const normalize = text => text.replace(/^baseURL = .*$/m, 'baseURL = "METADATA"').replace(/^  author = .*$/m, '  author = "METADATA"').replaceAll('\r', '');
 check(normalize(config) === baselineManifest.normalizedConfig, 'config changed only author/baseURL', 'config.toml');
@@ -121,8 +137,8 @@ const result = {
   pinnedProjectSourceCheck: existingSourceRepo ? 'Checked against sibling project Git objects' : 'SKIPPED: sibling JD-Match-Cv Git repository unavailable',
   protectedBaselineFiles: baselineManifest.protectedFiles.length,
   checkoutNormalization: 'Protected text files allow Git checkout CRLF/LF normalization; binary files compare Git blob hashes unchanged.',
-  hugoBuild: 'NOT VERIFIED: Windows Application Control blocks hugo.exe',
-  visualRegression: 'NOT VERIFIED: no new Hugo-rendered site',
+  hugoBuild: 'Not run by this source checker; see docs/BUILD_NOTES.md for GitHub Actions build evidence.',
+  visualRegression: 'Not performed by this source checker; browser validation is recorded separately.',
   status: findings.length ? 'FAIL' : 'PASS_SOURCE_CHECK_ONLY', findings,
 };
 const dest = path.join(root, 'docs/verification/report-source-check.json');

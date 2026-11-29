@@ -1,30 +1,18 @@
 ---
 title: "Các bài blogs đã đăng"
-date: 2026-11-30T00:00:00+07:00
+date: 2026-11-29
 weight: 3
 chapter: false
 pre: " <b> 3. </b> "
 ---
 
-{{% notice warning %}}
-Chuẩn bị 3 bản thảo, chưa xác minh đã đăng bài nào. Không lấy blog hoặc lượt tương tác của người khác.
-{{% /notice %}}
+Tại đây là danh sách các bài blog kỹ thuật mà nhóm mình đã chia sẻ trên cộng đồng [AWS Study Group](https://www.facebook.com/groups/awsstudygroupfcj) trong quá trình thực tập tại **First Cloud AI Journey (FCAJ)**:
 
+### [Blog 1 - Xử lý bài toán Flash Sale trên AWS: Tại sao càng dùng Lambda thì Database càng dễ sập, và cách "xếp hàng" bằng SQS FIFO + Step Functions]({{< relref "3-BlogsPosted/3.1-Blog1" >}})
+*Tác giả: Đỗ Anh Kiệt* — Bài viết phân tích 3 vấn đề kinh điển khi xây dựng hệ thống đặt vé / săn voucher giờ cao điểm bằng kiến trúc Serverless cơ bản (**Connection Storm**, **Overselling**, và **lỗi giao dịch dở dang**), đồng thời trình bày cách thiết kế lại luồng xử lý bằng **API Gateway Direct Integration**, **Amazon SQS FIFO** kết hợp giới hạn `MaximumConcurrency`, **Amazon DynamoDB Conditional Writes** và **AWS Step Functions (Saga Pattern)**.
 
-### [Blog 1 — S3 private: lưu CV an toàn mà vẫn tải được]({{< relref "3-BlogsPosted/3.1-Blog1" >}})
+### [Blog 2 - Team tự chủ trên AWS đến đâu để quyền truy cập vẫn nằm trong kiểm soát?]({{< relref "3-BlogsPosted/3.2-Blog2" >}})
+*Tác giả: Hấu Trung Thành* — Bài viết trình bày mô hình quản trị phân quyền AWS cấp doanh nghiệp theo nguyên tắc **Centralized Governance, Decentralized Execution**: tách biệt danh tính con người (IAM Identity Center) với danh tính workload/AI Agent, kết hợp **AWS Organizations (SCPs)**, **Permissions Boundaries**, **Policy Evaluation Logic** và kiểm soát `iam:PassRole` an toàn.
 
-**Draft.** Ngày đăng, URL AWS Study Group và ảnh minh chứng: [NEED USER INPUT].
-
-### [Blog 2 — Xử lý nền với DynamoDB Streams và Lambda]({{< relref "3-BlogsPosted/3.2-Blog2" >}})
-
-**Draft.** Ngày đăng, URL AWS Study Group và ảnh minh chứng: [NEED USER INPUT].
-
-### [Blog 3 — Ảnh tải chậm: xử lý từ asset đến cache]({{< relref "3-BlogsPosted/3.3-Blog3" >}})
-
-**Draft.** Ngày đăng, URL AWS Study Group và ảnh minh chứng: [NEED USER INPUT].
-
-### Điều kiện chuyển Published
-
-Sinh viên tự biên tập, kiểm tra kỹ thuật và đăng thật lên AWS Study Group; bổ sung URL/ngày và minh chứng. Draft chỉ là nội dung chuẩn bị, chưa đáp ứng yêu cầu 3 blog đã đăng.
-
-- [FCAJ Blog / Worklog](https://hcm-rules.awsfcaj.com/scoring/attentions)
+### [Blog 3 - Harness trên Bedrock cho Doanh Nghiệp: Mỗi Phòng Ban Tự “Đóng Khung” AI Agent Của Riêng Mình]({{< relref "3-BlogsPosted/3.3-Blog3" >}})
+*Tác giả: Cao Thái Khang* — Bài viết khám phá mô hình vận hành **Amazon Bedrock AgentCore Harness** cho doanh nghiệp nhiều phòng ban (CSKH, Vận hành, HR), tách biệt tri thức nghiệp vụ (*Skills* trên S3/Git) khỏi hạ tầng dùng chung với 5 lớp bảo vệ: **Firecracker microVM isolation**, **Outbound Execution Role**, **Inbound Auth (SigV4 / OAuth JWT)**, **AgentCore Gateway** và **CloudWatch Observability**.

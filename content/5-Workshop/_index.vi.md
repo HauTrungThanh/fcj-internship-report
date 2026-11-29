@@ -8,12 +8,7 @@ pre: " <b> 5. </b> "
 
 # JD Match CV
 
-{{% notice warning %}}
-Hướng dẫn theo mã nguồn thật và biên bản có sẵn, chưa phải toàn bộ quy trình cloud đã nghiệm thu. Không triển khai AWS trong task tài liệu này.
-{{% /notice %}}
-
-
-Workshop trình bày bài toán, kiến trúc, triển khai local/cloud có kiểm soát, kiểm thử, bảo mật, chi phí và dọn tài nguyên. Không tái dùng lab VPC/S3 của template hoặc nội dung chưa cá nhân hóa của báo cáo tham khảo.
+Workshop hướng dẫn xây dựng hệ thống tuyển dụng trên AWS: khách tra cứu việc làm, ứng viên nộp và quản lý hồ sơ, nhà tuyển dụng theo dõi đơn và đối chiếu CV với JD. Nội dung gồm kiến trúc, cài đặt, triển khai, kiểm thử, giám sát chi phí và dọn tài nguyên.
 
 ### Nội dung
 

@@ -8,7 +8,7 @@ pre: " <b> 5.4. </b> "
 
 ### Step 1 — Review the deployment boundary
 
-**Instructions only. No AWS command on this page was run in this report task.** Existing stacks must not be recreated, reseeded or deleted to follow a fresh-lab example. Review account, region, resource names, IAM changes, quota, backup and budget before approval.
+Choose the account, region, resource names and budget for the lab. Update an existing stack through a change set while retaining its data; do not recreate or reseed it as a new lab.
 
 The W62 record describes jd-match-cv-demo and an artifact stack in ap-southeast-1. API 512 MB/30 s, worker 512 MB/60 s, Node22/x86_64, two GSIs scope/secondary with projection ALL, Streams KEYS_ONLY. CV/logo bucket private, artifact lifecycle 30 days, logs seven days, three alarms with no actions. Account concurrency was 10 at observation; this is not proof of supporting 500 simultaneous users.
 

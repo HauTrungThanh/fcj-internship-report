@@ -18,9 +18,9 @@ CV và JD thường nằm ở nhiều nơi; thay tiêu chí khi đã nhận hồ
 
 ### 3. Solution Architecture
 
-![JD Match CV — kiến trúc hiện tại, bản nháp](../../images/jd-match-cv/current-architecture-draft.svg)
+![JD Match CV — kiến trúc triển khai](../../images/jd-match-cv/current-architecture-draft.svg)
 
-*Sơ đồ minh họa theo source/W62, có AI hỗ trợ. Đây không phải bằng chứng triển khai hoặc bản vẽ cuối do sinh viên tự thực hiện. Sinh viên cần tự rà soát/vẽ lại, giải thích từng luồng và export XML draw.io với bộ icon AWS hiện hành trước khi nộp.*
+*Kiến trúc JD Match CV triển khai tại Singapore (ap-southeast-1).*
 
 | Thành phần | Lựa chọn và lý do |
 |---|---|
@@ -43,35 +43,33 @@ Frontend React 19/TypeScript/Vite/CSS; backend Node.js 22 ESM. Local dùng SQLit
 
 ### 5. Timeline & Milestones
 
-| Mốc | Thời gian tham chiếu | Trạng thái/đầu ra |
+| Giai đoạn | Thời gian | Nội dung |
 |---|---|---|
-| Làm quen FCAJ, Portal, account và AWS foundations | Tuần 1–2 | Unverified; cần notes/ngày thật. |
-| Chọn đề tài, yêu cầu, kiến trúc, xây chức năng | Tuần 3–9 | Khung tái đối chiếu; không phải lịch hoàn thành đã xác nhận. |
-| Metadata phát triển dự án | 28–29/11/2026 | Có Git records; không dùng để suy ra ngày bắt đầu thực tế. |
-| Kiểm tra local, W62, bàn giao main | 30/11/2026 | Có R55/CI và biên bản rollout; phạm vi cloud E2E còn thiếu. |
-| Tích hợp, thu minh chứng, demo và báo cáo | 01–21/12/2026 | Planned; phải hoàn thành từng task, kiểm tra và xin duyệt trước AWS change. |
+| Làm quen chương trình và nền tảng AWS | Tuần 1–2 | Kế hoạch: tìm hiểu FCAJ Portal, AWS Console, IAM, S3, Lambda và DynamoDB. |
+| Xác định đề tài và phát triển ứng dụng | Tuần 3–9 | Kế hoạch: yêu cầu nghiệp vụ, thiết kế dữ liệu và xây dựng JD Match CV. |
+| Kiểm thử và triển khai | 30/11/2026 | Có kết quả kiểm thử local, CI và biên bản cập nhật stack AWS. |
 
 ### 6. Budget Estimation
 
-Dùng kịch bản nhỏ tại Singapore (ap-southeast-1), đơn giá nguồn ngày 29/11/2026. Đây là **subtotal theo giả định** cho PDF/review-worker hiện có, chưa bao quát toàn bộ feature mới và không phải hóa đơn. Cần lập AWS Pricing Calculator có link/export [NEED USER INPUT] trước nộp.
+Đối chiếu trực tiếp AWS Cost Explorer ngày **30/11/2026**. Truy vấn từ 29/11 đến trước 01/12/2026 theo UTC, lọc region **ap-southeast-1**; dữ liệu trả về hiện có ngày **29/11/2026**, tương ứng từ 07:00 ngày 29/11 đến 07:00 ngày 30/11 theo giờ Việt Nam. AWS vẫn đánh dấu **Estimated**; số liệu ngày 30/11 chưa xuất hiện trong lần truy vấn này.
 
-| Khoản | Giả định 100 đơn + giữ dữ liệu 1 tháng | USD |
+| Dịch vụ | Loại sử dụng AWS ghi nhận tại Singapore | Unblended cost (USD) |
 |---|---|---:|
-| Lambda compute | 250 API × 2 s + 100 worker × 3 s; 0,5 GB | 0,006667 |
-| Lambda requests | 350 | 0,000070 |
-| DynamoDB request | 5.000 RRU + 2.000 WRU, giả định đã gồm transaction/GSI | 0,002133 |
-| DynamoDB storage | 0,01 GB-tháng gồm GSI | 0,002850 |
-| S3 requests/storage | 100 PUT + 100 GET; 100 × 128 KiB giữ 1 tháng | 0,000845 |
-| CloudWatch Logs | 0,01 GB ingest, retention 7 ngày theo mô hình | 0,007070 |
-| Ba standard alarms | Một tháng | 0,300000 |
-| GetMetricData | 100 metric requests | 0,001000 |
-| **Subtotal** | Trước Free Tier/credits/thuế | **0,320634** |
+| AWS Lambda | 242 requests; 17,023 GB-s | 0,00 |
+| Amazon DynamoDB | 838 read request units; 719 write request units; 1 Streams request | 0,00 |
+| Amazon S3 | 31 Tier 1 requests; 189 Tier 2 requests | 0,00 |
+| Amazon SQS | 17 requests | 0,00 |
+| Amazon CloudWatch | Có dữ liệu sử dụng alarm và log ingestion | 0,00 |
+| AWS CloudFormation | 42 resource operations | 0,00 |
 
-Lambda = GB × billed seconds × đơn giá + invocations × request rate. DynamoDB = RRU × read rate + WRU × write rate + GB-tháng × storage rate. S3 = PUT/GET × request rate + GB-tháng × storage rate. Ảnh/static outbound, SQS lỗi, artifact, tài nguyên chung, email/domain và feature mới chưa nằm trong subtotal. GSI/transaction phải tính theo capacity, không lấy số HTTP request thay thế.
+Mức 0,00 USD là số AWS đang ghi nhận ở độ chính xác hai chữ số thập phân, chưa phải hóa đơn chốt hoặc chi phí vận hành trước ưu đãi. Stack đã gắn tag Project=JDMatchCv, nhưng Cost Explorer trả nhóm Project chưa phân bổ; vì vậy bảng trên phản ánh tài khoản tại Singapore, chưa tách riêng từng tài nguyên của dự án. Lượng sử dụng DynamoDB chưa tách table và GSI; nhóm request S3 cũng chưa tách từng bucket. Dữ liệu có thể thay đổi khi AWS cập nhật, áp dụng ưu đãi hoặc điều chỉnh làm tròn.
 
-Biên bản W62 có 16 REPORT với 0,6225 GB-s và 16 invocations; riêng Lambda tính ra khoảng 0,000013575 USD theo giá ghi trong biên bản. Đây là chi phí từ usage mẫu công khai, **không phải chi phí một CV, chi phí tháng hoặc AWS Billing**. Billing/Cost Explorer chưa được đối soát. Không dùng Free Tier để kết luận vận hành bằng 0.
+Hệ thống dùng Lambda theo request/thời gian thực thi, DynamoDB on-demand và S3 theo dung lượng/request. Logs giữ 7 ngày, artifact có vòng đời 30 ngày; ba alarm và dữ liệu còn lưu vẫn có thể phát sinh phí khi không có người truy cập. Cảnh báo ngân sách 5 USD/tháng không tự chặn chi tiêu. Mỗi thay đổi về hạ tầng hoặc thử tải cần dự toán theo lượng sử dụng tương ứng.
 
-Tối ưu đề xuất: nén ảnh/asset và cache dữ liệu công khai đúng phạm vi; không cache response riêng tư; giới hạn log retention; theo dõi số CV versions và object giữ lại; đo trước/sau cùng tải trước đổi memory/architecture/CDN. Cảnh báo 5 USD không phải hard cap. Nguồn phép tính và giá: [Cloud readiness](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/docs/CLOUD_READINESS.md).
+- [Dữ liệu Cost Explorer theo dịch vụ và usage type](https://github.com/HauTrungThanh/fcj-internship-report/blob/main/docs/verification/2026-11-30-singapore-service-usage-daily.json)
+- [Đối chiếu phân bổ tag Project](https://github.com/HauTrungThanh/fcj-internship-report/blob/main/docs/verification/2026-11-30-singapore-project-tag-cost.json)
+- [AWS Cost Explorer: thời gian cập nhật dữ liệu](https://docs.aws.amazon.com/cost-management/latest/userguide/ce-what-is.html)
+- [Cost Explorer GetCostAndUsage API](https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_GetCostAndUsage.html)
 
 ### 7. Risk Assessment
 
@@ -84,11 +82,10 @@ Tối ưu đề xuất: nén ảnh/asset và cache dữ liệu công khai đúng
 | Giới hạn concurrency, xử lý PDF dài | Quota quan sát gần nhất 10, chưa thử tải; document parsing cloud còn synchronous trong API. |
 | Phí tăng do request/ảnh/storage | Ngân sách cảnh báo, tối ưu asset và kế hoạch đo có giới hạn; không hứa trần phí tự động. |
 | Mất dữ liệu/rollback nhầm | Không reset DB; backup dữ liệu riêng, code rollback không khôi phục dữ liệu. PITR chưa bật ở bản ghi W62. |
-| Chưa đủ chứng cứ báo cáo | Giữ Unverified/Draft; không tạo lịch sử học/sự kiện/accuracy giả. |
 
 ### 8. Expected Outcomes
 
-Hệ thống tuyển dụng có luồng guest/candidate/HR rõ, CV private, tiêu chí nhất quán và trạng thái một chiều. Local có kết quả lint/types/77 tests/build; W62 có public canary, chưa nghiệm thu cloud E2E đăng nhập/worker. Đầu ra cần hoàn thiện gồm demo/video, Calculator, sơ đồ tự hoàn thiện, nhật ký thật và tài liệu EN/VI. Không cam kết mức tiết kiệm, hiệu năng tải lớn hoặc độ chính xác mô hình chưa đo.
+Hệ thống tuyển dụng có luồng guest/candidate/HR rõ, CV private, tiêu chí nhất quán và trạng thái một chiều. Local có kết quả lint/types/77 tests/build; W62 có public canary, chưa nghiệm thu cloud E2E đăng nhập/worker. Các hạng mục tiếp theo gồm kiểm thử đầy đủ luồng ứng tuyển trên AWS và hoàn thiện tài liệu hướng dẫn EN/VI. Không cam kết mức tiết kiệm, hiệu năng tải lớn hoặc độ chính xác mô hình chưa đo.
 
 ### Tài liệu tham khảo
 

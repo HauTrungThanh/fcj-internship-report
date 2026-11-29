@@ -1,25 +1,21 @@
-# Thông tin và minh chứng còn thiếu
+# Thông tin cần bổ sung — tài liệu nội bộ
 
-Cập nhật 30/11/2026, Asia/Ho_Chi_Minh.
+Cập nhật 30/11/2026, Asia/Ho_Chi_Minh. Không đưa bảng này vào nội dung nộp hoặc navigation.
 
-| Mục | Đã chuẩn bị | Cần bổ sung |
+| Mục | Hiện có | Còn thiếu |
 |---|---|---|
-| Thông tin sinh viên | Tên, điện thoại, trường, chuyên ngành và duration | Email, ảnh đại diện và class cuối cùng |
-| Worklog tuần 1–9 | Khung mục tiêu, daily tasks, kết quả và references; bảng 5 cột | Hoạt động, ngày thực hiện và nguồn thật; hiện Unverified |
-| Worklog tuần 10 | Git metadata ngày 28–29/11 | Chưa xác nhận hoạt động ngày 23–27/11 hoặc ngày chọn đề tài |
-| Worklog tuần 11 | R55, CI và W62 ngày 30/11; phân biệt local/cloud | Các ngày 01–06/12 là Planned |
-| Worklog tuần 12 và tổng kết | Kế hoạch 07–21/12 | Chưa thực hiện |
-| Proposal | Tám mục theo JD Match CV | Link/export Calculator, timeline cá nhân và sơ đồ tự hoàn thiện |
-| Blogs | Ba bản thảo EN/VI có references | Tự biên tập, đăng thật, bổ sung URL/ngày/ảnh; chưa Published |
-| Events | Ba form EN/VI | Tên, ngày, địa điểm, vai trò, nội dung, bài học và ảnh check-in rõ mặt của bản thân |
-| Workshop | Sáu chương theo source thật | Ảnh từng bước, video/demo hiện tại, cloud E2E có đăng nhập và worker |
-| Architecture | SVG draft theo W62, dùng asset icon AWS | Tự rà/vẽ và hiểu luồng, xác minh icon package hiện hành, export draw.io XML |
-| Self-Assessment | Bảng 12 tiêu chí chưa tick | Tự chọn mức, nêu ví dụ, điểm mạnh/yếu và kế hoạch cải thiện |
-| Sharing and Feedback | Câu hỏi và gợi ý liên hệ source | Cảm nhận thật về mentor/office/team, hài lòng, cải thiện, giới thiệu và định hướng |
-| Office | Đã đối chiếu quy định | Booking/check-in chưa có; không tự nhận đủ buổi hoặc đủ điều kiện mộc |
-| Submission | Checklist và nguồn hướng dẫn | Mã sinh viên, email, nhóm/đại diện; summary .md ≤2 MB không ảnh và architecture .xml ≤5 MB |
-| Report build | Kiểm tra source riêng | Hugo bị Application Control chặn; rendered links, 404, switcher, visual và mobile chưa xác minh |
+| Thông tin sinh viên | Tên, điện thoại, email, trường, ngành, class AWS082025; duration 21/09–21/12/2026 | Ảnh đại diện; người dùng sẽ cập nhật sau |
+| Worklog tuần 1–9 | Mục tiêu, kế hoạch học tập/phát triển và references | Người dùng xác nhận không có nhật ký/ngày thực hiện; không điền thành lịch sử hoàn thành |
+| Worklog tuần 10 | Git metadata 28–29/11 | Ngày thực hiện từng công việc |
+| Worklog tuần 11 | R55/CI/W62 ngày 30/11; đối soát Cost Explorer cùng ngày | Kết quả những ngày tiếp theo |
+| Worklog tuần 12 | Giữ trang theo template, nội dung kế hoạch | Kết quả thực hiện; không tạo tổng kết ngoài 12 tuần |
+| Blog nhóm | Ba bài pin source Kiệt e5fb44c, giữ tác giả/ngày/link gốc/ba sơ đồ | Việc dùng bài nhóm do người dùng xác nhận; chưa đọc trực tiếp nội dung Facebook |
+| Events | Giữ ba biểu mẫu trống | Sự kiện và ảnh tham gia thật |
+| Tự đánh giá | 12 tiêu chí/mô tả nguyên văn template | Người dùng chọn mức, không chép điểm mẫu |
+| Chia sẻ | Bài học từ các vấn đề kỹ thuật của dự án | Cảm nhận riêng về mentor/văn phòng/quyền lợi nếu bổ sung |
+| Chi phí | Ba phản hồi CE, dữ liệu ngày 29/11 UTC/Estimated; ghi nhận 0,00 USD | Dữ liệu cập nhật hết kỳ, phân bổ tag Project và hóa đơn chốt |
+| Workshop | Sáu chương theo code/log thật | Ảnh từng bước, video, cloud E2E có đăng nhập và worker |
+| Architecture | Sơ đồ topology hiện tại, icon từ dự án | Rà hiểu luồng và export draw.io XML theo quy định |
+| Nộp báo cáo | Website Pages công khai | Mã sinh viên, nhóm/đại diện, file đính kèm |
 
-Duration 21/09–21/12/2026 dài hơn 12 tuần. Tạm giữ Week1–12 tới 13/12 và tổng kết 14–21/12; cần xác nhận cách phân lịch với chương trình.
-
-Chỉ cần metadata, ngày, link và bằng chứng đã che thông tin nhạy cảm. Không cần mật khẩu AWS, access key, token, CV thật hoặc cache đăng nhập.
+Nội dung học tập soạn thêm là kế hoạch, không xác nhận ngày hoàn thành trong quá khứ. Không cần gửi mật khẩu, access key, token hoặc CV thật.

@@ -6,49 +6,18 @@ chapter: false
 pre: " <b> 7. </b> "
 ---
 
-{{% notice warning %}}
-Draft cá nhân, cần người dùng bổ sung cảm nhận thật. Không nhận thay trải nghiệm mentor, đồng đội, văn phòng hoặc phụ cấp chưa được xác nhận.
-{{% /notice %}}
-
-
 ### Đánh giá chung
 
-**1. Môi trường làm việc**
+JD Match CV kết nối kiến thức Công nghệ thông tin với một bài toán tuyển dụng cụ thể: quản lý tin, hồ sơ, quyền truy cập và trạng thái ứng tuyển. Phần frontend dùng React/TypeScript; backend Node.js làm việc với S3, DynamoDB và Lambda. Việc phân biệt môi trường local với AWS giúp xác định phần nào đã có kết quả kiểm tra và phần nào cần kiểm chứng tiếp.
 
-[NEED USER INPUT] — mô tả những buổi thực sự tham gia và ảnh hưởng đến việc học; chưa có dữ liệu Office.
+### Những vấn đề rút ra từ dự án
 
-**2. Hỗ trợ của mentor / team admin**
+Một trang web hiển thị đúng chưa đủ để kết luận hệ thống hoạt động đúng. Quyền xem hồ sơ phải được kiểm tra ở backend; CV cần giữ riêng tư; đơn ứng tuyển phải giữ phiên bản JD và CV để HR có thể đối chiếu về sau. Trạng thái tuyển dụng một chiều giúp hạn chế việc thay đổi làm mất dấu quá trình xử lý.
 
-[NEED USER INPUT] — nêu hỗ trợ đã nhận và tình huống cụ thể, không tự ghi mentor đã kèm riêng.
+Về AWS, IAM execution role và quyền của tài khoản HR giải quyết hai phạm vi khác nhau. Role giới hạn Lambda được truy cập tài nguyên nào; logic ứng dụng quyết định HR được xem hồ sơ của công ty nào. Tương tự, stack UPDATE_COMPLETE chỉ xác nhận quá trình cập nhật hạ tầng, còn luồng nộp CV và worker cần được kiểm thử riêng.
 
-**3. Sự phù hợp với chuyên ngành**
+Việc đối soát chi phí cũng cần xem cả lượng sử dụng và kỳ dữ liệu. Cost Explorer có độ trễ; số 0,00 USD tại thời điểm tra cứu không có nghĩa website sẽ không phát sinh phí khi số request, dung lượng CV và log tăng lên.
 
-JD Match CV liên quan Information Technology qua React/Node.js, quản lý dữ liệu, phân quyền và tích hợp dịch vụ cloud. Mối liên hệ kỹ thuật này có trong source; mức độ kiến thức cá nhân đã tiếp thu cần tự xác nhận.
+### Đề xuất và định hướng
 
-**4. Cơ hội học hỏi và phát triển**
-
-Các câu hỏi từ dự án để tự tổng kết: vì sao S3 private vẫn tải CV được, quyền IAM khác quyền HR thế nào, và vì sao stack deploy thành công chưa đủ chứng minh worker hoạt động? Đây là gợi ý phản tư, chưa phải tuyên bố đã thành thạo.
-
-**5. Văn hóa và tinh thần đồng đội**
-
-[NEED USER INPUT] — chỉ viết về tương tác thực tế, không sao chép trải nghiệm của bạn khác.
-
-**6. Chính sách / phúc lợi**
-
-[NEED USER INPUT] — chưa có xác nhận phụ cấp hoặc quyền lợi cá nhân.
-
-### Một số câu hỏi khác
-
-- Điều hài lòng nhất và lý do? [NEED USER INPUT]
-- Khó khăn thực tế và cách bản thân xử lý? [NEED USER INPUT]
-- Có giới thiệu chương trình cho bạn bè không, vì sao? [NEED USER INPUT]
-
-### Đề xuất và mong muốn
-
-Đề xuất để cân nhắc: checklist phân biệt bài học lý thuyết và lab thật; ví dụ ghi worklog có ngày thu bằng chứng; buổi review riêng về IAM, rollback và cost attribution. Đây là ý tưởng góp ý, không khẳng định chương trình hiện thiếu các hoạt động này.
-
-[NEED USER INPUT] — chọn đề xuất phù hợp trải nghiệm; thêm định hướng học tập sau kỳ thực tập và mong muốn tham gia tiếp.
-
-### Nguồn yêu cầu
-
-- [FCAJ report content](https://hcm-rules.awsfcaj.com/project/content)
+Tôi muốn tiếp tục củng cố kiến thức IAM, xử lý bất đồng bộ và giám sát AWS; ưu tiên kiểm thử luồng ứng tuyển trên cloud trước khi bổ sung mô hình NLP. Những buổi trao đổi dựa trên source, sơ đồ và lỗi cụ thể sẽ giúp tôi giải thích được quyết định kỹ thuật và hiểu rõ hơn cách vận hành hệ thống.

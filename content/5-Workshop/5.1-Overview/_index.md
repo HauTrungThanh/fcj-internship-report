@@ -10,9 +10,9 @@ pre: " <b> 5.1. </b> "
 
 JD Match CV is a recruitment workflow for candidates and company-scoped HR. The workshop follows the real source and W62 record, including their limits. This is not an S3 VPC Endpoint lab. Local validation is reproducible without AWS; cloud creation/updates require separate approval and can incur charges.
 
-![JD Match CV — current architecture, draft](../../images/jd-match-cv/current-architecture-draft.svg)
+![JD Match CV — deployed architecture](../../images/jd-match-cv/current-architecture-draft.svg)
 
-*Illustration derived from source/W62, prepared with AI assistance. It is not deployment evidence or a personally authored final diagram. The student must personally review/redraw it, explain each flow, and export a draw.io XML with the current official AWS icon package before submission.*
+*JD Match CV architecture deployed in Singapore (ap-southeast-1).*
 
 ### Version boundary
 

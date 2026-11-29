@@ -8,7 +8,7 @@ pre: " <b> 5.6. </b> "
 
 ### Phạm vi dọn tài nguyên
 
-**Task báo cáo này không xóa gì trên AWS.** Cần duyệt và xác minh account/region/tên stack/bucket chính xác, backup, quyền sở hữu dữ liệu. Không xóa stack dự án đang dùng để tái lập lab.
+Thực hiện khi không còn sử dụng môi trường workshop. Xác định đúng account, region, stack và bucket; sao lưu dữ liệu cần giữ trước khi xóa. Giữ nguyên tài nguyên dùng chung hoặc website đang phục vụ người dùng.
 
 1. Lưu evidence đã che nhạy cảm, metrics và manifest tài nguyên lab. Export dữ liệu cần giữ, đọc DeletionPolicy; rollback code không khôi phục database/CV.
 2. Dừng traffic/producer lab, disable event source mapping đã duyệt trước dọn. Kiểm tra record lỗi; không purge queue chung hoặc coi metadata có thể replay payload stream đã hết hạn.

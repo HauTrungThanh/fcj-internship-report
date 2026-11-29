@@ -8,7 +8,7 @@ pre: " <b> 5.6. </b> "
 
 ### Cleanup boundary
 
-**No deletion is performed by this report task.** Obtain approval and verify the resolved account/region/stack/bucket names, backups and data ownership. Do not delete the existing project stacks to reproduce a lab.
+Use these steps when the workshop environment is no longer needed. Verify the account, region, stack and buckets, and back up required data before deletion. Keep shared resources and any live website intact.
 
 1. Save sanitized evidence, metrics and the exact lab resource manifest. Export data that must be retained and review DeletionPolicy; code rollback does not restore database/CV data.
 2. Stop lab traffic/producers and disable the approved event source mapping before cleanup. Inspect failed processing records; do not purge a shared queue or assume metadata can replay expired stream payloads.

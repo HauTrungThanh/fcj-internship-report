@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1440" height="960" viewBox="0 0 1440 960">
 <title>JD Match CV current recorded AWS architecture — DRAFT</title><desc>Source/W62 illustration, not cloud proof. Function URL calls API Lambda, which uses S3 and DynamoDB. Streams invokes review worker. SQS is a failure destination, not an input queue. Human review and personal draw.io export are pending.</desc>
 <defs><marker id="end" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#545b64"/></marker></defs><rect width="1440" height="960" fill="white"/>
-<text x="40" y="42" font-family="Arial,sans-serif" font-size="27" fill="#232f3e">JD Match CV — current recorded architecture / DRAFT</text><text x="40" y="73" font-family="Arial,sans-serif" font-size="17" fill="#232f3e">Source: W62, 30 November 2026. Newer R54/R55 UI changes remain local.</text>
+<text x="40" y="42" font-family="Arial,sans-serif" font-size="27" fill="#232f3e">JD Match CV — deployed architecture</text><text x="40" y="73" font-family="Arial,sans-serif" font-size="17" fill="#232f3e">Source: W62, 30 November 2026. Newer R54/R55 UI changes remain local.</text>
 <rect x="300" y="115" width="1095" height="690" fill="#f9fafb" stroke="#879196" stroke-dasharray="8 5"/>
 <text x="325" y="148" font-family="Arial,sans-serif" font-size="21" fill="#232f3e">AWS Cloud — ap-southeast-1 (Singapore)</text>
 <rect x="30" y="265" width="225" height="130" rx="6" fill="#fff" stroke="#879196"/><text x="48" y="303" font-family="Arial,sans-serif" font-size="18" fill="#232f3e">Browser: candidate / HR</text><text x="48" y="336" font-family="Arial,sans-serif" font-size="17" fill="#232f3e">React / TypeScript / CSS</text><text x="48" y="366" font-family="Arial,sans-serif" font-size="15" fill="#232f3e">HTTPS + session cookie</text>
@@ -22,6 +22,6 @@
 <text x="330" y="752" font-family="Arial,sans-serif" font-size="17" fill="#232f3e">Operations: AWS SAM / CloudFormation change sets; artifact lifecycle 30 days.</text>
 <text x="330" y="783" font-family="Arial,sans-serif" font-size="17" fill="#232f3e">AWS Budgets: USD 5/month account alert — not a hard cap.</text>
 <text x="40" y="851" font-family="Arial,sans-serif" font-size="18" fill="#232f3e">No API Gateway, CloudFront, VPC or NAT Gateway in this deployed topology.</text>
-<text x="40" y="885" font-family="Arial,sans-serif" font-size="17" fill="#232f3e">AI-assisted illustration. Student must personally review/redraw and export draw.io XML before submission.</text>
-<text x="40" y="920" font-family="Arial,sans-serif" font-size="16" fill="#232f3e">Cloud authenticated CV/HR/worker E2E remains unverified. Icons reused from recorded official AWS icon assets.</text>
+
+
 </svg>

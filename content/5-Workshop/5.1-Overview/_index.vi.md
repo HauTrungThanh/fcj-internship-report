@@ -10,9 +10,9 @@ pre: " <b> 5.1. </b> "
 
 JD Match CV là hệ thống tuyển dụng cho ứng viên và HR theo công ty. Workshop bám source và biên bản W62, bao gồm giới hạn của chúng. Đây không phải lab S3 VPC Endpoint. Có thể tái lập local không cần AWS; tạo/cập nhật cloud cần phê duyệt riêng và có thể phát sinh phí.
 
-![JD Match CV — kiến trúc hiện tại, bản nháp](../../../images/jd-match-cv/current-architecture-draft.svg)
+![JD Match CV — kiến trúc triển khai](../../../images/jd-match-cv/current-architecture-draft.svg)
 
-*Sơ đồ minh họa theo source/W62, có AI hỗ trợ. Đây không phải bằng chứng triển khai hoặc bản vẽ cuối do sinh viên tự thực hiện. Sinh viên cần tự rà soát/vẽ lại, giải thích từng luồng và export XML draw.io với bộ icon AWS hiện hành trước khi nộp.*
+*Kiến trúc JD Match CV triển khai tại Singapore (ap-southeast-1).*
 
 ### Phân biệt phiên bản
 

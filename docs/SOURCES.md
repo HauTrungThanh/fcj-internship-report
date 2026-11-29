@@ -55,3 +55,7 @@ Tên Hấu Trung Thành, 0382654367, UMT, Information Technology, duration 21/09
 - https://calculator.aws/
 
 SVG draft dùng nguyên bytes icon từ docs/blog/assets/aws-icons của dự án. Chưa xác minh lại phiên bản icon package mới nhất. Có AI hỗ trợ, chưa đáp ứng sinh viên tự vẽ/giải thích/export XML. Không gọi sơ đồ minh họa là cloud evidence.
+
+## Bổ sung theo phản hồi ngày 30/11/2026
+
+Người dùng xác nhận ba blog là bài nhóm và yêu cầu giữ nội dung/tác giả từ nguồn Kiệt e5fb44c1417f9a6f991f9e5639bc6e9dcaf69964. Đã đọc AWS Cost Explorer trực tiếp bằng CLI; phần giới hạn không đọc AWS ở trên chỉ mô tả lần soạn trước. Chi tiết mới tại REPORT_REVIEW_2026-11-30.md. Ghi chú biên soạn chỉ giữ ở docs, không đưa vào report.

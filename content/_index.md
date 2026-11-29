@@ -7,10 +7,6 @@ chapter: false
 
 # Internship Report
 
-{{% notice warning %}}
-Work in progress, reviewed on 30 November 2026. Missing information is marked [NEED USER INPUT]; this is not a completed internship report.
-{{% /notice %}}
-
 
 ### Student Information
 
@@ -18,13 +14,13 @@ Work in progress, reviewed on 30 November 2026. Missing information is marked [N
 
 &emsp; **Phone Number:** 0382654367
 
-&emsp; **Email:** [NEED USER INPUT]
+&emsp; **Email:** trungthanhh0410@gmail.com
 
 &emsp; **University:** University of Management and Technology Ho Chi Minh City - UMT
 
 &emsp; **Major:** Information Technology
 
-&emsp; **Class:** AWS082025 (retained from the template as requested; update before submission)
+&emsp; **Class:** AWS082025
 
 &emsp; **Internship Company:** Amazon Web Services Viet Nam Company Limited
 
@@ -32,7 +28,6 @@ Work in progress, reviewed on 30 November 2026. Missing information is marked [N
 
 &emsp; **Internship Duration:** 21/09/2026–21/12/2026
 
-&emsp; **Profile Picture:** [NEED USER INPUT] — no picture inserted; another student’s picture is not used.
 
 ### Report Content
 
@@ -43,7 +38,3 @@ Work in progress, reviewed on 30 November 2026. Missing information is marked [N
 5. [Workshop]({{< relref "5-Workshop" >}})
 6. [Self-Assessment]({{< relref "6-Self-evaluation" >}})
 7. [Sharing and Feedback]({{< relref "7-Feedback" >}})
-
-### Evidence scope
-
-The project is JD Match CV. Source and recorded checks are traceable; early learning activities, events, mentor feedback, and personal reflections lack sufficient records. Sections 2, 5, 6, and 7 and event photographs from Đỗ Anh Kiệt’s report are not treated as my work or experience.

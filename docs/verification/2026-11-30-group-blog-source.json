@@ -1,0 +1,49 @@
+{
+  "reviewedOn": "2026-11-30",
+  "repository": "https://github.com/BirdBB27/aws-fcaj-report",
+  "commit": "e5fb44c1417f9a6f991f9e5639bc6e9dcaf69964",
+  "permission": "User confirmed these are shared group posts and requested the same content.",
+  "changes": "Only image URLs and index links adapted for the GitHub Pages subpath. Authors, dates and article text retained.",
+  "files": [
+    {
+      "path": "content/3-BlogsPosted/3.1-Blog1/_index.md",
+      "sourceSha256": "d79d2a2f23dbb7e9b678693fb6648734e058e6978c25775de5581f74ff6fb241",
+      "publishedSha256": "bb91ab8a2665204897008351c02a3a65d325e7a4dff8f21b32fa687f094c7fd0"
+    },
+    {
+      "path": "content/3-BlogsPosted/3.1-Blog1/_index.vi.md",
+      "sourceSha256": "d75d64591060df9de8146576756910824ebf0d99cf0b08bca2c9ca76c3921456",
+      "publishedSha256": "9213c08b58b99cb6d35a0d3327b874617b839ab92c11d1241a59e2f5a356984d"
+    },
+    {
+      "path": "content/3-BlogsPosted/3.2-Blog2/_index.md",
+      "sourceSha256": "e6602522e15bedb88fa14953c3b6a72cba0d887b7ce0595a28d08f933e90976a",
+      "publishedSha256": "388b580d8a40c61513af0c68f61f5fb09af2a42e7beac93cd93b8608ca0ef75f"
+    },
+    {
+      "path": "content/3-BlogsPosted/3.2-Blog2/_index.vi.md",
+      "sourceSha256": "7e9302944f0664edb0277961aa1223f94ad169d76e077ad97c97bdf1084eb702",
+      "publishedSha256": "105b5580828d337b5ed310b9b417cbb28a51a85304b1662591d6a3efaf9945a4"
+    },
+    {
+      "path": "content/3-BlogsPosted/3.3-Blog3/_index.md",
+      "sourceSha256": "1659b8672e735d3854b46cb0a346b8e550893c2d00580867d6440b783bd6fc89",
+      "publishedSha256": "179a428589f858b15a49a9e384608b231f024bafb40c7a0851e228d21018b5bc"
+    },
+    {
+      "path": "content/3-BlogsPosted/3.3-Blog3/_index.vi.md",
+      "sourceSha256": "6296816ce73aa603d0d68dac9eb4de1c19f08a4a5580a4d5b1fe97fde48bb75a",
+      "publishedSha256": "de202b52d5314f56ed3db011d3e1fbcd0aae73d0564f505637b0ca9f6e549bc9"
+    },
+    {
+      "path": "content/3-BlogsPosted/_index.md",
+      "sourceSha256": "283734ad4e5011b99befe7be00cdae4efb2b63964c406a1175c0c7451d927125",
+      "publishedSha256": "c6b4c086166f60decc7e9e06e4a2c786531b35fe15eb2b2f7f9c1466fad9e06d"
+    },
+    {
+      "path": "content/3-BlogsPosted/_index.vi.md",
+      "sourceSha256": "fa151e9e06686c4bdf8272b42e2324b615ae3eb4acfa72f7bf2cf04f8b6be240",
+      "publishedSha256": "56c66451fc1ae89a1441af1c43ebf6a3df2fc63d4d99578315111942bac8eac7"
+    }
+  ]
+}
