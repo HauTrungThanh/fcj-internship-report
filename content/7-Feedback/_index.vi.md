@@ -1,44 +1,54 @@
 ---
 title: "Chia sẻ, đóng góp ý kiến"
-date: 2024-01-01
+date: 2026-11-30T00:00:00+07:00
 weight: 7
 chapter: false
 pre: " <b> 7. </b> "
 ---
+
 {{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
+Draft cá nhân, cần người dùng bổ sung cảm nhận thật. Không nhận thay trải nghiệm mentor, đồng đội, văn phòng hoặc phụ cấp chưa được xác nhận.
 {{% /notice %}}
 
->Tại đây bạn có thể tự do đóng góp ý kiến cá nhân về những trải nghiệm khi tham gia chương trình First Cloud AI Journey, giúp team FCAJ cải thiện những vấn đề còn thiếu sót dựa trên các hạng mục sau:
 
 ### Đánh giá chung
 
-**1. Môi trường làm việc**  
-Môi trường làm việc rất thân thiện và cởi mở. Các thành viên trong FCAJ luôn sẵn sàng hỗ trợ khi mình gặp khó khăn, kể cả ngoài giờ làm việc. Không gian làm việc gọn gàng, thoải mái, giúp mình tập trung tốt hơn. Tuy nhiên, mình nghĩ có thể bổ sung thêm một số buổi giao lưu hoặc team bonding để mọi người hiểu nhau hơn.
+**1. Môi trường làm việc**
 
-**2. Sự hỗ trợ của mentor / team admin**  
-Mentor hướng dẫn rất chi tiết, giải thích rõ ràng khi mình chưa hiểu và luôn khuyến khích mình đặt câu hỏi. Team admin hỗ trợ các thủ tục, tài liệu và tạo điều kiện để mình làm việc thuận lợi. Mình đánh giá cao việc mentor cho phép mình thử và tự xử lý vấn đề thay vì chỉ đưa đáp án.
+[NEED USER INPUT] — mô tả những buổi thực sự tham gia và ảnh hưởng đến việc học; chưa có dữ liệu Office.
 
-**3. Sự phù hợp giữa công việc và chuyên ngành học**  
-Công việc mình được giao phù hợp với kiến thức mình đã học ở trường, đồng thời mở rộng thêm những mảng mới mà mình chưa từng được tiếp cận. Nhờ vậy, mình vừa củng cố kiến thức nền tảng, vừa học thêm kỹ năng thực tế.
+**2. Hỗ trợ của mentor / team admin**
 
-**4. Cơ hội học hỏi & phát triển kỹ năng**  
-Trong quá trình thực tập, mình học được nhiều kỹ năng mới như sử dụng công cụ quản lý dự án, kỹ năng làm việc nhóm, và cả cách giao tiếp chuyên nghiệp trong môi trường công ty. Mentor cũng chia sẻ nhiều kinh nghiệm thực tế giúp mình định hướng tốt hơn cho sự nghiệp.
+[NEED USER INPUT] — nêu hỗ trợ đã nhận và tình huống cụ thể, không tự ghi mentor đã kèm riêng.
 
-**5. Văn hóa & tinh thần đồng đội**  
-Văn hóa công ty rất tích cực: mọi người tôn trọng lẫn nhau, làm việc nghiêm túc nhưng vẫn vui vẻ. Khi có dự án gấp, mọi người cùng nhau cố gắng, hỗ trợ không phân biệt vị trí. Điều này giúp mình cảm thấy mình là một phần của tập thể, dù chỉ là thực tập sinh.
+**3. Sự phù hợp với chuyên ngành**
 
-**6. Chính sách / phúc lợi cho thực tập sinh**  
-Công ty có hỗ trợ phụ cấp thực tập và tạo điều kiện về thời gian linh hoạt khi cần thiết. Ngoài ra, việc được tham gia các buổi đào tạo nội bộ là một điểm cộng lớn.
+JD Match CV liên quan Information Technology qua React/Node.js, quản lý dữ liệu, phân quyền và tích hợp dịch vụ cloud. Mối liên hệ kỹ thuật này có trong source; mức độ kiến thức cá nhân đã tiếp thu cần tự xác nhận.
 
+**4. Cơ hội học hỏi và phát triển**
+
+Các câu hỏi từ dự án để tự tổng kết: vì sao S3 private vẫn tải CV được, quyền IAM khác quyền HR thế nào, và vì sao stack deploy thành công chưa đủ chứng minh worker hoạt động? Đây là gợi ý phản tư, chưa phải tuyên bố đã thành thạo.
+
+**5. Văn hóa và tinh thần đồng đội**
+
+[NEED USER INPUT] — chỉ viết về tương tác thực tế, không sao chép trải nghiệm của bạn khác.
+
+**6. Chính sách / phúc lợi**
+
+[NEED USER INPUT] — chưa có xác nhận phụ cấp hoặc quyền lợi cá nhân.
 
 ### Một số câu hỏi khác
-- Điều bạn **hài lòng nhất** trong thời gian thực tập?  
-- Điều bạn nghĩ công ty **cần cải thiện** cho các thực tập sinh sau?  
-- Nếu giới thiệu cho bạn bè, bạn có **khuyên họ thực tập ở đây không**? Vì sao?  
 
+- Điều hài lòng nhất và lý do? [NEED USER INPUT]
+- Khó khăn thực tế và cách bản thân xử lý? [NEED USER INPUT]
+- Có giới thiệu chương trình cho bạn bè không, vì sao? [NEED USER INPUT]
 
-### Đề xuất & mong muốn
-- Bạn có đề xuất gì để cải thiện trải nghiệm trong kỳ thực tập?  
-- Bạn có muốn tiếp tục chương trình này trong tương lai?
-- Góp ý khác (tự do chia sẻ):
+### Đề xuất và mong muốn
+
+Đề xuất để cân nhắc: checklist phân biệt bài học lý thuyết và lab thật; ví dụ ghi worklog có ngày thu bằng chứng; buổi review riêng về IAM, rollback và cost attribution. Đây là ý tưởng góp ý, không khẳng định chương trình hiện thiếu các hoạt động này.
+
+[NEED USER INPUT] — chọn đề xuất phù hợp trải nghiệm; thêm định hướng học tập sau kỳ thực tập và mong muốn tham gia tiếp.
+
+### Nguồn yêu cầu
+
+- [FCAJ report content](https://hcm-rules.awsfcaj.com/project/content)

@@ -1,59 +1,48 @@
 ---
-title: "Worklog Tuần 2"
-date: 2024-01-01
-weight: 1
+title: "Nhật ký tuần 2"
+date: 2026-11-30T00:00:00+07:00
+weight: 2
 chapter: false
 pre: " <b> 1.2. </b> "
 ---
+
 {{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
+Mốc tuần là khung lịch tham chiếu. Các dòng Unverified không phải hoạt động đã hoàn thành; không hồi tố ngày từ nguồn hiện có.
 {{% /notice %}}
 
 
-### Mục tiêu tuần 2:
+**Khoảng thời gian:** 28/09/2026–04/10/2026
 
-* Kết nối, làm quen với các thành viên trong First Cloud AI Journey.
-* Hiểu dịch vụ AWS cơ bản, cách dùng console & CLI.
+### Mục tiêu trong tuần
 
-### Các công việc cần triển khai trong tuần này:
-| Thứ | Công việc                                                                                                                                                                                   | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu                            |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | --------------- | ----------------------------------------- |
-| 2   | - Làm quen với các thành viên FCAJ <br> - Đọc và lưu ý các nội quy, quy định tại đơn vị thực tập                                                                                             | 11/08/2025   | 11/08/2025      |
-| 3   | - Tìm hiểu AWS và các loại dịch vụ <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                            | 12/08/2025   | 12/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Tạo AWS Free Tier account <br> - Tìm hiểu AWS Console & AWS CLI <br> - **Thực hành:** <br>&emsp; + Tạo AWS account <br>&emsp; + Cài AWS CLI & cấu hình <br> &emsp; + Cách sử dụng AWS CLI | 13/08/2025   | 13/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Tìm hiểu EC2 cơ bản: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - Các cách remote SSH vào EC2 <br> - Tìm hiểu Elastic IP   <br>                  | 14/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Thực hành:** <br>&emsp; + Tạo EC2 instance <br>&emsp; + Kết nối SSH <br>&emsp; + Gắn EBS volume                                                                                         | 15/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
+Hiểu dịch vụ nền tảng và chuẩn bị công cụ; chưa bắt đầu xây chức năng JD Match CV. Đây là mục tiêu biên tập, không tự xác nhận đã đạt.
 
+### Công việc hằng ngày
 
-### Kết quả đạt được tuần 2:
+| Day | Task | Start Date | Completion Date | Reference Material |
+|---|---|---|---|---|
+| Thứ 2 | **Unverified:** Đọc IAM Role, policy và least privilege; lập bảng phân biệt quyền người triển khai với quyền Lambda lúc chạy. | Chưa xác minh | [NEED USER INPUT] | [IAM roles](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html) |
+| Thứ 3 | **Unverified:** Đọc Amazon S3: bucket/object, Block Public Access, mã hóa và quyền truy cập; giải thích vì sao CV cần lưu riêng tư. | Chưa xác minh | [NEED USER INPUT] | [Amazon S3](https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html) |
+| Thứ 4 | **Unverified:** Đọc Lambda: runtime, memory, timeout, concurrency và Function URL; so sánh với mô hình EC2 và vai trò của VPC ở mức khái niệm. | Chưa xác minh | [NEED USER INPUT] | [AWS Lambda](https://docs.aws.amazon.com/lambda/latest/dg/welcome.html) |
+| Thứ 5 | **Unverified:** Đọc DynamoDB: partition key, item, GSI và on-demand; ghi ví dụ truy xuất tin tuyển dụng và hồ sơ theo tài khoản. | Chưa xác minh | [NEED USER INPUT] | [Amazon DynamoDB](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html) |
+| Thứ 6 | **Unverified:** Kiểm tra Git, Node.js, AWS CLI/SAM CLI; tìm hiểu đăng nhập bằng phiên tạm thời và lệnh read-only. Đọc CloudWatch và hoàn thiện ghi chú. | Chưa xác minh | [NEED USER INPUT] | [AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html) |
 
-* Hiểu AWS là gì và nắm được các nhóm dịch vụ cơ bản: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
+### Kết quả trong tuần
 
-* Đã tạo và cấu hình AWS Free Tier account thành công.
+Chưa có kết quả hoàn thành được xác nhận. Đầu ra cần đối chiếu sau khi thực hiện hoặc bổ sung nguồn thật: Bảng so sánh dịch vụ, ma trận quyền sơ bộ và danh sách phiên bản công cụ; không mặc định đã hoàn thành toàn bộ lab Explore.
 
-* Làm quen với AWS Management Console và biết cách tìm, truy cập, sử dụng dịch vụ từ giao diện web.
+### Minh chứng cần bổ sung
 
-* Cài đặt và cấu hình AWS CLI trên máy tính bao gồm:
-  * Access Key
-  * Secret Key
-  * Region mặc định
-  * ...
+Ghi chú tự giải thích kiến thức; output phiên bản công cụ và cấu hình tài nguyên được chọn lọc, không chứa credential/cache/token. Ghi ngày thực hiện, ngày thu thập và nguồn riêng. Không tạo ảnh hoặc log để thay hoạt động chưa diễn ra.
 
-* Sử dụng AWS CLI để thực hiện các thao tác cơ bản như:
+### Tài liệu tham khảo
 
-  * Kiểm tra thông tin tài khoản & cấu hình
-  * Lấy danh sách region
-  * Xem dịch vụ EC2
-  * Tạo và quản lý key pair
-  * Kiểm tra thông tin dịch vụ đang chạy
-  * ...
+- [Explore AWS Services](https://cloudjourney.awsfcaj.com/1-explore/)
+- [IAM roles](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html)
+- [Amazon S3](https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html)
+- [AWS Lambda](https://docs.aws.amazon.com/lambda/latest/dg/welcome.html)
+- [Amazon DynamoDB](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html)
+- [AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html)
+- [Amazon CloudWatch](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html)
 
-* Có khả năng kết nối giữa giao diện web và CLI để quản lý tài nguyên AWS song song.
-* ...
-
-
+Danh mục tham khảo được tổng hợp ngày 30/11/2026; chưa xác minh đã dùng các tài liệu này trong đúng tuần lịch.

@@ -1,31 +1,35 @@
 ---
-title: "Blog 1"
-date: 2024-01-01
+title: "Private S3: safe CV storage with authorized downloads"
+date: 2026-11-30T00:00:00+07:00
 weight: 1
 chapter: false
 pre: " <b> 3.1. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Note:** The information below is for reference purposes only. Please **do not copy verbatim** for your report, including this warning.
-{{% /notice %}}
 
-# SESSION POLICIES IN AMAZON EKS POD IDENTITY
+**Status:** Draft. **Published date:** [NEED USER INPUT]. **Published URL:** [NEED USER INPUT]. **Post screenshot:** missing.
 
-Amazon EKS Pod Identity has recently added the session policies feature, allowing you to narrow IAM permissions flexibly and precisely for each pod without needing to create many separate IAM roles. This is an important step forward that helps apply the principle of least privilege more effectively in large-scale Kubernetes environments.
+> Unpublished draft. This is design analysis, not an account of an observed incident.
 
-Key points to know:
+## Problem
 
-* A session policy is an inline IAM policy specified when creating or updating a Pod Identity association.
-* Effective permissions = intersection between the IAM role permissions and the session policy → the session policy can only narrow permissions, not expand them.
-* Helps avoid over-permissioning when reusing a single IAM role for multiple workloads with different needs.
-* Supports both same-account and cross-account (via IAM role chaining).
-* Significantly reduces the number of IAM roles that need to be managed, helping avoid hitting IAM quota limits in large clusters.
-* Easily configured through the AWS Management Console, AWS CLI, or AWS SDK when creating an association between a Kubernetes ServiceAccount and an IAM role.
+HR needs CV downloads without making the bucket public. Solving AccessDenied with public access or **s3:*** grants more access than the workflow requires.
 
-This feature is especially useful when you have many applications running on the same IAM role but need different permission restrictions (for example: one pod only reads a specific S3 bucket, another pod only calls certain APIs).
+## Approach
 
-...Image...
+Keep Block Public Access enabled and scope object access to the backend role. Before returning a document, the API validates the session, company membership, and application. IAM controls the Lambda's AWS permissions; application logic controls each recruiter's access.
 
-...Link...
+If presigned URLs are chosen, issue them only after authorization, with short expiry, and avoid public logging. A holder may use an issued URL until expiration or underlying permission revocation, so sensitive CVs require deliberate access policy.
 
-...Guide...
+## Evaluation
+
+Use synthetic files to verify permitted recruiter access, denial for another company, denial for guests, and continued bucket privacy. Record outcomes only after approved execution.
+
+Feedback on revocation and the trade-off between backend proxying and presigned URLs would help refine the design.
+
+## References
+
+- [S3 Block Public Access](https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html)
+- [Lambda execution roles](https://docs.aws.amazon.com/lambda/latest/dg/lambda-intro-execution-role.html)
+- [S3 presigned URLs](https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-presigned-url.html)
+
+#FirstCloudJourney #FirstCloudAIJourney #AWS #AmazonS3 #IAM #CloudSecurity

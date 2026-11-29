@@ -1,59 +1,47 @@
 ---
-title: "Worklog Tuần 1"
-date: 2024-01-01
+title: "Nhật ký tuần 1"
+date: 2026-11-30T00:00:00+07:00
 weight: 1
 chapter: false
 pre: " <b> 1.1. </b> "
 ---
+
 {{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
+Mốc tuần là khung lịch tham chiếu. Các dòng Unverified không phải hoạt động đã hoàn thành; không hồi tố ngày từ nguồn hiện có.
 {{% /notice %}}
 
 
-### Mục tiêu tuần 1:
+**Khoảng thời gian:** 21/09/2026–27/09/2026
 
-* Kết nối, làm quen với các thành viên trong First Cloud AI Journey.
-* Hiểu dịch vụ AWS cơ bản, cách dùng console & CLI.
+### Mục tiêu trong tuần
 
-### Các công việc cần triển khai trong tuần này:
-| Thứ | Công việc                                                                                                                                                                                   | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu                            |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | --------------- | ----------------------------------------- |
-| 2   | - Làm quen với các thành viên FCAJ <br> - Đọc và lưu ý các nội quy, quy định tại đơn vị thực tập                                                                                             | 11/08/2025   | 11/08/2025      |
-| 3   | - Tìm hiểu AWS và các loại dịch vụ <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                            | 12/08/2025   | 12/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Tạo AWS Free Tier account <br> - Tìm hiểu AWS Console & AWS CLI <br> - **Thực hành:** <br>&emsp; + Tạo AWS account <br>&emsp; + Cài AWS CLI & cấu hình <br> &emsp; + Cách sử dụng AWS CLI | 13/08/2025   | 13/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Tìm hiểu EC2 cơ bản: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - Các cách remote SSH vào EC2 <br> - Tìm hiểu Elastic IP   <br>                  | 14/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Thực hành:** <br>&emsp; + Tạo EC2 instance <br>&emsp; + Kết nối SSH <br>&emsp; + Gắn EBS volume                                                                                         | 15/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
+Hiểu yêu cầu chương trình, phân biệt FCAJ Portal và AWS Management Console, chuẩn bị cách truy cập tài khoản an toàn trước khi làm dự án. Đây là mục tiêu biên tập, không tự xác nhận đã đạt.
 
+### Công việc hằng ngày
 
-### Kết quả đạt được tuần 1:
+| Day | Task | Start Date | Completion Date | Reference Material |
+|---|---|---|---|---|
+| Thứ 2 | **Unverified:** Đọc nội quy, yêu cầu project và mẫu báo cáo; ghi checklist worklog, blog, sự kiện và workshop. | Chưa xác minh | [NEED USER INPUT] | [FCAJ report requirements](https://hcm-rules.awsfcaj.com/project/content) |
+| Thứ 3 | **Unverified:** Đọc Explore AWS Services; phân nhóm compute, storage, database, networking và monitoring bằng ví dụ ứng dụng. | Chưa xác minh | [NEED USER INPUT] | [Explore AWS Services](https://cloudjourney.awsfcaj.com/1-explore/) |
+| Thứ 4 | **Unverified:** Tìm hiểu cách đăng ký FCAJ Portal, xác thực email, cập nhật hồ sơ; xem Notifications và mục lịch sử. Chỉ tạo tài khoản nếu chưa có. | Chưa xác minh | [NEED USER INPUT] | [FCAJ Portal](https://hcm-portal.awsfcaj.com/self-service/history) |
+| Thứ 5 | **Unverified:** Đọc hướng dẫn tạo tài khoản AWS, MFA và quản lý danh tính; kiểm tra tài khoản hiện có thay vì tạo lại. Không dùng access key root. | Chưa xác minh | [NEED USER INPUT] | [Create an AWS account](https://docs.aws.amazon.com/accounts/latest/reference/manage-acct.html) |
+| Thứ 6 | **Unverified:** Làm quen Console: chọn region, tìm IAM, S3, Lambda và DynamoDB; đọc Billing/Budgets và lập ghi chú trách nhiệm chia sẻ. | Chưa xác minh | [NEED USER INPUT] | [AWS Budgets](https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html) |
 
-* Hiểu AWS là gì và nắm được các nhóm dịch vụ cơ bản: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
+### Kết quả trong tuần
 
-* Đã tạo và cấu hình AWS Free Tier account thành công.
+Chưa có kết quả hoàn thành được xác nhận. Đầu ra cần đối chiếu sau khi thực hiện hoặc bổ sung nguồn thật: Checklist yêu cầu, sơ đồ phân biệt hai portal và ghi chú nền tảng AWS; ảnh tài khoản/portal chỉ sau khi thực hiện thật.
 
-* Làm quen với AWS Management Console và biết cách tìm, truy cập, sử dụng dịch vụ từ giao diện web.
+### Minh chứng cần bổ sung
 
-* Cài đặt và cấu hình AWS CLI trên máy tính bao gồm:
-  * Access Key
-  * Secret Key
-  * Region mặc định
-  * ...
+Thông tin tài khoản đã che dữ liệu nhạy cảm; ghi chú giải thích region, IAM và trách nhiệm chia sẻ; không dùng ảnh tạo tài khoản mới để chứng minh ngày tạo trong quá khứ. Ghi ngày thực hiện, ngày thu thập và nguồn riêng. Không tạo ảnh hoặc log để thay hoạt động chưa diễn ra.
 
-* Sử dụng AWS CLI để thực hiện các thao tác cơ bản như:
+### Tài liệu tham khảo
 
-  * Kiểm tra thông tin tài khoản & cấu hình
-  * Lấy danh sách region
-  * Xem dịch vụ EC2
-  * Tạo và quản lý key pair
-  * Kiểm tra thông tin dịch vụ đang chạy
-  * ...
+- [FCAJ report requirements](https://hcm-rules.awsfcaj.com/project/content)
+- [Explore AWS Services](https://cloudjourney.awsfcaj.com/1-explore/)
+- [FCAJ Portal](https://hcm-portal.awsfcaj.com/self-service/history)
+- [Create an AWS account](https://docs.aws.amazon.com/accounts/latest/reference/manage-acct.html)
+- [IAM roles](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html)
+- [AWS Budgets](https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html)
 
-* Có khả năng kết nối giữa giao diện web và CLI để quản lý tài nguyên AWS song song.
-* ...
-
-
+Danh mục tham khảo được tổng hợp ngày 30/11/2026; chưa xác minh đã dùng các tài liệu này trong đúng tuần lịch.

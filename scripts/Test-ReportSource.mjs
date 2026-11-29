@@ -1,0 +1,132 @@
+// Offline source checks only: not a Hugo renderer or browser test.
+import fs from 'node:fs';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {execFileSync} from 'node:child_process';
+import {createHash} from 'node:crypto';
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const app = path.resolve(root, '../JD-Match-Cv');
+const baseline = 'c49d6013b9339beee033cfb09bf97e6690180511';
+const findings = [], counts = {};
+const baselineManifest = JSON.parse(fs.readFileSync(path.join(root, 'docs/verification/template-baseline.json'), 'utf8'));
+const gitBlob = bytes => createHash('sha1').update(`blob ${bytes.length}\0`).update(bytes).digest('hex');
+const matchesBlob = (bytes, expected) => gitBlob(bytes) === expected ||
+  (!bytes.includes(0) && gitBlob(Buffer.from(bytes.toString('utf8').replaceAll('\r\n', '\n'))) === expected);
+const existingSourceRepo = fs.existsSync(path.join(app, '.git'));
+const check = (ok, rule, file, detail = '') => { if (!ok) findings.push({rule, file, detail}); };
+const walk = dir => fs.readdirSync(dir, {withFileTypes: true}).flatMap(e => e.isDirectory() ? walk(path.join(dir, e.name)) : [path.join(dir, e.name)]);
+const relative = p => path.relative(root, p).replaceAll('\\', '/');
+const files = walk(path.join(root, 'content')).filter(p => p.endsWith('.md'));
+const texts = new Map(files.map(p => [relative(p), fs.readFileSync(p, 'utf8')]));
+counts.pages = files.length;
+counts.en = files.filter(p => !p.endsWith('.vi.md')).length;
+counts.vi = counts.pages - counts.en;
+const groups = ['1-Worklog', '2-Proposal', '3-BlogsPosted', '4-EventParticipated', '5-Workshop', '6-Self-evaluation', '7-Feedback'];
+check(JSON.stringify(fs.readdirSync(path.join(root, 'content'), {withFileTypes: true}).filter(e => e.isDirectory()).map(e => e.name).sort()) === JSON.stringify(groups), 'seven groups', 'content');
+const relrefs = [], images = [], external = new Set();
+for (const [file, text] of texts) {
+  check(/^---\r?\n[\s\S]*?\r?\n---\r?\n/.test(text), 'front matter delimiters', file);
+  for (const field of ['title', 'date', 'weight', 'chapter']) check(new RegExp(`^${field}: .+`, 'm').test(text), `front matter ${field}`, file);
+  check(!text.includes('\ufffd'), 'UTF-8 replacement character', file);
+  check(!/<(?:style|script)\b|\bstyle\s*=/.test(text), 'no content UI overrides', file);
+  check(!/Nguyen Van A|Anguyenvan@gmail|IoT Weather Platform|ITea Lab|09:00, August 13, 2025|Secure Hybrid Access to S3/.test(text), 'no sample personal/project content', file);
+  check(!/(AKIA|ASIA)[A-Z0-9]{16}|-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----/.test(text), 'high confidence secret guard', file);
+  const vi = file.endsWith('.vi.md');
+  const mate = vi ? file.replace('.vi.md', '.md') : file.replace('.md', '.vi.md');
+  check(texts.has(mate), 'translation pair', file);
+  const other = texts.get(mate) || '';
+  for (const field of ['weight', 'chapter', 'pre']) check(text.match(new RegExp(`^${field}: (.+)$`, 'm'))?.[1] === other.match(new RegExp(`^${field}: (.+)$`, 'm'))?.[1], `translation ${field}`, file);
+  check((text.match(/^```/gm) || []).length % 2 === 0, 'balanced fenced code', file);
+  const body = text.replace(/```[\s\S]*?```/g, '');
+  for (const match of body.matchAll(/{{[%<]\s*([^\s}>]+)[\s\S]*?[>%]}}/g)) {
+    const name = match[1];
+    if (name.startsWith('/')) continue;
+    check(fs.existsSync(path.join(root, 'layouts/shortcodes', name + '.html')) || fs.existsSync(path.join(root, 'themes/hugo-theme-learn/layouts/shortcodes', name + '.html')), 'available shortcode', file, name);
+  }
+  for (const match of body.matchAll(/{{<\s*relref\s+"([^"]+)"\s*>}}/g)) {
+    relrefs.push({file, target: match[1]});
+    const target = `content/${match[1]}/_index${vi ? '.vi' : ''}.md`;
+    check(texts.has(target), 'relref target in current language', file, target);
+  }
+  check(!/{{<\s*relref\s+(?:path|lang)=/.test(body), 'theme positional relref', file);
+  for (const match of body.matchAll(/!\[[^\]]*\]\(([^)]+)\)/g)) {
+    images.push({file, url: match[1]});
+    if (/^https?:/.test(match[1])) continue;
+    const dir = file.replace(/^content\//, '').replace(/\/_index(?:\.vi)?\.md$/, '').toLowerCase();
+    const pageUrl = `/${vi ? 'vi/' : ''}${dir}/`;
+    const url = new URL(match[1], `https://report.invalid${pageUrl}`).pathname;
+    check(fs.existsSync(path.join(root, 'static', url)), 'content image exists', file, url);
+  }
+  for (const match of body.matchAll(/https?:\/\/[^\s<>"')]+/g)) {
+    external.add(match[0]);
+    check(match[0].startsWith('https://') || /^http:\/\/(?:127\.0\.0\.1|localhost):/.test(match[0]), 'HTTPS reference', file, match[0]);
+    const pinned = match[0].match(/^https:\/\/github\.com\/HauTrungThanh\/JD-Match-Cv\/blob\/([a-f0-9]{40})\/(.+)$/);
+    if (pinned && existingSourceRepo) {
+      try { execFileSync('git', ['cat-file', '-e', `${pinned[1]}:${pinned[2].split('#')[0]}`], {cwd: app, stdio: 'ignore'}); }
+      catch { findings.push({rule: 'pinned source exists', file, detail: match[0]}); }
+    }
+  }
+}
+counts.relrefs = relrefs.length;
+counts.contentImages = images.length;
+counts.uniqueExternalUrls = external.size;
+for (const lang of ['en', 'vi']) {
+  const suffix = lang === 'vi' ? '.vi' : '';
+  groups.forEach((dir, i) => {
+    const file = `content/${dir}/_index${suffix}.md`, text = texts.get(file) || '';
+    check(text.match(/^title: (.+)$/m)?.[1] === baselineManifest.groupTitles[file], 'original group title', file);
+    check(text.match(/^weight: (\d+)$/m)?.[1] === String(i + 1), 'group order', file);
+  });
+  for (let week = 1; week <= 12; week++) {
+    const file = `content/1-Worklog/1.${week}-Week${week}/_index${suffix}.md`, text = texts.get(file) || '';
+    check(text.includes('| Day | Task | Start Date | Completion Date | Reference Material |'), 'five-column header', file);
+    for (const row of text.split('\n').filter(line => line.startsWith('|'))) check(row.split('|').length === 7, 'five-column row', file, row);
+    check((text.match(/^### /gm) || []).length === 5, 'weekly objectives/tasks/achievements/evidence/references', file);
+  }
+  const proposal = `content/2-Proposal/_index${suffix}.md`;
+  check((texts.get(proposal)?.match(/^### [1-8]\. /gm) || []).length === 8, 'eight proposal sections', proposal);
+  for (let i = 1; i <= 3; i++) {
+    const blog = `content/3-BlogsPosted/3.${i}-Blog${i}/_index${suffix}.md`;
+    check(texts.get(blog)?.includes('Draft') && texts.get(blog)?.includes('[NEED USER INPUT]'), 'unpublished blog label', blog);
+    const event = `content/4-EventParticipated/4.${i}-Event${i}/_index${suffix}.md`;
+    check(texts.get(event)?.includes('Unverified') && texts.get(event)?.includes('[NEED USER INPUT]'), 'unconfirmed personal event', event);
+    check(!/!\[/.test(texts.get(event) || ''), 'no copied attendance pictures', event);
+  }
+  const self = `content/6-Self-evaluation/_index${suffix}.md`;
+  check(!/✅|☑/.test(texts.get(self) || ''), 'self ratings unselected', self);
+  check((texts.get(self)?.match(/\| ☐ \| ☐ \| ☐ \|/g) || []).length === 12, '12 unselected rating rows', self);
+}
+const config = fs.readFileSync(path.join(root, 'config.toml'), 'utf8');
+const normalize = text => text.replace(/^baseURL = .*$/m, 'baseURL = "METADATA"').replace(/^  author = .*$/m, '  author = "METADATA"').replaceAll('\r', '');
+check(normalize(config) === baselineManifest.normalizedConfig, 'config changed only author/baseURL', 'config.toml');
+check(/theme = "hugo-theme-learn"/.test(config) && /themeVariant = "workshop"/.test(config), 'original Hugo theme', 'config.toml');
+const protectedChanged = [];
+const originalPaths = new Set(baselineManifest.protectedFiles.map(entry => entry.path));
+for (const entry of baselineManifest.protectedFiles) {
+  const p = path.join(root, entry.path);
+  if (!fs.existsSync(p) || !matchesBlob(fs.readFileSync(p), entry.gitBlobSha1)) protectedChanged.push(entry.path);
+}
+const protectedDiff = protectedChanged.join('\n');
+check(!protectedDiff, 'protected tracked paths unchanged', 'themes/layouts/static', protectedDiff);
+const protectedAdded = ['themes', 'layouts', 'static'].flatMap(dir => walk(path.join(root, dir))).map(relative).filter(p => !originalPaths.has(p));
+check(protectedAdded.every(p => p.startsWith('static/images/jd-match-cv/')), 'only new content assets', 'static', protectedAdded.join(', '));
+const workflow = fs.readFileSync(path.join(root, '.github/workflows/hugo.yml'));
+check(matchesBlob(workflow, baselineManifest.workflowBlobSha1), 'original deployment workflow', '.github/workflows/hugo.yml');
+for (const p of ['package.json', 'report.config.json', 'scripts/build.mjs', 'scripts/serve.mjs', '.github/workflows/report.yml']) check(!fs.existsSync(path.join(root, p)), 'Node renderer retired', p);
+const result = {
+  checkedAt: new Date().toISOString(), clientReviewDate: '2026-11-30', baseline,
+  scope: 'Offline source checks only; not Hugo build, rendered link/network validation, visual regression, or AWS verification.',
+  counts, protectedTrackedDiff: protectedDiff || null, allowedNewContentAssets: protectedAdded,
+  externalUrlAvailability: 'NOT VERIFIED by this script; no network requests made',
+  pinnedProjectSourceCheck: existingSourceRepo ? 'Checked against sibling project Git objects' : 'SKIPPED: sibling JD-Match-Cv Git repository unavailable',
+  protectedBaselineFiles: baselineManifest.protectedFiles.length,
+  checkoutNormalization: 'Protected text files allow Git checkout CRLF/LF normalization; binary files compare Git blob hashes unchanged.',
+  hugoBuild: 'NOT VERIFIED: Windows Application Control blocks hugo.exe',
+  visualRegression: 'NOT VERIFIED: no new Hugo-rendered site',
+  status: findings.length ? 'FAIL' : 'PASS_SOURCE_CHECK_ONLY', findings,
+};
+const dest = path.join(root, 'docs/verification/report-source-check.json');
+fs.mkdirSync(path.dirname(dest), {recursive: true});
+fs.writeFileSync(dest, JSON.stringify(result, null, 2) + '\n');
+console.log(JSON.stringify({status: result.status, counts, findings}, null, 2));
+process.exitCode = findings.length ? 1 : 0;

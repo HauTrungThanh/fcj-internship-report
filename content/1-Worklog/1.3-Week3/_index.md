@@ -1,57 +1,48 @@
 ---
 title: "Week 3 Worklog"
-date: 2024-01-01
-weight: 1
+date: 2026-11-30T00:00:00+07:00
+weight: 3
 chapter: false
 pre: " <b> 1.3. </b> "
 ---
-{{% notice warning %}} 
-⚠️ **Note:** The following information is for reference purposes only. Please **do not copy verbatim** for your own report, including this warning.
+
+{{% notice warning %}}
+The week is a calendar reference. Unverified rows are not completed activities; current records are not backdated.
 {{% /notice %}}
 
 
-### Week 3 Objectives:
+**Calendar window:** 05/10/2026–11/10/2026
 
-* Connect and get acquainted with members of First Cloud AI Journey.
-* Understand basic AWS services, how to use the console & CLI.
+### Weekly Objectives
 
-### Tasks to be carried out this week:
-| Day | Task                                                                                                                                                                                                   | Start Date | Completion Date | Reference Material                        |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------- | --------------- | ----------------------------------------- |
-| 2   | - Get acquainted with FCAJ members <br> - Read and take note of internship unit rules and regulations                                                                                                   | 08/11/2025 | 08/11/2025      |
-| 3   | - Learn about AWS and its types of services <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                              | 08/12/2025 | 08/12/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Create AWS Free Tier account <br> - Learn about AWS Console & AWS CLI <br> - **Practice:** <br>&emsp; + Create AWS account <br>&emsp; + Install & configure AWS CLI <br> &emsp; + How to use AWS CLI | 08/13/2025 | 08/13/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Learn basic EC2: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - SSH connection methods to EC2 <br> - Learn about Elastic IP   <br>                            | 08/14/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Practice:** <br>&emsp; + Launch an EC2 instance <br>&emsp; + Connect via SSH <br>&emsp; + Attach an EBS volume                                                                                     | 08/15/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
+Define a feasible CV/JD review use case using S3, DynamoDB, and Lambda. This is an editorial objective, not a completion claim.
 
+### Daily Tasks
 
-### Week 3 Achievements:
+| Day | Task | Start Date | Completion Date | Reference Material |
+|---|---|---|---|---|
+| Monday | **Unverified:** List manual CV-screening problems and identify guest, candidate, and HR needs. | Unverified | [NEED USER INPUT] | [FCAJ Workshop requirements](https://hcm-rules.awsfcaj.com/project/requirement) |
+| Tuesday | **Unverified:** Compare topic practicality, data needs, complexity, and demo feasibility; select JD Match CV. | Unverified | [NEED USER INPUT] | [FCAJ Workshop standards](https://hcm-rules.awsfcaj.com/project/standard) |
+| Wednesday | **Unverified:** Define the MVP: public job browsing, authenticated PDF submission, and HR job/application management. | Unverified | [NEED USER INPUT] | [FCAJ Project](https://hcm-rules.awsfcaj.com/project) |
+| Thursday | **Unverified:** Model jobs, accounts, applications, and CV objects; separate public job content from private scoring criteria. | Unverified | [NEED USER INPUT] | [Public job contract](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/docs/API_DOCUMENTATION.md) |
+| Friday | **Unverified:** Draft the proposal, acceptance criteria, risks, and cost assumptions; personally sketch and explain the architecture flow. | Unverified | [NEED USER INPUT] | [AWS Pricing Calculator](https://calculator.aws/) |
 
-* Understood what AWS is and mastered the basic service groups: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
+### Weekly Achievements
 
-* Successfully created and configured an AWS Free Tier account.
+No completed outcome has been confirmed. Intended output to reconcile after execution or with real records: A scoped proposal, data model, and acceptance criteria; the baseline commit date is not treated as the topic-selection date.
 
-* Became familiar with the AWS Management Console and learned how to find, access, and use services via the web interface.
+### Evidence to supply
 
-* Installed and configured AWS CLI on the computer, including:
-  * Access Key
-  * Secret Key
-  * Default Region
-  * ...
+Versioned proposal, requirements table, and a diagram understood and personally refined by the student. Record execution date, collection date, and source separately. Do not create screenshots or logs for activities that did not occur.
 
-* Used AWS CLI to perform basic operations such as:
+### Reference Materials
 
-  * Check account & configuration information
-  * Retrieve the list of regions
-  * View EC2 service
-  * Create and manage key pairs
-  * Check information about running services
-  * ...
+- [FCAJ Project](https://hcm-rules.awsfcaj.com/project)
+- [FCAJ Workshop requirements](https://hcm-rules.awsfcaj.com/project/requirement)
+- [FCAJ Workshop standards](https://hcm-rules.awsfcaj.com/project/standard)
+- [JD Match CV source](https://github.com/HauTrungThanh/JD-Match-Cv)
+- [AWS Well-Architected](https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html)
+- [Public job contract](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/docs/API_DOCUMENTATION.md)
+- [AWS Pricing Calculator](https://calculator.aws/)
 
-* Acquired the ability to connect between the web interface and CLI to manage AWS resources in parallel.
-* ...
+References assembled on 30 November 2026; use during this calendar week has not been established.

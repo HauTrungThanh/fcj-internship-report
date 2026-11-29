@@ -1,57 +1,50 @@
 ---
 title: "Week 10 Worklog"
-date: 2024-01-01
-weight: 2
+date: 2026-11-30T00:00:00+07:00
+weight: 10
 chapter: false
 pre: " <b> 1.10. </b> "
 ---
-{{% notice warning %}} 
-⚠️ **Note:** The following information is for reference purposes only. Please **do not copy verbatim** for your own report, including this warning.
+
+{{% notice warning %}}
+The week is a calendar reference. Unverified rows are not completed activities; current records are not backdated.
 {{% /notice %}}
 
 
-### Week 10 Objectives:
+**Calendar window:** 23/11/2026–29/11/2026
 
-* Connect and get acquainted with members of First Cloud AI Journey.
-* Understand basic AWS services, how to use the console & CLI.
+### Weekly Objectives
 
-### Tasks to be carried out this week:
-| Day | Task                                                                                                                                                                                                   | Start Date | Completion Date | Reference Material                        |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------- | --------------- | ----------------------------------------- |
-| 2   | - Get acquainted with FCAJ members <br> - Read and take note of internship unit rules and regulations                                                                                                   | 08/11/2025 | 08/11/2025      |
-| 3   | - Learn about AWS and its types of services <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                              | 08/12/2025 | 08/12/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Create AWS Free Tier account <br> - Learn about AWS Console & AWS CLI <br> - **Practice:** <br>&emsp; + Create AWS account <br>&emsp; + Install & configure AWS CLI <br> &emsp; + How to use AWS CLI | 08/13/2025 | 08/13/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Learn basic EC2: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - SSH connection methods to EC2 <br> - Learn about Elastic IP   <br>                            | 08/14/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Practice:** <br>&emsp; + Launch an EC2 instance <br>&emsp; + Connect via SSH <br>&emsp; + Attach an EBS volume                                                                                     | 08/15/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
+Integrate the project, deploy the serverless version, and record evidence on verifiable dates. This is an editorial objective, not a completion claim.
 
+### Daily Tasks
 
-### Week 10 Achievements:
+| Day | Task | Start Date | Completion Date | Reference Material |
+|---|---|---|---|---|
+| Monday | **Unverified:** Review end-to-end application flow and fictional demo data; distinguish local data from AWS data. | Unverified | [NEED USER INPUT] | [JD Match CV source](https://github.com/HauTrungThanh/JD-Match-Cv) |
+| Tuesday | **Unverified:** Review DynamoDB Streams triggering the Lambda worker, rubric snapshots, retries, and duplicate-event handling. | Unverified | [NEED USER INPUT] | [Lambda and DynamoDB Streams](https://docs.aws.amazon.com/lambda/latest/dg/with-ddb.html) |
+| Wednesday | **Unverified:** Distinguish the SQS failure destination from a primary work queue; review the dedicated role and CloudWatch alarms. | Unverified | [NEED USER INPUT] | [DynamoDB stream failure handling](https://docs.aws.amazon.com/lambda/latest/dg/services-dynamodb-errors.html) |
+| Thursday | **Unverified:** Prepare responsive WebP assets, content-hash caching, and Brotli/gzip; describe before/after measurement. | Unverified | [NEED USER INPUT] | [Asset performance and limits](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/docs/PERFORMANCE-500.md) |
+| Friday | **Unverified:** Review publishedAt/applicationDeadline, Vietnam date rules, and public API filtering; list AWS verification tasks. | Unverified | [NEED USER INPUT] | [Public job contract](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/docs/API_DOCUMENTATION.md) |
+| Saturday–Sunday | **Verified (metadata):** Git contains commits dated 28–29 November; this does not verify the five tasks above. The actual project start date is unverified. | 28/11/2026 (recorded metadata) | [NEED USER INPUT] | [Git history](https://github.com/HauTrungThanh/JD-Match-Cv/commits/2390f6897a3f830c53497370ea0a9df41a280e0e/) |
 
-* Understood what AWS is and mastered the basic service groups: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
+### Weekly Achievements
 
-* Successfully created and configured an AWS Free Tier account.
+Weekend source metadata is traceable. It does not establish completion of the week’s objectives or study activities.
 
-* Became familiar with the AWS Management Console and learned how to find, access, and use services via the web interface.
+### Evidence to supply
 
-* Installed and configured AWS CLI on the computer, including:
-  * Access Key
-  * Secret Key
-  * Default Region
-  * ...
+Commits, source, and current result captures; commits establish recorded code state, not all work hours or personal learning mastery. Record execution date, collection date, and source separately. Do not create screenshots or logs for activities that did not occur.
 
-* Used AWS CLI to perform basic operations such as:
+### Reference Materials
 
-  * Check account & configuration information
-  * Retrieve the list of regions
-  * View EC2 service
-  * Create and manage key pairs
-  * Check information about running services
-  * ...
+- [JD Match CV source](https://github.com/HauTrungThanh/JD-Match-Cv)
+- [AWS SAM template](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/infra/template.yaml)
+- [Asynchronous review design](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/docs/AWS-ASYNC-REVIEW.md)
+- [Asset performance and limits](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/docs/PERFORMANCE-500.md)
+- [Lambda and DynamoDB Streams](https://docs.aws.amazon.com/lambda/latest/dg/with-ddb.html)
+- [AWS Lambda](https://docs.aws.amazon.com/lambda/latest/dg/welcome.html)
+- [DynamoDB stream failure handling](https://docs.aws.amazon.com/lambda/latest/dg/services-dynamodb-errors.html)
+- [Public job contract](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/docs/API_DOCUMENTATION.md)
 
-* Acquired the ability to connect between the web interface and CLI to manage AWS resources in parallel.
-* ...
+References assembled on 30 November 2026; use during this calendar week has not been established.

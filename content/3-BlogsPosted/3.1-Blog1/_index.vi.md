@@ -1,31 +1,35 @@
 ---
-title: "Blog 1"
-date: 2024-01-01
+title: "S3 private: lưu CV an toàn mà vẫn tải được"
+date: 2026-11-30T00:00:00+07:00
 weight: 1
 chapter: false
 pre: " <b> 3.1. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
 
-# SESSION POLICIES TRONG AMAZON EKS POD IDENTITY
+**Trạng thái:** Draft. **Ngày đăng:** [NEED USER INPUT]. **URL bài đã đăng:** [NEED USER INPUT]. **Ảnh bài đăng:** chưa có.
 
-Amazon EKS Pod Identity vừa bổ sung tính năng session policies, cho phép bạn thu hẹp quyền IAM một cách linh hoạt và chính xác cho từng pod mà không cần tạo thêm nhiều IAM roles riêng biệt. Đây là bước tiến quan trọng giúp áp dụng nguyên tắc least privilege hiệu quả hơn trong môi trường Kubernetes quy mô lớn.
+> Bản thảo, chưa đăng. Đây là phân tích thiết kế, chưa phải tường thuật một sự cố đã trải qua.
 
-Các điểm chính cần nắm:
+## Vấn đề
 
-* Session policy là một IAM policy inline được chỉ định khi tạo hoặc cập nhật Pod Identity association.
-* Quyền hiệu quả = intersection (giao) giữa permissions của IAM role và session policy → session policy chỉ có thể thu hẹp, không thể mở rộng quyền.
-* Giúp tránh tình trạng over-permissioning khi reuse chung một IAM role cho nhiều workloads có nhu cầu khác nhau.
-* Hỗ trợ cả same-account và cross-account (qua IAM role chaining).
-* Giảm đáng kể số lượng IAM roles cần quản lý, tránh chạm giới hạn quota IAM trong cluster lớn.
-* Cấu hình dễ dàng qua AWS Management Console, AWS CLI hoặc AWS SDK khi tạo association giữa Kubernetes ServiceAccount và IAM role.
+Một ứng dụng cần HR tải CV nhưng không thể công khai bucket. Nếu sửa AccessDenied bằng cách mở public hoặc cấp **s3:***, quyền sẽ rộng hơn nhu cầu và có thể làm lộ hồ sơ.
 
-Tính năng này đặc biệt hữu ích khi bạn có nhiều ứng dụng chạy trên cùng một IAM role nhưng cần giới hạn quyền khác nhau (ví dụ: một pod chỉ đọc S3 bucket cụ thể, pod khác chỉ gọi một số API nhất định).
+## Hướng giải quyết
 
-...Hình ảnh...
+Mình giữ Block Public Access và đặt quyền đọc object vào role của backend. API xác minh phiên đăng nhập, công ty và đơn ứng tuyển trước khi trả nội dung. Quyền IAM của Lambda giới hạn thao tác và tài nguyên; quyền của HR vẫn phải được kiểm tra trong ứng dụng.
 
-...Link...
+Nếu chọn presigned URL, backend chỉ cấp sau kiểm tra quyền, thời hạn ngắn và không ghi URL vào log công khai. URL đã cấp có thể được người giữ URL dùng tới khi hết hạn hoặc quyền nền bị thu hồi; cần cân nhắc tính riêng tư của CV.
 
-...Hướng dẫn...
+## Cách đánh giá
+
+Dùng CV giả để đối chiếu: HR đúng công ty tải được, HR công ty khác bị chặn, khách chưa đăng nhập bị chặn và bucket vẫn private. Kết quả chỉ được ghi sau khi chạy thật trên môi trường được duyệt.
+
+Mình muốn trao đổi thêm với anh chị và các bạn về cách thu hồi quyền tải tài liệu và cân bằng giữa proxy qua backend với presigned URL.
+
+## Tài liệu tham khảo
+
+- [S3 Block Public Access](https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html)
+- [IAM roles cho Lambda](https://docs.aws.amazon.com/lambda/latest/dg/lambda-intro-execution-role.html)
+- [S3 presigned URLs](https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-presigned-url.html)
+
+#FirstCloudJourney #FirstCloudAIJourney #AWS #AmazonS3 #IAM #CloudSecurity

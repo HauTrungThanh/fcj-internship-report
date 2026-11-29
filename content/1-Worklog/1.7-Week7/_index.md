@@ -1,57 +1,44 @@
 ---
 title: "Week 7 Worklog"
-date: 2024-01-01
-weight: 1
+date: 2026-11-30T00:00:00+07:00
+weight: 7
 chapter: false
 pre: " <b> 1.7. </b> "
 ---
-{{% notice warning %}} 
-⚠️ **Note:** The following information is for reference purposes only. Please **do not copy verbatim** for your own report, including this warning.
+
+{{% notice warning %}}
+The week is a calendar reference. Unverified rows are not completed activities; current records are not backdated.
 {{% /notice %}}
 
 
-### Week 7 Objectives:
+**Calendar window:** 02/11/2026–08/11/2026
 
-* Connect and get acquainted with members of First Cloud AI Journey.
-* Understand basic AWS services, how to use the console & CLI.
+### Weekly Objectives
 
-### Tasks to be carried out this week:
-| Day | Task                                                                                                                                                                                                   | Start Date | Completion Date | Reference Material                        |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------- | --------------- | ----------------------------------------- |
-| 2   | - Get acquainted with FCAJ members <br> - Read and take note of internship unit rules and regulations                                                                                                   | 08/11/2025 | 08/11/2025      |
-| 3   | - Learn about AWS and its types of services <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                              | 08/12/2025 | 08/12/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Create AWS Free Tier account <br> - Learn about AWS Console & AWS CLI <br> - **Practice:** <br>&emsp; + Create AWS account <br>&emsp; + Install & configure AWS CLI <br> &emsp; + How to use AWS CLI | 08/13/2025 | 08/13/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Learn basic EC2: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - SSH connection methods to EC2 <br> - Learn about Elastic IP   <br>                            | 08/14/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Practice:** <br>&emsp; + Launch an EC2 instance <br>&emsp; + Connect via SSH <br>&emsp; + Attach an EBS volume                                                                                     | 08/15/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
+Extract PDF text, provide HR evidence, and maintain rubric consistency within a recruitment round. This is an editorial objective, not a completion claim.
 
+### Daily Tasks
 
-### Week 7 Achievements:
+| Day | Task | Start Date | Completion Date | Reference Material |
+|---|---|---|---|---|
+| Monday | **Unverified:** Review the matching module; prepare text, context-poor, scanned, and malformed PDFs. | Unverified | [NEED USER INPUT] | [Keyword/rubric scoring](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/backend/matching/score.mjs) |
+| Tuesday | **Unverified:** Compare extracted evidence against source CV text and JD criteria; record cases requiring HR confirmation. | Unverified | [NEED USER INPUT] | [Keyword/rubric scoring](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/backend/matching/score.mjs) |
+| Wednesday | **Unverified:** Validate total weight of 100 and missing-rubric warnings; distinguish supporting scores from hiring decisions. | Unverified | [NEED USER INPUT] | [Keyword/rubric scoring](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/backend/matching/score.mjs) |
+| Thursday | **Unverified:** Lock rubric versions after the first application; review a rubric edit racing with the first submission. | Unverified | [NEED USER INPUT] | [Keyword/rubric scoring](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/backend/matching/score.mjs) |
+| Friday | **Unverified:** Document manual review for scanned PDFs; state that matching uses keywords/rules, without claiming an ML model or hiring accuracy. | Unverified | [NEED USER INPUT] | [Recorded local regression checks](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/docs/verification/2026-11-30-r55-check.txt) |
 
-* Understood what AWS is and mastered the basic service groups: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
+### Weekly Achievements
 
-* Successfully created and configured an AWS Free Tier account.
+No completed outcome has been confirmed. Intended output to reconcile after execution or with real records: Evidence-backed matching cases, rubric-locking rules, and documented limitations.
 
-* Became familiar with the AWS Management Console and learned how to find, access, and use services via the web interface.
+### Evidence to supply
 
-* Installed and configured AWS CLI on the computer, including:
-  * Access Key
-  * Secret Key
-  * Default Region
-  * ...
+Evidence from synthetic CVs, rubric versions, and relevant source/tests; keyword matches do not establish CV truthfulness. Record execution date, collection date, and source separately. Do not create screenshots or logs for activities that did not occur.
 
-* Used AWS CLI to perform basic operations such as:
+### Reference Materials
 
-  * Check account & configuration information
-  * Retrieve the list of regions
-  * View EC2 service
-  * Create and manage key pairs
-  * Check information about running services
-  * ...
+- [JD Match CV source](https://github.com/HauTrungThanh/JD-Match-Cv)
+- [Keyword/rubric scoring](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/backend/matching/score.mjs)
+- [Recorded local regression checks](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/docs/verification/2026-11-30-r55-check.txt)
 
-* Acquired the ability to connect between the web interface and CLI to manage AWS resources in parallel.
-* ...
+References assembled on 30 November 2026; use during this calendar week has not been established.

@@ -1,37 +1,30 @@
 ---
-title : "Dọn dẹp tài nguyên"
-date : 2024-01-01
-weight : 6
-chapter : false
-pre : " <b> 5.6. </b> "
+title: "Dọn tài nguyên"
+date: 2026-11-30T00:00:00+07:00
+weight: 6
+chapter: false
+pre: " <b> 5.6. </b> "
 ---
 
-#### Dọn dẹp tài nguyên
+### Phạm vi dọn tài nguyên
 
-Xin chúc mừng bạn đã hoàn thành xong lab này!
-Trong lab này, bạn đã học về các mô hình kiến trúc để truy cập Amazon S3 mà không sử dụng Public Internet.
+**Task báo cáo này không xóa gì trên AWS.** Cần duyệt và xác minh account/region/tên stack/bucket chính xác, backup, quyền sở hữu dữ liệu. Không xóa stack dự án đang dùng để tái lập lab.
 
-+ Bằng cách tạo Gateway endpoint, bạn đã cho phép giao tiếp trực tiếp giữa các tài nguyên EC2 và Amazon S3, mà không đi qua Internet Gateway.
-Bằng cách tạo Interface endpoint, bạn đã mở rộng kết nối S3 đến các tài nguyên chạy trên trung tâm dữ liệu trên chỗ của bạn thông qua AWS Site-to-Site VPN hoặc Direct Connect.
+1. Lưu evidence đã che nhạy cảm, metrics và manifest tài nguyên lab. Export dữ liệu cần giữ, đọc DeletionPolicy; rollback code không khôi phục database/CV.
+2. Dừng traffic/producer lab, disable event source mapping đã duyệt trước dọn. Kiểm tra record lỗi; không purge queue chung hoặc coi metadata có thể replay payload stream đã hết hạn.
+3. Rà object S3, version/delete marker và multipart upload nếu có, chỉ trong lab riêng. Backup hoặc xin phép rõ trước xóa CV; không dùng lệnh empty bucket toàn account.
+4. Chỉ delete stack ứng dụng lab đã duyệt tại CloudFormation. Theo dõi DELETE_COMPLETE/DELETE_FAILED. Bucket không rỗng hoặc tài nguyên Retain có thể khiến dọn chưa hết; rà từng tài nguyên còn lại.
+5. Artifact stack/bucket có lifecycle riêng và Retain. Xóa stack artifact có thể vẫn giữ bucket. Chỉ xóa artifact/bucket lab đã review sau duyệt; lifecycle không xóa tức thì toàn bộ object.
+6. Rà DynamoDB tables/indexes/backups, S3 objects/buckets, CloudWatch logs/alarms, SQS queues, IAM roles và budget alerts còn lại. Giữ tài nguyên chung, ghi retained thay vì tuyên bố hóa đơn bằng 0.
+7. Xem Billing/Cost Explorer sau khi cập nhật dữ liệu. Tắt máy chỉ dừng process local, không dừng traffic AWS hay phí storage/alarm.
 
-#### Dọn dẹp
-1. Điều hướng đến Hosted Zones trên phía trái của bảng điều khiển Route 53. Nhấp vào tên của  s3.us-east-1.amazonaws.com zone. Nhấp vào Delete và xác nhận việc xóa bằng cách nhập từ khóa "delete".
+### Tài nguyên vẫn có thể tính phí
 
-![hosted zone](/images/5-Workshop/5.6-Cleanup/delete-zone.png)
+S3 CV/logo/artifact storage và requests; DynamoDB table/index/backup nếu có; CloudWatch log còn giữ và ba alarm; invocations/queue operations/transfer do producer hoặc khách còn truy cập. Budget 5 USD là cảnh báo, không phải trần. Không mặc định có CloudFront/VPC/NAT trong lần triển khai này.
 
-2. Disassociate Route 53 Resolver Rule - myS3Rule from "VPC Onprem" and Delete it. 
+### Tài liệu tham khảo
 
-![hosted zone](/images/5-Workshop/5.6-Cleanup/vpc.png)
-
-4.Mở console của CloudFormation và xóa hai stack CloudFormation mà bạn đã tạo cho bài thực hành này:
-+ PLOnpremSetup
-+ PLCloudSetup
-
-![delete stack](/images/5-Workshop/5.6-Cleanup/delete-stack.png)
-
-5. Xóa các S3 bucket
-
-+ Mở bảng điều khiển S3
-+ Chọn bucket chúng ta đã tạo cho lab, nhấp chuột và xác nhận là empty. Nhấp Delete và xác nhận delete.
-+ 
-![delete s3](/images/5-Workshop/5.6-Cleanup/delete-s3.png)
+- [Xóa stack CloudFormation](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/cfn-console-delete-stack.html)
+- [Lưu ý empty S3 bucket](https://docs.aws.amazon.com/AmazonS3/latest/userguide/empty-bucket.html)
+- [DeletionPolicy](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-attribute-deletionpolicy.html)
+- [Hướng dẫn dọn dự án](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/docs/DEPLOY-AWS.md)

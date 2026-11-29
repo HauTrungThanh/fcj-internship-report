@@ -1,31 +1,35 @@
 ---
-title: "Blog 2"
-date: 2024-01-01
-weight: 1
+title: "Xử lý nền với DynamoDB Streams và Lambda"
+date: 2026-11-30T00:00:00+07:00
+weight: 2
 chapter: false
 pre: " <b> 3.2. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
 
-# SESSION POLICIES TRONG AMAZON EKS POD IDENTITY
+**Trạng thái:** Draft. **Ngày đăng:** [NEED USER INPUT]. **URL bài đã đăng:** [NEED USER INPUT]. **Ảnh bài đăng:** chưa có.
 
-Amazon EKS Pod Identity vừa bổ sung tính năng session policies, cho phép bạn thu hẹp quyền IAM một cách linh hoạt và chính xác cho từng pod mà không cần tạo thêm nhiều IAM roles riêng biệt. Đây là bước tiến quan trọng giúp áp dụng nguyên tắc least privilege hiệu quả hơn trong môi trường Kubernetes quy mô lớn.
+> Bản thảo, chưa đăng. Chưa có phép thử đầy đủ worker trên AWS để công bố kết quả.
 
-Các điểm chính cần nắm:
+## Vấn đề
 
-* Session policy là một IAM policy inline được chỉ định khi tạo hoặc cập nhật Pod Identity association.
-* Quyền hiệu quả = intersection (giao) giữa permissions của IAM role và session policy → session policy chỉ có thể thu hẹp, không thể mở rộng quyền.
-* Giúp tránh tình trạng over-permissioning khi reuse chung một IAM role cho nhiều workloads có nhu cầu khác nhau.
-* Hỗ trợ cả same-account và cross-account (qua IAM role chaining).
-* Giảm đáng kể số lượng IAM roles cần quản lý, tránh chạm giới hạn quota IAM trong cluster lớn.
-* Cấu hình dễ dàng qua AWS Management Console, AWS CLI hoặc AWS SDK khi tạo association giữa Kubernetes ServiceAccount và IAM role.
+Trích văn bản và đối chiếu CV có thể kéo dài thời gian trả lời request. Tách việc này sang worker giúp API nhận hồ sơ sớm hơn, nhưng phát sinh retry, event trùng và dữ liệu bị kẹt.
 
-Tính năng này đặc biệt hữu ích khi bạn có nhiều ứng dụng chạy trên cùng một IAM role nhưng cần giới hạn quyền khác nhau (ví dụ: một pod chỉ đọc S3 bucket cụ thể, pod khác chỉ gọi một số API nhất định).
+## Luồng phối hợp
 
-...Hình ảnh...
+API ghi metadata đơn vào DynamoDB. Streams phát sinh bản ghi, event source mapping gọi Lambda worker. Worker đọc CV từ S3, kiểm tra trạng thái và lưu kết quả bằng conditional update để tránh ghi đè không hợp lệ.
 
-...Link...
+Luồng này có thể giao sự kiện nhiều lần. Worker cần thao tác idempotent, giữ snapshot tiêu chí gắn với đơn và phân biệt lỗi tạm thời với lỗi tệp cần xem thủ công. Chỉ retry mà không có giới hạn và quan sát sẽ khiến hồ sơ khó được xử lý dứt điểm.
 
-...Hướng dẫn...
+## Quan sát và khôi phục
+
+CloudWatch theo dõi lỗi, IteratorAge và queue lỗi. SQS failure destination hiện có lưu thông tin lỗi sau khi mapping hết retry hoặc quá tuổi; đây không phải hàng đợi đầu vào và không đồng nghĩa toàn bộ payload/CV được giữ để replay.
+
+Một runbook cần chỉ rõ cách tìm application ID, kiểm tra object, đánh giá lỗi và chạy lại an toàn. Mình muốn học thêm từ anh chị và các bạn về cách thiết kế replay có kiểm soát mà vẫn giữ lịch sử xử lý.
+
+## Tài liệu tham khảo
+
+- [Lambda với DynamoDB Streams](https://docs.aws.amazon.com/lambda/latest/dg/with-ddb.html)
+- [Xử lý lỗi stream mapping](https://docs.aws.amazon.com/lambda/latest/dg/services-dynamodb-errors.html)
+- [Conditional expressions](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Expressions.ConditionExpressions.html)
+
+#FirstCloudJourney #FirstCloudAIJourney #AWS #Serverless #AWSLambda #DynamoDB #AmazonSQS #CloudWatch

@@ -1,31 +1,35 @@
 ---
-title: "Blog 2"
-date: 2024-01-01
-weight: 1
+title: "Background processing with DynamoDB Streams and Lambda"
+date: 2026-11-30T00:00:00+07:00
+weight: 2
 chapter: false
 pre: " <b> 3.2. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Note:** The information below is for reference purposes only. Please **do not copy verbatim** for your report, including this warning.
-{{% /notice %}}
 
-# SESSION POLICIES IN AMAZON EKS POD IDENTITY
+**Status:** Draft. **Published date:** [NEED USER INPUT]. **Published URL:** [NEED USER INPUT]. **Post screenshot:** missing.
 
-Amazon EKS Pod Identity has recently added the session policies feature, allowing you to narrow IAM permissions flexibly and precisely for each pod without needing to create many separate IAM roles. This is an important step forward that helps apply the principle of least privilege more effectively in large-scale Kubernetes environments.
+> Unpublished draft. Full AWS worker acceptance has not been completed.
 
-Key points to know:
+## Problem
 
-* A session policy is an inline IAM policy specified when creating or updating a Pod Identity association.
-* Effective permissions = intersection between the IAM role permissions and the session policy → the session policy can only narrow permissions, not expand them.
-* Helps avoid over-permissioning when reusing a single IAM role for multiple workloads with different needs.
-* Supports both same-account and cross-account (via IAM role chaining).
-* Significantly reduces the number of IAM roles that need to be managed, helping avoid hitting IAM quota limits in large clusters.
-* Easily configured through the AWS Management Console, AWS CLI, or AWS SDK when creating an association between a Kubernetes ServiceAccount and an IAM role.
+CV text extraction can lengthen request latency. A background worker allows earlier API acknowledgement but introduces retries, duplicates, and stalled records.
 
-This feature is especially useful when you have many applications running on the same IAM role but need different permission restrictions (for example: one pod only reads a specific S3 bucket, another pod only calls certain APIs).
+## Service flow
 
-...Image...
+The API writes application metadata to DynamoDB. Streams produces records and the event source mapping invokes a Lambda worker. The worker reads the CV from S3, validates state, and writes results using conditional updates.
 
-...Link...
+Delivery can happen more than once. Processing must be idempotent, preserve the application's criterion snapshot, and distinguish transient failures from files requiring manual review. Retries alone are insufficient without limits and observability.
 
-...Guide...
+## Recovery
+
+CloudWatch tracks errors, IteratorAge, and the failure queue. The current SQS failure destination retains failure information after retries or expiry; it is not the input queue and does not imply that complete payloads/CVs are available for replay.
+
+A runbook should identify the application, inspect the object, classify failure, and safely reprocess it. Feedback on controlled replay with durable processing history would be valuable.
+
+## References
+
+- [Lambda with DynamoDB Streams](https://docs.aws.amazon.com/lambda/latest/dg/with-ddb.html)
+- [Stream mapping error handling](https://docs.aws.amazon.com/lambda/latest/dg/services-dynamodb-errors.html)
+- [Conditional expressions](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Expressions.ConditionExpressions.html)
+
+#FirstCloudJourney #FirstCloudAIJourney #AWS #Serverless #AWSLambda #DynamoDB #AmazonSQS #CloudWatch

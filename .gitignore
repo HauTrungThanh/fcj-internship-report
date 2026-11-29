@@ -1,1 +1,8 @@
 public/*
+node_modules/
+dist/
+.local/
+.tools/
+.hugo_build.lock
+audit/*-reference.html
+*.log

@@ -1,58 +1,44 @@
 ---
-title: "Worklog Tuần 6"
-date: 2024-01-01
-weight: 1
+title: "Nhật ký tuần 6"
+date: 2026-11-30T00:00:00+07:00
+weight: 6
 chapter: false
 pre: " <b> 1.6. </b> "
 ---
+
 {{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
+Mốc tuần là khung lịch tham chiếu. Các dòng Unverified không phải hoạt động đã hoàn thành; không hồi tố ngày từ nguồn hiện có.
 {{% /notice %}}
 
 
-### Mục tiêu tuần 6:
+**Khoảng thời gian:** 26/10/2026–01/11/2026
 
-* Kết nối, làm quen với các thành viên trong First Cloud AI Journey.
-* Hiểu dịch vụ AWS cơ bản, cách dùng console & CLI.
+### Mục tiêu trong tuần
 
-### Các công việc cần triển khai trong tuần này:
-| Thứ | Công việc                                                                                                                                                                                   | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu                            |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | --------------- | ----------------------------------------- |
-| 2   | - Làm quen với các thành viên FCAJ <br> - Đọc và lưu ý các nội quy, quy định tại đơn vị thực tập                                                                                             | 11/08/2025   | 11/08/2025      |
-| 3   | - Tìm hiểu AWS và các loại dịch vụ <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                            | 12/08/2025   | 12/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Tạo AWS Free Tier account <br> - Tìm hiểu AWS Console & AWS CLI <br> - **Thực hành:** <br>&emsp; + Tạo AWS account <br>&emsp; + Cài AWS CLI & cấu hình <br> &emsp; + Cách sử dụng AWS CLI | 13/08/2025   | 13/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Tìm hiểu EC2 cơ bản: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - Các cách remote SSH vào EC2 <br> - Tìm hiểu Elastic IP   <br>                  | 14/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Thực hành:** <br>&emsp; + Tạo EC2 instance <br>&emsp; + Kết nối SSH <br>&emsp; + Gắn EBS volume                                                                                         | 15/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
+Tách quyền xem việc với quyền ứng tuyển; kiểm soát PDF và dữ liệu hồ sơ riêng tư. Đây là mục tiêu biên tập, không tự xác nhận đã đạt.
 
+### Công việc hằng ngày
 
-### Kết quả đạt được tuần 6:
-* Hiểu AWS là gì và nắm được các nhóm dịch vụ cơ bản: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
+| Day | Task | Start Date | Completion Date | Reference Material |
+|---|---|---|---|---|
+| Thứ 2 | **Unverified:** Chuyển khách tới đăng nhập khi muốn ứng tuyển và quay về đúng JD sau đăng nhập. | Chưa xác minh | [NEED USER INPUT] | [Application API](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/backend/api.mjs) |
+| Thứ 3 | **Unverified:** Kiểm tra PDF tối đa 3 MB, kiểu tệp và thông báo lỗi; dùng dữ liệu giả, không dùng CV cá nhân. | Chưa xác minh | [NEED USER INPUT] | [Application API](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/backend/api.mjs) |
+| Thứ 4 | **Unverified:** Lưu metadata ứng tuyển với job/account; tách file CV khỏi dữ liệu công khai; rà quyền đọc CV. | Chưa xác minh | [NEED USER INPUT] | [Amazon S3](https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html) |
+| Thứ 5 | **Unverified:** Xử lý gửi lặp cùng hồ sơ và hiển thị đơn đã nộp; cho mở lại JD để đối chiếu. | Chưa xác minh | [NEED USER INPUT] | [Application API](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/backend/api.mjs) |
+| Thứ 6 | **Unverified:** Chuẩn bị trang hồ sơ cá nhân và tùy chọn gợi ý việc làm mặc định tắt; mô tả giới hạn của gợi ý. | Chưa xác minh | [NEED USER INPUT] | [JD Match CV source](https://github.com/HauTrungThanh/JD-Match-Cv) |
 
-* Đã tạo và cấu hình AWS Free Tier account thành công.
+### Kết quả trong tuần
 
-* Làm quen với AWS Management Console và biết cách tìm, truy cập, sử dụng dịch vụ từ giao diện web.
+Chưa có kết quả hoàn thành được xác nhận. Đầu ra cần đối chiếu sau khi thực hiện hoặc bổ sung nguồn thật: Luồng nộp CV có kiểm soát, metadata và tệp liên kết đúng, ứng viên chỉ xem hồ sơ của mình.
 
-* Cài đặt và cấu hình AWS CLI trên máy tính bao gồm:
-  * Access Key
-  * Secret Key
-  * Region mặc định
-  * ...
+### Minh chứng cần bổ sung
 
-* Sử dụng AWS CLI để thực hiện các thao tác cơ bản như:
+CV giả lập, bảng tệp hợp lệ/không hợp lệ và kết quả quyền; không đăng CV thật hoặc URL có phiên. Ghi ngày thực hiện, ngày thu thập và nguồn riêng. Không tạo ảnh hoặc log để thay hoạt động chưa diễn ra.
 
-  * Kiểm tra thông tin tài khoản & cấu hình
-  * Lấy danh sách region
-  * Xem dịch vụ EC2
-  * Tạo và quản lý key pair
-  * Kiểm tra thông tin dịch vụ đang chạy
-  * ...
+### Tài liệu tham khảo
 
-* Có khả năng kết nối giữa giao diện web và CLI để quản lý tài nguyên AWS song song.
-* ...
+- [JD Match CV source](https://github.com/HauTrungThanh/JD-Match-Cv)
+- [Amazon S3](https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html)
+- [Application API](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/backend/api.mjs)
 
-
+Danh mục tham khảo được tổng hợp ngày 30/11/2026; chưa xác minh đã dùng các tài liệu này trong đúng tuần lịch.

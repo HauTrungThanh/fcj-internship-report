@@ -1,47 +1,54 @@
 ---
 title: "Sharing and Feedback"
-date: 2024-01-01
+date: 2026-11-30T00:00:00+07:00
 weight: 7
 chapter: false
 pre: " <b> 7. </b> "
 ---
 
 {{% notice warning %}}
-⚠️ **Note:** The information below is for reference purposes only. Please **do not copy verbatim** for your report, including this warning.
+Personal draft requiring authentic reflections. No unconfirmed mentor, team, office, or allowance experience is claimed.
 {{% /notice %}}
 
-> Here, you can freely share your personal opinions about your experience participating in the First Cloud AI Journey program. This will help the FCAJ team improve any shortcomings based on the following aspects:
 
-### Overall Evaluation
+### General feedback
 
-**1. Working Environment**  
-The working environment is very friendly and open. FCAJ members are always willing to help whenever I encounter difficulties, even outside working hours. The workspace is tidy and comfortable, helping me focus better. However, I think it would be nice to have more social gatherings or team bonding activities to strengthen relationships.
+**1. Work environment**
 
-**2. Support from Mentor / Team Admin**  
-The mentor provides very detailed guidance, explains clearly when I don’t understand, and always encourages me to ask questions. The admin team supports administrative tasks, provides necessary documents, and creates favorable conditions for me to work effectively. I especially appreciate that the mentor allows me to try and solve problems myself instead of just giving the answer.
+[NEED USER INPUT] — describe actual attendance and its learning impact; Office records are currently missing.
 
-**3. Relevance of Work to Academic Major**  
-The tasks I was assigned align well with the knowledge I learned at university, while also introducing me to new areas I had never encountered before. This allowed me to both strengthen my foundational knowledge and gain practical skills.
+**2. Mentor / team admin support**
 
-**4. Learning & Skill Development Opportunities**  
-During the internship, I learned many new skills such as using project management tools, teamwork skills, and professional communication in a corporate environment. The mentor also shared valuable real-world experiences that helped me better plan my career path.
+[NEED USER INPUT] — describe actual support and a concrete example; no private mentoring is assumed.
 
-**5. Company Culture & Team Spirit**  
-The company culture is very positive: everyone respects each other, works seriously but still keeps things enjoyable. When there are urgent projects, everyone works together and supports one another regardless of their position. This made me feel like a real part of the team, even as an intern.
+**3. Relevance to the major**
 
-**6. Internship Policies / Benefits**  
-The company provides an internship allowance and offers flexible working hours when needed. In addition, having the opportunity to join internal training sessions is a big plus.
+JD Match CV relates to Information Technology through React/Node.js, data management, authorization and cloud integration. This technical relationship is observable in source; personal learning outcomes require confirmation.
 
----
+**4. Learning and development**
 
-### Additional Questions
-- What did you find **most satisfying** during your internship?  
-- What do you think the company **should improve** for future interns?  
-- If recommending to a friend, would you **suggest they intern here**? Why or why not?  
+Project questions for reflection: why can private S3 still support CV downloads, how does IAM differ from HR authorization, and why does successful stack deployment not establish worker correctness? These are prompts, not proficiency claims.
 
----
+**5. Culture and teamwork**
 
-### Suggestions & Expectations
-- Do you have any suggestions to improve the internship experience?  
-- Would you like to continue this program in the future?  
-- Any other comments (free sharing):
+[NEED USER INPUT] — write only about real interactions, not another participant’s experience.
+
+**6. Policies / benefits**
+
+[NEED USER INPUT] — no personal allowance/benefit has been confirmed.
+
+### Further questions
+
+- What was most satisfying, and why? [NEED USER INPUT]
+- What difficulty occurred and how did you handle it? [NEED USER INPUT]
+- Would you recommend the program, and why? [NEED USER INPUT]
+
+### Suggestions and expectations
+
+Suggestions to consider: a checklist separating theory and hands-on labs, worklog examples with evidence collection dates, and reviews of IAM, rollback and cost attribution. These are proposed ideas, not claims that the program lacks such activities.
+
+[NEED USER INPUT] — select suggestions consistent with your experience, and add post-internship learning plans and interest in continuing.
+
+### Requirement source
+
+- [FCAJ report content](https://hcm-rules.awsfcaj.com/project/content)

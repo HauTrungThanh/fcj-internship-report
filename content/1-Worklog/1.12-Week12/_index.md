@@ -1,57 +1,45 @@
 ---
 title: "Week 12 Worklog"
-date: 2024-01-01
-weight: 2
+date: 2026-11-30T00:00:00+07:00
+weight: 12
 chapter: false
 pre: " <b> 1.12. </b> "
 ---
-{{% notice warning %}} 
-⚠️ **Note:** The following information is for reference purposes only. Please **do not copy verbatim** for your own report, including this warning.
+
+{{% notice warning %}}
+The week is a calendar reference. Unverified rows are not completed activities; current records are not backdated.
 {{% /notice %}}
 
 
-### Week 12 Objectives:
+**Calendar window:** 07/12/2026–13/12/2026
 
-* Connect and get acquainted with members of First Cloud AI Journey.
-* Understand basic AWS services, how to use the console & CLI.
+### Weekly Objectives
 
-### Tasks to be carried out this week:
-| Day | Task                                                                                                                                                                                                   | Start Date | Completion Date | Reference Material                        |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------- | --------------- | ----------------------------------------- |
-| 2   | - Get acquainted with FCAJ members <br> - Read and take note of internship unit rules and regulations                                                                                                   | 08/11/2025 | 08/11/2025      |
-| 3   | - Learn about AWS and its types of services <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                              | 08/12/2025 | 08/12/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Create AWS Free Tier account <br> - Learn about AWS Console & AWS CLI <br> - **Practice:** <br>&emsp; + Create AWS account <br>&emsp; + Install & configure AWS CLI <br> &emsp; + How to use AWS CLI | 08/13/2025 | 08/13/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Learn basic EC2: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - SSH connection methods to EC2 <br> - Learn about Elastic IP   <br>                            | 08/14/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Practice:** <br>&emsp; + Launch an EC2 instance <br>&emsp; + Connect via SSH <br>&emsp; + Attach an EBS volume                                                                                     | 08/15/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
+Complete reproducible documentation, a demo, and personal report sections grounded in actual experience. This is an editorial objective, not a completion claim.
 
+### Daily Tasks
 
-### Week 12 Achievements:
+| Day | Task | Start Date | Completion Date | Reference Material |
+|---|---|---|---|---|
+| Monday | **Planned:** Rehearse the guide in an approved environment; record and fix non-reproducible steps. | 07/12/2026 (planned) | — | [JD Match CV source](https://github.com/HauTrungThanh/JD-Match-Cv) |
+| Tuesday | **Planned:** Record a guest/candidate/HR demo using synthetic data, including access control and application status. | 08/12/2026 (planned) | — | [JD Match CV source](https://github.com/HauTrungThanh/JD-Match-Cv) |
+| Wednesday | **Planned:** Finalize three AWS blog drafts based on real problems; add actual post URLs and publication dates after the user publishes. | 09/12/2026 (planned) | — | [FCAJ scoring](https://hcm-rules.awsfcaj.com/scoring) |
+| Thursday | **Planned:** Write personal self-evaluation and feedback; document attended events with genuine check-in photos. | 10/12/2026 (planned) | — | [FCAJ report requirements](https://hcm-rules.awsfcaj.com/project/content) |
+| Friday | **Planned:** Review references, language parity, internal links, cost, and cleanup; prepare the required summary .md and architecture .xml. | 11/12/2026 (planned) | — | [FCAJ Submission](https://hcm-rules.awsfcaj.com/instructions/fcaj-submission) |
 
-* Understood what AWS is and mastered the basic service groups: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
+### Weekly Achievements
 
-* Successfully created and configured an AWS Free Tier account.
+No completed outcome has been confirmed. Intended output to reconcile after execution or with real records: A report ready for personal review against requirements; event participation and blog publication are not assumed.
 
-* Became familiar with the AWS Management Console and learned how to find, access, and use services via the web interface.
+### Evidence to supply
 
-* Installed and configured AWS CLI on the computer, including:
-  * Access Key
-  * Secret Key
-  * Default Region
-  * ...
+A demo video/link, published blog URLs, genuine event photos, and student-reviewed self-assessment; submit earlier if the stamp timeline requires it. Record execution date, collection date, and source separately. Do not create screenshots or logs for activities that did not occur.
 
-* Used AWS CLI to perform basic operations such as:
+### Reference Materials
 
-  * Check account & configuration information
-  * Retrieve the list of regions
-  * View EC2 service
-  * Create and manage key pairs
-  * Check information about running services
-  * ...
+- [FCAJ report requirements](https://hcm-rules.awsfcaj.com/project/content)
+- [FCAJ Submission](https://hcm-rules.awsfcaj.com/instructions/fcaj-submission)
+- [FCAJ scoring](https://hcm-rules.awsfcaj.com/scoring)
+- [JD Match CV source](https://github.com/HauTrungThanh/JD-Match-Cv)
 
-* Acquired the ability to connect between the web interface and CLI to manage AWS resources in parallel.
-* ...
+References assembled on 30 November 2026; use during this calendar week has not been established.

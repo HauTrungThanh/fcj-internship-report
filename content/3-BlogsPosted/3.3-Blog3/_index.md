@@ -1,31 +1,35 @@
 ---
-title: "Blog 3"
-date: 2024-01-01
-weight: 1
+title: "Slow images: from asset sizing to caching"
+date: 2026-11-30T00:00:00+07:00
+weight: 3
 chapter: false
 pre: " <b> 3.3. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Note:** The information below is for reference purposes only. Please **do not copy verbatim** for your report, including this warning.
-{{% /notice %}}
 
-# SESSION POLICIES IN AMAZON EKS POD IDENTITY
+**Status:** Draft. **Published date:** [NEED USER INPUT]. **Published URL:** [NEED USER INPUT]. **Post screenshot:** missing.
 
-Amazon EKS Pod Identity has recently added the session policies feature, allowing you to narrow IAM permissions flexibly and precisely for each pod without needing to create many separate IAM roles. This is an important step forward that helps apply the principle of least privilege more effectively in large-scale Kubernetes environments.
+> Unpublished draft. CloudFront is proposed and is not part of the deployed infrastructure.
 
-Key points to know:
+## Problem
 
-* A session policy is an inline IAM policy specified when creating or updating a Pod Identity association.
-* Effective permissions = intersection between the IAM role permissions and the session policy → the session policy can only narrow permissions, not expand them.
-* Helps avoid over-permissioning when reusing a single IAM role for multiple workloads with different needs.
-* Supports both same-account and cross-account (via IAM role chaining).
-* Significantly reduces the number of IAM roles that need to be managed, helping avoid hitting IAM quota limits in large clusters.
-* Easily configured through the AWS Management Console, AWS CLI, or AWS SDK when creating an association between a Kubernetes ServiceAccount and an IAM role.
+Large images can delay a page even when APIs are fast. Compression alone is insufficient when responsive sizing is wrong or cache settings expose private responses.
 
-This feature is especially useful when you have many applications running on the same IAM role but need different permission restrictions (for example: one pod only reads a specific S3 bucket, another pod only calls certain APIs).
+## Layered approach
 
-...Image...
+Prepare multiple WebP sizes, select them using srcset/sizes, and lazy-load below-the-fold content. Prioritize the hero instead of enlarging a small source. Cache hashed assets for long periods and apply a separate update policy to HTML.
 
-...Link...
+If delivery remains a measured bottleneck, consider private S3 static assets through CloudFront with Origin Access Control. Keep authenticated APIs and personal profiles separate from public-asset caching. Do not cache private responses merely to increase hit rate.
 
-...Guide...
+## Evidence
+
+Compare the same device, viewport, network conditions, and cache state. Record image bytes, waterfalls, LCP, and functional regressions before/after. Local timings are not cloud results; no controlled improvement figure is currently available.
+
+Suggestions for cache policies serving both public pages and private recruitment data would help the next iteration.
+
+## References
+
+- [CloudFront cache behaviors](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/DownloadDistValuesCacheBehavior.html)
+- [S3 Origin Access Control](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-s3.html)
+- [CloudFront cache policies](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/controlling-the-cache-key.html)
+
+#FirstCloudJourney #FirstCloudAIJourney #AWS #CloudFront #AmazonS3 #WebPerformance #Caching

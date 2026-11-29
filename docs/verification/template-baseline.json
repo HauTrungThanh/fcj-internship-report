@@ -1,0 +1,1364 @@
+{
+  "baseline": "c49d6013b9339beee033cfb09bf97e6690180511",
+  "provenance": "Git tree objects read from cloned official template; generated locally on 30/11/2026, not a signed attestation.",
+  "protectedFiles": [
+    {
+      "path": "layouts/partials/custom-footer.html",
+      "gitBlobSha1": "03168a458a1bb25a47db60e67798050c554515a0"
+    },
+    {
+      "path": "layouts/partials/logo.html",
+      "gitBlobSha1": "3ffc9ffd4d6be22e545b04be46ad02b89b0c5d94"
+    },
+    {
+      "path": "layouts/partials/menu-footer.html",
+      "gitBlobSha1": "9afc00fdfaa3c687601289516f33bfee178a8836"
+    },
+    {
+      "path": "layouts/shortcodes/ghcontributors.html",
+      "gitBlobSha1": "5a7624924070ce45879560e8ac9ccec54f535a1d"
+    },
+    {
+      "path": "layouts/shortcodes/tab.html",
+      "gitBlobSha1": "7b288332f6dee34093eced06d58298f161d31bc0"
+    },
+    {
+      "path": "layouts/shortcodes/tabs.html",
+      "gitBlobSha1": "811010efc025315c5c6d0c49444c476428a41f7a"
+    },
+    {
+      "path": "static/AWS_Logo.svg",
+      "gitBlobSha1": "80192a12d8c3592fa2130834627c756929d73b7e"
+    },
+    {
+      "path": "static/css/theme-mine.css",
+      "gitBlobSha1": "e903631024607010b875c281346b470355ebcf9a"
+    },
+    {
+      "path": "static/css/theme-workshop.css",
+      "gitBlobSha1": "3e863644f903c9f6b58bf5a51d9a5c4c6f45671b"
+    },
+    {
+      "path": "static/fonts/monogramos-webfont.eot",
+      "gitBlobSha1": "702d2ccdb6de1f223293534814976ba83cb7a5ef"
+    },
+    {
+      "path": "static/fonts/monogramos-webfont.svg",
+      "gitBlobSha1": "811d3aa4566c335f51a4be97bcf31309e1bd8274"
+    },
+    {
+      "path": "static/fonts/monogramos-webfont.ttf",
+      "gitBlobSha1": "4c4637b2ae170e6bff18b9f07100307f7f908f41"
+    },
+    {
+      "path": "static/fonts/monogramos-webfont.woff",
+      "gitBlobSha1": "d95d5ca0db4fafbb64f28adb6736e8368c244732"
+    },
+    {
+      "path": "static/fonts/monogramos-webfont.woff2",
+      "gitBlobSha1": "39074b23434219776f696805145d82f84f490c9d"
+    },
+    {
+      "path": "static/images/2-Proposal/edge_architecture.jpeg",
+      "gitBlobSha1": "1408f74e31f3f9508d04b12c888db8a83766fdb7"
+    },
+    {
+      "path": "static/images/2-Proposal/platform_architecture.jpeg",
+      "gitBlobSha1": "f5fc22ad6c06ad006f451f2df494a3a8d3bf67c7"
+    },
+    {
+      "path": "static/images/5-Workshop/5.1-Workshop-overview/diagram1.png",
+      "gitBlobSha1": "327dcae2c8eaa5349411fa1be5246183552641d4"
+    },
+    {
+      "path": "static/images/5-Workshop/5.2-Prerequisite/complete.png",
+      "gitBlobSha1": "093ac7d6afeefca8c4b2c87bebab43be22eaa945"
+    },
+    {
+      "path": "static/images/5-Workshop/5.2-Prerequisite/create-stack1.png",
+      "gitBlobSha1": "45101c480772b042a1d8d2276ee8947dd04b16da"
+    },
+    {
+      "path": "static/images/5-Workshop/5.2-Prerequisite/create-stack2.png",
+      "gitBlobSha1": "7eb071dff04e2f09e007f11f43b32300918627a1"
+    },
+    {
+      "path": "static/images/5-Workshop/5.2-Prerequisite/ec2.png",
+      "gitBlobSha1": "836a4f0821ee2bd43db8892c754d3c60e8db1eff"
+    },
+    {
+      "path": "static/images/5-Workshop/5.2-Prerequisite/region.png",
+      "gitBlobSha1": "3feb1a4cb43ad6d782cd27abece1d2e31b906e74"
+    },
+    {
+      "path": "static/images/5-Workshop/5.2-Prerequisite/vpcs.png",
+      "gitBlobSha1": "befc200475f2b72acf96862f83db12127271a75f"
+    },
+    {
+      "path": "static/images/5-Workshop/5.3-S3-vpc/bucket-name.png",
+      "gitBlobSha1": "80b8f665d165fa399ec34b644bfc6db81e4ba333"
+    },
+    {
+      "path": "static/images/5-Workshop/5.3-S3-vpc/bucket-success.png",
+      "gitBlobSha1": "734a417eba35c8ccbcd0d4c37ac570c7b6e5b4fc"
+    },
+    {
+      "path": "static/images/5-Workshop/5.3-S3-vpc/check-s3-bucket.png",
+      "gitBlobSha1": "05c6c9dc3a3d893680f165326be713536a08be0c"
+    },
+    {
+      "path": "static/images/5-Workshop/5.3-S3-vpc/cli-file.png",
+      "gitBlobSha1": "d7618d02650f6845f3ebe5ceb3ccea9050d017e0"
+    },
+    {
+      "path": "static/images/5-Workshop/5.3-S3-vpc/cli1.png",
+      "gitBlobSha1": "e34c5756142fbbfd5470b3d0edc8e2e071da9dbc"
+    },
+    {
+      "path": "static/images/5-Workshop/5.3-S3-vpc/complete.png",
+      "gitBlobSha1": "c44e06b3bba7fbe33ab6f5e7d1f8981839813b63"
+    },
+    {
+      "path": "static/images/5-Workshop/5.3-S3-vpc/create-bucket.png",
+      "gitBlobSha1": "4a86e0f564d7cddb1413323ec27231ea39a8f259"
+    },
+    {
+      "path": "static/images/5-Workshop/5.3-S3-vpc/create-button.png",
+      "gitBlobSha1": "7d1f7ffd2369b8478a580657ede57daa77a7e344"
+    },
+    {
+      "path": "static/images/5-Workshop/5.3-S3-vpc/create-s3-gwe1.png",
+      "gitBlobSha1": "30fc25c959cfc3d911044c1885f2a9ffcbbb2058"
+    },
+    {
+      "path": "static/images/5-Workshop/5.3-S3-vpc/diagram2.png",
+      "gitBlobSha1": "ac0c63ce1a42b5645cc6b1b537b0273666bb237c"
+    },
+    {
+      "path": "static/images/5-Workshop/5.3-S3-vpc/endpoints.png",
+      "gitBlobSha1": "7bcea40f6b2cf3b65e08c9de56349f382ea52ca0"
+    },
+    {
+      "path": "static/images/5-Workshop/5.3-S3-vpc/overview.png",
+      "gitBlobSha1": "8811fa4f5af08cb90e0b83b2faedc0a259f83227"
+    },
+    {
+      "path": "static/images/5-Workshop/5.3-S3-vpc/policy.png",
+      "gitBlobSha1": "5eb2ec0a4d35edd8d69dfc83dc243f1fa3d4547c"
+    },
+    {
+      "path": "static/images/5-Workshop/5.3-S3-vpc/services.png",
+      "gitBlobSha1": "cabd2ef066bfee10c2df36dce316bc189533323c"
+    },
+    {
+      "path": "static/images/5-Workshop/5.3-S3-vpc/sm.png",
+      "gitBlobSha1": "8d09885bc69df09061e5298d366b0638939d71b4"
+    },
+    {
+      "path": "static/images/5-Workshop/5.3-S3-vpc/sm1.png",
+      "gitBlobSha1": "d7581c67e8cfa1e8c5ae78e7c250480a22bf1cfb"
+    },
+    {
+      "path": "static/images/5-Workshop/5.3-S3-vpc/start-session-success.png",
+      "gitBlobSha1": "8a9e1686ef064448d332613f82acdcb3754e99a1"
+    },
+    {
+      "path": "static/images/5-Workshop/5.3-S3-vpc/start-session.png",
+      "gitBlobSha1": "c6bbb88449f6d6e1e74512eb0ca61ad2295b83c9"
+    },
+    {
+      "path": "static/images/5-Workshop/5.3-S3-vpc/uploaded.png",
+      "gitBlobSha1": "c3c2b88a0b0ee409a8cad4bd5fbf9ac09fa0800b"
+    },
+    {
+      "path": "static/images/5-Workshop/5.3-S3-vpc/vpc.png",
+      "gitBlobSha1": "0bb54974c15daeae0dddccae55884094d884bb58"
+    },
+    {
+      "path": "static/images/5-Workshop/5.4-S3-onprem/InterfaceEndpointArchitecture.png",
+      "gitBlobSha1": "a5969818d0deb9cb83c65c1fd38af7cee5892dc4"
+    },
+    {
+      "path": "static/images/5-Workshop/5.4-S3-onprem/add-route.png",
+      "gitBlobSha1": "ebb43078bacd3e3b6f4c4af1f6f2db4f8b1ab457"
+    },
+    {
+      "path": "static/images/5-Workshop/5.4-S3-onprem/check-bucket.png",
+      "gitBlobSha1": "7b694df5de3eee39a8bf47cb0137542104f19836"
+    },
+    {
+      "path": "static/images/5-Workshop/5.4-S3-onprem/cli1.png",
+      "gitBlobSha1": "b47f7fb22f353be648c62f88fc1bba47feb4cf84"
+    },
+    {
+      "path": "static/images/5-Workshop/5.4-S3-onprem/cli2.png",
+      "gitBlobSha1": "30ddefcd46f581cf32bf31c2ffee7455308cc563"
+    },
+    {
+      "path": "static/images/5-Workshop/5.4-S3-onprem/create-record1.png",
+      "gitBlobSha1": "786215cb24e279a5d439f05ce492e58797733ff0"
+    },
+    {
+      "path": "static/images/5-Workshop/5.4-S3-onprem/create-stack-button.png",
+      "gitBlobSha1": "501e66a1b39ec145f1d4b7dccea9ee30897a3b44"
+    },
+    {
+      "path": "static/images/5-Workshop/5.4-S3-onprem/create-stack-complete.png",
+      "gitBlobSha1": "755d4397b1d585d376431e212cfe5e80084fe5df"
+    },
+    {
+      "path": "static/images/5-Workshop/5.4-S3-onprem/create-stack.png",
+      "gitBlobSha1": "973ba6bff3edc8fa35a7923e60150d831176a7cc"
+    },
+    {
+      "path": "static/images/5-Workshop/5.4-S3-onprem/diagram3.png",
+      "gitBlobSha1": "b437e598ea63dd713799c7a23e46bb3a5660588b"
+    },
+    {
+      "path": "static/images/5-Workshop/5.4-S3-onprem/dig.png",
+      "gitBlobSha1": "e6306edf36607c357b34fb38b03379ec487087ea"
+    },
+    {
+      "path": "static/images/5-Workshop/5.4-S3-onprem/dns.png",
+      "gitBlobSha1": "54af05dbbad3877f4c7aa6915508d2a7733a187c"
+    },
+    {
+      "path": "static/images/5-Workshop/5.4-S3-onprem/ec2-onprem-id.png",
+      "gitBlobSha1": "a3ba905791fc319d2351afb1bc066ec4583895e5"
+    },
+    {
+      "path": "static/images/5-Workshop/5.4-S3-onprem/endpoint.png",
+      "gitBlobSha1": "00bc8f61cc55d58199a9c6b12ba093630a9a84bc"
+    },
+    {
+      "path": "static/images/5-Workshop/5.4-S3-onprem/hosted-zone.png",
+      "gitBlobSha1": "6e525484e7fbe33f8ea46d312c31787ba1bc3514"
+    },
+    {
+      "path": "static/images/5-Workshop/5.4-S3-onprem/record1.png",
+      "gitBlobSha1": "affb6596f8c3e48f3c4dbbaa65443db624fb539b"
+    },
+    {
+      "path": "static/images/5-Workshop/5.4-S3-onprem/record2.png",
+      "gitBlobSha1": "b9eefb628769de254e1ace222dd1471f69c0dbfb"
+    },
+    {
+      "path": "static/images/5-Workshop/5.4-S3-onprem/result.png",
+      "gitBlobSha1": "5e39ba8fde05876bf39ba774642d02ed9248eec7"
+    },
+    {
+      "path": "static/images/5-Workshop/5.4-S3-onprem/route53-1.png",
+      "gitBlobSha1": "995faf7616455e589673caf7bbb4730fea29a8db"
+    },
+    {
+      "path": "static/images/5-Workshop/5.4-S3-onprem/route53-2.png",
+      "gitBlobSha1": "4494f2344600d2c0cd05e281c13363555c26a195"
+    },
+    {
+      "path": "static/images/5-Workshop/5.4-S3-onprem/route53-3.png",
+      "gitBlobSha1": "c7dff68447865cf830cdb489260af91685c83249"
+    },
+    {
+      "path": "static/images/5-Workshop/5.4-S3-onprem/route53-4.png",
+      "gitBlobSha1": "bfe3bab20b490dd957f237485e8fff515ed931b0"
+    },
+    {
+      "path": "static/images/5-Workshop/5.4-S3-onprem/route53-5.png",
+      "gitBlobSha1": "b6c70f009d40d27faef962cd5d9b18736e581bef"
+    },
+    {
+      "path": "static/images/5-Workshop/5.4-S3-onprem/route53-6.png",
+      "gitBlobSha1": "cac3653ca1a5c98c8e1f182dcbc178041ed9de16"
+    },
+    {
+      "path": "static/images/5-Workshop/5.4-S3-onprem/route53-7.png",
+      "gitBlobSha1": "7c4250581dc2e2666472eb63b97207c555ddf0ad"
+    },
+    {
+      "path": "static/images/5-Workshop/5.4-S3-onprem/route53.png",
+      "gitBlobSha1": "13f8b3283138d93a210e9c8a6a200717eaa1579d"
+    },
+    {
+      "path": "static/images/5-Workshop/5.4-S3-onprem/rt.png",
+      "gitBlobSha1": "bcfa86238fd572d7502a423fbc6cf00f2b621413"
+    },
+    {
+      "path": "static/images/5-Workshop/5.4-S3-onprem/s3-interface-endpoint-success.png",
+      "gitBlobSha1": "d4392cd8bfb60acc923c11a152f9f2e82441673b"
+    },
+    {
+      "path": "static/images/5-Workshop/5.4-S3-onprem/s3-interface-endpoint1.png",
+      "gitBlobSha1": "9a0d5f6253479bdb7e00fd9e490229492b5f7832"
+    },
+    {
+      "path": "static/images/5-Workshop/5.4-S3-onprem/s3-interface-endpoint2.png",
+      "gitBlobSha1": "b24ef6e020e926ec8dd5eca4b50b931f84f36956"
+    },
+    {
+      "path": "static/images/5-Workshop/5.4-S3-onprem/s3-interface-endpoint3.png",
+      "gitBlobSha1": "4389514beb3d3157efbe9b47a8337f52bc724fa3"
+    },
+    {
+      "path": "static/images/5-Workshop/5.4-S3-onprem/s3-interface-endpoint4.png",
+      "gitBlobSha1": "2b3eda3267e85e66646366f2830a020a3d34c75e"
+    },
+    {
+      "path": "static/images/5-Workshop/5.4-S3-onprem/s3-interface-endpoint5.png",
+      "gitBlobSha1": "a3d8e7484d66bcea55ed5c9b6085bfadd6a6ef53"
+    },
+    {
+      "path": "static/images/5-Workshop/5.4-S3-onprem/start-session.png",
+      "gitBlobSha1": "317299bcaa38a4b258a4a21eeb08607a6c8dd246"
+    },
+    {
+      "path": "static/images/5-Workshop/5.4-S3-onprem/subnet.png",
+      "gitBlobSha1": "a94ab1eaeb5be15e21a63723304d8ce26357a604"
+    },
+    {
+      "path": "static/images/5-Workshop/5.4-S3-onprem/terminal.png",
+      "gitBlobSha1": "2e569c83749eac7f8c8954463e33d0c9411450ea"
+    },
+    {
+      "path": "static/images/5-Workshop/5.4-S3-onprem/test1.png",
+      "gitBlobSha1": "0ec52a5abc363d159621586a3465e37f7591fe09"
+    },
+    {
+      "path": "static/images/5-Workshop/5.5-Policy/VPCEndpointPolicyDiagram.png",
+      "gitBlobSha1": "5e40837b7efb4cf60209fe1e75af10545da06841"
+    },
+    {
+      "path": "static/images/5-Workshop/5.5-Policy/create-bucket-success.png",
+      "gitBlobSha1": "c5b9c3dec91e8f5ca592cb763f925604ab8509f1"
+    },
+    {
+      "path": "static/images/5-Workshop/5.5-Policy/create-bucket.png",
+      "gitBlobSha1": "da7251a6a7566593387d49b4d5bb3289ead3f042"
+    },
+    {
+      "path": "static/images/5-Workshop/5.5-Policy/error.png",
+      "gitBlobSha1": "df4adec5dc557f45cf5f339a2088040c02627130"
+    },
+    {
+      "path": "static/images/5-Workshop/5.5-Policy/policy1.png",
+      "gitBlobSha1": "70ba2689d3facf442499ab85db757e0e3d19d3b5"
+    },
+    {
+      "path": "static/images/5-Workshop/5.5-Policy/policy2.png",
+      "gitBlobSha1": "9604daf2ce0bb0c02b2912a5ed2727cc745a891b"
+    },
+    {
+      "path": "static/images/5-Workshop/5.5-Policy/s3-bucket-policy.png",
+      "gitBlobSha1": "8e6a987b89ac473a43c78a54e953fd787a71b2cd"
+    },
+    {
+      "path": "static/images/5-Workshop/5.5-Policy/success.png",
+      "gitBlobSha1": "5974cfd8592adec51137af0f352ce659bd984048"
+    },
+    {
+      "path": "static/images/5-Workshop/5.5-Policy/test1.png",
+      "gitBlobSha1": "f09ca51b3a46be234a9e18dbd8dbcf6bf6f193c6"
+    },
+    {
+      "path": "static/images/5-Workshop/5.5-Policy/test2-fail.png",
+      "gitBlobSha1": "d185f8f6f4507df5d9742fe5a936d2a2ca5edaec"
+    },
+    {
+      "path": "static/images/5-Workshop/5.5-Policy/test2-success.png",
+      "gitBlobSha1": "90ee7df7aaf51ce9291c49ba9d947baf65778f08"
+    },
+    {
+      "path": "static/images/5-Workshop/5.5-Policy/test2.png",
+      "gitBlobSha1": "f76e122924af8808c7adebc176efcfcfdea89d37"
+    },
+    {
+      "path": "static/images/5-Workshop/5.6-Cleanup/delete-s3.png",
+      "gitBlobSha1": "f2c63c0df7c77a2785d6d9e463388f36142beaf8"
+    },
+    {
+      "path": "static/images/5-Workshop/5.6-Cleanup/delete-stack.png",
+      "gitBlobSha1": "0615ecb765a07a6d8b388a2dad75d110d2cf9ac2"
+    },
+    {
+      "path": "static/images/5-Workshop/5.6-Cleanup/delete-zone.png",
+      "gitBlobSha1": "a6091b5d09dd33ccf9234ecdce575e842ae5c3f6"
+    },
+    {
+      "path": "static/images/5-Workshop/5.6-Cleanup/vpc.png",
+      "gitBlobSha1": "b5b50ee9e463e8bb99dbcee751ae4cc57c50b179"
+    },
+    {
+      "path": "static/images/avatar.png",
+      "gitBlobSha1": "eeefb9500716b508f87d78b2bcfe2337b9a5412b"
+    },
+    {
+      "path": "static/images/favicon-16x16.png",
+      "gitBlobSha1": "c26bb9e55b467a7325212f9b2660d120834c7701"
+    },
+    {
+      "path": "static/images/favicon.png",
+      "gitBlobSha1": "04d97abf7b3a9a603f0cc545f14dfa4c0ceb8705"
+    },
+    {
+      "path": "themes/hugo-theme-learn/.editorconfig",
+      "gitBlobSha1": "12f0ef580d8849e288b2a3641725600530d1ccab"
+    },
+    {
+      "path": "themes/hugo-theme-learn/.gitignore",
+      "gitBlobSha1": "64297518e857f1e3e7cfa0a90ff604ee9087195b"
+    },
+    {
+      "path": "themes/hugo-theme-learn/.grenrc.yml",
+      "gitBlobSha1": "3c468209b2d68369c2c65191469f6d1b22f385e4"
+    },
+    {
+      "path": "themes/hugo-theme-learn/CHANGELOG.md",
+      "gitBlobSha1": "d0ecfe1940b76168eae1b51bf90f19b02329360b"
+    },
+    {
+      "path": "themes/hugo-theme-learn/LICENSE.md",
+      "gitBlobSha1": "0cf9fcb49b7ff19195c25592117d0e2a68e13bdc"
+    },
+    {
+      "path": "themes/hugo-theme-learn/README.md",
+      "gitBlobSha1": "3e0801e9c1d9ad2939ccce33efb86012bd0ebdb1"
+    },
+    {
+      "path": "themes/hugo-theme-learn/archetypes/chapter.md",
+      "gitBlobSha1": "116d48b612a112cee8da59402e061e5be1c23281"
+    },
+    {
+      "path": "themes/hugo-theme-learn/archetypes/default.md",
+      "gitBlobSha1": "b1bcbd8e1fd0e76253dda2d922e9989c91749fc7"
+    },
+    {
+      "path": "themes/hugo-theme-learn/exampleSite/LICENSE.md",
+      "gitBlobSha1": "973626de8a2791583d7191c82e5de4d1e4fc6c74"
+    },
+    {
+      "path": "themes/hugo-theme-learn/exampleSite/config.toml",
+      "gitBlobSha1": "9fa84e128f7fa75fc245f13546cfe8376ae8a33e"
+    },
+    {
+      "path": "themes/hugo-theme-learn/exampleSite/content/_index.en.md",
+      "gitBlobSha1": "06553b486c6a8e0db34abe5351eac956334aea04"
+    },
+    {
+      "path": "themes/hugo-theme-learn/exampleSite/content/_index.fr.md",
+      "gitBlobSha1": "d2fa6a18c9983592531bb62679d0c14001f73a25"
+    },
+    {
+      "path": "themes/hugo-theme-learn/exampleSite/content/basics/_index.en.md",
+      "gitBlobSha1": "56e2968e25bbf6ef4d15b96df75199bf5313d8aa"
+    },
+    {
+      "path": "themes/hugo-theme-learn/exampleSite/content/basics/_index.fr.md",
+      "gitBlobSha1": "1b800c905b352857e0dd0f0807d7c988e03eb0cf"
+    },
+    {
+      "path": "themes/hugo-theme-learn/exampleSite/content/basics/_index.zh.md",
+      "gitBlobSha1": "6c5d5dacce5ab019d419148addb36333ad269763"
+    },
+    {
+      "path": "themes/hugo-theme-learn/exampleSite/content/basics/configuration/_index.en.md",
+      "gitBlobSha1": "cdf6075a7eff541a16b0c8a7234efe4e718f3133"
+    },
+    {
+      "path": "themes/hugo-theme-learn/exampleSite/content/basics/configuration/_index.fr.md",
+      "gitBlobSha1": "8d0dca4c64556e6e19bfc6c15b3c81eae850c686"
+    },
+    {
+      "path": "themes/hugo-theme-learn/exampleSite/content/basics/installation/_index.en.md",
+      "gitBlobSha1": "166ebcc755a720ba90fe1256b3ad2384e0a44f2c"
+    },
+    {
+      "path": "themes/hugo-theme-learn/exampleSite/content/basics/installation/_index.fr.md",
+      "gitBlobSha1": "0042c3a5a45115a038f2c660b864f0bbbfd920ef"
+    },
+    {
+      "path": "themes/hugo-theme-learn/exampleSite/content/basics/installation/images/chapter.png",
+      "gitBlobSha1": "80da0c6d67a055d8a06780b66a7c79784e67352a"
+    },
+    {
+      "path": "themes/hugo-theme-learn/exampleSite/content/basics/requirements/_index.en.md",
+      "gitBlobSha1": "2b3f51d93067ce9f1065b421177f605ec0898cd2"
+    },
+    {
+      "path": "themes/hugo-theme-learn/exampleSite/content/basics/requirements/_index.fr.md",
+      "gitBlobSha1": "ae70caea529b5c8f7e623a07d60f0102e95b6dda"
+    },
+    {
+      "path": "themes/hugo-theme-learn/exampleSite/content/basics/requirements/images/magic.gif",
+      "gitBlobSha1": "235c4edb32ac7a1c8514ba508e8f052d1e4384ef"
+    },
+    {
+      "path": "themes/hugo-theme-learn/exampleSite/content/basics/style-customization/_index.en.md",
+      "gitBlobSha1": "eec8494917ac6455e751bd9f88228ed9ced2fb75"
+    },
+    {
+      "path": "themes/hugo-theme-learn/exampleSite/content/basics/style-customization/_index.fr.md",
+      "gitBlobSha1": "a7286ffb853cdaa8af22fa9e188b0b5eb29644fa"
+    },
+    {
+      "path": "themes/hugo-theme-learn/exampleSite/content/basics/style-customization/images/blue-variant.png",
+      "gitBlobSha1": "4f79d58b1ca50eee7fb88642c372c72f5f78d468"
+    },
+    {
+      "path": "themes/hugo-theme-learn/exampleSite/content/basics/style-customization/images/green-variant.png",
+      "gitBlobSha1": "a4b73b58ed252931cd6caa2aa91aca4edc901131"
+    },
+    {
+      "path": "themes/hugo-theme-learn/exampleSite/content/basics/style-customization/images/red-variant.png",
+      "gitBlobSha1": "6af77497d8baba613e585f1b4d5b3ffd8639d2d8"
+    },
+    {
+      "path": "themes/hugo-theme-learn/exampleSite/content/cont/_index.en.md",
+      "gitBlobSha1": "cbdc696a1069019ccff7906223f00370888d8754"
+    },
+    {
+      "path": "themes/hugo-theme-learn/exampleSite/content/cont/_index.fr.md",
+      "gitBlobSha1": "dae5873c815c31c811252607c9e4cb0390db079c"
+    },
+    {
+      "path": "themes/hugo-theme-learn/exampleSite/content/cont/archetypes.en.md",
+      "gitBlobSha1": "c0f405ade838b5258e73633db1ec6b0b96a2e6dd"
+    },
+    {
+      "path": "themes/hugo-theme-learn/exampleSite/content/cont/archetypes.fr.md",
+      "gitBlobSha1": "cabd1b39558572a9c9d9961183c85d9c1b306286"
+    },
+    {
+      "path": "themes/hugo-theme-learn/exampleSite/content/cont/i18n/_index.en.md",
+      "gitBlobSha1": "48a8e1222fad43876c4a85c22c087a27675d88e2"
+    },
+    {
+      "path": "themes/hugo-theme-learn/exampleSite/content/cont/i18n/_index.fr.md",
+      "gitBlobSha1": "d42fa0570b6dcc11dffa1421286e8de83af82579"
+    },
+    {
+      "path": "themes/hugo-theme-learn/exampleSite/content/cont/i18n/images/i18n-menu.gif",
+      "gitBlobSha1": "99ee22267560eef0a9d4f2ae638c9635775ef482"
+    },
+    {
+      "path": "themes/hugo-theme-learn/exampleSite/content/cont/icons.en.md",
+      "gitBlobSha1": "68ee94b9bd2eed5483258d9c64d457b3d4e0c1a6"
+    },
+    {
+      "path": "themes/hugo-theme-learn/exampleSite/content/cont/markdown.en.md",
+      "gitBlobSha1": "d5db7ce8648d186ad5ad4fd27ca714248cf016c9"
+    },
+    {
+      "path": "themes/hugo-theme-learn/exampleSite/content/cont/markdown.fr.md",
+      "gitBlobSha1": "a7268f625df875498ad858c383083ae93a097c68"
+    },
+    {
+      "path": "themes/hugo-theme-learn/exampleSite/content/cont/menushortcuts.en.md",
+      "gitBlobSha1": "e006f6cf894aebf802e868b04be4d9506482463d"
+    },
+    {
+      "path": "themes/hugo-theme-learn/exampleSite/content/cont/menushortcuts.fr.md",
+      "gitBlobSha1": "da036a854a7671f6f5846ee7114c4ae4baf43b4e"
+    },
+    {
+      "path": "themes/hugo-theme-learn/exampleSite/content/cont/pages/_index.en.md",
+      "gitBlobSha1": "1436792cdfd0eb69ce6671303e403688a1f63a02"
+    },
+    {
+      "path": "themes/hugo-theme-learn/exampleSite/content/cont/pages/_index.fr.md",
+      "gitBlobSha1": "fa3d0e875a2afc65dcf28ddb19c50e0cc770db84"
+    },
+    {
+      "path": "themes/hugo-theme-learn/exampleSite/content/cont/pages/images/frontmatter-icon.png",
+      "gitBlobSha1": "a8dd653abdcee089e52ccd77dddb08de75b1730f"
+    },
+    {
+      "path": "themes/hugo-theme-learn/exampleSite/content/cont/pages/images/pages-chapter.png",
+      "gitBlobSha1": "593d7e2299f1309ae44ad8763fbdeed8948a6436"
+    },
+    {
+      "path": "themes/hugo-theme-learn/exampleSite/content/cont/pages/images/pages-default.png",
+      "gitBlobSha1": "396e788ec70b93a63b23bb613dc7fb3cb379636a"
+    },
+    {
+      "path": "themes/hugo-theme-learn/exampleSite/content/cont/tags.en.md",
+      "gitBlobSha1": "27971644d713425a1db153f1b3229f9e71c371e0"
+    },
+    {
+      "path": "themes/hugo-theme-learn/exampleSite/content/cont/tags.fr.md",
+      "gitBlobSha1": "2e02bfaf74bd726c7cc7542c855dea6c7ca3901e"
+    },
+    {
+      "path": "themes/hugo-theme-learn/exampleSite/content/credits.en.md",
+      "gitBlobSha1": "631bcc8d42fbad6569941d33c00cc74189e334ee"
+    },
+    {
+      "path": "themes/hugo-theme-learn/exampleSite/content/credits.fr.md",
+      "gitBlobSha1": "fc1f144c66068438206c3a927108f053ccf14d2d"
+    },
+    {
+      "path": "themes/hugo-theme-learn/exampleSite/content/shortcodes/_index.en.md",
+      "gitBlobSha1": "754bb0f0cab9b68e4c652d2c82dce1e466f2c20a"
+    },
+    {
+      "path": "themes/hugo-theme-learn/exampleSite/content/shortcodes/_index.fr.md",
+      "gitBlobSha1": "0b9925770d1d46dd921b745edf296c2c310d610c"
+    },
+    {
+      "path": "themes/hugo-theme-learn/exampleSite/content/shortcodes/attachments.en.files/BachGavotteShort.mp3",
+      "gitBlobSha1": "94e3d0e539cf819c6c78d1861c78c3dd4be441d2"
+    },
+    {
+      "path": "themes/hugo-theme-learn/exampleSite/content/shortcodes/attachments.en.files/Carroll_AliceAuPaysDesMerveilles.pdf",
+      "gitBlobSha1": "97377e99b178e8a6a7ed118173b1a522be64c88c"
+    },
+    {
+      "path": "themes/hugo-theme-learn/exampleSite/content/shortcodes/attachments.en.files/adivorciarsetoca00cape.pdf",
+      "gitBlobSha1": "e589c73e97e6a2cba23da15b27a1487123485c91"
+    },
+    {
+      "path": "themes/hugo-theme-learn/exampleSite/content/shortcodes/attachments.en.files/hugo.png",
+      "gitBlobSha1": "48acf346c9e87d15ca919141c2b283e7fa8bce4e"
+    },
+    {
+      "path": "themes/hugo-theme-learn/exampleSite/content/shortcodes/attachments.en.files/movieselectricsheep-flock-244-32500-2.mp4",
+      "gitBlobSha1": "9f1fe564563a8bc1c624e3afa2aec0e37100d445"
+    },
+    {
+      "path": "themes/hugo-theme-learn/exampleSite/content/shortcodes/attachments.en.md",
+      "gitBlobSha1": "72de0e1231f988e2d27f4373aafc8fcddda167bc"
+    },
+    {
+      "path": "themes/hugo-theme-learn/exampleSite/content/shortcodes/attachments.fr.files/BachGavotteShort.mp3",
+      "gitBlobSha1": "94e3d0e539cf819c6c78d1861c78c3dd4be441d2"
+    },
+    {
+      "path": "themes/hugo-theme-learn/exampleSite/content/shortcodes/attachments.fr.files/Carroll_AliceAuPaysDesMerveilles.pdf",
+      "gitBlobSha1": "97377e99b178e8a6a7ed118173b1a522be64c88c"
+    },
+    {
+      "path": "themes/hugo-theme-learn/exampleSite/content/shortcodes/attachments.fr.files/adivorciarsetoca00cape.pdf",
+      "gitBlobSha1": "e589c73e97e6a2cba23da15b27a1487123485c91"
+    },
+    {
+      "path": "themes/hugo-theme-learn/exampleSite/content/shortcodes/attachments.fr.files/hugo.png",
+      "gitBlobSha1": "48acf346c9e87d15ca919141c2b283e7fa8bce4e"
+    },
+    {
+      "path": "themes/hugo-theme-learn/exampleSite/content/shortcodes/attachments.fr.files/movieselectricsheep-flock-244-32500-2.mp4",
+      "gitBlobSha1": "9f1fe564563a8bc1c624e3afa2aec0e37100d445"
+    },
+    {
+      "path": "themes/hugo-theme-learn/exampleSite/content/shortcodes/attachments.fr.md",
+      "gitBlobSha1": "d5dc855d771e3cb5f373e0e722ca8042ff1aed9d"
+    },
+    {
+      "path": "themes/hugo-theme-learn/exampleSite/content/shortcodes/button.en.md",
+      "gitBlobSha1": "ba1fe9d547fbab6fdcc42788c6e21313a4ece55e"
+    },
+    {
+      "path": "themes/hugo-theme-learn/exampleSite/content/shortcodes/button.fr.md",
+      "gitBlobSha1": "0dc83921399507629a9496430c882b6fc9106650"
+    },
+    {
+      "path": "themes/hugo-theme-learn/exampleSite/content/shortcodes/children/_index.en.md",
+      "gitBlobSha1": "fc008837b7da702320625ef7e9e3690c795dc1a8"
+    },
+    {
+      "path": "themes/hugo-theme-learn/exampleSite/content/shortcodes/children/_index.fr.md",
+      "gitBlobSha1": "f3bf77f013143ec0c6eb901ebd243c98d07aa637"
+    },
+    {
+      "path": "themes/hugo-theme-learn/exampleSite/content/shortcodes/children/children-1/_index.en.md",
+      "gitBlobSha1": "2dda3b548c78d739efda3c8d1b1839793b982597"
+    },
+    {
+      "path": "themes/hugo-theme-learn/exampleSite/content/shortcodes/children/children-1/_index.fr.md",
+      "gitBlobSha1": "a09c3c601a467451ec5fa671e695c33205189f12"
+    },
+    {
+      "path": "themes/hugo-theme-learn/exampleSite/content/shortcodes/children/children-1/children-1-1/_index.en.md",
+      "gitBlobSha1": "d070a4d5c175900e341635eef561af071a0ef609"
+    },
+    {
+      "path": "themes/hugo-theme-learn/exampleSite/content/shortcodes/children/children-1/children-1-1/_index.fr.md",
+      "gitBlobSha1": "82a851c86be93b7ef45b366745b4d89b9c16d8eb"
+    },
+    {
+      "path": "themes/hugo-theme-learn/exampleSite/content/shortcodes/children/children-1/children-1-1/children-1-1-1/_index.en.md",
+      "gitBlobSha1": "dbaf1ae26ba9d0e39c750498474c491113ea4d1b"
+    },
+    {
+      "path": "themes/hugo-theme-learn/exampleSite/content/shortcodes/children/children-1/children-1-1/children-1-1-1/_index.fr.md",
+      "gitBlobSha1": "1ad0354224bb4ed5de4ab062a389981cea2d2dc0"
+    },
+    {
+      "path": "themes/hugo-theme-learn/exampleSite/content/shortcodes/children/children-2/_index.en.md",
+      "gitBlobSha1": "fc10162edd1b60c1029c862ac4f164ac6aea830c"
+    },
+    {
+      "path": "themes/hugo-theme-learn/exampleSite/content/shortcodes/children/children-2/_index.fr.md",
+      "gitBlobSha1": "fc10162edd1b60c1029c862ac4f164ac6aea830c"
+    },
+    {
+      "path": "themes/hugo-theme-learn/exampleSite/content/shortcodes/children/children-2/test3.en.md",
+      "gitBlobSha1": "994cb3f8755110107a31df2049877fe9c5a1b533"
+    },
+    {
+      "path": "themes/hugo-theme-learn/exampleSite/content/shortcodes/children/children-2/test3.fr.md",
+      "gitBlobSha1": "66d89cc59cbfd2294f26d0db9e6af3656cb05e81"
+    },
+    {
+      "path": "themes/hugo-theme-learn/exampleSite/content/shortcodes/children/children-3/_index.en.md",
+      "gitBlobSha1": "8772cb61363bd2b3dc43d5d6506b2a157ea54035"
+    },
+    {
+      "path": "themes/hugo-theme-learn/exampleSite/content/shortcodes/children/children-3/_index.fr.md",
+      "gitBlobSha1": "c7120bc7faea215b8d71e26a879ea1a7ae7764ea"
+    },
+    {
+      "path": "themes/hugo-theme-learn/exampleSite/content/shortcodes/children/children-4/_index.en.md",
+      "gitBlobSha1": "24da219f0fc4acde46b6dc9cee0f9c5714b4b206"
+    },
+    {
+      "path": "themes/hugo-theme-learn/exampleSite/content/shortcodes/children/children-4/_index.fr.md",
+      "gitBlobSha1": "80a0c5e7e1d691b28bad2a2d81a243c2e6985b35"
+    },
+    {
+      "path": "themes/hugo-theme-learn/exampleSite/content/shortcodes/children/test.en.md",
+      "gitBlobSha1": "c5f27aa112ee980a9a0cbb922acbecb295222d6d"
+    },
+    {
+      "path": "themes/hugo-theme-learn/exampleSite/content/shortcodes/children/test.fr.md",
+      "gitBlobSha1": "3401fa2570805b3960cb99ec0fd03727fb1473f9"
+    },
+    {
+      "path": "themes/hugo-theme-learn/exampleSite/content/shortcodes/expand.en.md",
+      "gitBlobSha1": "9e580c6964d42597770eb7faf83614cd5422395b"
+    },
+    {
+      "path": "themes/hugo-theme-learn/exampleSite/content/shortcodes/expand.fr.md",
+      "gitBlobSha1": "73000f1242e017056100d81a7bd9bc9709851436"
+    },
+    {
+      "path": "themes/hugo-theme-learn/exampleSite/content/shortcodes/mermaid.en.md",
+      "gitBlobSha1": "a2a0a97a86237debfe87af9395f5d1caff6bfea0"
+    },
+    {
+      "path": "themes/hugo-theme-learn/exampleSite/content/shortcodes/mermaid.fr.md",
+      "gitBlobSha1": "a3aab1807fcd2f21d9c8be1793e4796c53262990"
+    },
+    {
+      "path": "themes/hugo-theme-learn/exampleSite/content/shortcodes/notice.en.md",
+      "gitBlobSha1": "805f78b16d37fe3bbbd68ab667b3d2284b5446c3"
+    },
+    {
+      "path": "themes/hugo-theme-learn/exampleSite/content/shortcodes/notice.fr.md",
+      "gitBlobSha1": "596f8ac4f084401a584537bdd106d63b52485891"
+    },
+    {
+      "path": "themes/hugo-theme-learn/exampleSite/content/shortcodes/siteparam.en.md",
+      "gitBlobSha1": "3c2791fdc18850123ab405544289379e105fedc8"
+    },
+    {
+      "path": "themes/hugo-theme-learn/exampleSite/content/shortcodes/siteparam.fr.md",
+      "gitBlobSha1": "c040a308b68c902d4005a1aca7efcc08b0c8c2e6"
+    },
+    {
+      "path": "themes/hugo-theme-learn/exampleSite/content/showcase.en.md",
+      "gitBlobSha1": "437163871eafda98afcd77b521ec4c7d9b4d5037"
+    },
+    {
+      "path": "themes/hugo-theme-learn/exampleSite/content/showcase.fr.md",
+      "gitBlobSha1": "c27a9d25e36744675f73344a3e83149aa7b3f2c6"
+    },
+    {
+      "path": "themes/hugo-theme-learn/exampleSite/layouts/partials/custom-footer.html",
+      "gitBlobSha1": "0bbd108603af33bed949f60ab4ca78025b7d07f3"
+    },
+    {
+      "path": "themes/hugo-theme-learn/exampleSite/layouts/partials/logo.html",
+      "gitBlobSha1": "52da3cd680b64ec61daaf96dafe523c31c0b41b4"
+    },
+    {
+      "path": "themes/hugo-theme-learn/exampleSite/layouts/partials/menu-footer.html",
+      "gitBlobSha1": "5418519d03d36497cea09defd82ce1232d0dc810"
+    },
+    {
+      "path": "themes/hugo-theme-learn/exampleSite/layouts/shortcodes/ghcontributors.html",
+      "gitBlobSha1": "5a7624924070ce45879560e8ac9ccec54f535a1d"
+    },
+    {
+      "path": "themes/hugo-theme-learn/exampleSite/static/css/theme-mine.css",
+      "gitBlobSha1": "e903631024607010b875c281346b470355ebcf9a"
+    },
+    {
+      "path": "themes/hugo-theme-learn/exampleSite/static/fonts/monogramos-webfont.eot",
+      "gitBlobSha1": "702d2ccdb6de1f223293534814976ba83cb7a5ef"
+    },
+    {
+      "path": "themes/hugo-theme-learn/exampleSite/static/fonts/monogramos-webfont.svg",
+      "gitBlobSha1": "811d3aa4566c335f51a4be97bcf31309e1bd8274"
+    },
+    {
+      "path": "themes/hugo-theme-learn/exampleSite/static/fonts/monogramos-webfont.ttf",
+      "gitBlobSha1": "4c4637b2ae170e6bff18b9f07100307f7f908f41"
+    },
+    {
+      "path": "themes/hugo-theme-learn/exampleSite/static/fonts/monogramos-webfont.woff",
+      "gitBlobSha1": "d95d5ca0db4fafbb64f28adb6736e8368c244732"
+    },
+    {
+      "path": "themes/hugo-theme-learn/exampleSite/static/fonts/monogramos-webfont.woff2",
+      "gitBlobSha1": "39074b23434219776f696805145d82f84f490c9d"
+    },
+    {
+      "path": "themes/hugo-theme-learn/exampleSite/static/images/showcase/inteliver_docs.png",
+      "gitBlobSha1": "9d9bf3248ea6deb117a532848f5b756d64a77562"
+    },
+    {
+      "path": "themes/hugo-theme-learn/exampleSite/static/images/showcase/tat.png",
+      "gitBlobSha1": "35a5e6323e689673375dfb92daf6a83d8054f5ad"
+    },
+    {
+      "path": "themes/hugo-theme-learn/exampleSite/static/images/showcase/tshark_dev.png",
+      "gitBlobSha1": "08f81f97fcd25e3173eb168244ef38bc9a486d5d"
+    },
+    {
+      "path": "themes/hugo-theme-learn/i18n/ar.toml",
+      "gitBlobSha1": "66e90e148cf330729813de6bad8de4f007a7549c"
+    },
+    {
+      "path": "themes/hugo-theme-learn/i18n/de.toml",
+      "gitBlobSha1": "55ced7a593bb217f61fa7bc5e786756bb987dffe"
+    },
+    {
+      "path": "themes/hugo-theme-learn/i18n/en.toml",
+      "gitBlobSha1": "118345fae95371073f514dd5622f0204a6ab57d2"
+    },
+    {
+      "path": "themes/hugo-theme-learn/i18n/es.toml",
+      "gitBlobSha1": "57b7a332e8ce8089386b4c1b45fe4d0f62c546d1"
+    },
+    {
+      "path": "themes/hugo-theme-learn/i18n/fr.toml",
+      "gitBlobSha1": "106f20d5b6eb308b60693737ae644ac2d67582f3"
+    },
+    {
+      "path": "themes/hugo-theme-learn/i18n/hi.toml",
+      "gitBlobSha1": "b0f25157235c6e48b98cef5c9414a2791a2624cc"
+    },
+    {
+      "path": "themes/hugo-theme-learn/i18n/id.toml",
+      "gitBlobSha1": "e0aa5ae7936f26824f5aea98f32da53a3215fb33"
+    },
+    {
+      "path": "themes/hugo-theme-learn/i18n/ja.toml",
+      "gitBlobSha1": "e7510c30751d16a70dde9515c800d86ec3a12c9a"
+    },
+    {
+      "path": "themes/hugo-theme-learn/i18n/nl.toml",
+      "gitBlobSha1": "cca84b4116880107cdefd08fcd36e01428bfc438"
+    },
+    {
+      "path": "themes/hugo-theme-learn/i18n/pt.toml",
+      "gitBlobSha1": "b110533ed7cbd8891851b9ed8ebc563549d6134c"
+    },
+    {
+      "path": "themes/hugo-theme-learn/i18n/ru.toml",
+      "gitBlobSha1": "36ad0794053838dd4f6384ae49c8d7e660999955"
+    },
+    {
+      "path": "themes/hugo-theme-learn/i18n/tr.toml",
+      "gitBlobSha1": "17249ede573085b423c36fe6fb312bd7b309db66"
+    },
+    {
+      "path": "themes/hugo-theme-learn/i18n/zh-cn.toml",
+      "gitBlobSha1": "e887d3e634ec2f7169a4b2ff8ee57da1bc9c0882"
+    },
+    {
+      "path": "themes/hugo-theme-learn/images/screenshot.png",
+      "gitBlobSha1": "85966a2c0b41abaf7e325075460a7e28cd0d7bb7"
+    },
+    {
+      "path": "themes/hugo-theme-learn/images/tn.png",
+      "gitBlobSha1": "b1d64bdbca17246b99832d9ff4616249dc5deef8"
+    },
+    {
+      "path": "themes/hugo-theme-learn/layouts/404.html",
+      "gitBlobSha1": "a5bb8fce0dc7885d1556acd601c00f0951616e3a"
+    },
+    {
+      "path": "themes/hugo-theme-learn/layouts/_default/list.html",
+      "gitBlobSha1": "b56e8d48f60e2739d9b70bd099b41056d9f2d70b"
+    },
+    {
+      "path": "themes/hugo-theme-learn/layouts/_default/single.html",
+      "gitBlobSha1": "d3d9f2536e396b7bd4dcd0f75df550c696784583"
+    },
+    {
+      "path": "themes/hugo-theme-learn/layouts/index.html",
+      "gitBlobSha1": "5e3575d6a58b0002e91c0cdd8e99b28a4ef75e3b"
+    },
+    {
+      "path": "themes/hugo-theme-learn/layouts/index.json",
+      "gitBlobSha1": "367f3b31850d392794cf8cc4fafc5e38b48e791e"
+    },
+    {
+      "path": "themes/hugo-theme-learn/layouts/partials/custom-comments.html",
+      "gitBlobSha1": "6f5a034d1c2b00d7d54337b822f741e1f202b7d7"
+    },
+    {
+      "path": "themes/hugo-theme-learn/layouts/partials/custom-footer.html",
+      "gitBlobSha1": "9bb0f4850522bd1f150789f842461f597511497a"
+    },
+    {
+      "path": "themes/hugo-theme-learn/layouts/partials/custom-header.html",
+      "gitBlobSha1": "49bdbfdd60a8812cf6ca1f55dcda05af1d311564"
+    },
+    {
+      "path": "themes/hugo-theme-learn/layouts/partials/favicon.html",
+      "gitBlobSha1": "1a45be0fc7d4edff9197545d24f404ec53c83637"
+    },
+    {
+      "path": "themes/hugo-theme-learn/layouts/partials/footer.html",
+      "gitBlobSha1": "0ae30f7cec5882cc961976e7ca1e4298a076de19"
+    },
+    {
+      "path": "themes/hugo-theme-learn/layouts/partials/header.html",
+      "gitBlobSha1": "114f3620edd46ea7d92d6fceacfb4835d605d7a8"
+    },
+    {
+      "path": "themes/hugo-theme-learn/layouts/partials/logo.html",
+      "gitBlobSha1": "8c94b7e8d8f0c0b7892b2bd4abe13cf43aa658aa"
+    },
+    {
+      "path": "themes/hugo-theme-learn/layouts/partials/menu-footer.html",
+      "gitBlobSha1": "e719f198758e50564c9dff519aace2ac20c38354"
+    },
+    {
+      "path": "themes/hugo-theme-learn/layouts/partials/menu.html",
+      "gitBlobSha1": "ed274450fab4fb24f69ab42ead8df28b97e2a889"
+    },
+    {
+      "path": "themes/hugo-theme-learn/layouts/partials/meta.html",
+      "gitBlobSha1": "e3769e146c74ceee07737625dea65dec774c41f6"
+    },
+    {
+      "path": "themes/hugo-theme-learn/layouts/partials/search.html",
+      "gitBlobSha1": "53d5694baa1168ee516be0a75d76a53fed2d9498"
+    },
+    {
+      "path": "themes/hugo-theme-learn/layouts/partials/tags.html",
+      "gitBlobSha1": "48790d87cb1b87fcf9aff20d136ea55a611c85a9"
+    },
+    {
+      "path": "themes/hugo-theme-learn/layouts/partials/toc.html",
+      "gitBlobSha1": "922a6da792554810eed68a6c78871e3aef647528"
+    },
+    {
+      "path": "themes/hugo-theme-learn/layouts/shortcodes/attachments.html",
+      "gitBlobSha1": "c926c0f1489eed6096c6368832aebbc79a663ca1"
+    },
+    {
+      "path": "themes/hugo-theme-learn/layouts/shortcodes/button.html",
+      "gitBlobSha1": "7cfc389486daf7754370cd70bba1620fd0e70e17"
+    },
+    {
+      "path": "themes/hugo-theme-learn/layouts/shortcodes/children.html",
+      "gitBlobSha1": "6432791be8312b0c93b186ce1d0142077f999947"
+    },
+    {
+      "path": "themes/hugo-theme-learn/layouts/shortcodes/expand.html",
+      "gitBlobSha1": "63ec9f72abc7a7a3fb6575a1a0e005ce45ff351c"
+    },
+    {
+      "path": "themes/hugo-theme-learn/layouts/shortcodes/mermaid.html",
+      "gitBlobSha1": "287bc380c1db4cadece4079b88428249298be97b"
+    },
+    {
+      "path": "themes/hugo-theme-learn/layouts/shortcodes/notice.html",
+      "gitBlobSha1": "03de263b9ad13df17610d92af11f52adaa26d471"
+    },
+    {
+      "path": "themes/hugo-theme-learn/layouts/shortcodes/ref.html",
+      "gitBlobSha1": "63ad929c15bc611a861e3f943d17ca689e9e7ede"
+    },
+    {
+      "path": "themes/hugo-theme-learn/layouts/shortcodes/relref.html",
+      "gitBlobSha1": "63ad929c15bc611a861e3f943d17ca689e9e7ede"
+    },
+    {
+      "path": "themes/hugo-theme-learn/layouts/shortcodes/siteparam.html",
+      "gitBlobSha1": "fba4c1e7105732c4715ce7b34866a9616ca57ae3"
+    },
+    {
+      "path": "themes/hugo-theme-learn/netlify.toml",
+      "gitBlobSha1": "3b536c873c5f52217603561d6446a5c637a7831b"
+    },
+    {
+      "path": "themes/hugo-theme-learn/static/css/atom-one-dark-reasonable.css",
+      "gitBlobSha1": "c89664b625149375ab2f6662a7e87ec8c9a7961a"
+    },
+    {
+      "path": "themes/hugo-theme-learn/static/css/auto-complete.css",
+      "gitBlobSha1": "ebbb2c40b5df003f291d6fbb740b47b15d754008"
+    },
+    {
+      "path": "themes/hugo-theme-learn/static/css/featherlight.min.css",
+      "gitBlobSha1": "56f899070b879f4ba3040b2663f10f17b8266b92"
+    },
+    {
+      "path": "themes/hugo-theme-learn/static/css/fontawesome-all.min.css",
+      "gitBlobSha1": "a594104a602509f81ad3ff631b4a369e735e3c47"
+    },
+    {
+      "path": "themes/hugo-theme-learn/static/css/hugo-theme.css",
+      "gitBlobSha1": "962421e5e82f8bbb287d0293399efaebde804edf"
+    },
+    {
+      "path": "themes/hugo-theme-learn/static/css/hybrid.css",
+      "gitBlobSha1": "34203ed263ef4de35d4d100312007b667173d1e3"
+    },
+    {
+      "path": "themes/hugo-theme-learn/static/css/nucleus.css",
+      "gitBlobSha1": "1d9f8b4d5b16abe3213bc4c68102d89398296381"
+    },
+    {
+      "path": "themes/hugo-theme-learn/static/css/perfect-scrollbar.min.css",
+      "gitBlobSha1": "edf169966b89997a7f2a60fccd7520798440aee4"
+    },
+    {
+      "path": "themes/hugo-theme-learn/static/css/tags.css",
+      "gitBlobSha1": "c81fc4121ecba237c53d195d7f832205d61e089c"
+    },
+    {
+      "path": "themes/hugo-theme-learn/static/css/theme-blue.css",
+      "gitBlobSha1": "fb1596266e037a09c5097f2b43f3db243aee6a5a"
+    },
+    {
+      "path": "themes/hugo-theme-learn/static/css/theme-green.css",
+      "gitBlobSha1": "24d59094e6746e67c940bedc4b1f2095a7616542"
+    },
+    {
+      "path": "themes/hugo-theme-learn/static/css/theme-red.css",
+      "gitBlobSha1": "48f740f1c7e3467b148cbbdce1fce4b3ec28cede"
+    },
+    {
+      "path": "themes/hugo-theme-learn/static/css/theme.css",
+      "gitBlobSha1": "e0362506ad42918c5b66c75f3958389c847b534b"
+    },
+    {
+      "path": "themes/hugo-theme-learn/static/fonts/AmazonEmber_Rg.ttf",
+      "gitBlobSha1": "655e2e810dcaee0e298e0a72ac1467131bd3d0d6"
+    },
+    {
+      "path": "themes/hugo-theme-learn/static/fonts/AmazonEmber_RgIt.ttf",
+      "gitBlobSha1": "69654810b5e40ed905b88568b4c8e3c4ccf04042"
+    },
+    {
+      "path": "themes/hugo-theme-learn/static/fonts/AmazonEmber_W_Rg.eot",
+      "gitBlobSha1": "c1b57b8248779c734ff1cfe45609bca20257deac"
+    },
+    {
+      "path": "themes/hugo-theme-learn/static/fonts/AmazonEmber_W_Rg.woff",
+      "gitBlobSha1": "2e78402b3a07e0f9467127e7f8f8cf3ffccbab3c"
+    },
+    {
+      "path": "themes/hugo-theme-learn/static/fonts/AmazonEmber_W_Rg.woff2",
+      "gitBlobSha1": "1941e334106e158ece41c52be529a57c6b62a4e1"
+    },
+    {
+      "path": "themes/hugo-theme-learn/static/fonts/AmazonEmber_W_RgIt.eot",
+      "gitBlobSha1": "cbd3aa17019549a8ccc105dae28a10e5e6d5c4b7"
+    },
+    {
+      "path": "themes/hugo-theme-learn/static/fonts/AmazonEmber_W_RgIt.woff",
+      "gitBlobSha1": "a4dbb4d4abe5576295807822773c34dcebec726a"
+    },
+    {
+      "path": "themes/hugo-theme-learn/static/fonts/AmazonEmber_W_RgIt.woff2",
+      "gitBlobSha1": "98d867a0707e59881d81e6f7d95f97a8f2767ecf"
+    },
+    {
+      "path": "themes/hugo-theme-learn/static/fonts/Inconsolata.eot",
+      "gitBlobSha1": "0a705d653f6695115dbb13f56684ef17ea071502"
+    },
+    {
+      "path": "themes/hugo-theme-learn/static/fonts/Inconsolata.svg",
+      "gitBlobSha1": "36775f0749c4da4f9c62e24178782653391a85c0"
+    },
+    {
+      "path": "themes/hugo-theme-learn/static/fonts/Inconsolata.ttf",
+      "gitBlobSha1": "4b8a36d249a05a0fe1575dc3d96ef7079dba6b07"
+    },
+    {
+      "path": "themes/hugo-theme-learn/static/fonts/Inconsolata.woff",
+      "gitBlobSha1": "6f39625e58515fc078ae086db6ed81e777934359"
+    },
+    {
+      "path": "themes/hugo-theme-learn/static/fonts/Novecentosanswide-Normal-webfont.eot",
+      "gitBlobSha1": "9984682fc9460f3484c1037ec3331535c3b64f7c"
+    },
+    {
+      "path": "themes/hugo-theme-learn/static/fonts/Novecentosanswide-Normal-webfont.svg",
+      "gitBlobSha1": "6fa1a66e305a7d5e4585d750a4aeec2688697157"
+    },
+    {
+      "path": "themes/hugo-theme-learn/static/fonts/Novecentosanswide-Normal-webfont.ttf",
+      "gitBlobSha1": "8cfb62dd59e199f956469a9bf7576af6264c6e95"
+    },
+    {
+      "path": "themes/hugo-theme-learn/static/fonts/Novecentosanswide-Normal-webfont.woff",
+      "gitBlobSha1": "d5c42907915e60c1975b42031480512706bb0e49"
+    },
+    {
+      "path": "themes/hugo-theme-learn/static/fonts/Novecentosanswide-Normal-webfont.woff2",
+      "gitBlobSha1": "eefb4a3186e7f2146134975e9fbcebc09cd2fdb6"
+    },
+    {
+      "path": "themes/hugo-theme-learn/static/fonts/Novecentosanswide-UltraLight-webfont.eot",
+      "gitBlobSha1": "2a26561f90adc7ecd29745bd814b72b48cdabcc5"
+    },
+    {
+      "path": "themes/hugo-theme-learn/static/fonts/Novecentosanswide-UltraLight-webfont.svg",
+      "gitBlobSha1": "c4e903b61af3ebbb62345a9887cafc8eb6766039"
+    },
+    {
+      "path": "themes/hugo-theme-learn/static/fonts/Novecentosanswide-UltraLight-webfont.ttf",
+      "gitBlobSha1": "9ce9c7f99d47aa88905ee8c931e10aff278dfe9c"
+    },
+    {
+      "path": "themes/hugo-theme-learn/static/fonts/Novecentosanswide-UltraLight-webfont.woff",
+      "gitBlobSha1": "381650c98d2a6a0464d9e6d579b04c34e6631efb"
+    },
+    {
+      "path": "themes/hugo-theme-learn/static/fonts/Novecentosanswide-UltraLight-webfont.woff2",
+      "gitBlobSha1": "7e659549bc11aa2c4968d6b22aab220fe25dd417"
+    },
+    {
+      "path": "themes/hugo-theme-learn/static/fonts/Work_Sans_200.eot",
+      "gitBlobSha1": "4052e4f94af5de71190ebe717c9c7e0645a3318d"
+    },
+    {
+      "path": "themes/hugo-theme-learn/static/fonts/Work_Sans_200.svg",
+      "gitBlobSha1": "0ffbd3a845cc86ac1f4685b9255e7c373b23a2bb"
+    },
+    {
+      "path": "themes/hugo-theme-learn/static/fonts/Work_Sans_200.ttf",
+      "gitBlobSha1": "68019e1ccdf13bd85696a6b5d957684ebcdd4fc2"
+    },
+    {
+      "path": "themes/hugo-theme-learn/static/fonts/Work_Sans_200.woff",
+      "gitBlobSha1": "a1bd9e46991aed10cdf599b787803c07a05773a4"
+    },
+    {
+      "path": "themes/hugo-theme-learn/static/fonts/Work_Sans_200.woff2",
+      "gitBlobSha1": "20c68a75c4268754b7d4b7135b61e5f3f390bc3b"
+    },
+    {
+      "path": "themes/hugo-theme-learn/static/fonts/Work_Sans_300.eot",
+      "gitBlobSha1": "ace799382ae503d52310c1713cc8605577306443"
+    },
+    {
+      "path": "themes/hugo-theme-learn/static/fonts/Work_Sans_300.svg",
+      "gitBlobSha1": "7d2936783b36c79b70ed360f2624f5d95e9edbab"
+    },
+    {
+      "path": "themes/hugo-theme-learn/static/fonts/Work_Sans_300.ttf",
+      "gitBlobSha1": "35387c235791512188f3e9c2a51d5465e41d942b"
+    },
+    {
+      "path": "themes/hugo-theme-learn/static/fonts/Work_Sans_300.woff",
+      "gitBlobSha1": "8d789eae9751cd291652d7237271a7314ffef8c8"
+    },
+    {
+      "path": "themes/hugo-theme-learn/static/fonts/Work_Sans_300.woff2",
+      "gitBlobSha1": "f6e216d64de0aca0ecf31749708002145de48db8"
+    },
+    {
+      "path": "themes/hugo-theme-learn/static/fonts/Work_Sans_500.eot",
+      "gitBlobSha1": "9df69294282d3fb531f7c9fcf3af348e5bc87054"
+    },
+    {
+      "path": "themes/hugo-theme-learn/static/fonts/Work_Sans_500.svg",
+      "gitBlobSha1": "90a91c14cc010e31e6eacf3d8e52ec63fa703efb"
+    },
+    {
+      "path": "themes/hugo-theme-learn/static/fonts/Work_Sans_500.ttf",
+      "gitBlobSha1": "5b8cc5342b5b0975b461e85213cbf54bf7e23e97"
+    },
+    {
+      "path": "themes/hugo-theme-learn/static/fonts/Work_Sans_500.woff",
+      "gitBlobSha1": "df058514fbef579fe76aa47050c0249866c43912"
+    },
+    {
+      "path": "themes/hugo-theme-learn/static/fonts/Work_Sans_500.woff2",
+      "gitBlobSha1": "b06c54df0b24e4661f1c9e3ac5fbcdd787ece4e0"
+    },
+    {
+      "path": "themes/hugo-theme-learn/static/images/clippy.svg",
+      "gitBlobSha1": "f4551735e1bbbdebfcbf4471f514947ce98e5cc7"
+    },
+    {
+      "path": "themes/hugo-theme-learn/static/images/favicon.png",
+      "gitBlobSha1": "df06e35d6285d95bc852059fe1e6ff1d1ea597b3"
+    },
+    {
+      "path": "themes/hugo-theme-learn/static/images/gopher-404.jpg",
+      "gitBlobSha1": "2a5054389c8b7da11473ff7025bd417914ade520"
+    },
+    {
+      "path": "themes/hugo-theme-learn/static/js/auto-complete.js",
+      "gitBlobSha1": "dcb9955f0b2baccae162eef934e22ac3b7be481c"
+    },
+    {
+      "path": "themes/hugo-theme-learn/static/js/clipboard.min.js",
+      "gitBlobSha1": "7e54b353996107040bc5ac46916d985572403d7d"
+    },
+    {
+      "path": "themes/hugo-theme-learn/static/js/featherlight.min.js",
+      "gitBlobSha1": "9650e8a44d56411c21de218006f53ca7459b186f"
+    },
+    {
+      "path": "themes/hugo-theme-learn/static/js/highlight.pack.js",
+      "gitBlobSha1": "bdbafba7e91ee62f350d5afc981d64d3ba8ac335"
+    },
+    {
+      "path": "themes/hugo-theme-learn/static/js/hugo-learn.js",
+      "gitBlobSha1": "2a0e0d41729604b9b097c7f2d37440b5ade77ca2"
+    },
+    {
+      "path": "themes/hugo-theme-learn/static/js/jquery-3.3.1.min.js",
+      "gitBlobSha1": "b41b3cf8a9053b4f19cbbbf82ac6fdca842b59a6"
+    },
+    {
+      "path": "themes/hugo-theme-learn/static/js/jquery.sticky.js",
+      "gitBlobSha1": "989ef4e50585fd900039c31b8685a725ad3250b4"
+    },
+    {
+      "path": "themes/hugo-theme-learn/static/js/learn.js",
+      "gitBlobSha1": "689bb8cb914af75918f0939f8d85f39a05d4cd06"
+    },
+    {
+      "path": "themes/hugo-theme-learn/static/js/lunr.min.js",
+      "gitBlobSha1": "c13cb43a04b4d1e5421f8669a685160d26a21ba5"
+    },
+    {
+      "path": "themes/hugo-theme-learn/static/js/modernizr.custom-3.6.0.js",
+      "gitBlobSha1": "27d3c85cf7657c295531295ba01d455bc2e398de"
+    },
+    {
+      "path": "themes/hugo-theme-learn/static/js/perfect-scrollbar.jquery.min.js",
+      "gitBlobSha1": "6146b62f4ee348f57941875f4d922cd8908154eb"
+    },
+    {
+      "path": "themes/hugo-theme-learn/static/js/perfect-scrollbar.min.js",
+      "gitBlobSha1": "322595a09e0b5cd61eb95958424427aec93ccb4d"
+    },
+    {
+      "path": "themes/hugo-theme-learn/static/js/search.js",
+      "gitBlobSha1": "1b22d46bc50bd3d878c8c6c72dc5a237bb0d5d35"
+    },
+    {
+      "path": "themes/hugo-theme-learn/static/mermaid/mermaid.css",
+      "gitBlobSha1": "a59e444c7aacc09c7bbfc9f830b1ae0d7e393d80"
+    },
+    {
+      "path": "themes/hugo-theme-learn/static/mermaid/mermaid.dark.css",
+      "gitBlobSha1": "eec4e2f7598b7e335a9dfe55a0823836a6fe5307"
+    },
+    {
+      "path": "themes/hugo-theme-learn/static/mermaid/mermaid.forest.css",
+      "gitBlobSha1": "249e953c189562c0fc0d555ae3afae2661bb85c2"
+    },
+    {
+      "path": "themes/hugo-theme-learn/static/mermaid/mermaid.js",
+      "gitBlobSha1": "d0a360ea64eeb87b8df845e4904836182df005a5"
+    },
+    {
+      "path": "themes/hugo-theme-learn/static/webfonts/fa-brands-400.eot",
+      "gitBlobSha1": "46aeb5f83eea31890e1987865b7a73fca6e86b49"
+    },
+    {
+      "path": "themes/hugo-theme-learn/static/webfonts/fa-brands-400.svg",
+      "gitBlobSha1": "e8425e49b168b13651c7c61dee5a27f720a20da3"
+    },
+    {
+      "path": "themes/hugo-theme-learn/static/webfonts/fa-brands-400.ttf",
+      "gitBlobSha1": "0a30775001081cbe22091160412e0a59865816eb"
+    },
+    {
+      "path": "themes/hugo-theme-learn/static/webfonts/fa-brands-400.woff",
+      "gitBlobSha1": "bdab4ca861f2f2595319557ea5b01ef865379c75"
+    },
+    {
+      "path": "themes/hugo-theme-learn/static/webfonts/fa-brands-400.woff2",
+      "gitBlobSha1": "0def871ab5cbbbaa27fd728fee3e8a4cf0caa299"
+    },
+    {
+      "path": "themes/hugo-theme-learn/static/webfonts/fa-regular-400.eot",
+      "gitBlobSha1": "836e082a7855443dd1bb5d2f34ec3594d6011929"
+    },
+    {
+      "path": "themes/hugo-theme-learn/static/webfonts/fa-regular-400.svg",
+      "gitBlobSha1": "e3b9a24352a571ae26697629728ad80ff33e3d39"
+    },
+    {
+      "path": "themes/hugo-theme-learn/static/webfonts/fa-regular-400.ttf",
+      "gitBlobSha1": "b5414de98fee3f58ec006b58ce5d22f1cea04dc5"
+    },
+    {
+      "path": "themes/hugo-theme-learn/static/webfonts/fa-regular-400.woff",
+      "gitBlobSha1": "56acb37d5d91ad1ed998ad5038bba95a7c9810e1"
+    },
+    {
+      "path": "themes/hugo-theme-learn/static/webfonts/fa-regular-400.woff2",
+      "gitBlobSha1": "4c5168fd996fc1d25d861d91c317de675c1c1a09"
+    },
+    {
+      "path": "themes/hugo-theme-learn/static/webfonts/fa-solid-900.eot",
+      "gitBlobSha1": "18c554f4eb38fec37879b933d3f3a595f62be2b0"
+    },
+    {
+      "path": "themes/hugo-theme-learn/static/webfonts/fa-solid-900.svg",
+      "gitBlobSha1": "ba4461f0a29fddddca638c4fe9001ad519590f4e"
+    },
+    {
+      "path": "themes/hugo-theme-learn/static/webfonts/fa-solid-900.ttf",
+      "gitBlobSha1": "53c8f366b16285c4791f4deae8bbf6d78b54ecc3"
+    },
+    {
+      "path": "themes/hugo-theme-learn/static/webfonts/fa-solid-900.woff",
+      "gitBlobSha1": "4484e5263ca9660c7f5b40c217ebe299112b0ea0"
+    },
+    {
+      "path": "themes/hugo-theme-learn/static/webfonts/fa-solid-900.woff2",
+      "gitBlobSha1": "f0b9b0cd327555a94e682390736cddef232850b2"
+    },
+    {
+      "path": "themes/hugo-theme-learn/theme.toml",
+      "gitBlobSha1": "b5a30e7beeba96f32e3761501cfb44ef7c326036"
+    },
+    {
+      "path": "themes/hugo-theme-learn/wercker.yml",
+      "gitBlobSha1": "63db81c85914c1124a910c38fb61bd013fbf17d3"
+    }
+  ],
+  "groupTitles": {
+    "content/1-Worklog/_index.md": "\"Worklog\"",
+    "content/2-Proposal/_index.md": "\"Proposal\"",
+    "content/3-BlogsPosted/_index.md": "\"Blogs Posted\"",
+    "content/4-EventParticipated/_index.md": "\"Events Participated\"",
+    "content/5-Workshop/_index.md": "\"Workshop\"",
+    "content/6-Self-evaluation/_index.md": "\"Self-Assessment\"",
+    "content/7-Feedback/_index.md": "\"Sharing and Feedback\"",
+    "content/1-Worklog/_index.vi.md": "\"Nhật ký công việc\"",
+    "content/2-Proposal/_index.vi.md": "\"Bản đề xuất\"",
+    "content/3-BlogsPosted/_index.vi.md": "\"Các bài blogs đã đăng\"",
+    "content/4-EventParticipated/_index.vi.md": "\"Các events đã tham gia\"",
+    "content/5-Workshop/_index.vi.md": "\"Workshop\"",
+    "content/6-Self-evaluation/_index.vi.md": "\"Tự đánh giá\"",
+    "content/7-Feedback/_index.vi.md": "\"Chia sẻ, đóng góp ý kiến\""
+  },
+  "normalizedConfig": "baseURL = \"METADATA\"\nrelativeURLs = false\ncanonifyURLs = false\ndefaultContentLanguage = \"en\"\n\n# Change the default theme to be use when building the site with Hugo\ntheme = \"hugo-theme-learn\"\n\n# For search functionality\n[outputs]\nhome = [ \"HTML\", \"RSS\", \"JSON\"]\n\n[params]\n  # Change default color scheme with a variant one. Can be \"red\", \"blue\", \"green\".\n  themeVariant = \"workshop\"\n  # Git hub repo link\n  editURL = \"\"\n  description = \"\"\n  author = \"METADATA\"\n  showVisitedLinks = true\n  disableBreadcrumb = false\n  disableNextPrev = false\n  \n[Languages]\n[Languages.en]\ntitle = \"Internship Report\"\nweight = 1\nlanguageName = \"English\"\n\n[[Languages.en.menu.shortcuts]]\nname = \"<i class='fab fa-aws'></i> AWS Study Group - Blog\"\nidentifier = \"AWS Study Group\"\nurl = \"https://awsstudygroup.com\"\nweight = 20\n\n[[Languages.en.menu.shortcuts]]\nname = \"<i class='fab fa-facebook'></i> AWS Study Group - FB Group\"\nidentifier = \"AWS Study Group FB\"\nurl = \"https://www.facebook.com/groups/awsstudygroupfcj\"\nweight = 20\n\n[Languages.vi]\ntitle = \"Báo cáo thực tập\"\nweight = 2\nlanguageName = \"Tiếng Việt\"\n\n[[Languages.vi.menu.shortcuts]]\nname = \"<i class='fab fa-aws'></i> AWS Study Group - Blog\"\nidentifier = \"AWS Study Group\"\nurl = \"http://awsstudygroup.com\"\nweight = 20\n\n[[Languages.vi.menu.shortcuts]]\nname = \"<i class='fab fa-facebook'></i> AWS Study Group - Nhóm FB\"\nidentifier = \"AWS Study Group FB\"\nurl = \"https://www.facebook.com/groups/awsstudygroupfcj\"\nweight = 20\n\n[markup]\n  [markup.goldmark]\n    [markup.goldmark.renderer]\n      unsafe = true\n",
+  "workflowBlobSha1": "a91d661d98aeffc860157e0f82659eeb074d74c1"
+}

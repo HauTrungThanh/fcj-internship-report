@@ -1,33 +1,25 @@
 ---
 title: "Workshop"
-date: 2024-01-01
+date: 2026-11-30T00:00:00+07:00
 weight: 5
 chapter: false
 pre: " <b> 5. </b> "
 ---
 
+# JD Match CV
+
 {{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
+Hướng dẫn theo mã nguồn thật và biên bản có sẵn, chưa phải toàn bộ quy trình cloud đã nghiệm thu. Không triển khai AWS trong task tài liệu này.
 {{% /notice %}}
 
 
-# Đảm bảo truy cập Hybrid an toàn đến S3 bằng cách sử dụng VPC endpoint
+Workshop trình bày bài toán, kiến trúc, triển khai local/cloud có kiểm soát, kiểm thử, bảo mật, chi phí và dọn tài nguyên. Không tái dùng lab VPC/S3 của template hoặc nội dung chưa cá nhân hóa của báo cáo tham khảo.
 
-#### Tổng quan
+### Nội dung
 
-**AWS PrivateLink** cung cấp kết nối riêng tư đến các dịch vụ aws từ VPCs hoặc trung tâm dữ liệu (on-premise) mà không làm lộ lưu lượng truy cập ra ngoài public internet.
-
-Trong bài lab này, chúng ta sẽ học cách tạo, cấu hình, và kiểm tra VPC endpoints để cho phép workload của bạn tiếp cận các dịch vụ AWS mà không cần đi qua Internet công cộng.
-
-Chúng ta sẽ tạo hai loại endpoints để truy cập đến Amazon S3: gateway vpc endpoint và interface vpc endpoint. Hai loại vpc endpoints này mang đến nhiều lợi ích tùy thuộc vào việc bạn truy cập đến S3 từ môi trường cloud hay từ trung tâm dữ liệu (on-premise).
-+ **Gateway** - Tạo gateway endpoint để gửi lưu lượng đến Amazon S3 hoặc DynamoDB using private IP addresses. Bạn điều hướng lưu lượng từ VPC của bạn đến gateway endpoint bằng các bảng định tuyến (route tables)
-+ **Interface** - Tạo interface endpoint để gửi lưu lượng đến các dịch vụ điểm cuối (endpoints) sử dụng Network Load Balancer để phân phối lưu lượng. Lưu lượng dành cho dịch vụ điểm cuối được resolved bằng DNS.
-
-#### Nội dung
-
-1. [Tổng quan về workshop](5.1-Workshop-overview/)
-2. [Chuẩn bị](5.2-Prerequiste/)
-3. [Truy cập đến S3 từ VPC](5.3-S3-vpc/)
-4. [Truy cập đến S3 từ TTDL On-premises](5.4-S3-onprem/)
-5. [VPC Endpoint Policies (làm thêm)](5.5-Policy/)
-6. [Dọn dẹp tài nguyên](5.6-Cleanup/)
+1. [Tổng quan Workshop]({{< relref "5-Workshop/5.1-Overview" >}})
+2. [Điều kiện tiên quyết]({{< relref "5-Workshop/5.2-Prerequisites" >}})
+3. [Triển khai local]({{< relref "5-Workshop/5.3-Local" >}})
+4. [Hướng dẫn triển khai AWS]({{< relref "5-Workshop/5.4-AWS" >}})
+5. [Kiểm thử, giám sát và chi phí]({{< relref "5-Workshop/5.5-Verification" >}})
+6. [Dọn tài nguyên]({{< relref "5-Workshop/5.6-Cleanup" >}})
