@@ -12,7 +12,7 @@ Ngày 30/11/2026, Asia/Ho_Chi_Minh.
 
 ## Rà nội dung theo phản hồi
 
-node scripts/Test-ReportSource.mjs: PASS_SOURCE_CHECK_ONLY, 64 trang (32 EN + 32 VI), 62 relrefs, 10 lần chèn ảnh; 335 file template được bảo vệ không đổi. Đã bỏ hai trang tổng kết tự thêm ngoài 12 tuần.
+node scripts/Test-ReportSource.mjs: PASS_SOURCE_CHECK_ONLY, 64 trang (32 EN + 32 VI), 50 relrefs, 10 lần chèn ảnh; 335 file template được bảo vệ không đổi. Đã bỏ hai trang tổng kết tự thêm ngoài 12 tuần.
 
 Kiểm tra: cặp ngôn ngữ/front matter, 7 nhóm, 12 tuần/bảng 5 cột/4 nhóm nội dung template, link/ảnh, email/class, không ghi chú biên soạn công khai, ba blog nhóm khớp source adaptation, tác giả/link gốc và mô tả self-assessment nguyên văn template.
 
@@ -23,3 +23,7 @@ Hai khoảng trắng cuối dòng metadata blog giữ theo nguồn để tạo M
 Binary Hugo local vẫn bị Windows Application Control chặn; không sửa policy hoặc thay renderer. Source checker không phải Hugo parser, browser test hoặc phép đo AWS. HTML build trên GitHub Actions Linux theo workflow đã duyệt; bằng chứng bản sửa sẽ ghi sau khi workflow hoàn tất.
 
 Kiểm tra browser không thay thế so sánh pixel với baseline. Chưa tuyên bố visual regression đầy đủ mọi thiết bị hoặc kiểm tra toàn bộ link ngoài. Test JD Match CV khác test website báo cáo.
+
+## Sửa liên kết trong tiêu đề
+
+Hugo build source 07a6aa7 thành công, nhưng kiểm tra output phát hiện shortcode placeholder trong TOC của tiêu đề có relref tại Blog/Event index. Đổi sang link tương đối như nguồn gốc, giữ theme nguyên vẹn. Kết quả dựng lại được xác minh trước bàn giao.

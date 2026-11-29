@@ -6,8 +6,8 @@ chapter: false
 pre: " <b> 4. </b> "
 ---
 
-### [Sự kiện 1]({{< relref "4-EventParticipated/4.1-Event1" >}})
+### [Sự kiện 1](4.1-Event1/)
 
-### [Sự kiện 2]({{< relref "4-EventParticipated/4.2-Event2" >}})
+### [Sự kiện 2](4.2-Event2/)
 
-### [Sự kiện 3]({{< relref "4-EventParticipated/4.3-Event3" >}})
+### [Sự kiện 3](4.3-Event3/)

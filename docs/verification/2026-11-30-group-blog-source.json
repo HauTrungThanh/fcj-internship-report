@@ -3,7 +3,7 @@
   "repository": "https://github.com/BirdBB27/aws-fcaj-report",
   "commit": "e5fb44c1417f9a6f991f9e5639bc6e9dcaf69964",
   "permission": "User confirmed these are shared group posts and requested the same content.",
-  "changes": "Only image URLs and index links adapted for the GitHub Pages subpath. Authors, dates and article text retained.",
+  "changes": "Only article image URLs adapted for the GitHub Pages subpath. Index relative links, authors, dates and article text retained.",
   "files": [
     {
       "path": "content/3-BlogsPosted/3.1-Blog1/_index.md",
@@ -38,12 +38,12 @@
     {
       "path": "content/3-BlogsPosted/_index.md",
       "sourceSha256": "283734ad4e5011b99befe7be00cdae4efb2b63964c406a1175c0c7451d927125",
-      "publishedSha256": "c6b4c086166f60decc7e9e06e4a2c786531b35fe15eb2b2f7f9c1466fad9e06d"
+      "publishedSha256": "283734ad4e5011b99befe7be00cdae4efb2b63964c406a1175c0c7451d927125"
     },
     {
       "path": "content/3-BlogsPosted/_index.vi.md",
       "sourceSha256": "fa151e9e06686c4bdf8272b42e2324b615ae3eb4acfa72f7bf2cf04f8b6be240",
-      "publishedSha256": "56c66451fc1ae89a1441af1c43ebf6a3df2fc63d4d99578315111942bac8eac7"
+      "publishedSha256": "fa151e9e06686c4bdf8272b42e2324b615ae3eb4acfa72f7bf2cf04f8b6be240"
     }
   ]
 }
