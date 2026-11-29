@@ -41,6 +41,10 @@ for (const [file, text] of texts) {
   for (const field of ['weight', 'chapter', 'pre']) check(text.match(new RegExp(`^${field}: (.+)$`, 'm'))?.[1] === other.match(new RegExp(`^${field}: (.+)$`, 'm'))?.[1], `translation ${field}`, file);
   check((text.match(/^```/gm) || []).length % 2 === 0, 'balanced fenced code', file);
   const body = text.replace(/```[\s\S]*?```/g, '');
+  check(!/^#{1,6} .*{{[<%]\s*relref\b/m.test(body), 'no relref shortcode in headings (Hugo TOC placeholders)', file);
+  for (const match of body.matchAll(/\]\((\d\.\d-(?:Blog|Event)\d\/?)\)/g)) {
+    check(false, 'section link matches lowercase Hugo output', file, match[1]);
+  }
   for (const match of body.matchAll(/{{[%<]\s*([^\s}>]+)[\s\S]*?[>%]}}/g)) {
     const name = match[1];
     if (name.startsWith('/')) continue;

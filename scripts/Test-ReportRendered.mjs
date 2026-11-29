@@ -1,0 +1,50 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {execFileSync} from 'node:child_process';
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const git = (...args) => execFileSync('git', args, {cwd: root, encoding: 'utf8', maxBuffer: 8 * 1024 * 1024});
+const base = 'https://hautrungthanh.github.io/fcj-internship-report/';
+const paths = new Set(git('ls-tree', '-r', '--name-only', 'origin/gh-pages').trim().split('\n'));
+const htmlPaths = [...paths].filter(p => p.endsWith('.html'));
+const findings = [];
+let linksChecked = 0, imageReferences = 0;
+for (const p of htmlPaths) {
+  const html = git('show', `origin/gh-pages:${p}`);
+  if (/\[NEED USER INPUT\]|This is an editorial objective|Task báo cáo|report task|AI-assisted illustration|Sinh viên cần tự/.test(html)) findings.push({p, error: 'Public editorial note'});
+  if (/HAHAHUGOSHORTCODE\w+HBHB/.test(html)) findings.push({p, error: 'Unresolved Hugo shortcode placeholder'});
+  const pageUrl = new URL(p.replace(/index\.html$/, ''), base);
+  const tags = html.replace(/(<script\b[^>]*>)[\s\S]*?<\/script>/gi, '$1</script>').match(/<(?:a|img|link|script|source|iframe)\b[^>]*>/gi) || [];
+  for (const tag of tags) for (const m of tag.matchAll(/\b(href|src)=(?:"([^"]+)"|'([^']+)'|([^\s>]+))/g)) {
+    const target = m[2] ?? m[3] ?? m[4];
+    if (/^(?:data:|javascript:|mailto:|tel:|#)/i.test(target)) continue;
+    const url = new URL(target.replaceAll('&amp;', '&'), pageUrl);
+    // Preserve the original template's external links and root-level logo link.
+    if (url.origin !== new URL(base).origin || !url.pathname.startsWith('/fcj-internship-report/')) continue;
+    let relative = decodeURIComponent(url.pathname.slice('/fcj-internship-report/'.length));
+    if (!relative || relative.endsWith('/')) relative += 'index.html';
+    linksChecked++;
+    if (/\.(?:png|jpg|jpeg|svg|webp|gif)$/i.test(relative)) imageReferences++;
+    if (!paths.has(relative)) findings.push({p, target, resolved: relative, error: 'Missing rendered internal target'});
+  }
+}
+for (const lang of ['', 'vi/']) {
+  const home = git('show', `origin/gh-pages:${lang}index.html`);
+  if (!home.includes('trungthanhh0410@gmail.com') || !home.includes('AWS082025')) findings.push({lang, error: 'Home metadata missing'});
+  if (/retained from the template|giữ theo mẫu|Profile Picture|Ảnh đại diện/.test(home)) findings.push({lang, error: 'Removed personal-note still rendered'});
+  const self = git('show', `origin/gh-pages:${lang}6-self-evaluation/index.html`);
+  if (!self.includes('☐')) findings.push({lang, error: 'Self assessment table missing'});
+  const costs = git('show', `origin/gh-pages:${lang}5-workshop/5.5-verification/index.html`);
+  if (!costs.includes('Cost Explorer') || !costs.includes('242') || !costs.includes('Estimated')) findings.push({lang, error: 'Billing evidence missing'});
+}
+if ([...paths].some(p => p.startsWith('1-worklog/summary/') || p.startsWith('vi/1-worklog/summary/'))) findings.push({error: 'Removed wrap-up remains rendered'});
+const result = {
+  reviewDate: '2026-11-30', checkedAt: new Date().toISOString(),
+  sourceCommit: git('rev-parse', 'HEAD').trim(), pagesCommit: git('rev-parse', 'origin/gh-pages').trim(),
+  method: 'Read the actual Hugo-generated gh-pages Git tree. Check project-subpath href/src targets, public editorial markers, metadata, billing content and removed wrap-up.',
+  limits: 'No network availability, external URL, browser rendering or pixel comparison is inferred. Original root-level template logo link is outside the project subpath and excluded.',
+  htmlFiles: htmlPaths.length, linksChecked, imageReferences, status: findings.length ? 'FAIL' : 'PASS_RENDERED_TREE_CHECK', findings,
+};
+fs.writeFileSync(path.join(root, 'docs/verification/2026-11-30-rendered-report-check.json'), JSON.stringify(result, null, 2) + '\n');
+console.log(JSON.stringify(result, null, 2));
+if (findings.length) process.exitCode = 1;

@@ -10,7 +10,7 @@ Người dùng xác nhận không có nhật ký tuần đầu/sự kiện và y
 
 Blog: https://github.com/BirdBB27/aws-fcaj-report/tree/e5fb44c1417f9a6f991f9e5639bc6e9dcaf69964/content/3-BlogsPosted
 
-Chỉ sửa URL ảnh cho subpath Pages; link index tương đối giữ nguyên nguồn. Hash nguồn/adaptation: docs/verification/2026-11-30-group-blog-source.json. Mô tả self-assessment lấy từ template c49d601; 12 tiêu chí/mô tả mỗi ngôn ngữ lưu trong template-self-assessment.json. Source checker so sánh nguyên văn. Không lấy điểm mẫu.
+Chỉ sửa URL ảnh cho subpath Pages và chữ hoa/thường trong đường dẫn index cho khớp output Hugo. Nội dung bài, tác giả, ngày và permalink giữ nguyên nguồn. Hash nguồn/adaptation: docs/verification/2026-11-30-group-blog-source.json. Mô tả self-assessment lấy từ template c49d601; 12 tiêu chí/mô tả mỗi ngôn ngữ lưu trong template-self-assessment.json. Source checker so sánh nguyên văn. Không lấy điểm mẫu.
 
 ## AWS: chỉ đọc
 

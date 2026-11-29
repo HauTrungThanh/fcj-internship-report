@@ -26,4 +26,4 @@ Kiểm tra browser không thay thế so sánh pixel với baseline. Chưa tuyên
 
 ## Sửa liên kết trong tiêu đề
 
-Hugo build source 07a6aa7 thành công, nhưng kiểm tra output phát hiện shortcode placeholder trong TOC của tiêu đề có relref tại Blog/Event index. Đổi sang link tương đối như nguồn gốc, giữ theme nguyên vẹn. Kết quả dựng lại được xác minh trước bàn giao.
+Hugo build source 07a6aa7 thành công, nhưng kiểm tra output phát hiện shortcode placeholder trong TOC của tiêu đề có relref tại Blog/Event index. Đổi sang link tương đối, giữ theme nguyên vẹn. Lần kiểm tra tiếp theo trên output 41b03fd phát hiện đường dẫn chữ hoa không khớp output chữ thường của Hugo; đã sửa cả EN/VI và thêm kiểm tra nguồn chống lặp lỗi. Kết quả dựng lại được xác minh trước bàn giao bằng scripts/Test-ReportRendered.mjs.

@@ -5,4 +5,5 @@ dist/
 .tools/
 .hugo_build.lock
 audit/*-reference.html
+audit/sources/
 *.log
