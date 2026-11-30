@@ -23,7 +23,15 @@ aws cloudformation deploy --template-file infra/artifacts.yaml --stack-name jd-m
 3. Under **Resources**, follow the physical ID of `ArtifactBucket`.
 4. Save the **Outputs → ArtifactBucketName** value for SAM deployment.
 
-> **Image 5.4.3-A — to be added:** Completed artifact stack, Resources, and bucket Output. Redact account ID in ARNs.
+**Image 5.4.3-A — existing artifact stack, captured 30 November 2026.**
+
+1. Select `jd-match-cv-artifacts` in **CloudFormation → Stacks**.
+2. **Stack info** shows `CREATE_COMPLETE`.
+3. Open **Outputs** and record `ArtifactBucketName = jd-match-cv-artifacts-artifactbucket-sqs4pf02mhog`. This stores deployment packages, not CVs. A separate Resources screenshot was not captured.
+
+![Trạng thái stack artifact / Artifact stack status](../../../images/jd-match-cv/e2e-2026-11-30/51-artifact-stack-overview.jpg)
+
+![Output bucket artifact / Artifact bucket output](../../../images/jd-match-cv/e2e-2026-11-30/52-artifact-stack-output.jpg)
 
 ### 3. Verify S3 properties
 
@@ -38,7 +46,17 @@ Open **S3 → artifact bucket → Permissions / Properties / Management**.
 | Lifecycle | Expire objects after 30 days; abort incomplete multipart uploads after one day |
 | CloudFormation policy | `DeletionPolicy: Retain`, `UpdateReplacePolicy: Retain` |
 
-> **Image 5.4.3-B — to be added:** Public access protection, encryption, and enabled lifecycle rule.
+**Image 5.4.3-B — observed artifact bucket settings.**
+
+1. Open the Output bucket and **Permissions**; **Block all public access** is **On**.
+2. Open **Properties → Default encryption**; record **SSE-S3**.
+3. Open **Management → Lifecycle rules** and the enabled rule. Objects expire after **30 days**, and incomplete multipart uploads are aborted after **one day**. No rule was changed for capture.
+
+![Artifact: chặn public / Artifact public access block](../../../images/jd-match-cv/e2e-2026-11-30/41-artifact-public-access.jpg)
+
+![Artifact: mã hóa / Artifact encryption](../../../images/jd-match-cv/e2e-2026-11-30/42-artifact-encryption.jpg)
+
+![Artifact: lifecycle 30 ngày / Artifact lifecycle](../../../images/jd-match-cv/e2e-2026-11-30/40-artifact-lifecycle.jpg)
 
 **Acceptance:** correct account/region, private bucket, lifecycle, and usable output. Retain can leave billable storage after stack deletion. Lifecycle can also expire rollback packages; record retention needs before updating a live system.
 

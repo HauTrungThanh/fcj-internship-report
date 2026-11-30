@@ -23,7 +23,15 @@ aws cloudformation deploy --template-file infra/artifacts.yaml --stack-name jd-m
 3. Trong **Resources**, tìm logical ID `ArtifactBucket` và mở bucket từ physical ID.
 4. Trong **Outputs**, lưu giá trị `ArtifactBucketName` để chọn ở bước SAM deploy.
 
-> **Ảnh 5.4.3-A — bổ sung sau:** Stack artifact hoàn tất, Resources và Output bucket tương ứng. Che account ID trong ARN nếu xuất hiện.
+**Ảnh 5.4.3-A — stack artifact đã có, chụp 30/11/2026.**
+
+1. Chọn `jd-match-cv-artifacts` trong **CloudFormation → Stacks**.
+2. Tab **Stack info** hiển thị `CREATE_COMPLETE`.
+3. Chọn **Outputs**, ghi `ArtifactBucketName = jd-match-cv-artifacts-artifactbucket-sqs4pf02mhog`. Đây là bucket gói triển khai, không phải bucket CV. Ảnh Resources riêng chưa thu.
+
+![Trạng thái stack artifact / Artifact stack status](../../../../images/jd-match-cv/e2e-2026-11-30/51-artifact-stack-overview.jpg)
+
+![Output bucket artifact / Artifact bucket output](../../../../images/jd-match-cv/e2e-2026-11-30/52-artifact-stack-output.jpg)
 
 ### 3. Kiểm tra thuộc tính S3
 
@@ -38,7 +46,17 @@ Mở **S3 → bucket artifact → Permissions / Properties / Management** và đ
 | Lifecycle | Expire object sau 30 ngày; abort multipart upload chưa hoàn tất sau 1 ngày |
 | CloudFormation policy | `DeletionPolicy: Retain`, `UpdateReplacePolicy: Retain` |
 
-> **Ảnh 5.4.3-B — bổ sung sau:** S3 Block Public Access, mã hóa và lifecycle rule đang bật.
+**Ảnh 5.4.3-B — thuộc tính bucket artifact thực tế.**
+
+1. Mở bucket từ Output, chọn **Permissions**; **Block all public access** đang **On**.
+2. Chọn **Properties → Default encryption**; ghi nhận **SSE-S3**.
+3. Chọn **Management → Lifecycle rules**, mở rule đang bật. Object hết hạn sau **30 ngày**; multipart chưa hoàn tất được dọn sau **1 ngày**. Không sửa rule khi thu ảnh.
+
+![Artifact: chặn public / Artifact public access block](../../../../images/jd-match-cv/e2e-2026-11-30/41-artifact-public-access.jpg)
+
+![Artifact: mã hóa / Artifact encryption](../../../../images/jd-match-cv/e2e-2026-11-30/42-artifact-encryption.jpg)
+
+![Artifact: lifecycle 30 ngày / Artifact lifecycle](../../../../images/jd-match-cv/e2e-2026-11-30/40-artifact-lifecycle.jpg)
 
 **Kết quả cần kiểm tra:** bucket đúng account/region, không public, có lifecycle và output để SAM sử dụng. Retain nghĩa là xóa stack artifact có thể vẫn giữ bucket và dữ liệu tính phí. Lifecycle cũng có thể xóa gói rollback cũ; ghi rõ thời gian cần giữ trước khi cập nhật hệ thống.
 

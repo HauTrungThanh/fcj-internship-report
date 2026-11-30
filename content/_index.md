@@ -10,7 +10,7 @@ chapter: false
 
 ### Student Information
 
-<img src="/fcj-internship-report/images/student-avatar.png" alt="Portrait of Hấu Trung Thành" width="144" height="144" style="width:144px;height:144px;object-fit:cover;object-position:center 22%;border-radius:50%;margin:0.5rem 0 1rem">
+<img src="/fcj-internship-report/images/jd-match-cv/student-avatar.png" alt="Portrait of Hấu Trung Thành" width="144">
 
 &emsp; **Full Name:** Hấu Trung Thành
 

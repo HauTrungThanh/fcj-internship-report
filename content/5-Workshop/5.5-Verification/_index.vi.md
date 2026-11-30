@@ -124,7 +124,7 @@ Website: [JD Match CV](https://rzknkxhn4fzh7jyinbmeckhtba0mwxmp.lambda-url.ap-so
 
 ![Bảng bảy dòng dự toán tại Singapore trên AWS Pricing Calculator](../../../images/jd-match-cv/calculator-services-2026-11-30.jpg)
 
-CSV giữ cả độ chính xác do công cụ xuất, ví dụ DynamoDB là `0.42000000000000004`; bảng hiển thị **0.42 USD** như giao diện. [Phép tính DynamoDB](https://github.com/HauTrungThanh/fcj-internship-report/blob/main/docs/verification/2026-11-30-calculator-ddb.txt) và [CloudWatch](https://github.com/HauTrungThanh/fcj-internship-report/blob/main/docs/verification/2026-11-30-calculator-cloudwatch.txt) được lưu từ nội dung Calculator để đối chiếu. Ảnh inputs từng dịch vụ vẫn chờ bổ sung; 21 nhóm ảnh triển khai/E2E ở 5.4 vẫn chờ ảnh. Minh chứng Calculator không thay thế bằng chứng ứng dụng chạy.
+CSV giữ cả độ chính xác do công cụ xuất, ví dụ DynamoDB là `0.42000000000000004`; bảng hiển thị **0.42 USD** như giao diện. [Phép tính DynamoDB](https://github.com/HauTrungThanh/fcj-internship-report/blob/main/docs/verification/2026-11-30-calculator-ddb.txt) và [CloudWatch](https://github.com/HauTrungThanh/fcj-internship-report/blob/main/docs/verification/2026-11-30-calculator-cloudwatch.txt) được lưu từ nội dung Calculator để đối chiếu. Ảnh inputs từng dịch vụ vẫn chờ bổ sung. Mục 5.4 đã thêm ảnh Console và HR ngày 30/11; còn thiếu ảnh công cụ/đóng gói ban đầu, ảnh trước Execute. Ca thứ hai ở 5.4.8 đã xác minh trạng thái mới và một thông báo trong tài khoản ứng viên. Ca HR tải CV đang lỗi xác thực; toàn E2E chưa đạt. Minh chứng Calculator không thay thế bằng chứng ứng dụng chạy.
 
 ### 5.5.6. Cost Optimization Strategy
 

@@ -36,7 +36,18 @@ Mở **CloudFormation → Stacks → jd-match-cv-workshop → Change sets → ch
 
 Với **lab mới**, Add là bình thường. Với **stack đang có**, rà từng Modify, Replacement và Remove; dừng nếu thay bảng, thay bucket hoặc xóa tài nguyên ngoài phạm vi. Không áp cấu hình lab mới lên `jd-match-cv-demo`. Bản cập nhật phải giữ tham số hiện có, chuẩn bị gói rollback và change set UPDATE riêng.
 
-> **Ảnh 5.4.4-A — bổ sung sau:** Change set và danh sách thay đổi trước execute, kèm tên stack, loại thay đổi và kết quả rà soát.
+**Ảnh 5.4.4-A — change set lịch sử, thu sau khi đã thực thi.**
+
+1. Trong stack `jd-match-cv-demo`, mở **Change sets → Last executed change set**.
+2. Bấm `main-2390f68-20261130`. Console ghi `CREATE_COMPLETE` và `EXECUTE_COMPLETE`, tạo **11:22:49**, thực thi **11:24:10 UTC+07 ngày 30/11/2026**.
+3. Cuộn tới **Resource changes**: `ApiFunction` và `ReviewWorker` đều **Modify**, **Replacement=False**.
+4. Đây là bằng chứng lịch sử sau triển khai. Chưa có ảnh rà soát trước Execute; không tạo lại change set để giả lập ảnh của lần cũ. Tên change set không tự chứng minh code hash.
+
+![Change set thực thi gần nhất / Last executed change set](../../../../images/jd-match-cv/e2e-2026-11-30/17-last-executed-change-set.jpg)
+
+![Thông tin change set / Change set overview](../../../../images/jd-match-cv/e2e-2026-11-30/48-executed-change-set-details.jpg)
+
+![Hai Lambda thay đổi / Two Lambda changes](../../../../images/jd-match-cv/e2e-2026-11-30/49-change-set-two-lambdas.jpg)
 
 ### 3. Execute và theo dõi
 
@@ -46,7 +57,20 @@ Với **lab mới**, Add là bình thường. Với **stack đang có**, rà t�
 4. Trong **Resources**, kiểm tra physical ID của tài nguyên thực tế.
 5. Trong **Outputs**, ghi lại `FunctionUrl`, `TableName`, `CvBucketName`, `ReviewWorkerName`, `ReviewFailureQueueUrl`. Hai output cuối chỉ có khi async bật.
 
-> **Ảnh 5.4.4-B — bổ sung sau:** Events hoàn tất và Outputs của cùng stack; che account ID, không chụp giá trị NoEcho hoặc environment secrets.
+**Ảnh 5.4.4-B — trạng thái, Events, Resources và Outputs cùng stack.**
+
+1. Mở **Stack info**: `jd-match-cv-demo` ở `UPDATE_COMPLETE`.
+2. Mở **Events**: lần cập nhật hoàn tất lúc **11:24:25 UTC+07 ngày 30/11/2026**.
+3. Mở **Resources** để lần theo physical ID, rồi **Outputs** để lấy tên bảng, bucket, function và URL.
+4. Đối chiếu website ở 5.4.6 và cùng đơn ở 5.4.8; trạng thái stack không tự chứng minh nghiệp vụ hoạt động.
+
+![Stack UPDATE_COMPLETE](../../../../images/jd-match-cv/e2e-2026-11-30/13-stack-overview.jpg)
+
+![Events hoàn tất / Completed Events](../../../../images/jd-match-cv/e2e-2026-11-30/16-stack-events.jpg)
+
+![Resources của stack / Stack Resources](../../../../images/jd-match-cv/e2e-2026-11-30/15-stack-resources.jpg)
+
+![Outputs của stack / Stack Outputs](../../../../images/jd-match-cv/e2e-2026-11-30/14-stack-outputs.jpg)
 
 **Kết quả cần kiểm tra:** stack hoàn tất, Outputs đủ và không có thay đổi ngoài phạm vi. Trạng thái stack chỉ xác nhận triển khai hạ tầng; tiếp tục các bước dữ liệu, ứng dụng và E2E.
 

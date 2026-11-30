@@ -29,7 +29,19 @@ Follow **CloudFormation → Resources → ReviewWorker**, then **Lambda → Conf
 | Response types | `ReportBatchItemFailures` |
 | On-failure destination | ReviewFailureQueue |
 
-> **Image 5.4.7-A — to be added:** Enabled mapping, correct source/filter/retry settings, with account IDs redacted.
+**Image 5.4.7-A — observed worker, trigger and retry settings.**
+
+1. Open `jd-match-cv-demo-review` → **Code**: Node.js **22.x**, `backend/review-worker.handler`, **x86_64**.
+2. **Configuration → General configuration** shows **512 MB / 60 seconds**.
+3. Under **Triggers**, expand DynamoDB **Details**. State is **Enabled**, last processing result **OK**. Compare INSERT/application filtering, batch 1, retry 3, max age 3600, partial failures and the failure destination with the table above.
+
+![Worker runtime](../../../images/jd-match-cv/e2e-2026-11-30/26-worker-runtime.jpg)
+
+![Worker memory và timeout / Worker memory and timeout](../../../images/jd-match-cv/e2e-2026-11-30/27-worker-general-configuration.jpg)
+
+![DynamoDB trigger Enabled](../../../images/jd-match-cv/e2e-2026-11-30/28-worker-trigger.jpg)
+
+![Retry và SQS failure destination / Retry and failure destination](../../../images/jd-match-cv/e2e-2026-11-30/29-worker-retry-destination.jpg)
 
 ### 3. Verify the failure destination
 
@@ -37,13 +49,21 @@ Open `ReviewFailureQueueUrl` under **SQS → Queues → stack queue → Configur
 
 This queue receives mapping failure information after the retry/record-age policy; it is **not the CV processing input queue**. Messages can contain stream reference metadata rather than CV content or a complete replayable record. Do not purge or replay them blindly.
 
-> **Image 5.4.7-B — to be added:** Queue configuration and observed message count during the check; do not assume zero.
+**Image 5.4.7-B — existing failure queue.**
+
+1. In **SQS → Queues**, select `jd-match-cv-demo-ReviewFailureQueue-…` for the stack.
+2. The captured list shows **Messages available = 0**, **Messages in flight = 0**. This is a snapshot, not a failure/recovery drill.
+3. **Configuration** shows **14-day** retention. No messages were polled, purged or sent.
+
+![SQS: số message tại lần thu / SQS message snapshot](../../../images/jd-match-cv/e2e-2026-11-30/36-sqs-queue-list.jpg)
+
+![SQS retention 14 ngày / SQS 14-day retention](../../../images/jd-match-cv/e2e-2026-11-30/37-sqs-configuration.jpg)
 
 ### 4. Prepare E2E correlation
 
 Record the time and open **Lambda → Monitor → View CloudWatch logs** for the worker before the next section's synthetic submission. Correlate the application item, `fileKey`, criteria version, and final state afterward. API and worker invocations have separate request IDs.
 
-**Acceptance:** a correct mapping and worker processing the submitted test PDF. Enabled mapping or an empty queue without a test application is insufficient. W62 lacks worker E2E acceptance; add actual evidence through this walkthrough.
+**Acceptance:** a correct mapping and worker processing the submitted test PDF. Enabled mapping or an empty queue without a test application is insufficient. The 30 November capture includes a completed item, matching S3 checksums and a worker invocation in the same time window; see 5.4.8-C. Failure/retry/recovery drills remain unperformed.
 
 ### References
 

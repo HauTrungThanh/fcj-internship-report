@@ -53,7 +53,13 @@ aws sts get-caller-identity --profile jdmatch-deploy --region ap-southeast-1
 
 Đối chiếu account và danh tính trong terminal riêng. Trên Console chọn **Asia Pacific (Singapore)**, mở **CloudFormation → Stacks** để phân biệt stack đang có với lab mới. Bản hướng dẫn dùng lab `jd-match-cv-workshop`; không thay tên này bằng stack đang phục vụ người dùng nếu chưa rà kế hoạch cập nhật.
 
-> **Ảnh 5.4.1-B — bổ sung sau:** Region Singapore và danh sách stack liên quan. Che account ID, ARN danh tính và email đăng nhập AWS.
+**Ảnh 5.4.1-B — hai stack hiện có tại Singapore, chụp 30/11/2026.**
+
+1. Mở **CloudFormation**, chọn region **Asia Pacific (Singapore)**.
+2. Chọn **Stacks**, giữ bộ lọc **Active**. Lần thu có `jd-match-cv-demo` và `jd-match-cv-artifacts`.
+3. Đối chiếu tên trước khi mở stack; đây là môi trường đã có, không phải lần tạo lab mới.
+
+![Danh sách stack hiện có / Existing stacks](../../../../images/jd-match-cv/e2e-2026-11-30/50-stack-list.jpg)
 
 **Kết quả cần kiểm tra:** đúng revision, đủ công cụ, phiên hợp lệ, quyền triển khai đã cấp và phạm vi/ngân sách lab được xác nhận. Chưa tạo tài nguyên ở bước này.
 

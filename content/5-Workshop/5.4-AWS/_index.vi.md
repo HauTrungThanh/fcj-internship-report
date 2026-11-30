@@ -46,7 +46,7 @@ CloudFront, API Gateway, VPC, NAT Gateway, Cognito và NLP không thuộc phiên
 
 Các khung **“Ảnh … — bổ sung sau”** dành cho ảnh chụp thật của lần triển khai. Chưa có ảnh không có nghĩa bước đó đã được nghiệm thu. Chụp kèm region, tên tài nguyên đã che phần nhạy cảm, thời gian và kết quả liên quan; dùng dữ liệu giả. Không đưa mật khẩu, access key, token, cookie hoặc CV cá nhân vào báo cáo.
 
-Bản ghi ngày **30/11/2026** xác nhận stack hiện có `UPDATE_COMPLETE`, hai gói Lambda khớp hash và 16 kiểm tra công khai/quyền khách đạt. Luồng đăng nhập, nộp CV và worker trên AWS **chưa có minh chứng end-to-end** trong bản ghi đó. Mục 5.4.8 là quy trình thu thập phần minh chứng còn thiếu, không phải tuyên bố đã chạy thành công.
+Bản ghi W62 ngày **30/11/2026** xác nhận stack `UPDATE_COMPLETE`, hai gói Lambda khớp hash và 16 kiểm tra công khai/quyền khách đạt. Lần thu ảnh tiếp theo cùng ngày đã ghi nhận đăng ký ứng viên giả và nộp PDF thành công trên production, kèm ảnh từng bước ở mục 5.4.6/5.4.8. Đối chiếu S3/DynamoDB/log worker và HR cập nhật trạng thái vẫn chờ phiên đăng nhập; **chưa nghiệm thu toàn bộ E2E**.
 
 ### Tài liệu tham khảo
 

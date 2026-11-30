@@ -53,7 +53,13 @@ aws sts get-caller-identity --profile jdmatch-deploy --region ap-southeast-1
 
 Check account and identity privately. In the Console select **Asia Pacific (Singapore) → CloudFormation → Stacks**. Distinguish existing resources from the new `jd-match-cv-workshop` lab. Do not substitute a live stack without reviewing an update plan.
 
-> **Image 5.4.1-B — to be added:** Singapore region and relevant stacks, with account ID, identity ARN, and sign-in email redacted.
+**Image 5.4.1-B — existing Singapore stacks, captured 30 November 2026.**
+
+1. Open **CloudFormation** in **Asia Pacific (Singapore)**.
+2. Open **Stacks** with the **Active** filter. This run lists `jd-match-cv-demo` and `jd-match-cv-artifacts`.
+3. Verify names before opening a stack. This is an existing environment, not a fresh lab deployment.
+
+![Danh sách stack hiện có / Existing stacks](../../../images/jd-match-cv/e2e-2026-11-30/50-stack-list.jpg)
 
 **Acceptance:** correct revision, working tools, valid session, approved deployment permissions, lab scope, and budget. No resources are created in this step.
 

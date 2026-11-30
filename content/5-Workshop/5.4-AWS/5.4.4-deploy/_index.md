@@ -36,7 +36,18 @@ Open **CloudFormation → Stacks → jd-match-cv-workshop → Change sets → ne
 
 Add is expected for a **new lab**. For an **existing stack**, review every Modify, Replacement, and Remove; stop on an unexpected table/bucket replacement or deletion. Do not apply fresh-lab parameters to `jd-match-cv-demo`. Existing deployments require preserved parameters, rollback artifacts, and a separate UPDATE change set.
 
-> **Image 5.4.4-A — to be added:** Change set before execution, stack name, change types, and review outcome.
+**Image 5.4.4-A — historical change set, captured after execution.**
+
+1. In `jd-match-cv-demo`, open **Change sets → Last executed change set**.
+2. Open `main-2390f68-20261130`. Console reports `CREATE_COMPLETE` and `EXECUTE_COMPLETE`, created at **11:22:49**, executed at **11:24:10 UTC+07 on 30 November 2026**.
+3. Scroll to **Resource changes**: `ApiFunction` and `ReviewWorker` are **Modify**, **Replacement=False**.
+4. These are post-deployment historical records. No pre-Execute review image was captured. Do not recreate the old change set for a screenshot. A change-set name does not establish a code hash.
+
+![Change set thực thi gần nhất / Last executed change set](../../../images/jd-match-cv/e2e-2026-11-30/17-last-executed-change-set.jpg)
+
+![Thông tin change set / Change set overview](../../../images/jd-match-cv/e2e-2026-11-30/48-executed-change-set-details.jpg)
+
+![Hai Lambda thay đổi / Two Lambda changes](../../../images/jd-match-cv/e2e-2026-11-30/49-change-set-two-lambdas.jpg)
 
 ### 3. Execute and observe
 
@@ -46,7 +57,20 @@ Add is expected for a **new lab**. For an **existing stack**, review every Modif
 4. Check actual physical resource IDs under **Resources**.
 5. Record **Outputs**: `FunctionUrl`, `TableName`, `CvBucketName`, and, with async enabled, `ReviewWorkerName` and `ReviewFailureQueueUrl`.
 
-> **Image 5.4.4-B — to be added:** Completed Events and Outputs for the same stack, without account ID, NoEcho values, or environment secrets.
+**Image 5.4.4-B — status, Events, Resources and Outputs for the same stack.**
+
+1. Open **Stack info**: `jd-match-cv-demo` is `UPDATE_COMPLETE`.
+2. Open **Events**: the update completed at **11:24:25 UTC+07 on 30 November 2026**.
+3. Use **Resources** for physical IDs and **Outputs** for the table, bucket, function names and URL.
+4. Correlate the website in 5.4.6 and application in 5.4.8. Stack completion alone does not prove business correctness.
+
+![Stack UPDATE_COMPLETE](../../../images/jd-match-cv/e2e-2026-11-30/13-stack-overview.jpg)
+
+![Events hoàn tất / Completed Events](../../../images/jd-match-cv/e2e-2026-11-30/16-stack-events.jpg)
+
+![Resources của stack / Stack Resources](../../../images/jd-match-cv/e2e-2026-11-30/15-stack-resources.jpg)
+
+![Outputs của stack / Stack Outputs](../../../images/jd-match-cv/e2e-2026-11-30/14-stack-outputs.jpg)
 
 **Acceptance:** completed stack, required outputs, and no out-of-scope changes. Stack completion alone does not establish application or E2E correctness.
 
