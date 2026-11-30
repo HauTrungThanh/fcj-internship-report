@@ -77,3 +77,13 @@ node scripts/Test-ReportRendered.mjs
 Source checker kiểm tra chín trang, số thứ tự, link, 21 ID ảnh mỗi ngôn ngữ, lời mở đầu, bốn ý cải thiện và từng dấu ✅. Rendered checker đọc output Hugo đã fetch sau build; không tự suy ra cloud E2E hoặc tính khả dụng của link ngoài. Build local đang bị Windows Application Control chặn, giữ workflow gốc trên GitHub Actions.
 
 Kết quả local trước xuất bản: source check đạt 82 trang (41 EN, 41 VI), 72 relrefs, không có finding; 335 file template được bảo vệ không đổi. Kiểm tra lịch đạt 7/7; generator đối chiếu 26 trang không có thay đổi; kiểm tra cú pháp script và `git diff --check` đạt.
+
+## Bằng chứng xuất bản nội dung
+
+- Source nội dung: `1b2320d6fd2c1345fd60e20f36c3432c0056e34a`.
+- Output Hugo: `a2118a4e51fd1f3edcf9719d8a436052016685ad`.
+- Build Hugo thành công: https://github.com/HauTrungThanh/fcj-internship-report/actions/runs/46344361603
+- Pages deployment: https://github.com/HauTrungThanh/fcj-internship-report/actions/runs/46344383281
+- Rendered checker đạt: 89 file HTML, 6.137 tham chiếu nội bộ, 98 tham chiếu ảnh (bao gồm tài sản theme lặp trên các trang); không phải 98 ảnh workshop mới. Kết quả máy đọc tại `docs/verification/2026-11-30-rendered-report-check.json`.
+- Kiểm tra trình duyệt desktop: lời mở đầu và bốn ý cải thiện có mặt; screenshot bảng xác nhận dấu ✅ hiển thị xanh theo template; menu 5.4 hiển thị đủ chín mục; mở mục 5.4.8 qua menu thành công, khung minh chứng hiển thị đúng. Trang từng có cache cũ, reload nhận nội dung mới.
+- Chỉ kiểm tra website báo cáo. Không mở Console để thay tài nguyên hoặc chạy luồng CV trên AWS; 21 vị trí ảnh vẫn chờ ảnh thực tế.
