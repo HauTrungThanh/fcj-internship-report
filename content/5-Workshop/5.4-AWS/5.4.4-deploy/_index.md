@@ -64,7 +64,7 @@ Add is expected for a **new lab**. For an **existing stack**, review every Modif
 3. Use **Resources** for physical IDs and **Outputs** for the table, bucket, function names and URL.
 4. Correlate the website in 5.4.6 and application in 5.4.8. Stack completion alone does not prove business correctness.
 
-![Stack UPDATE_COMPLETE](../../../images/jd-match-cv/e2e-2026-11-30/13-stack-overview.jpg)
+![Stack UPDATE_COMPLETE](../../../images/jd-match-cv/e2e-2026-11-30/annotated/13-stack-overview-annotated.jpg)
 
 ![Events hoàn tất / Completed Events](../../../images/jd-match-cv/e2e-2026-11-30/16-stack-events.jpg)
 

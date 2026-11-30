@@ -44,9 +44,9 @@ CloudFront, API Gateway, VPC, NAT Gateway, Cognito, and NLP are outside this ver
 
 ### Reading the evidence
 
-**“Image … — to be added”** blocks reserve space for actual deployment screenshots. An empty space does not establish successful acceptance. Capture region, resource context with sensitive fields redacted, time, and relevant results using synthetic data. Exclude passwords, access keys, tokens, cookies, and personal CVs.
+Production screenshots from **30 November 2026** document observed state; they do not replace instructions or prove a new run. The **“to be added”** notes in 5.4.1–5.4.2 mark missing terminal captures for tool versions and packaging results. Narrow/portrait screenshots retain their original aspect ratio; turquoise rectangles appear only on selected images with clearly identifiable targets. Recapture at desktop viewport, retain context, redact sensitive data, and use synthetic data. Exclude passwords, access keys, tokens, cookies, and personal CVs.
 
-The **30 November 2026** record confirms the existing stack is `UPDATE_COMPLETE`, both Lambda package hashes match, and 16 public/guest checks passed. That record does **not** contain authenticated CV/HR/worker cloud end-to-end proof. Section 5.4.8 describes how to collect the missing evidence, not a completed execution.
+The **30 November 2026** record confirms the existing stack is `UPDATE_COMPLETE`, both Lambda package hashes match, and 16 public/guest checks passed. A later run recorded a synthetic PDF through S3, DynamoDB, the review worker and an HR status update; run 2 confirmed the candidate saw the update and one in-app notification. **E2E acceptance remains PARTIAL:** HR's original CV download returned a sign-in error. Cross-company access, email/SNS delivery, load, recovery and the running code hash versus the newer package remain unverified.
 
 ### References
 

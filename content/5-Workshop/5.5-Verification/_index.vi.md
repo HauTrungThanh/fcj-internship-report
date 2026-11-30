@@ -76,6 +76,16 @@ Dự phóng 12 tháng giữ nguyên tải và dung lượng trung bình, không 
 
 Đối chiếu trực tiếp AWS Cost Explorer ngày **30/11/2026**. Truy vấn từ 29/11 đến trước 01/12/2026 theo UTC, lọc region **ap-southeast-1**; dữ liệu trả về hiện có ngày **29/11/2026**, tương ứng từ 07:00 ngày 29/11 đến 07:00 ngày 30/11 theo giờ Việt Nam. AWS vẫn đánh dấu **Estimated**; số liệu ngày 30/11 chưa xuất hiện trong lần truy vấn này.
 
+**Cách tự kiểm tra trên Console:**
+
+1. Mở **Billing and Cost Management → Cost Explorer → Cost and usage**. Chọn kỳ cần xem; chờ dữ liệu cho kỳ đó xuất hiện trước khi chốt báo cáo.
+2. Chọn metric **Unblended costs**, khoảng ngày tùy chỉnh, và **Group by: Service**. Lọc **Region: Asia Pacific (Singapore)** nếu cần giới hạn `ap-southeast-1`; xác nhận chế độ ngày/UTC đang hiển thị.
+3. Xuất bảng nếu cần lưu bằng chứng. Ghi ngày giờ truy xuất, khoảng dữ liệu thực sự có mặt, trạng thái **Estimated/Final**, đơn vị và độ chính xác hiển thị. Không gọi số Estimated là hóa đơn đã chốt.
+4. Đổi **Group by** sang **Charge type** để rà Credits, Refunds và các khoản điều chỉnh; ghi nhận riêng chúng. So sánh tổng chi phí, credit/refund và payable trong Bills khi kỳ đã đóng. Không suy ra net payable từ bảng unblended theo dịch vụ.
+5. Stack có tag `Project=JDMatchCv`, nhưng nhóm project chưa được phân bổ trong snapshot; kết quả theo region vì thế là cấp tài khoản, không phải chi phí riêng đã quy cho ứng dụng. Không cộng khoản tài khoản vào dự án nếu chưa tách được.
+
+Lần trích xuất hiện có không lưu breakdown Credits/Refunds hay xác nhận Net payable cuối kỳ. Hai số liệu đó **chưa được nghiệm thu**; kiểm tra riêng qua **Bills → Charges by service / Payments** sau khi AWS chốt kỳ.
+
 | Dịch vụ | Loại sử dụng AWS ghi nhận tại Singapore | Unblended cost (USD) |
 |---|---|---:|
 | AWS Lambda | 242 requests; 17,023 GB-s | 0,00 |
@@ -124,7 +134,7 @@ Website: [JD Match CV](https://rzknkxhn4fzh7jyinbmeckhtba0mwxmp.lambda-url.ap-so
 
 ![Bảng bảy dòng dự toán tại Singapore trên AWS Pricing Calculator](../../../images/jd-match-cv/calculator-services-2026-11-30.jpg)
 
-CSV giữ cả độ chính xác do công cụ xuất, ví dụ DynamoDB là `0.42000000000000004`; bảng hiển thị **0.42 USD** như giao diện. [Phép tính DynamoDB](https://github.com/HauTrungThanh/fcj-internship-report/blob/main/docs/verification/2026-11-30-calculator-ddb.txt) và [CloudWatch](https://github.com/HauTrungThanh/fcj-internship-report/blob/main/docs/verification/2026-11-30-calculator-cloudwatch.txt) được lưu từ nội dung Calculator để đối chiếu. Ảnh inputs từng dịch vụ vẫn chờ bổ sung. Mục 5.4 đã thêm ảnh Console và HR ngày 30/11; còn thiếu ảnh công cụ/đóng gói ban đầu, ảnh trước Execute. Ca thứ hai ở 5.4.8 đã xác minh trạng thái mới và một thông báo trong tài khoản ứng viên. Ca HR tải CV đang lỗi xác thực; toàn E2E chưa đạt. Minh chứng Calculator không thay thế bằng chứng ứng dụng chạy.
+CSV giữ cả độ chính xác do công cụ xuất, ví dụ DynamoDB là `0.42000000000000004`; bảng hiển thị **0.42 USD** như giao diện. [Phép tính DynamoDB](https://github.com/HauTrungThanh/fcj-internship-report/blob/main/docs/verification/2026-11-30-calculator-ddb.txt) và [CloudWatch](https://github.com/HauTrungThanh/fcj-internship-report/blob/main/docs/verification/2026-11-30-calculator-cloudwatch.txt) được lưu từ nội dung Calculator để đối chiếu. Ảnh inputs từng dịch vụ vẫn chờ bổ sung. Mục 5.4 có ảnh production và HR ngày 30/11; còn thiếu ảnh công cụ/đóng gói ban đầu và ảnh rà change set trước Execute. Ca thứ hai xác minh ứng viên thấy trạng thái và thông báo trong ứng dụng; tải CV gốc của HR lỗi xác thực nên toàn E2E vẫn PARTIAL. Minh chứng Calculator không thay thế bằng chứng ứng dụng chạy.
 
 ### 5.5.6. Cost Optimization Strategy
 

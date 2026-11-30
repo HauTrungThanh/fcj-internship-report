@@ -31,7 +31,7 @@ aws cloudformation deploy --template-file infra/artifacts.yaml --stack-name jd-m
 
 ![Trạng thái stack artifact / Artifact stack status](../../../../images/jd-match-cv/e2e-2026-11-30/51-artifact-stack-overview.jpg)
 
-![Output bucket artifact / Artifact bucket output](../../../../images/jd-match-cv/e2e-2026-11-30/52-artifact-stack-output.jpg)
+![Output bucket artifact / Artifact bucket output](../../../../images/jd-match-cv/e2e-2026-11-30/annotated/52-artifact-stack-output-annotated.jpg)
 
 ### 3. Kiểm tra thuộc tính S3
 

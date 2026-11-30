@@ -1,29 +1,93 @@
 ---
-title: "Production resource retirement"
+title: "Lab resource cleanup"
 date: 2026-11-30T00:00:00+07:00
 weight: 6
 chapter: false
 pre: " <b> 5.6. </b> "
 ---
 
-### Note only; no cleanup performed
+## 1. Scope and warning
 
-This is a retirement plan for **JD Match CV production**, not a hands-on cleanup step for completing the workshop. The deployment uses stack `jd-match-cv-demo` and artifact stack `jd-match-cv-demo-artifacts` in `ap-southeast-1`. The API currently has a Lambda Function URL with `AuthType=NONE`; CVs and applications reside in application resources. **No service has been stopped, and no stack, bucket, data, or AWS resource has been deleted.** Start only after the project owner approves the service retirement window and data retention/deletion scope.
+This guide applies only to a **disposable, isolated lab** with stacks `jd-match-cv-workshop` and `jd-match-cv-workshop-artifacts` in `ap-southeast-1`. These are the documented lab names; this does not confirm that either stack exists. The demo currently uses `jd-match-cv-demo` and `jd-match-cv-demo-artifacts`.
 
-### Proposed retirement sequence after approval
+> **Stop before any deletion.** Confirm the AWS account, Region, both stack names, resource ownership, data to retain, and remaining cost. Continue only if the stacks belong to an isolated lab, serve no users, and are approved for deletion. Never select the demo/production stacks.
 
-1. **Confirm scope and timing:** verify the AWS account, `ap-southeast-1`, owner, dependent users, and downtime window. Review CloudFormation stacks, Resources, Outputs, Tags, and DeletionPolicy to inventory actual resources; do not identify resources by name alone.
-2. **Preserve evidence and code:** retain the deployed commit/template, Outputs, change set, required logs, and resource inventory. The artifact bucket has a 30-day lifecycle, so rollback packages can expire; save any package needed for rollback first.
-3. **Preserve required data:** export DynamoDB and copy required CVs/objects from S3. Record object versions and delete markers if versioning is enabled. Verify counts, readability, and checksums before deleting source data. The 30 November Console capture shows DynamoDB PITR **Off**, so do not assume an existing PITR recovery point.
-4. **Stop new requests in a controlled way:** the API uses a Lambda Function URL with `AuthType=NONE`. Remove the production link from published locations and prepare a reviewed change set to stop ingress. Verify users no longer send requests before removing compute. Do not bypass application authentication or make an ad hoc change for a quick shutdown.
-5. **Delete the application stack only after data is settled:** use CloudFormation for `jd-match-cv-demo`; inspect every resource and DeletionPolicy before confirmation. Monitor until `DELETE_COMPLETE` or investigate `DELETE_FAILED`. The stack may retain buckets or data; stack deletion alone does not prove all resources are gone.
-6. **Handle artifacts separately:** stack `jd-match-cv-demo-artifacts` has artifact bucket `jd-match-cv-demo-artifacts-artifactbucket-sqs4pf02mhog`, a 30-day lifecycle, and Retain. Keep it through the rollback window. Only after approved deletion, remove objects/versions/incomplete multipart uploads from this specific bucket, then verify it is empty before removing the retained bucket.
-7. **Review remaining resources:** reconcile CloudFormation, Lambda/Function URL, DynamoDB, S3, event source mappings, SQS, CloudWatch log groups/alarms, IAM roles, and budget alerts. Keep shared resources; do not purge queues or run account-wide bucket-empty commands.
-8. **Verify shutdown and residual charges:** confirm the endpoint receives no requests, account for every remaining resource, and record retained resources. Check Cost Explorer after data refresh. Retained logs, buckets, alarms, and resources may continue to incur charges; the USD 5 budget is an alert, not a spending limit.
+Steps below are **instructions only**, not evidence that cleanup ran. This page does not perform or confirm AWS deletion.
+
+## 2. Inventory before cleanup
+
+### Step 1 — Open the correct stack
+
+1. Sign in to AWS Console using an authorized identity. Select **Asia Pacific (Singapore), `ap-southeast-1`**.
+2. Open **CloudFormation → Stacks**. Find the exact stack `jd-match-cv-workshop` and open **Stack info**.
+3. Compare name, Region, status, last update, and Tags with the lab record. Stop if account, owner, or stack differs from the expected lab.
+
+**Evidence to add — `MISSING EVIDENCE`:** a real Console capture showing the lab stack, Region, and tags with sensitive data redacted. No suitable capture exists; current Cleanup-folder stack image belongs to a different sample lab.
+
+### Step 2 — Record resources and dependencies
+
+1. In the app stack, capture/record **Resources**, **Outputs**, and **Events**. Open **Template** or **Template tab** to review each resource's `DeletionPolicy` and `UpdateReplacePolicy`. Do not infer policy from a resource name.
+2. Repeat for `jd-match-cv-workshop-artifacts`. Use the `ArtifactBucketName` output to identify the bucket; do not guess its physical ID.
+3. Using verified logical/physical IDs, inspect resources deployed by the template: Lambda and Function URL, DynamoDB, S3, DynamoDB Streams/event source mappings, SQS, CloudWatch, and IAM. Check each service in the correct Region; IAM is global.
+4. Record retained resources, shared resources, and remaining dependencies. A stack disappearing does not prove that every resource disappeared.
+
+**Evidence to add — `MISSING EVIDENCE`:** the actual lab stack's Resources, Outputs, Events, and template policies. No cleanup-lab captures exist; do not use Route 53, stack, or bucket screenshots from the sample workshop.
+
+## 3. Decide which data to retain
+
+### Step 3 — Set retention before deletion
+
+1. The data owner decides which lab data to retain or delete. Review CVs, applications, DynamoDB tables, S3 objects, logs, queues, and artifacts needed for audit/rollback.
+2. Verify PITR, backups, S3 Versioning, and Object Lock on the lab resources before choosing a method. Existing demo evidence records DynamoDB PITR as **Off**; that does not establish the lab's state.
+3. The lab's export/backup method and versioning status are **unverified**, so this guide provides no backup command or version-deletion procedure. If data must be retained, stop and prepare and verify an appropriate backup plan before deletion.
+4. Do not include personal CVs, credentials, cookies, real email addresses, account IDs, or sensitive ARNs in screenshots. Use fictional data only in illustrative captures.
+
+**Evidence to add — `MISSING EVIDENCE`:** lab resource retention/backup configuration with identifying information redacted. No capture of the lab's current state is available.
+
+## 4. Delete lab stacks by dependency
+
+### Step 4 — Confirm the app stack is disposable
+
+1. Only after inventory and data decisions, reopen **CloudFormation → Stacks → `jd-match-cv-workshop` → Resources**.
+2. Read each resource's policy in the deployed template. If a table, CV bucket, log, or other resource is `Retain`, policy is unclear, a resource is shared, or data is unsettled: **stop; do not delete the stack**.
+3. If the stack and all contents are disposable lab resources, choose **Delete** in CloudFormation and confirm the exact stack. Do not delete by a similar name or from a multi-stack selection.
+4. Follow **Events** to a terminal state. `DELETE_COMPLETE` confirms stack deletion completed; review retained resources and `DELETE_FAILED` separately in step 6.
+
+**Evidence to add — `MISSING EVIDENCE`:** the actual lab stack's pre-deletion confirmation screen (do not confirm deletion while capturing it). No cleanup-lab screenshot exists.
+
+### Step 5 — Handle the artifact stack separately
+
+The artifact stack manages its deployment-package bucket. These are separate stacks; process the app stack first so packages needed for rollback remain available until no longer needed. Template documentation records `DeletionPolicy: Retain` and `UpdateReplacePolicy: Retain` for the bucket, a 30-day object expiration lifecycle, and a one-day abort rule for incomplete multipart uploads. Deleting the artifact stack can therefore **leave the bucket and its ongoing cost**; lifecycle is not proof that the bucket is empty.
+
+1. Proceed only after reviewing the app stack, confirming rollback is no longer needed, and identifying the bucket from `ArtifactBucketName`.
+2. Verify bucket ownership and Region. Check **Versioning** and **Object Lock** in S3 before touching objects.
+3. If versioning is enabled, Object Lock is configured, or either state is unclear: stop. Safe deletion procedures for these versions/retention settings are not verified here.
+4. Do not empty a bucket containing packages that must be retained. If deletion is approved and Versioning/Object Lock are verified absent, operate manually only in the verified bucket; then verify contents before deciding what follows. This guide does not remove Retain or delete the bucket.
+
+**Evidence to add — `MISSING EVIDENCE`:** actual lab artifact bucket identified by its Output, with versioning/object-retention status. No suitable screenshot exists; `delete-s3.png` belongs to the sample lab.
+
+## 5. Verify after cleanup
+
+### Step 6 — Review actual status
+
+1. In CloudFormation, save final **Events** and **Resources** for each stack. Record `DELETE_COMPLETE`, `DELETE_FAILED`, and retained resources; do not present expected states as actual results.
+2. Reconcile verified physical IDs with Lambda/Function URL, DynamoDB, S3, event source mappings, SQS, CloudWatch log groups/alarms, and IAM. Identify remaining resources as lab, shared, or unexplained.
+3. For deletion failures, read the status reason and dependency; do not repeat deletion blindly. Keep retained/failed resources until the owner decides how to handle them.
+4. CloudWatch logs and retained resources can remain; the lab's full retention settings are unverified. Billing/Cost Explorer data can lag, so check again after cost data refreshes.
+
+**Expected review:** inventory accounts for deleted, retained, failed, and unverified stacks/resources. This is a check criterion, not an observed cleanup result.
+
+**Evidence to add — `MISSING EVIDENCE`:** use `DELETE_COMPLETE` or post-deletion resource screenshots only when they are genuine evidence from the approved lab cleanup. No result screenshot is currently available; never substitute sample or production captures.
+
+## 6. Production — retirement note, not performed
+
+Production is still needed for the demo/video. Do not apply the lab deletion steps above to `jd-match-cv-demo` or `jd-match-cv-demo-artifacts`. No production service, stack, bucket, data, log, queue, alarm, IAM resource, or configuration has been stopped or deleted.
+
+Before a separate retirement plan, the project owner must approve the service shutdown time, user notice, data retention, resource scope, rollback plan, and accountable operator. Re-inventory the account/Region, template, Outputs, Tags, Events, and actual policies at that time. Resources with `Retain` can continue to incur charges; a budget is an alert, not a spending cap.
 
 ### References
 
+- [Workshop AWS deployment guide](../5.4-AWS/)
 - [Delete a CloudFormation stack](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/cfn-console-delete-stack.html)
-- [Considerations for emptying an S3 bucket](https://docs.aws.amazon.com/AmazonS3/latest/userguide/empty-bucket.html)
 - [DeletionPolicy](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-attribute-deletionpolicy.html)
-- [Project AWS deployment guide](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/docs/DEPLOY-AWS.md)
+- [S3 Versioning](https://docs.aws.amazon.com/AmazonS3/latest/userguide/Versioning.html)

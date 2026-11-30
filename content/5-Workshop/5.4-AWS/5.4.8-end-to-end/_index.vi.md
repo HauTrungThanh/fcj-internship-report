@@ -180,7 +180,7 @@ Ca thứ hai được duyệt riêng: tạo thêm **một ứng viên giả**, n
 
 3. Mở **Đơn đã nộp**. Xác nhận đúng một đơn của tài khoản mới, đúng tin/file và mốc **Đã nộp**. Hai hồ sơ trên màn HR sau đó thuộc hai tài khoản giả khác nhau.
 
-![Ca thứ hai có một đơn Đã nộp](../../../../images/jd-match-cv/e2e-2026-11-30/58-run2-application-submitted.jpg)
+![Ca thứ hai có một đơn Đã nộp](../../../../images/jd-match-cv/e2e-2026-11-30/annotated/58-run2-application-submitted-annotated.jpg)
 
 4. Trong **DynamoDB → PartiQL editor**, lọc index `scope` theo job và tên giả bằng truy vấn dưới, xác nhận kết quả đúng application ID ở bảng trên, bấm **Run → JSON view**. Đọc `value` dạng chuỗi JSON: `reviewState=completed`, `criteriaVersion=1`, snapshot 5 tiêu chí và hai timestamp ở bảng trên. Ảnh đầu bị cắt ngang; dùng manifest cùng nội dung Console đã đọc để đối chiếu đầy đủ, không suy các trường ngoài ảnh.
 
@@ -198,7 +198,7 @@ AND contains("value", 'Workshop Candidate E2E 2')
 
 6. Tại **Trạng thái tuyển dụng**, chọn **Đang xem xét**. Chờ lưu, tải lại trang rồi chọn lại đúng JD và ứng viên. Lịch sử vẫn có **Đã nộp 14:19** và **Đang xem xét 14:30**, trước khi đổi vai trò.
 
-![Trạng thái và lịch sử ca thứ hai giữ sau tải lại](../../../../images/jd-match-cv/e2e-2026-11-30/61-run2-hr-status-persisted.jpg)
+![Trạng thái và lịch sử ca thứ hai giữ sau tải lại](../../../../images/jd-match-cv/e2e-2026-11-30/annotated/61-run2-hr-status-persisted-annotated.jpg)
 
 7. Chạy lại truy vấn của bước 4. Đối chiếu `status="Đang xem xét"`, history chuyển `Đã nộp` sang `Đang xem xét`, role `recruiter`, `changedAt=2026-11-30T07:30:28.527Z`, request ID `08f844fe-e22f-4e3a-9c2b-97c6a83106b4`. Chuỗi JSON dài nằm trên một dòng; ảnh không hiển thị toàn bộ nội dung.
 
@@ -206,7 +206,7 @@ AND contains("value", 'Workshop Candidate E2E 2')
 
 8. Đăng xuất HR; đăng nhập lại **đúng ứng viên thứ hai**. Chọn **Đơn đã nộp**. Quan sát tiến trình **Đang xem xét** và hộp **Thông báo trạng thái: 1 chưa đọc**, đúng tin, lúc **14:30 30/11/26**. Đây là xác minh trong tài khoản ứng viên, không chỉ là nhãn trên màn HR. Không coi thông báo trong ứng dụng là email/SNS hay cảnh báo sự cố CloudWatch.
 
-![Ứng viên thứ hai thấy Đang xem xét và một thông báo](../../../../images/jd-match-cv/e2e-2026-11-30/62-run2-candidate-status-notification.jpg)
+![Ứng viên thứ hai thấy Đang xem xét và một thông báo](../../../../images/jd-match-cv/e2e-2026-11-30/annotated/62-run2-candidate-status-notification-annotated.jpg)
 
 9. Trong **S3 → bucket CV → Objects**, mở đúng key ca thứ hai. **Properties** ghi Last modified **14:19:36 UTC+07**, **2.9 KB**, **SSE-S3**, `application/pdf`, ETag `30f3fd7a63279d33cf9ceffaca83daa7`, CRC32 `zzO+/w==`. Hai ca dùng cùng PDF nên checksum giống nhau; file key và thời gian khác nhau. Chưa có so byte từ file HR tải về.
 
@@ -226,6 +226,21 @@ AND contains("value", 'Workshop Candidate E2E 2')
 | Quyền chéo công ty/tài khoản, tải, recovery | Chưa chạy |
 
 **Luồng nộp PDF → review → HR cập nhật → ứng viên nhận trạng thái/thông báo đã có minh chứng thật. Toàn bộ nghiệm thu vẫn PARTIAL vì tải CV gốc còn lỗi.** Xem [manifest ca thứ hai](../../../../images/jd-match-cv/e2e-2026-11-30/run2-evidence-manifest.json) để đối chiếu ID, timestamp và SHA-256 từng ảnh. Hình chữ nhật đen chỉ che định danh AWS. Không lưu mật khẩu trong báo cáo.
+
+### 8. Phạm vi E2E đã xác minh và còn thiếu
+
+| Scenario | Kết quả thực tế |
+| --- | --- |
+| 01 — Candidate authentication | Đăng ký/đăng nhập ứng viên giả và xác nhận vai trò trên production; không công khai thông tin đăng nhập. |
+| 02 — Candidate profile và CV library | **Chưa kiểm tra** sửa hồ sơ hoặc upload CV library độc lập. Bằng chứng hiện có là upload CV trực tiếp khi ứng tuyển. |
+| 03 — Job search và application | JD công khai, chọn tin, nộp PDF và trạng thái đơn đã được kiểm tra. Bộ lọc nâng cao chưa được kiểm tra trong ca E2E này. |
+| 04 — HR job management | HR chọn tin đã Published và đọc rubric/hồ sơ; chưa tạo tin hoặc sửa Company Profile trong ca này. |
+| 05 — HR CV download | **FAIL** trong ca đầu: endpoint yêu cầu đăng nhập và file không tải được. Ca thứ hai không thử lại. |
+| 06 — Matching và review worker | PDF tạo trạng thái `completed`; HR thấy trích dẫn/rubric. Chưa đo độ chính xác tuyển dụng; log được tương quan theo thời gian, không có trace ID xuyên dịch vụ. |
+| 07 — Communication và notification | Trạng thái và thông báo trong ứng dụng đã thấy ở tài khoản ứng viên thứ hai; email/SNS không được kiểm tra. |
+| 08 — Cross-role / authorization | Cùng đơn giả đã được xem ở candidate, HR, DynamoDB, S3 và worker. Truy cập trái phép, HR khác công ty và ứng viên khác chưa được kiểm tra. |
+
+**Kết luận:** bộ ảnh hỗ trợ tái lập phần luồng đã quan sát, không phải nghiệm thu đầy đủ mọi chức năng. Để chuyển PARTIAL thành PASS, cần sửa và xác minh HR download, rồi chạy kiểm tra quyền bằng tài khoản giả được cấp phép; chưa thực hiện hai việc này trong lần cập nhật tài liệu.
 
 ### Tài liệu tham khảo
 

@@ -64,7 +64,7 @@ Với **lab mới**, Add là bình thường. Với **stack đang có**, rà t�
 3. Mở **Resources** để lần theo physical ID, rồi **Outputs** để lấy tên bảng, bucket, function và URL.
 4. Đối chiếu website ở 5.4.6 và cùng đơn ở 5.4.8; trạng thái stack không tự chứng minh nghiệp vụ hoạt động.
 
-![Stack UPDATE_COMPLETE](../../../../images/jd-match-cv/e2e-2026-11-30/13-stack-overview.jpg)
+![Stack UPDATE_COMPLETE](../../../../images/jd-match-cv/e2e-2026-11-30/annotated/13-stack-overview-annotated.jpg)
 
 ![Events hoàn tất / Completed Events](../../../../images/jd-match-cv/e2e-2026-11-30/16-stack-events.jpg)
 

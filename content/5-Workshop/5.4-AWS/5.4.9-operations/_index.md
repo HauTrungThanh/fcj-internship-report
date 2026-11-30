@@ -43,7 +43,7 @@ Open **CloudWatch → Alarms → All alarms** and filter by stack name.
 
 ![CloudWatch alarm và ngưỡng / Alarm and threshold](../../../images/jd-match-cv/e2e-2026-11-30/38-cloudwatch-error-alarm.jpg)
 
-![Ba alarm OK, No actions / Three OK alarms, no actions](../../../images/jd-match-cv/e2e-2026-11-30/39-cloudwatch-three-alarms.jpg)
+![Ba alarm OK, No actions / Three OK alarms, no actions](../../../images/jd-match-cv/e2e-2026-11-30/annotated/39-cloudwatch-three-alarms-annotated.jpg)
 
 ### 3. Troubleshoot by layer
 

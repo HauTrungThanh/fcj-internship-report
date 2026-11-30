@@ -76,6 +76,16 @@ The annual scenario holds traffic and average storage constant, without projecti
 
 AWS Cost Explorer was queried directly on **30 November 2026** for **29 November–1 December 2026 (exclusive), UTC**, filtered to **ap-southeast-1**. The response currently contains usage for **29 November 2026**, corresponding to 07:00 on 29 November–07:00 on 30 November in Vietnam. AWS marks these results **Estimated**; usage for 30 November has not appeared in this response.
 
+**Repeat the Console check:**
+
+1. Open **Billing and Cost Management → Cost Explorer → Cost and usage**. Select the period; wait for data for the full period before treating it as complete.
+2. Choose **Unblended costs**, a custom date range, and **Group by: Service**. Filter **Region: Asia Pacific (Singapore)** for `ap-southeast-1`, and record the displayed date/time basis.
+3. Export the table if evidence is needed. Record retrieval time, dates actually returned, **Estimated/Final** state, currency and displayed precision. Never describe Estimated data as a finalized invoice.
+4. Change **Group by** to **Charge type** to inspect Credits, Refunds and adjustments. Compare charges, credits/refunds and payable amount in Bills after the period closes; do not infer net payable from the service-level Unblended view.
+5. The stack has `Project=JDMatchCv`, but Cost Explorer did not allocate the project group in this snapshot. Region-filtered totals are account-level, not proven application-only costs; do not attribute them to the app without a valid split.
+
+The retained export does not include a Credits/Refunds breakdown or finalized Net payable. Those values are **not verified**; inspect **Bills → Charges by service / Payments** after AWS closes the billing period.
+
 | Service | AWS-recorded usage in Singapore | Unblended cost (USD) |
 |---|---|---:|
 | AWS Lambda | 242 requests; 17.023 GB-s | 0.00 |
@@ -124,7 +134,7 @@ Website: [JD Match CV](https://rzknkxhn4fzh7jyinbmeckhtba0mwxmp.lambda-url.ap-so
 
 ![Seven estimated service rows in Singapore on AWS Pricing Calculator](../../images/jd-match-cv/calculator-services-2026-11-30.jpg)
 
-The CSV retains the tool's exported precision, such as `0.42000000000000004` for DynamoDB; the table displays **USD 0.42** as in the UI. [DynamoDB calculations](https://github.com/HauTrungThanh/fcj-internship-report/blob/main/docs/verification/2026-11-30-calculator-ddb.txt) and [CloudWatch calculations](https://github.com/HauTrungThanh/fcj-internship-report/blob/main/docs/verification/2026-11-30-calculator-cloudwatch.txt) were saved from Calculator content for verification. Per-service input screenshots remain pending. Section 5.4 now includes Console/HR captures from 30 November; initial tool/package and pre-Execute evidence remain incomplete. Run 2 in 5.4.8 verifies updated status and one in-app notification from the candidate account. HR CV download encountered an authentication error, so full E2E is not accepted. Calculator evidence does not replace running-system evidence.
+The CSV retains the tool's exported precision, such as `0.42000000000000004` for DynamoDB; the table displays **USD 0.42** as in the UI. [DynamoDB calculations](https://github.com/HauTrungThanh/fcj-internship-report/blob/main/docs/verification/2026-11-30-calculator-ddb.txt) and [CloudWatch calculations](https://github.com/HauTrungThanh/fcj-internship-report/blob/main/docs/verification/2026-11-30-calculator-cloudwatch.txt) were saved from Calculator content for verification. Per-service input screenshots remain pending. Section 5.4 includes production/HR captures from 30 November; initial tool/package and pre-Execute evidence remain incomplete. Run 2 in 5.4.8 verifies updated status and in-app notification from the candidate account. HR CV download encountered an authentication error, so full E2E remains PARTIAL. Calculator evidence does not replace running-system evidence.
 
 ### 5.5.6. Cost Optimization Strategy
 

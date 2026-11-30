@@ -180,7 +180,7 @@ Run 2 received separate approval for **one additional fictional candidate**, **o
 
 3. Open **Đơn đã nộp**. Verify exactly one application for this new account, the correct job/file and **Đã nộp**. The two applications subsequently visible to HR belong to two different fictional accounts.
 
-![Run 2 has one submitted application](../../../images/jd-match-cv/e2e-2026-11-30/58-run2-application-submitted.jpg)
+![Run 2 has one submitted application](../../../images/jd-match-cv/e2e-2026-11-30/annotated/58-run2-application-submitted-annotated.jpg)
 
 4. Open **DynamoDB → PartiQL editor**, filter the `scope` index by job and fictional name using the query below, confirm the result matches the application ID above, and choose **Run → JSON view**. Read the JSON string in `value`: `reviewState=completed`, `criteriaVersion=1`, five snapshot criteria and the timestamps above. The initial screenshot is horizontally clipped; correlate with the manifest and the Console text that was read rather than inferring off-screen fields.
 
@@ -198,7 +198,7 @@ AND contains("value", 'Workshop Candidate E2E 2')
 
 6. Under **Trạng thái tuyển dụng**, select **Đang xem xét**. Wait for persistence, reload, and select the same job and candidate again. History retains **Đã nộp 14:19** and **Đang xem xét 14:30** before changing roles.
 
-![Run 2 status and history persist after reload](../../../images/jd-match-cv/e2e-2026-11-30/61-run2-hr-status-persisted.jpg)
+![Run 2 status and history persist after reload](../../../images/jd-match-cv/e2e-2026-11-30/annotated/61-run2-hr-status-persisted-annotated.jpg)
 
 7. Rerun step 4's query. Compare `status="Đang xem xét"`, the transition from `Đã nộp` to `Đang xem xét`, role `recruiter`, `changedAt=2026-11-30T07:30:28.527Z`, and request ID `08f844fe-e22f-4e3a-9c2b-97c6a83106b4`. The long JSON string occupies one line; the image does not display its full contents.
 
@@ -206,7 +206,7 @@ AND contains("value", 'Workshop Candidate E2E 2')
 
 8. Sign out of HR and sign back into **the same second candidate**. Open **Đơn đã nộp**. Observe **Đang xem xét** in the progress tracker and **1 unread** status notification for this job at **14:30 30/11/26**. This verifies the candidate account, beyond HR's display label. In-app notification does not prove email/SNS delivery or CloudWatch incident notification.
 
-![Second candidate sees updated status and one notification](../../../images/jd-match-cv/e2e-2026-11-30/62-run2-candidate-status-notification.jpg)
+![Second candidate sees updated status and one notification](../../../images/jd-match-cv/e2e-2026-11-30/annotated/62-run2-candidate-status-notification-annotated.jpg)
 
 9. In **S3 → CV bucket → Objects**, open run 2's exact key. **Properties** shows Last modified **14:19:36 UTC+07**, **2.9 KB**, **SSE-S3**, `application/pdf`, ETag `30f3fd7a63279d33cf9ceffaca83daa7`, and CRC32 `zzO+/w==`. Both runs use the same PDF, so checksums match; keys and times differ. No byte comparison from an HR download is available.
 
@@ -226,6 +226,21 @@ AND contains("value", 'Workshop Candidate E2E 2')
 | Cross-company/account authorization, load, recovery | Not run |
 
 **PDF submission → review → HR update → candidate status/notification now has actual evidence. Overall acceptance remains PARTIAL because original CV download still fails.** The [run 2 manifest](../../../images/jd-match-cv/e2e-2026-11-30/run2-evidence-manifest.json) records IDs, timestamps and each image's SHA-256. Black rectangles redact AWS identifiers only. No passwords are stored in the report.
+
+### 8. Verified and missing E2E scenarios
+
+| Scenario | Observed result |
+| --- | --- |
+| 01 — Candidate authentication | Fictional candidate registered/signed in; production UI confirmed role. Credentials are not published. |
+| 02 — Candidate profile and CV library | **Not tested:** profile editing and separate CV-library upload. Current evidence covers CV upload from the application form. |
+| 03 — Job search and application | Public JD, job selection, PDF submission and application status checked. Advanced filters were not checked in this E2E run. |
+| 04 — HR job management | HR selected a Published job and inspected rubric/application; job creation and Company Profile editing were not exercised. |
+| 05 — HR CV download | **FAIL** in run 1: endpoint required sign-in and did not download the file. Not retried in run 2. |
+| 06 — Matching and review worker | PDF reached `completed`; HR saw extracted evidence/rubric. Hiring accuracy was not measured; logs were correlated by time without a distributed trace ID. |
+| 07 — Communication and notification | Candidate 2 saw updated status and in-app notification; email/SNS delivery was not checked. |
+| 08 — Cross-role / authorization | Same synthetic application was observed in candidate, HR, DynamoDB, S3 and worker views. Unauthorized access, cross-company HR and another candidate were not tested. |
+
+**Conclusion:** evidence supports reproduction of the observed flow, not acceptance of every feature. To move from PARTIAL to PASS, fix and verify HR download, then run authorization checks with approved fictional accounts; neither was performed during this documentation update.
 
 ### References
 
