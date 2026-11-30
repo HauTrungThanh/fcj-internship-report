@@ -8,29 +8,35 @@ pre: " <b> 1.1. </b> "
 
 **Khoảng thời gian:** 21/09/2026–27/09/2026
 
+**Chuyên đề:** Làm quen FCAJ, tài khoản AWS và Portal
+
 ### Mục tiêu trong tuần
 
-Hiểu yêu cầu chương trình, phân biệt FCAJ Portal và AWS Management Console, chuẩn bị cách truy cập tài khoản an toàn trước khi làm dự án.
+Nắm yêu cầu chương trình và cách truy cập môi trường học tập trước khi chọn đề tài. Tuần đầu tập trung vào tài khoản, Console và các nguyên tắc sử dụng AWS an toàn.
 
 ### Công việc hằng ngày
 
+Ngày bắt đầu và kết thúc trong bảng là mốc phân bổ công việc của lịch trình 12 tuần; phần đối chiếu bên dưới ghi kết quả có nguồn riêng.
+
 | Day | Task | Start Date | Completion Date | Reference Material |
 |---|---|---|---|---|
-| Thứ 2 | **Kế hoạch:** Đọc nội quy, yêu cầu project và mẫu báo cáo; ghi checklist worklog, blog, sự kiện và workshop. | — | — | [FCAJ report requirements](https://hcm-rules.awsfcaj.com/project/content) |
-| Thứ 3 | **Kế hoạch:** Đọc Explore AWS Services; phân nhóm compute, storage, database, networking và monitoring bằng ví dụ ứng dụng. | — | — | [Explore AWS Services](https://cloudjourney.awsfcaj.com/1-explore/) |
-| Thứ 4 | **Kế hoạch:** Tìm hiểu cách đăng ký FCAJ Portal, xác thực email, cập nhật hồ sơ; xem Notifications và mục lịch sử. Chỉ tạo tài khoản nếu chưa có. | — | — | [FCAJ Portal](https://hcm-portal.awsfcaj.com/self-service/history) |
-| Thứ 5 | **Kế hoạch:** Đọc hướng dẫn tạo tài khoản AWS, MFA và quản lý danh tính; kiểm tra tài khoản hiện có thay vì tạo lại. Không dùng access key root. | — | — | [Create an AWS account](https://docs.aws.amazon.com/accounts/latest/reference/manage-acct.html) |
-| Thứ 6 | **Kế hoạch:** Làm quen Console: chọn region, tìm IAM, S3, Lambda và DynamoDB; đọc Billing/Budgets và lập ghi chú trách nhiệm chia sẻ. | — | — | [AWS Budgets](https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html) |
+| Thứ 2 | Đọc nội quy FCAJ và cấu trúc báo cáo; lập danh sách đầu mục Worklog, Proposal, Blog, Event, Workshop và hồ sơ nộp. | 21/09/2026 | 21/09/2026 | [FCAJ report requirements](https://hcm-rules.awsfcaj.com/project/content) |
+| Thứ 3 | Làm quen FCAJ Portal: đăng ký hoặc cập nhật tài khoản, xác thực email, xem thông báo và lịch sử hoạt động; phân biệt Portal với AWS Console. | 22/09/2026 | 22/09/2026 | [FCAJ Portal](https://hcm-portal.awsfcaj.com/self-service/history) |
+| Thứ 4 | Tìm hiểu quy trình tạo tài khoản AWS, thông tin liên hệ và MFA; xác định vai trò của root và phương thức đăng nhập dùng hằng ngày. | 23/09/2026 | 23/09/2026 | [Create an AWS account](https://docs.aws.amazon.com/accounts/latest/reference/manage-acct.html) |
+| Thứ 5 | Khảo sát AWS Console: chọn region, tìm dịch vụ bằng thanh tìm kiếm; phân nhóm compute, storage, database và monitoring qua Explore AWS Services. | 24/09/2026 | 24/09/2026 | [Explore AWS Services](https://cloudjourney.awsfcaj.com/1-explore/) |
+| Thứ 6 | Tìm hiểu Billing, Free Tier và AWS Budgets; ghi phạm vi cảnh báo ngân sách và trách nhiệm chia sẻ khi thực hành trên cloud. | 25/09/2026 | 25/09/2026 | [AWS Budgets](https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html) |
 
-### Kết quả trong tuần
+### Đầu ra và kết quả đối chiếu
 
-—
+**Đầu ra cần đạt:**
+
+- Checklist yêu cầu chương trình và cấu trúc bộ báo cáo.
+- Sơ đồ phân biệt FCAJ Portal, AWS Console, tài khoản root và vai trò sử dụng; ghi chú MFA, region và cảnh báo ngân sách.
 
 ### Tài liệu tham khảo
 
 - [FCAJ report requirements](https://hcm-rules.awsfcaj.com/project/content)
-- [Explore AWS Services](https://cloudjourney.awsfcaj.com/1-explore/)
 - [FCAJ Portal](https://hcm-portal.awsfcaj.com/self-service/history)
 - [Create an AWS account](https://docs.aws.amazon.com/accounts/latest/reference/manage-acct.html)
-- [IAM roles](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html)
+- [Explore AWS Services](https://cloudjourney.awsfcaj.com/1-explore/)
 - [AWS Budgets](https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html)

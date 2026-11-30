@@ -8,30 +8,39 @@ pre: " <b> 1.11. </b> "
 
 **Khoảng thời gian:** 30/11/2026–06/12/2026
 
+**Chuyên đề:** Kiểm chứng hệ thống và hoàn thiện bản báo cáo ngày 30/11
+
 ### Mục tiêu trong tuần
 
-Kiểm thử luồng ứng tuyển, đối chiếu trạng thái triển khai và tổng hợp chi phí AWS.
+Tổng hợp source, log kiểm thử và dữ liệu AWS để hoàn thiện bản báo cáo ngày 30/11/2026. Đối chiếu phạm vi local/cloud, rà chất lượng tài liệu và chuẩn bị hồ sơ bàn giao.
 
 ### Công việc hằng ngày
 
+Ngày bắt đầu và kết thúc trong bảng là mốc phân bổ công việc của lịch trình 12 tuần; phần đối chiếu bên dưới ghi kết quả có nguồn riêng.
+
 | Day | Task | Start Date | Completion Date | Reference Material |
 |---|---|---|---|---|
-| Thứ 2 |  Rà persistence và phân quyền; hoàn thiện hồ sơ chỉ xem/sửa riêng, CV library và theme; log R55 ghi lint/types/77 tests/build đạt. Biên bản W62 ghi cập nhật hai Lambda và canary công khai 16/16; chưa có cloud E2E đăng nhập. | 30/11/2026 | 30/11/2026 | [R55](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/docs/verification/2026-11-30-r55-check.txt); [W62](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/docs/AWS_ROLLOUT_2026-11-30.md) |
-| Thứ 3 | **Kế hoạch:** Thu cấu hình stack/Lambda/DynamoDB/S3 chọn lọc và ảnh Console; phân biệt cấu hình thực tế với template. | — | — | [Deployment guide](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/docs/DEPLOY-AWS.md) |
-| Thứ 4 | **Kế hoạch:** Chạy kịch bản nhỏ được duyệt với CV giả và lưu log/metric/alert; chưa tự chạy 500 hoặc 10.000 người đồng thời. | — | — | [Asynchronous review design](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/docs/AWS-ASYNC-REVIEW.md) |
-| Thứ 5 | **Kế hoạch:** Lập AWS Pricing Calculator theo lượng dùng giả định; tách dự toán với dữ liệu đo và Billing; ghi khoản chưa bao gồm. | — | — | [AWS Pricing Calculator](https://calculator.aws/) |
-| Thứ 6 | **Kế hoạch:** Rà bản workshop song ngữ, ảnh từng bước và kiến trúc tự hiệu chỉnh; kiểm tra hạn nộp với chương trình. | — | — | [FCAJ report requirements](https://hcm-rules.awsfcaj.com/project/content) |
+| Thứ 2 | Tổng hợp R55: lint, types, 77 tests và build; W62: cập nhật hai Lambda, 16/16 public checks. Đối soát Cost Explorer, hoàn thiện report EN/VI và xuất bản GitHub Pages. | 30/11/2026 | 30/11/2026 | [R55 regression results](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/docs/verification/2026-11-30-r55-check.txt) |
+| Thứ 3 | Rà hồ sơ minh chứng với phiên bản local/cloud; chụp bổ sung các màn hình còn thiếu bằng dữ liệu giả và che thông tin nhạy cảm. | 01/12/2026 | 01/12/2026 | [W62 AWS rollout](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/docs/AWS_ROLLOUT_2026-11-30.md) |
+| Thứ 4 | Rà kịch bản CV end-to-end có đăng nhập, worker và quyền HR; chỉ chạy trên AWS sau khi có duyệt phạm vi, request và chi phí. | 02/12/2026 | 02/12/2026 | [Asynchronous review design](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/docs/AWS-ASYNC-REVIEW.md) |
+| Thứ 5 | Đối chiếu số liệu Cost Explorer khi kỳ dữ liệu cập nhật; lập Calculator theo workload riêng, tách usage, đơn giá và chi phí được AWS ghi nhận. | 03/12/2026 | 03/12/2026 | [Cost Explorer usage evidence](https://github.com/HauTrungThanh/fcj-internship-report/blob/main/docs/verification/2026-11-30-singapore-service-usage-daily.json) |
+| Thứ 6 | Rà references, ảnh, sơ đồ, ba blog nhóm và chuyển ngôn ngữ; sửa sai lệch nội dung và lưu lại danh sách kiểm tra bàn giao. | 04/12/2026 | 04/12/2026 | [FCAJ report source](https://github.com/HauTrungThanh/fcj-internship-report) |
 
-### Kết quả trong tuần
+### Đầu ra và kết quả đối chiếu
 
-Ngày 30/11 đã ghi nhận kiểm thử local 77 tests, CI thành công, stack AWS cập nhật hoàn tất và 16/16 kiểm tra công khai đạt. Đối chiếu Cost Explorer theo dịch vụ và usage type tại Singapore; lưu phản hồi để kiểm tra lại kỳ dữ liệu và phân bổ chi phí.
+**Đầu ra cần đạt:**
+
+- Bản báo cáo EN/VI xuất bản ngày 30/11, có lịch trình đủ 12 tuần và bảng chi phí đúng phạm vi dữ liệu.
+- Bộ đối chiếu source, kết quả local, biên bản AWS và danh sách phép kiểm tra bổ sung.
+
+**Đối chiếu ngày 30/11/2026:** Đã có R55 ghi 77 tests, W62 ghi 16/16 public checks và phản hồi Cost Explorer đọc ngày 30/11. CE đang hiển thị 0,00 USD/Estimated cho phạm vi Singapore, chưa tách riêng toàn bộ dự án hoặc chốt hóa đơn. Báo cáo đã có lần Hugo build và Pages thành công; bản lịch trình mới được kiểm tra trong đợt cập nhật này.
+
+[R55 regression results](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/docs/verification/2026-11-30-r55-check.txt) · [W62 AWS rollout](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/docs/AWS_ROLLOUT_2026-11-30.md) · [Cost Explorer usage evidence](https://github.com/HauTrungThanh/fcj-internship-report/blob/main/docs/verification/2026-11-30-singapore-service-usage-daily.json) · [FCAJ report source](https://github.com/HauTrungThanh/fcj-internship-report)
 
 ### Tài liệu tham khảo
 
-- [FCAJ Workshop standards](https://hcm-rules.awsfcaj.com/project/standard)
-- [Amazon CloudWatch](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html)
-- [AWS Pricing Calculator](https://calculator.aws/)
-- [Deployment guide](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/docs/DEPLOY-AWS.md)
+- [R55 regression results](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/docs/verification/2026-11-30-r55-check.txt)
+- [W62 AWS rollout](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/docs/AWS_ROLLOUT_2026-11-30.md)
 - [Asynchronous review design](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/docs/AWS-ASYNC-REVIEW.md)
-- [Recorded local regression checks](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/docs/verification/2026-11-30-r55-check.txt)
-- [FCAJ report requirements](https://hcm-rules.awsfcaj.com/project/content)
+- [Cost Explorer usage evidence](https://github.com/HauTrungThanh/fcj-internship-report/blob/main/docs/verification/2026-11-30-singapore-service-usage-daily.json)
+- [FCAJ report source](https://github.com/HauTrungThanh/fcj-internship-report)

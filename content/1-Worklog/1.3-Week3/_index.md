@@ -8,32 +8,38 @@ pre: " <b> 1.3. </b> "
 
 **Calendar window:** 05/10/2026–11/10/2026
 
+**Topic:** JD Match CV topic selection and domain design
+
 ### Weekly Objectives
 
-Define a feasible CV/JD review use case using S3, DynamoDB, and Lambda.
+Turn CV screening into a scope feasible for the internship. Define actors, workflows, data, and acceptance criteria before coding.
 
 ### Daily Tasks
 
+Start and completion dates allocate activities within the twelve-week schedule; the evidence section below records separately sourced results.
+
 | Day | Task | Start Date | Completion Date | Reference Material |
 |---|---|---|---|---|
-| Monday | **Planned:** List manual CV-screening problems and identify guest, candidate, and HR needs. | — | — | [FCAJ Workshop requirements](https://hcm-rules.awsfcaj.com/project/requirement) |
-| Tuesday | **Planned:** Compare topic practicality, data needs, complexity, and demo feasibility; select JD Match CV. | — | — | [FCAJ Workshop standards](https://hcm-rules.awsfcaj.com/project/standard) |
-| Wednesday | **Planned:** Define the MVP: public job browsing, authenticated PDF submission, and HR job/application management. | — | — | [FCAJ Project](https://hcm-rules.awsfcaj.com/project) |
-| Thursday | **Planned:** Model jobs, accounts, applications, and CV objects; separate public job content from private scoring criteria. | — | — | [Public job contract](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/docs/API_DOCUMENTATION.md) |
-| Friday | **Planned:** Draft the proposal, acceptance criteria, risks, and cost assumptions; personally sketch and explain the architecture flow. | — | — | [AWS Pricing Calculator](https://calculator.aws/) |
+| Monday | Analyze manual CV-screening difficulties; compare project options by data needs, complexity, demo feasibility, and delivery time. | 05/10/2026 | 05/10/2026 | [FCAJ report requirements](https://hcm-rules.awsfcaj.com/project/content) |
+| Tuesday | Define JD Match CV scope: guest browsing, authenticated PDF applications, and HR job/application management; defer NLP from the current version. | 06/10/2026 | 06/10/2026 | [JD Match CV source](https://github.com/HauTrungThanh/JD-Match-Cv) |
+| Wednesday | Map application flows and permissions; identify public data, personal data, and scoring criteria visible only to authorized HR staff. | 07/10/2026 | 07/10/2026 | [Public job contract](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/docs/API_DOCUMENTATION.md) |
+| Thursday | Design accounts, companies, jobs, applications, and CV metadata; list primary queries and relationships between an application, its JD version, and submitted CV. | 08/10/2026 | 08/10/2026 | [Public job contract](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/docs/API_DOCUMENTATION.md) |
+| Friday | Draft the proposal, S3–DynamoDB–Lambda flow, must-have scope, and risks; define synthetic demo and test data. | 09/10/2026 | 09/10/2026 | [AWS SAM template](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/infra/template.yaml) |
 
-### Weekly Achievements
+### Deliverables and Reviewed Results
 
-—
+**Required deliverables:**
+
+- A proposal, use-case list, authorization matrix, and data model.
+- A delivery scope centered on recruitment workflows and rubric-based comparison; NLP remains future work.
+
+**Evidence reviewed on 30 November 2026:** The README, API contract, and SAM version reviewed on 30 November 2026 describe these actors, workflows, and services.
+
+[JD Match CV source](https://github.com/HauTrungThanh/JD-Match-Cv) · [Public job contract](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/docs/API_DOCUMENTATION.md) · [AWS SAM template](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/infra/template.yaml)
 
 ### Reference Materials
 
-- [FCAJ Project](https://hcm-rules.awsfcaj.com/project)
-- [FCAJ Workshop requirements](https://hcm-rules.awsfcaj.com/project/requirement)
-- [FCAJ Workshop standards](https://hcm-rules.awsfcaj.com/project/standard)
+- [FCAJ report requirements](https://hcm-rules.awsfcaj.com/project/content)
 - [JD Match CV source](https://github.com/HauTrungThanh/JD-Match-Cv)
-- [AWS Well-Architected](https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html)
 - [Public job contract](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/docs/API_DOCUMENTATION.md)
-- [AWS Pricing Calculator](https://calculator.aws/)
-
-References assembled on 30 November 2026; use during this calendar week has not been established.
+- [AWS SAM template](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/infra/template.yaml)

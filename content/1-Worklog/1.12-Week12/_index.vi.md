@@ -8,27 +8,35 @@ pre: " <b> 1.12. </b> "
 
 **Khoảng thời gian:** 07/12/2026–13/12/2026
 
+**Chuyên đề:** Diễn tập, đối chiếu hồ sơ nộp và bàn giao
+
 ### Mục tiêu trong tuần
 
-Hoàn thiện tài liệu tái lập, demo và phần báo cáo cá nhân từ trải nghiệm có thật.
+Dùng bản báo cáo đã xuất bản để diễn tập giải thích hệ thống, rà khả năng tái lập và chuẩn bị bộ bàn giao. Trọng tâm là demo nghiệp vụ, giải thích kiến trúc và đối chiếu hồ sơ nộp.
 
 ### Công việc hằng ngày
 
+Ngày bắt đầu và kết thúc trong bảng là mốc phân bổ công việc của lịch trình 12 tuần; phần đối chiếu bên dưới ghi kết quả có nguồn riêng.
+
 | Day | Task | Start Date | Completion Date | Reference Material |
 |---|---|---|---|---|
-| Thứ 2 | **Kế hoạch:** Diễn tập hướng dẫn trên môi trường được duyệt; ghi bước chưa tái lập được và sửa tài liệu. | — | — | [JD Match CV source](https://github.com/HauTrungThanh/JD-Match-Cv) |
-| Thứ 3 | **Kế hoạch:** Quay demo khách, ứng viên và HR với dữ liệu giả; cho thấy quyền dữ liệu và trạng thái hồ sơ. | — | — | [JD Match CV source](https://github.com/HauTrungThanh/JD-Match-Cv) |
-| Thứ 4 | **Kế hoạch:** Kiểm tra nội dung, tác giả và đường dẫn ba blog nhóm trong báo cáo. | — | — | [FCAJ scoring](https://hcm-rules.awsfcaj.com/scoring) |
-| Thứ 5 | **Kế hoạch:** Viết self-evaluation và feedback bằng trải nghiệm cá nhân; bổ sung sự kiện đã tham gia cùng ảnh check-in thật. | — | — | [FCAJ report requirements](https://hcm-rules.awsfcaj.com/project/content) |
-| Thứ 6 | **Kế hoạch:** Rà references, song ngữ, link nội bộ, cost và clean-up; chuẩn bị summary .md và architecture .xml đúng quy định. | — | — | [FCAJ Submission](https://hcm-rules.awsfcaj.com/instructions/fcaj-submission) |
+| Thứ 2 | Diễn tập hướng dẫn local từ README; đối chiếu từng bước với source và ghi chỗ cần sửa, không tự tạo môi trường AWS mới. | 07/12/2026 | 07/12/2026 | [Deployment guide](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/docs/DEPLOY-AWS.md) |
+| Thứ 3 | Chuẩn bị demo khách, ứng viên và HR bằng dữ liệu giả; làm rõ quyền xem thông tin, CV theo đơn và trạng thái tuyển dụng một chiều. | 08/12/2026 | 08/12/2026 | [JD Match CV source](https://github.com/HauTrungThanh/JD-Match-Cv) |
+| Thứ 4 | Rà khả năng giải thích sơ đồ và phạm vi các AWS service; kiểm tra tác giả, link và hình của ba blog nhóm trong báo cáo. | 09/12/2026 | 09/12/2026 | [Group blog source](https://github.com/BirdBB27/aws-fcaj-report/tree/e5fb44c1417f9a6f991f9e5639bc6e9dcaf69964/content/3-BlogsPosted) |
+| Thứ 5 | Đối chiếu tự đánh giá với công việc có nguồn; kiểm tra thông tin nhóm và minh chứng sự kiện cá nhân trước khi đưa vào hồ sơ nộp. | 10/12/2026 | 10/12/2026 | [FCAJ report requirements](https://hcm-rules.awsfcaj.com/project/content) |
+| Thứ 6 | Rà summary .md, architecture .xml, link workshop/report và hướng dẫn clean-up; bàn giao source và checklist tài nguyên còn phát sinh phí. | 11/12/2026 | 11/12/2026 | [FCAJ Submission](https://hcm-rules.awsfcaj.com/instructions/fcaj-submission) |
 
-### Kết quả trong tuần
+### Đầu ra và kết quả đối chiếu
 
-—
+**Đầu ra cần đạt:**
+
+- Kịch bản demo và danh sách kiểm tra tái lập, kiến trúc và hồ sơ nộp.
+- Bộ bàn giao source/tài liệu và runbook clean-up.
 
 ### Tài liệu tham khảo
 
+- [Deployment guide](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/docs/DEPLOY-AWS.md)
+- [JD Match CV source](https://github.com/HauTrungThanh/JD-Match-Cv)
+- [Group blog source](https://github.com/BirdBB27/aws-fcaj-report/tree/e5fb44c1417f9a6f991f9e5639bc6e9dcaf69964/content/3-BlogsPosted)
 - [FCAJ report requirements](https://hcm-rules.awsfcaj.com/project/content)
 - [FCAJ Submission](https://hcm-rules.awsfcaj.com/instructions/fcaj-submission)
-- [FCAJ scoring](https://hcm-rules.awsfcaj.com/scoring)
-- [JD Match CV source](https://github.com/HauTrungThanh/JD-Match-Cv)

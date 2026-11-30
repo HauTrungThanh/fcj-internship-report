@@ -1,0 +1,1112 @@
+{
+  "version": 1,
+  "scheduleType": "curriculum-allocation",
+  "reviewDate": "2026-11-30",
+  "internshipStartDate": "2026-09-21",
+  "internshipEndDate": "2026-12-21",
+  "calendarStartDate": "2026-09-21",
+  "calendarEndDate": "2026-12-13",
+  "semantics": "Daily dates allocate the twelve-week curriculum; they are not verified historical execution or completion dates. Observed results retain their actual review dates and sources.",
+  "references": {
+    "rules": {
+      "label": "FCAJ report requirements",
+      "url": "https://hcm-rules.awsfcaj.com/project/content"
+    },
+    "explore": {
+      "label": "Explore AWS Services",
+      "url": "https://cloudjourney.awsfcaj.com/1-explore/"
+    },
+    "portal": {
+      "label": "FCAJ Portal",
+      "url": "https://hcm-portal.awsfcaj.com/self-service/history"
+    },
+    "account": {
+      "label": "Create an AWS account",
+      "url": "https://docs.aws.amazon.com/accounts/latest/reference/manage-acct.html"
+    },
+    "iam": {
+      "label": "IAM roles",
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html"
+    },
+    "s3": {
+      "label": "Amazon S3",
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html"
+    },
+    "lambda": {
+      "label": "AWS Lambda",
+      "url": "https://docs.aws.amazon.com/lambda/latest/dg/welcome.html"
+    },
+    "ddb": {
+      "label": "Amazon DynamoDB",
+      "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html"
+    },
+    "cli": {
+      "label": "AWS CLI",
+      "url": "https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html"
+    },
+    "logs": {
+      "label": "Amazon CloudWatch",
+      "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html"
+    },
+    "budget": {
+      "label": "AWS Budgets",
+      "url": "https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html"
+    },
+    "project": {
+      "label": "JD Match CV source",
+      "url": "https://github.com/HauTrungThanh/JD-Match-Cv"
+    },
+    "api": {
+      "label": "Application API",
+      "url": "https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/backend/api.mjs"
+    },
+    "contracts": {
+      "label": "Public job contract",
+      "url": "https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/docs/API_DOCUMENTATION.md"
+    },
+    "score": {
+      "label": "Keyword/rubric scoring",
+      "url": "https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/backend/matching/score.mjs"
+    },
+    "sam": {
+      "label": "AWS SAM template",
+      "url": "https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/infra/template.yaml"
+    },
+    "deploy": {
+      "label": "Deployment guide",
+      "url": "https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/docs/DEPLOY-AWS.md"
+    },
+    "samDeploy": {
+      "label": "AWS SAM deployment",
+      "url": "https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/using-sam-cli-deploy.html"
+    },
+    "async": {
+      "label": "Asynchronous review design",
+      "url": "https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/docs/AWS-ASYNC-REVIEW.md"
+    },
+    "stream": {
+      "label": "Lambda and DynamoDB Streams",
+      "url": "https://docs.aws.amazon.com/lambda/latest/dg/with-ddb.html"
+    },
+    "failure": {
+      "label": "DynamoDB stream failure handling",
+      "url": "https://docs.aws.amazon.com/lambda/latest/dg/services-dynamodb-errors.html"
+    },
+    "performance": {
+      "label": "Asset performance and limits",
+      "url": "https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/docs/PERFORMANCE-500.md"
+    },
+    "r55": {
+      "label": "R55 regression results",
+      "url": "https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/docs/verification/2026-11-30-r55-check.txt"
+    },
+    "w62": {
+      "label": "W62 AWS rollout",
+      "url": "https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/docs/AWS_ROLLOUT_2026-11-30.md"
+    },
+    "ce": {
+      "label": "Cost Explorer usage evidence",
+      "url": "https://github.com/HauTrungThanh/fcj-internship-report/blob/main/docs/verification/2026-11-30-singapore-service-usage-daily.json"
+    },
+    "calc": {
+      "label": "AWS Pricing Calculator",
+      "url": "https://calculator.aws/"
+    },
+    "submission": {
+      "label": "FCAJ Submission",
+      "url": "https://hcm-rules.awsfcaj.com/instructions/fcaj-submission"
+    },
+    "report": {
+      "label": "FCAJ report source",
+      "url": "https://github.com/HauTrungThanh/fcj-internship-report"
+    },
+    "blogs": {
+      "label": "Group blog source",
+      "url": "https://github.com/BirdBB27/aws-fcaj-report/tree/e5fb44c1417f9a6f991f9e5639bc6e9dcaf69964/content/3-BlogsPosted"
+    }
+  },
+  "weeks": [
+    {
+      "week": 1,
+      "title": {
+        "vi": "Làm quen FCAJ, tài khoản AWS và Portal",
+        "en": "FCAJ orientation, AWS accounts, and the Portal"
+      },
+      "objective": {
+        "vi": "Nắm yêu cầu chương trình và cách truy cập môi trường học tập trước khi chọn đề tài. Tuần đầu tập trung vào tài khoản, Console và các nguyên tắc sử dụng AWS an toàn.",
+        "en": "Understand program requirements and learning access before choosing a project. The first week focuses on accounts, the Console, and safe AWS usage."
+      },
+      "tasks": [
+        {
+          "day": 0,
+          "scheduledStartDate": "2026-09-21",
+          "scheduledEndDate": "2026-09-21",
+          "text": {
+            "vi": "Đọc nội quy FCAJ và cấu trúc báo cáo; lập danh sách đầu mục Worklog, Proposal, Blog, Event, Workshop và hồ sơ nộp.",
+            "en": "Read FCAJ rules and report structure; list the Worklog, Proposal, Blog, Event, Workshop, and submission requirements."
+          },
+          "reference": "rules"
+        },
+        {
+          "day": 1,
+          "scheduledStartDate": "2026-09-22",
+          "scheduledEndDate": "2026-09-22",
+          "text": {
+            "vi": "Làm quen FCAJ Portal: đăng ký hoặc cập nhật tài khoản, xác thực email, xem thông báo và lịch sử hoạt động; phân biệt Portal với AWS Console.",
+            "en": "Learn the FCAJ Portal: register or update an account, verify email, locate notifications and activity history; distinguish it from the AWS Console."
+          },
+          "reference": "portal"
+        },
+        {
+          "day": 2,
+          "scheduledStartDate": "2026-09-23",
+          "scheduledEndDate": "2026-09-23",
+          "text": {
+            "vi": "Tìm hiểu quy trình tạo tài khoản AWS, thông tin liên hệ và MFA; xác định vai trò của root và phương thức đăng nhập dùng hằng ngày.",
+            "en": "Study AWS account setup, contact details, and MFA; identify the root account role and the sign-in method for everyday use."
+          },
+          "reference": "account"
+        },
+        {
+          "day": 3,
+          "scheduledStartDate": "2026-09-24",
+          "scheduledEndDate": "2026-09-24",
+          "text": {
+            "vi": "Khảo sát AWS Console: chọn region, tìm dịch vụ bằng thanh tìm kiếm; phân nhóm compute, storage, database và monitoring qua Explore AWS Services.",
+            "en": "Explore the AWS Console: choose a region and find services; use Explore AWS Services to classify compute, storage, database, and monitoring."
+          },
+          "reference": "explore"
+        },
+        {
+          "day": 4,
+          "scheduledStartDate": "2026-09-25",
+          "scheduledEndDate": "2026-09-25",
+          "text": {
+            "vi": "Tìm hiểu Billing, Free Tier và AWS Budgets; ghi phạm vi cảnh báo ngân sách và trách nhiệm chia sẻ khi thực hành trên cloud.",
+            "en": "Study Billing, Free Tier, and AWS Budgets; record what budget alerts cover and how shared responsibility applies to cloud exercises."
+          },
+          "reference": "budget"
+        }
+      ],
+      "deliverables": {
+        "vi": [
+          "Checklist yêu cầu chương trình và cấu trúc bộ báo cáo.",
+          "Sơ đồ phân biệt FCAJ Portal, AWS Console, tài khoản root và vai trò sử dụng; ghi chú MFA, region và cảnh báo ngân sách."
+        ],
+        "en": [
+          "A checklist of program requirements and report sections.",
+          "An access map distinguishing the FCAJ Portal, AWS Console, root account, and everyday roles, with notes on MFA, regions, and budget alerts."
+        ]
+      },
+      "evidence": null,
+      "startDate": "2026-09-21",
+      "endDate": "2026-09-27"
+    },
+    {
+      "week": 2,
+      "title": {
+        "vi": "Dịch vụ AWS nền tảng và công cụ phát triển",
+        "en": "AWS foundations and development tools"
+      },
+      "objective": {
+        "vi": "Hiểu vai trò của IAM, S3, Lambda, DynamoDB và CloudWatch; chuẩn bị công cụ trước khi bắt đầu xây ứng dụng. Phân biệt quyền người triển khai với quyền workload.",
+        "en": "Understand IAM, S3, Lambda, DynamoDB, and CloudWatch and prepare development tools before building the application. Separate deployment permissions from workload permissions."
+      },
+      "tasks": [
+        {
+          "day": 0,
+          "scheduledStartDate": "2026-09-28",
+          "scheduledEndDate": "2026-09-28",
+          "text": {
+            "vi": "Đọc IAM identity, policy và role; phân tích ví dụ Allow/Deny và nguyên tắc least privilege cho người dùng và Lambda.",
+            "en": "Study IAM identities, policies, and roles; analyze Allow/Deny examples and least privilege for users and Lambda."
+          },
+          "reference": "iam"
+        },
+        {
+          "day": 1,
+          "scheduledStartDate": "2026-09-29",
+          "scheduledEndDate": "2026-09-29",
+          "text": {
+            "vi": "Đọc S3 bucket/object, Block Public Access và mã hóa; mô tả vòng đời một tệp CV riêng tư từ lúc tải lên tới lúc được cấp quyền đọc.",
+            "en": "Study S3 buckets/objects, Block Public Access, and encryption; describe a private CV file lifecycle from upload to authorized retrieval."
+          },
+          "reference": "s3"
+        },
+        {
+          "day": 2,
+          "scheduledStartDate": "2026-09-30",
+          "scheduledEndDate": "2026-09-30",
+          "text": {
+            "vi": "Đọc Lambda runtime, memory, timeout và Function URL; phân biệt request đồng bộ, cold start và xử lý nền ở mức kiến trúc.",
+            "en": "Study Lambda runtimes, memory, timeouts, and Function URLs; distinguish synchronous requests, cold starts, and background processing at the architectural level."
+          },
+          "reference": "lambda"
+        },
+        {
+          "day": 3,
+          "scheduledStartDate": "2026-10-01",
+          "scheduledEndDate": "2026-10-01",
+          "text": {
+            "vi": "Đọc DynamoDB item, partition/sort key, GSI và on-demand; lập ví dụ truy vấn theo tài khoản, công ty và tin tuyển dụng.",
+            "en": "Study DynamoDB items, partition/sort keys, GSIs, and on-demand capacity; outline account-, company-, and job-scoped access patterns."
+          },
+          "reference": "ddb"
+        },
+        {
+          "day": 4,
+          "scheduledStartDate": "2026-10-02",
+          "scheduledEndDate": "2026-10-02",
+          "text": {
+            "vi": "Chuẩn bị Git, Node.js và CLI/SAM; tìm hiểu phiên đăng nhập tạm thời, log/metric CloudWatch và cách kiểm tra cấu hình bằng lệnh chỉ đọc.",
+            "en": "Prepare Git, Node.js, and CLI/SAM; study temporary sign-in sessions, CloudWatch logs/metrics, and read-only configuration checks."
+          },
+          "reference": "cli"
+        }
+      ],
+      "deliverables": {
+        "vi": [
+          "Bảng vai trò của năm dịch vụ và luồng truy cập dữ liệu mẫu.",
+          "Danh sách công cụ, lệnh kiểm tra phiên bản và cách đăng nhập bằng phiên tạm thời."
+        ],
+        "en": [
+          "A five-service responsibility table and sample data-access flow.",
+          "A tool/version checklist and temporary-session sign-in procedure."
+        ]
+      },
+      "evidence": null,
+      "startDate": "2026-09-28",
+      "endDate": "2026-10-04"
+    },
+    {
+      "week": 3,
+      "title": {
+        "vi": "Chọn đề tài JD Match CV và thiết kế nghiệp vụ",
+        "en": "JD Match CV topic selection and domain design"
+      },
+      "objective": {
+        "vi": "Chuyển bài toán lọc CV thành phạm vi có thể triển khai trong kỳ thực tập. Chốt tác nhân, luồng nghiệp vụ, dữ liệu và tiêu chí nghiệm thu trước khi code.",
+        "en": "Turn CV screening into a scope feasible for the internship. Define actors, workflows, data, and acceptance criteria before coding."
+      },
+      "tasks": [
+        {
+          "day": 0,
+          "scheduledStartDate": "2026-10-05",
+          "scheduledEndDate": "2026-10-05",
+          "text": {
+            "vi": "Phân tích khó khăn khi HR đọc CV thủ công; so sánh các hướng đề tài theo dữ liệu, độ khó, khả năng demo và thời gian thực hiện.",
+            "en": "Analyze manual CV-screening difficulties; compare project options by data needs, complexity, demo feasibility, and delivery time."
+          },
+          "reference": "rules"
+        },
+        {
+          "day": 1,
+          "scheduledStartDate": "2026-10-06",
+          "scheduledEndDate": "2026-10-06",
+          "text": {
+            "vi": "Xác định phạm vi JD Match CV: khách xem việc, ứng viên đăng nhập để nộp PDF, HR đăng JD và xử lý đơn; tách NLP khỏi phiên bản hiện tại.",
+            "en": "Define JD Match CV scope: guest browsing, authenticated PDF applications, and HR job/application management; defer NLP from the current version."
+          },
+          "reference": "project"
+        },
+        {
+          "day": 2,
+          "scheduledStartDate": "2026-10-07",
+          "scheduledEndDate": "2026-10-07",
+          "text": {
+            "vi": "Vẽ luồng ứng tuyển và ma trận quyền; xác định dữ liệu công khai, dữ liệu cá nhân và tiêu chí chấm chỉ HR được xem.",
+            "en": "Map application flows and permissions; identify public data, personal data, and scoring criteria visible only to authorized HR staff."
+          },
+          "reference": "contracts"
+        },
+        {
+          "day": 3,
+          "scheduledStartDate": "2026-10-08",
+          "scheduledEndDate": "2026-10-08",
+          "text": {
+            "vi": "Thiết kế account, company, job, application và CV metadata; liệt kê truy vấn chính và mối liên hệ giữa đơn, phiên bản JD và CV đã nộp.",
+            "en": "Design accounts, companies, jobs, applications, and CV metadata; list primary queries and relationships between an application, its JD version, and submitted CV."
+          },
+          "reference": "contracts"
+        },
+        {
+          "day": 4,
+          "scheduledStartDate": "2026-10-09",
+          "scheduledEndDate": "2026-10-09",
+          "text": {
+            "vi": "Soạn proposal, luồng kiến trúc S3–DynamoDB–Lambda, phạm vi Must-have và rủi ro; xác định dữ liệu giả dùng cho demo và kiểm thử.",
+            "en": "Draft the proposal, S3–DynamoDB–Lambda flow, must-have scope, and risks; define synthetic demo and test data."
+          },
+          "reference": "sam"
+        }
+      ],
+      "deliverables": {
+        "vi": [
+          "Proposal, danh sách use case, ma trận quyền và bản mô hình dữ liệu.",
+          "Phạm vi triển khai tập trung vào nghiệp vụ tuyển dụng và đối chiếu theo rubric; NLP là hướng phát triển."
+        ],
+        "en": [
+          "A proposal, use-case list, authorization matrix, and data model.",
+          "A delivery scope centered on recruitment workflows and rubric-based comparison; NLP remains future work."
+        ]
+      },
+      "evidence": {
+        "vi": "README, hợp đồng API và SAM ở phiên bản đối chiếu ngày 30/11/2026 mô tả các nhóm tác nhân, nghiệp vụ và dịch vụ trên.",
+        "en": "The README, API contract, and SAM version reviewed on 30 November 2026 describe these actors, workflows, and services.",
+        "refs": [
+          "project",
+          "contracts",
+          "sam"
+        ]
+      },
+      "startDate": "2026-10-05",
+      "endDate": "2026-10-11"
+    },
+    {
+      "week": 4,
+      "title": {
+        "vi": "Khung React, đăng nhập và phân quyền",
+        "en": "React foundation, sign-in, and authorization"
+      },
+      "objective": {
+        "vi": "Dành hai buổi cho khung giao diện và ba buổi cho phiên đăng nhập, phân quyền và rà lỗi. Giữ luồng xem công khai độc lập với luồng ứng tuyển.",
+        "en": "Allocate two sessions to the UI foundation and three to sessions, authorization, and error review. Keep public browsing separate from authenticated applications."
+      },
+      "tasks": [
+        {
+          "day": 0,
+          "scheduledStartDate": "2026-10-12",
+          "scheduledEndDate": "2026-10-12",
+          "text": {
+            "vi": "Tổ chức frontend theo feature, shared component và styles; cấu hình môi trường local, routing và lệnh build.",
+            "en": "Organize frontend features, shared components, and styles; configure local development, routing, and build commands."
+          },
+          "reference": "project"
+        },
+        {
+          "day": 1,
+          "scheduledStartDate": "2026-10-13",
+          "scheduledEndDate": "2026-10-13",
+          "text": {
+            "vi": "Dựng layout khách, ứng viên và HR; làm trang đăng nhập/đăng ký, thông báo lỗi và điều hướng trở lại JD đã chọn.",
+            "en": "Build guest, candidate, and HR layouts; create sign-in/registration forms, error feedback, and a return path to the selected job."
+          },
+          "reference": "api"
+        },
+        {
+          "day": 2,
+          "scheduledStartDate": "2026-10-14",
+          "scheduledEndDate": "2026-10-14",
+          "text": {
+            "vi": "Xử lý băm mật khẩu, phiên và cookie HttpOnly; kiểm tra remember me, đăng xuất và thông báo quên mật khẩu theo khả năng backend.",
+            "en": "Handle password hashing, sessions, and HttpOnly cookies; review remember me, sign-out, and password-recovery behavior supported by the backend."
+          },
+          "reference": "api"
+        },
+        {
+          "day": 3,
+          "scheduledStartDate": "2026-10-15",
+          "scheduledEndDate": "2026-10-15",
+          "text": {
+            "vi": "Áp dụng ma trận quyền ở API; kiểm tra role, quyền sở hữu dữ liệu và phạm vi công ty, kể cả khi người dùng gọi API trực tiếp.",
+            "en": "Apply the permission matrix at the API; check roles, ownership, and company scope even when clients call endpoints directly."
+          },
+          "reference": "api"
+        },
+        {
+          "day": 4,
+          "scheduledStartDate": "2026-10-16",
+          "scheduledEndDate": "2026-10-16",
+          "text": {
+            "vi": "Rà luồng khách, ứng viên và HR, phiên hết hạn và đường dẫn riêng tư; sửa lỗi điều hướng và kiểm tra responsive của form.",
+            "en": "Review guest/candidate/HR flows, expired sessions, and private routes; fix navigation issues and inspect form responsiveness."
+          },
+          "reference": "api"
+        }
+      ],
+      "deliverables": {
+        "vi": [
+          "Khung giao diện React và luồng truy cập theo vai trò.",
+          "Bảng kiểm tra đăng nhập, phiên hết hạn, quyền API và điều hướng; frontend không thay thế kiểm tra quyền phía server."
+        ],
+        "en": [
+          "A React UI foundation and role-aware access flow.",
+          "A checklist for sign-in, expired sessions, API permissions, and navigation; frontend route guards do not replace server authorization."
+        ]
+      },
+      "evidence": {
+        "vi": "Source backend có logic phiên và phân quyền. Log R55 ngày 30/11 ghi kết quả regression của phiên bản hiện tại.",
+        "en": "The backend source contains session and authorization logic. R55 records regression results on 30 November for the current version.",
+        "refs": [
+          "api",
+          "r55"
+        ]
+      },
+      "startDate": "2026-10-12",
+      "endDate": "2026-10-18"
+    },
+    {
+      "week": 5,
+      "title": {
+        "vi": "Tin tuyển dụng, công ty và bộ lọc",
+        "en": "Job publishing, companies, and search filters"
+      },
+      "objective": {
+        "vi": "Xây luồng đăng tin và tra cứu trên cùng data contract. Tách thẻ tóm tắt với trang chi tiết, đồng thời dành một buổi riêng cho bộ lọc và một buổi cho kiểm tra dữ liệu công khai.",
+        "en": "Build publishing and browsing around one data contract. Separate summary cards from details, reserving a session for filters and another for public-data review."
+      },
+      "tasks": [
+        {
+          "day": 0,
+          "scheduledStartDate": "2026-10-19",
+          "scheduledEndDate": "2026-10-19",
+          "text": {
+            "vi": "Làm form HR nhập vị trí, mô tả, yêu cầu, quyền lợi, địa điểm và giờ làm việc; bổ sung publishedAt và applicationDeadline.",
+            "en": "Build the HR form for title, description, requirements, benefits, location, and working hours; include publishedAt and applicationDeadline."
+          },
+          "reference": "contracts"
+        },
+        {
+          "day": 1,
+          "scheduledStartDate": "2026-10-20",
+          "scheduledEndDate": "2026-10-20",
+          "text": {
+            "vi": "Chuẩn bị dữ liệu demo nhiều công ty, nhiều vị trí và nhóm không yêu cầu kinh nghiệm; tách danh sách công ty khỏi trang giới thiệu chi tiết.",
+            "en": "Prepare demo companies and multiple positions, including no-experience roles; separate company listings from full company profiles."
+          },
+          "reference": "project"
+        },
+        {
+          "day": 2,
+          "scheduledStartDate": "2026-10-21",
+          "scheduledEndDate": "2026-10-21",
+          "text": {
+            "vi": "Dựng Job Card gọn và trang chi tiết; giữ danh sách hai cột desktop, năm hàng mỗi trang và liên kết tới trang cuối.",
+            "en": "Build compact job cards and full details; retain two desktop columns, five rows per page, and a last-page link."
+          },
+          "reference": "contracts"
+        },
+        {
+          "day": 3,
+          "scheduledStartDate": "2026-10-22",
+          "scheduledEndDate": "2026-10-22",
+          "text": {
+            "vi": "Kết hợp tìm kiếm, bộ lọc vị trí/kinh nghiệm và phân trang; xử lý không có kết quả, nội dung dài và múi giờ Asia/Ho_Chi_Minh.",
+            "en": "Combine search, title/experience filters, and pagination; handle empty results, long content, and the Asia/Ho_Chi_Minh timezone."
+          },
+          "reference": "contracts"
+        },
+        {
+          "day": 4,
+          "scheduledStartDate": "2026-10-23",
+          "scheduledEndDate": "2026-10-23",
+          "text": {
+            "vi": "Rà public serializer của danh sách và chi tiết; không trả rubric, ownerId hoặc dữ liệu ứng viên; kiểm tra ngày đăng không đổi khi sửa JD.",
+            "en": "Review list/detail public serializers; exclude rubrics, ownerId, and candidate data; ensure editing a JD does not reset its publication date."
+          },
+          "reference": "api"
+        }
+      ],
+      "deliverables": {
+        "vi": [
+          "Luồng HR đăng tin, danh sách/chi tiết việc làm và danh sách/chi tiết công ty.",
+          "Bộ lọc, phân trang và quy tắc ngày tháng dùng chung; checklist kiểm soát dữ liệu trả về cho khách."
+        ],
+        "en": [
+          "HR publishing, job listing/detail, and company listing/detail flows.",
+          "Shared filters, pagination, and date rules, with a checklist for public response fields."
+        ]
+      },
+      "evidence": {
+        "vi": "Hợp đồng API và source hiện tại có các trường ngày và luồng công khai. W62 ghi nhận 16 kiểm tra công khai đạt ngày 30/11.",
+        "en": "The current API contract and source include the date fields and public flows. W62 records 16 passing public checks on 30 November.",
+        "refs": [
+          "contracts",
+          "w62"
+        ]
+      },
+      "startDate": "2026-10-19",
+      "endDate": "2026-10-25"
+    },
+    {
+      "week": 6,
+      "title": {
+        "vi": "Nộp CV, lưu trữ riêng tư và hồ sơ ứng viên",
+        "en": "CV submission, private storage, and candidate profiles"
+      },
+      "objective": {
+        "vi": "Ưu tiên luồng CV an toàn trước khi tính điểm: đăng nhập, kiểm tra tệp, lưu riêng tư và gắn đúng đơn. Hai buổi giữa tuần dành cho upload và quyền truy cập.",
+        "en": "Prioritize a safe CV path before scoring: sign-in, file validation, private storage, and correct application linkage. Reserve two midweek sessions for upload and access control."
+      },
+      "tasks": [
+        {
+          "day": 0,
+          "scheduledStartDate": "2026-10-26",
+          "scheduledEndDate": "2026-10-26",
+          "text": {
+            "vi": "Nối nút ứng tuyển với phiên đăng nhập và JD đang xem; cho ứng viên xem danh sách đơn và mở lại JD để đối chiếu.",
+            "en": "Connect Apply to the signed-in session and selected JD; let candidates review submitted applications and reopen the relevant JD."
+          },
+          "reference": "api"
+        },
+        {
+          "day": 1,
+          "scheduledStartDate": "2026-10-27",
+          "scheduledEndDate": "2026-10-27",
+          "text": {
+            "vi": "Xử lý upload PDF tối đa 3 MB: kiểm tra kiểu tệp, dung lượng và nội dung không hợp lệ; chuẩn bị PDF giả cho các ca lỗi.",
+            "en": "Handle PDF uploads up to 3 MB: validate type, size, and malformed content; prepare synthetic PDFs for error cases."
+          },
+          "reference": "api"
+        },
+        {
+          "day": 2,
+          "scheduledStartDate": "2026-10-28",
+          "scheduledEndDate": "2026-10-28",
+          "text": {
+            "vi": "Tách file CV trong S3 private khỏi metadata DynamoDB; kiểm tra chủ sở hữu, phạm vi công ty và quyền đọc file theo đơn ứng tuyển.",
+            "en": "Separate private S3 CV files from DynamoDB metadata; check ownership, company scope, and application-specific file access."
+          },
+          "reference": "s3"
+        },
+        {
+          "day": 3,
+          "scheduledStartDate": "2026-10-29",
+          "scheduledEndDate": "2026-10-29",
+          "text": {
+            "vi": "Gắn snapshot JD/CV vào đơn, xử lý nộp lặp và lỗi giữa các bước; kiểm tra người dùng không đọc được CV của tài khoản khác.",
+            "en": "Attach JD/CV snapshots to applications and handle repeated submissions and partial failures; verify cross-account CV access is denied."
+          },
+          "reference": "api"
+        },
+        {
+          "day": 4,
+          "scheduledStartDate": "2026-10-30",
+          "scheduledEndDate": "2026-10-30",
+          "text": {
+            "vi": "Tổ chức hồ sơ ở chế độ xem, nút chỉnh sửa riêng và thư viện CV ở ngoài form; giữ tùy chọn gợi ý công việc mặc định tắt.",
+            "en": "Organize the profile as a read view with separate editing and a CV library outside the form; keep job-recommendation opt-in disabled by default."
+          },
+          "reference": "project"
+        }
+      ],
+      "deliverables": {
+        "vi": [
+          "Luồng nộp PDF, metadata ứng tuyển và quyền đọc CV theo đơn.",
+          "Trang hồ sơ, thư viện CV và bảng ca lỗi upload; dữ liệu demo không chứa CV cá nhân."
+        ],
+        "en": [
+          "A PDF application flow, application metadata, and application-scoped CV access.",
+          "A profile page, CV library, and upload-error checklist using synthetic rather than personal CVs."
+        ]
+      },
+      "evidence": {
+        "vi": "API và bản local hiện tại có luồng hồ sơ/CV; R55 là kết quả kiểm tra local ngày 30/11. Kiểm thử cloud có đăng nhập và worker xuyên suốt chưa được xác nhận trong bằng chứng hiện có.",
+        "en": "The current API and local version contain profile/CV flows; R55 is a local verification record dated 30 November. Existing evidence does not establish authenticated cloud E2E with the worker.",
+        "refs": [
+          "api",
+          "r55"
+        ]
+      },
+      "startDate": "2026-10-26",
+      "endDate": "2026-11-01"
+    },
+    {
+      "week": 7,
+      "title": {
+        "vi": "Trích xuất PDF, rubric và đối chiếu CV",
+        "en": "PDF extraction, rubrics, and CV comparison"
+      },
+      "objective": {
+        "vi": "Dành hai buổi cho nội dung PDF và hai buổi cho rubric, snapshot và dữ liệu cạnh tranh. Giữ điểm số ở vai trò hỗ trợ HR, không coi từ khóa là bằng chứng CV trung thực.",
+        "en": "Allocate two sessions to PDF content and two to rubrics, snapshots, and concurrent updates. Keep scores as HR decision support; keywords do not establish CV truthfulness."
+      },
+      "tasks": [
+        {
+          "day": 0,
+          "scheduledStartDate": "2026-11-02",
+          "scheduledEndDate": "2026-11-02",
+          "text": {
+            "vi": "Đọc luồng trích xuất văn bản; tạo PDF giả có chữ, PDF scan, PDF lỗi và nội dung ít thông tin để phân loại đầu vào.",
+            "en": "Review text extraction; create synthetic text, scanned, malformed, and information-poor PDFs to classify input behavior."
+          },
+          "reference": "score"
+        },
+        {
+          "day": 1,
+          "scheduledStartDate": "2026-11-03",
+          "scheduledEndDate": "2026-11-03",
+          "text": {
+            "vi": "Chuẩn hóa văn bản và đối chiếu đoạn trích với tiêu chí JD; ghi các trường hợp từ khóa thiếu ngữ cảnh và tệp cần HR xem thủ công.",
+            "en": "Normalize text and compare excerpts against JD criteria; document context-poor keywords and files needing manual HR review."
+          },
+          "reference": "score"
+        },
+        {
+          "day": 2,
+          "scheduledStartDate": "2026-11-04",
+          "scheduledEndDate": "2026-11-04",
+          "text": {
+            "vi": "Xây form rubric có trọng số, kiểm tra tổng trọng số và cảnh báo khi lưu mà chưa có tiêu chí; tách rubric khỏi API công khai.",
+            "en": "Build weighted rubric editing, validate total weights, warn on empty criteria, and exclude rubrics from public APIs."
+          },
+          "reference": "score"
+        },
+        {
+          "day": 3,
+          "scheduledStartDate": "2026-11-05",
+          "scheduledEndDate": "2026-11-05",
+          "text": {
+            "vi": "Kiểm tra khóa phiên bản tiêu chí sau hồ sơ đầu tiên; giữ snapshot cho từng đơn và xử lý sửa rubric đồng thời với lần nộp đầu.",
+            "en": "Review rubric-version locking after the first application, per-application snapshots, and concurrent rubric editing during first submission."
+          },
+          "reference": "api"
+        },
+        {
+          "day": 4,
+          "scheduledStartDate": "2026-11-06",
+          "scheduledEndDate": "2026-11-06",
+          "text": {
+            "vi": "Rà điểm và bằng chứng hiển thị cho HR bằng bộ PDF giả; ghi giới hạn keyword/rule-based matching và phần NLP/OCR chưa triển khai.",
+            "en": "Review scores and HR-facing evidence using synthetic PDFs; document keyword/rule-based limits and deferred NLP/OCR work."
+          },
+          "reference": "r55"
+        }
+      ],
+      "deliverables": {
+        "vi": [
+          "Luồng trích xuất và đối chiếu CV theo rubric, kèm ma trận tệp đầu vào.",
+          "Quy tắc phiên bản tiêu chí, snapshot và cảnh báo; không công bố độ chính xác ML hoặc khả năng xác minh CV khi chưa đo."
+        ],
+        "en": [
+          "A rubric-based extraction/comparison flow and input-file matrix.",
+          "Rubric versioning, snapshots, and validation rules; no unmeasured ML accuracy or CV-veracity claim."
+        ]
+      },
+      "evidence": {
+        "vi": "Mô-đun score và API ở phiên bản đối chiếu dùng từ khóa/quy tắc. Bộ kiểm tra R55 có nguồn lưu trong Git; NLP và OCR không được ghi thành chức năng đã hoàn thành.",
+        "en": "The reviewed score module and API use keywords/rules. R55 verification evidence is stored in Git; NLP and OCR are not recorded as completed features.",
+        "refs": [
+          "score",
+          "api",
+          "r55"
+        ]
+      },
+      "startDate": "2026-11-02",
+      "endDate": "2026-11-08"
+    },
+    {
+      "week": 8,
+      "title": {
+        "vi": "Quy trình HR, nhiều thành viên và giao tiếp ứng tuyển",
+        "en": "HR workflows, company members, and application messaging"
+      },
+      "objective": {
+        "vi": "Hoàn thiện quy trình xử lý đơn sau khi có CV và kết quả đối chiếu. Dành hai buổi cho trạng thái một chiều và đồng bộ, hai buổi cho quyền theo công ty.",
+        "en": "Complete application handling after CV submission and comparison. Allocate two sessions to forward-only status synchronization and two to company-scoped permissions."
+      },
+      "tasks": [
+        {
+          "day": 0,
+          "scheduledStartDate": "2026-11-09",
+          "scheduledEndDate": "2026-11-09",
+          "text": {
+            "vi": "Thiết kế thanh trạng thái có các mốc thẳng hàng; hỗ trợ chuyển bước bằng một lần bấm và chặn chuyển lùi ở backend.",
+            "en": "Design an aligned milestone bar; support single-click advancement and block backward transitions at the backend."
+          },
+          "reference": "api"
+        },
+        {
+          "day": 1,
+          "scheduledStartDate": "2026-11-10",
+          "scheduledEndDate": "2026-11-10",
+          "text": {
+            "vi": "Đồng bộ trạng thái giữa HR và ứng viên; kiểm tra cạnh tranh cập nhật và khả năng mở JD, hồ sơ chỉ xem, CV đúng đơn.",
+            "en": "Synchronize HR/candidate status; review competing updates and access to the JD, read-only profile, and application-specific CV."
+          },
+          "reference": "api"
+        },
+        {
+          "day": 2,
+          "scheduledStartDate": "2026-11-11",
+          "scheduledEndDate": "2026-11-11",
+          "text": {
+            "vi": "Tách thông tin cá nhân HR với hồ sơ công ty; xử lý nhiều HR trong cùng công ty, lời mời và quyền truy cập dữ liệu.",
+            "en": "Separate HR personal settings from company profiles; handle multiple HR members, invitations, and data-access permissions."
+          },
+          "reference": "api"
+        },
+        {
+          "day": 3,
+          "scheduledStartDate": "2026-11-12",
+          "scheduledEndDate": "2026-11-12",
+          "text": {
+            "vi": "Rà quyền HR theo công ty và theo đơn; thêm bộ lọc vị trí cho tài khoản demo nhưng giữ truy vấn tài khoản thật đúng phạm vi.",
+            "en": "Review company- and application-scoped HR permissions; add demo-position filters while preserving real-account query boundaries."
+          },
+          "reference": "contracts"
+        },
+        {
+          "day": 4,
+          "scheduledStartDate": "2026-11-13",
+          "scheduledEndDate": "2026-11-13",
+          "text": {
+            "vi": "Sắp xếp đoạn chat theo bên gửi và khoảng cách; đưa thông báo tuyển dụng lên trên, rà thư viện CV và chế độ sáng/tối.",
+            "en": "Organize messages by sender and spacing; move recruitment notices to the top and review the CV library and light/dark modes."
+          },
+          "reference": "project"
+        }
+      ],
+      "deliverables": {
+        "vi": [
+          "Luồng HR xử lý đơn một chiều và phần theo dõi tương ứng của ứng viên.",
+          "Ma trận quyền nhiều HR, thông tin công ty tách biệt, bộ lọc demo và checklist rà giao diện."
+        ],
+        "en": [
+          "A forward-only HR application workflow and matching candidate tracking.",
+          "A multi-HR authorization matrix, separate company settings, demo filters, and a UI review checklist."
+        ]
+      },
+      "evidence": {
+        "vi": "Các luồng nghiệp vụ có trong source đối chiếu. Hồ sơ và sáng/tối ở bản local mới hơn bản AWS được W62 ghi nhận; không coi mọi thay đổi giao diện đã lên cloud.",
+        "en": "These workflows appear in the reviewed source. Local profile and theme changes are newer than the AWS version recorded by W62; not every UI change is claimed deployed.",
+        "refs": [
+          "api",
+          "r55",
+          "w62"
+        ]
+      },
+      "startDate": "2026-11-09",
+      "endDate": "2026-11-15"
+    },
+    {
+      "week": 9,
+      "title": {
+        "vi": "Thiết kế hạ tầng và chuẩn bị triển khai AWS",
+        "en": "Infrastructure design and AWS deployment preparation"
+      },
+      "objective": {
+        "vi": "Chuyển từ cấu hình local sang hạ tầng SAM có quyền, lưu trữ và cách rollback rõ ràng. Dành hai buổi đầu cho data access và tài nguyên, hai buổi sau cho bảo mật và đóng gói.",
+        "en": "Move from local configuration to SAM infrastructure with explicit permissions, storage, and rollback procedures. Use two sessions for access patterns/resources and two for security/packaging."
+      },
+      "tasks": [
+        {
+          "day": 0,
+          "scheduledStartDate": "2026-11-16",
+          "scheduledEndDate": "2026-11-16",
+          "text": {
+            "vi": "Lập access pattern DynamoDB và hai GSI scope/secondary; rà khóa, projection và on-demand theo luồng job/account/company.",
+            "en": "Map DynamoDB access patterns and scope/secondary GSIs; review keys, projections, and on-demand capacity for job/account/company flows."
+          },
+          "reference": "sam"
+        },
+        {
+          "day": 1,
+          "scheduledStartDate": "2026-11-17",
+          "scheduledEndDate": "2026-11-17",
+          "text": {
+            "vi": "Đọc SAM cho Lambda API Node.js 22, Function URL, S3 private và log group; phân biệt tài nguyên có trong template với hạ tầng dự kiến.",
+            "en": "Review SAM for the Node.js 22 API Lambda, Function URL, private S3, and log group; distinguish actual template resources from proposed additions."
+          },
+          "reference": "sam"
+        },
+        {
+          "day": 2,
+          "scheduledStartDate": "2026-11-18",
+          "scheduledEndDate": "2026-11-18",
+          "text": {
+            "vi": "Rà execution role theo action/resource, Block Public Access và SSE-S3; kiểm tra phân quyền ứng dụng khi Function URL dùng AuthType NONE.",
+            "en": "Review execution-role actions/resources, Block Public Access, and SSE-S3; check application authorization with AuthType NONE on the Function URL."
+          },
+          "reference": "iam"
+        },
+        {
+          "day": 3,
+          "scheduledStartDate": "2026-11-19",
+          "scheduledEndDate": "2026-11-19",
+          "text": {
+            "vi": "Chuẩn bị profile phiên tạm thời và gói build; kiểm tra backend/shared, asset hash, biến cấu hình cần thiết và cách giữ secret ngoài Git.",
+            "en": "Prepare a temporary-session profile and build package; review backend/shared modules, asset hashes, required configuration, and keeping secrets out of Git."
+          },
+          "reference": "deploy"
+        },
+        {
+          "day": 4,
+          "scheduledStartDate": "2026-11-20",
+          "scheduledEndDate": "2026-11-20",
+          "text": {
+            "vi": "Rà change set, giả định chi phí, điều kiện dừng và rollback; ghi thủ tục xin duyệt trước khi tạo hoặc cập nhật tài nguyên có phí.",
+            "en": "Review the change set, cost assumptions, stop conditions, and rollback; document approval before creating or updating billable resources."
+          },
+          "reference": "samDeploy"
+        }
+      ],
+      "deliverables": {
+        "vi": [
+          "Sơ đồ tài nguyên, access pattern DynamoDB, SAM và ma trận IAM.",
+          "Runbook đóng gói, triển khai, rollback và dọn tài nguyên."
+        ],
+        "en": [
+          "A resource diagram, DynamoDB access patterns, SAM template, and IAM matrix.",
+          "Packaging, deployment, rollback, and cleanup runbooks."
+        ]
+      },
+      "evidence": {
+        "vi": "SAM và hướng dẫn triển khai được lưu trong source. Metadata stack đã đọc ngày 30/11 ghi UPDATE_COMPLETE; W62 ghi cấu hình và phạm vi kiểm tra sau triển khai.",
+        "en": "SAM and deployment guidance are stored in the source. Stack metadata read on 30 November reports UPDATE_COMPLETE; W62 records the configuration and post-deployment check scope.",
+        "refs": [
+          "sam",
+          "deploy",
+          "w62"
+        ]
+      },
+      "startDate": "2026-11-16",
+      "endDate": "2026-11-22"
+    },
+    {
+      "week": 10,
+      "title": {
+        "vi": "Xử lý bất đồng bộ, giám sát và hiệu năng tài nguyên",
+        "en": "Asynchronous processing, monitoring, and asset performance"
+      },
+      "objective": {
+        "vi": "Dành ba buổi cho worker, dữ liệu trùng và xử lý lỗi; hai buổi còn lại cho vận hành và asset. Kiểm tra rõ luồng DynamoDB Streams, Lambda worker và SQS nhận lỗi.",
+        "en": "Reserve three sessions for the worker, duplicate events, and failures, and two for operations/assets. Make the DynamoDB Streams, Lambda worker, and SQS failure path explicit."
+      },
+      "tasks": [
+        {
+          "day": 0,
+          "scheduledStartDate": "2026-11-23",
+          "scheduledEndDate": "2026-11-23",
+          "text": {
+            "vi": "Thiết kế trạng thái xử lý đơn và event DynamoDB Streams kích hoạt Lambda worker; xác định snapshot rubric/CV cần dùng khi chấm.",
+            "en": "Design application-processing states and DynamoDB Streams events for the Lambda worker; identify the rubric/CV snapshots needed for scoring."
+          },
+          "reference": "async"
+        },
+        {
+          "day": 1,
+          "scheduledStartDate": "2026-11-24",
+          "scheduledEndDate": "2026-11-24",
+          "text": {
+            "vi": "Rà worker với role riêng, retry và event trùng; kiểm tra điều kiện cập nhật kết quả để không ghi đè trạng thái mới hơn.",
+            "en": "Review the worker role, retries, and duplicate events; check update conditions so stale results cannot overwrite newer state."
+          },
+          "reference": "stream"
+        },
+        {
+          "day": 2,
+          "scheduledStartDate": "2026-11-25",
+          "scheduledEndDate": "2026-11-25",
+          "text": {
+            "vi": "Thiết kế xử lý bản ghi lỗi, SQS failure destination và ba CloudWatch alarm; phân biệt hàng đợi nhận lỗi với queue xử lý chính.",
+            "en": "Design failed-record handling, the SQS failure destination, and three CloudWatch alarms; distinguish a failure queue from the primary processing path."
+          },
+          "reference": "failure"
+        },
+        {
+          "day": 3,
+          "scheduledStartDate": "2026-11-26",
+          "scheduledEndDate": "2026-11-26",
+          "text": {
+            "vi": "Lập runbook xem log/metric, giữ log 7 ngày và artifact 30 ngày; đối chiếu cấu hình với stack, chuẩn bị kiểm tra nhỏ có giới hạn.",
+            "en": "Prepare a log/metric runbook, seven-day log retention, and 30-day artifact retention; compare settings with the stack and define a bounded verification run."
+          },
+          "reference": "logs"
+        },
+        {
+          "day": 4,
+          "scheduledStartDate": "2026-11-27",
+          "scheduledEndDate": "2026-11-27",
+          "text": {
+            "vi": "Rà ảnh WebP nhiều kích thước, cache asset theo hash và Brotli/gzip; xác định chỉ số cần đo trước/sau, không suy kết quả từ tốc độ chạy local.",
+            "en": "Review responsive WebP assets, content-hash caching, and Brotli/gzip; define before/after measurements without substituting local timings for AWS results."
+          },
+          "reference": "performance"
+        }
+      ],
+      "deliverables": {
+        "vi": [
+          "Luồng xử lý nền, quy tắc retry/idempotency và sơ đồ đường đi khi lỗi.",
+          "Checklist log, alarm, retention và asset; kịch bản kiểm tra có giới hạn request, thời gian và điều kiện dừng."
+        ],
+        "en": [
+          "A background-processing flow, retry/idempotency rules, and failure-path diagram.",
+          "A log/alarm/retention/asset checklist and a verification scenario bounded by requests, duration, and stop conditions."
+        ]
+      },
+      "evidence": {
+        "vi": "Git có metadata ngày 28–29/11. W62 ghi stack và worker ở đợt cập nhật ngày 30/11; kiểm tra worker xuyên suốt và thử tải lớn chưa có kết quả được xác nhận.",
+        "en": "Git contains metadata from 28–29 November. W62 records the stack and worker in the 30 November rollout; worker E2E and large-load verification are not established.",
+        "refs": [
+          "project",
+          "w62",
+          "async"
+        ]
+      },
+      "startDate": "2026-11-23",
+      "endDate": "2026-11-29"
+    },
+    {
+      "week": 11,
+      "title": {
+        "vi": "Kiểm chứng hệ thống và hoàn thiện bản báo cáo ngày 30/11",
+        "en": "System verification and the 30 November report edition"
+      },
+      "objective": {
+        "vi": "Tổng hợp source, log kiểm thử và dữ liệu AWS để hoàn thiện bản báo cáo ngày 30/11/2026. Đối chiếu phạm vi local/cloud, rà chất lượng tài liệu và chuẩn bị hồ sơ bàn giao.",
+        "en": "Compile source, test logs, and AWS data for the 30 November 2026 report edition. Reconcile local/cloud scope, review documentation quality, and prepare handoff materials."
+      },
+      "tasks": [
+        {
+          "day": 0,
+          "scheduledStartDate": "2026-11-30",
+          "scheduledEndDate": "2026-11-30",
+          "text": {
+            "vi": "Tổng hợp R55: lint, types, 77 tests và build; W62: cập nhật hai Lambda, 16/16 public checks. Đối soát Cost Explorer, hoàn thiện report EN/VI và xuất bản GitHub Pages.",
+            "en": "Compile R55 lint/types/77 tests/build and W62 two-Lambda rollout/16 public checks. Reconcile Cost Explorer, finalize EN/VI report content, and publish GitHub Pages."
+          },
+          "reference": "r55"
+        },
+        {
+          "day": 1,
+          "scheduledStartDate": "2026-12-01",
+          "scheduledEndDate": "2026-12-01",
+          "text": {
+            "vi": "Rà hồ sơ minh chứng với phiên bản local/cloud; chụp bổ sung các màn hình còn thiếu bằng dữ liệu giả và che thông tin nhạy cảm.",
+            "en": "Review evidence against local/cloud versions; capture missing screens with synthetic data and redact sensitive details."
+          },
+          "reference": "w62"
+        },
+        {
+          "day": 2,
+          "scheduledStartDate": "2026-12-02",
+          "scheduledEndDate": "2026-12-02",
+          "text": {
+            "vi": "Rà kịch bản CV end-to-end có đăng nhập, worker và quyền HR; chỉ chạy trên AWS sau khi có duyệt phạm vi, request và chi phí.",
+            "en": "Review authenticated CV E2E, worker, and HR authorization scenarios; run on AWS only after scope, request limits, and costs are approved."
+          },
+          "reference": "async"
+        },
+        {
+          "day": 3,
+          "scheduledStartDate": "2026-12-03",
+          "scheduledEndDate": "2026-12-03",
+          "text": {
+            "vi": "Đối chiếu số liệu Cost Explorer khi kỳ dữ liệu cập nhật; lập Calculator theo workload riêng, tách usage, đơn giá và chi phí được AWS ghi nhận.",
+            "en": "Reconcile Cost Explorer as the reporting period updates; prepare a workload-specific Calculator estimate separating usage, rates, and AWS-recorded cost."
+          },
+          "reference": "ce"
+        },
+        {
+          "day": 4,
+          "scheduledStartDate": "2026-12-04",
+          "scheduledEndDate": "2026-12-04",
+          "text": {
+            "vi": "Rà references, ảnh, sơ đồ, ba blog nhóm và chuyển ngôn ngữ; sửa sai lệch nội dung và lưu lại danh sách kiểm tra bàn giao.",
+            "en": "Review references, images, architecture, group blogs, and language switching; correct inconsistencies and retain the handoff checklist."
+          },
+          "reference": "report"
+        }
+      ],
+      "deliverables": {
+        "vi": [
+          "Bản báo cáo EN/VI xuất bản ngày 30/11, có lịch trình đủ 12 tuần và bảng chi phí đúng phạm vi dữ liệu.",
+          "Bộ đối chiếu source, kết quả local, biên bản AWS và danh sách phép kiểm tra bổ sung."
+        ],
+        "en": [
+          "An EN/VI report edition published on 30 November, including the full twelve-week schedule and correctly scoped cost data.",
+          "Source, local-test, and AWS-rollout cross-references, plus a follow-up verification checklist."
+        ]
+      },
+      "evidence": {
+        "vi": "Đã có R55 ghi 77 tests, W62 ghi 16/16 public checks và phản hồi Cost Explorer đọc ngày 30/11. CE đang hiển thị 0,00 USD/Estimated cho phạm vi Singapore, chưa tách riêng toàn bộ dự án hoặc chốt hóa đơn. Báo cáo đã có lần Hugo build và Pages thành công; bản lịch trình mới được kiểm tra trong đợt cập nhật này.",
+        "en": "R55 records 77 tests, W62 records 16 passing public checks, and Cost Explorer was read on 30 November. CE currently shows USD 0.00/Estimated for the Singapore scope, not a complete project allocation or final invoice. Earlier Hugo/Pages publication succeeded; the revised schedule is verified in this update.",
+        "refs": [
+          "r55",
+          "w62",
+          "ce",
+          "report"
+        ]
+      },
+      "startDate": "2026-11-30",
+      "endDate": "2026-12-06"
+    },
+    {
+      "week": 12,
+      "title": {
+        "vi": "Diễn tập, đối chiếu hồ sơ nộp và bàn giao",
+        "en": "Rehearsal, submission review, and handoff"
+      },
+      "objective": {
+        "vi": "Dùng bản báo cáo đã xuất bản để diễn tập giải thích hệ thống, rà khả năng tái lập và chuẩn bị bộ bàn giao. Trọng tâm là demo nghiệp vụ, giải thích kiến trúc và đối chiếu hồ sơ nộp.",
+        "en": "Use the published report to rehearse the system explanation, review reproducibility, and prepare handoff materials. Focus on workflow demonstrations, architecture explanations, and submission review."
+      },
+      "tasks": [
+        {
+          "day": 0,
+          "scheduledStartDate": "2026-12-07",
+          "scheduledEndDate": "2026-12-07",
+          "text": {
+            "vi": "Diễn tập hướng dẫn local từ README; đối chiếu từng bước với source và ghi chỗ cần sửa, không tự tạo môi trường AWS mới.",
+            "en": "Rehearse local setup from the README; compare each step with the source and record needed fixes without creating a new AWS environment."
+          },
+          "reference": "deploy"
+        },
+        {
+          "day": 1,
+          "scheduledStartDate": "2026-12-08",
+          "scheduledEndDate": "2026-12-08",
+          "text": {
+            "vi": "Chuẩn bị demo khách, ứng viên và HR bằng dữ liệu giả; làm rõ quyền xem thông tin, CV theo đơn và trạng thái tuyển dụng một chiều.",
+            "en": "Prepare a synthetic-data demo for guests, candidates, and HR covering profile access, application-specific CVs, and forward-only status."
+          },
+          "reference": "project"
+        },
+        {
+          "day": 2,
+          "scheduledStartDate": "2026-12-09",
+          "scheduledEndDate": "2026-12-09",
+          "text": {
+            "vi": "Rà khả năng giải thích sơ đồ và phạm vi các AWS service; kiểm tra tác giả, link và hình của ba blog nhóm trong báo cáo.",
+            "en": "Rehearse the architecture and AWS service scope; review authors, links, and diagrams for the three group blog posts."
+          },
+          "reference": "blogs"
+        },
+        {
+          "day": 3,
+          "scheduledStartDate": "2026-12-10",
+          "scheduledEndDate": "2026-12-10",
+          "text": {
+            "vi": "Đối chiếu tự đánh giá với công việc có nguồn; kiểm tra thông tin nhóm và minh chứng sự kiện cá nhân trước khi đưa vào hồ sơ nộp.",
+            "en": "Match self-assessment to evidenced work; review team metadata and personal event evidence before including them in submission materials."
+          },
+          "reference": "rules"
+        },
+        {
+          "day": 4,
+          "scheduledStartDate": "2026-12-11",
+          "scheduledEndDate": "2026-12-11",
+          "text": {
+            "vi": "Rà summary .md, architecture .xml, link workshop/report và hướng dẫn clean-up; bàn giao source và checklist tài nguyên còn phát sinh phí.",
+            "en": "Review summary .md, architecture .xml, workshop/report links, and cleanup guidance; hand over source and the retained-resource cost checklist."
+          },
+          "reference": "submission"
+        }
+      ],
+      "deliverables": {
+        "vi": [
+          "Kịch bản demo và danh sách kiểm tra tái lập, kiến trúc và hồ sơ nộp.",
+          "Bộ bàn giao source/tài liệu và runbook clean-up."
+        ],
+        "en": [
+          "A demo script and reproducibility, architecture, and submission checklists.",
+          "A source/documentation handoff and cleanup runbook."
+        ]
+      },
+      "evidence": null,
+      "startDate": "2026-12-07",
+      "endDate": "2026-12-13"
+    }
+  ]
+}

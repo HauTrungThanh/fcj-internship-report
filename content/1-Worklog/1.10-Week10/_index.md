@@ -8,33 +8,41 @@ pre: " <b> 1.10. </b> "
 
 **Calendar window:** 23/11/2026–29/11/2026
 
+**Topic:** Asynchronous processing, monitoring, and asset performance
+
 ### Weekly Objectives
 
-Integrate the project, deploy the serverless version, and record evidence on verifiable dates.
+Reserve three sessions for the worker, duplicate events, and failures, and two for operations/assets. Make the DynamoDB Streams, Lambda worker, and SQS failure path explicit.
 
 ### Daily Tasks
 
+Start and completion dates allocate activities within the twelve-week schedule; the evidence section below records separately sourced results.
+
 | Day | Task | Start Date | Completion Date | Reference Material |
 |---|---|---|---|---|
-| Monday | **Planned:** Review end-to-end application flow and fictional demo data; distinguish local data from AWS data. | — | — | [JD Match CV source](https://github.com/HauTrungThanh/JD-Match-Cv) |
-| Tuesday | **Planned:** Review DynamoDB Streams triggering the Lambda worker, rubric snapshots, retries, and duplicate-event handling. | — | — | [Lambda and DynamoDB Streams](https://docs.aws.amazon.com/lambda/latest/dg/with-ddb.html) |
-| Wednesday | **Planned:** Distinguish the SQS failure destination from a primary work queue; review the dedicated role and CloudWatch alarms. | — | — | [DynamoDB stream failure handling](https://docs.aws.amazon.com/lambda/latest/dg/services-dynamodb-errors.html) |
-| Thursday | **Planned:** Prepare responsive WebP assets, content-hash caching, and Brotli/gzip; describe before/after measurement. | — | — | [Asset performance and limits](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/docs/PERFORMANCE-500.md) |
-| Friday | **Planned:** Review publishedAt/applicationDeadline, Vietnam date rules, and public API filtering; list AWS verification tasks. | — | — | [Public job contract](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/docs/API_DOCUMENTATION.md) |
+| Monday | Design application-processing states and DynamoDB Streams events for the Lambda worker; identify the rubric/CV snapshots needed for scoring. | 23/11/2026 | 23/11/2026 | [Asynchronous review design](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/docs/AWS-ASYNC-REVIEW.md) |
+| Tuesday | Review the worker role, retries, and duplicate events; check update conditions so stale results cannot overwrite newer state. | 24/11/2026 | 24/11/2026 | [Lambda and DynamoDB Streams](https://docs.aws.amazon.com/lambda/latest/dg/with-ddb.html) |
+| Wednesday | Design failed-record handling, the SQS failure destination, and three CloudWatch alarms; distinguish a failure queue from the primary processing path. | 25/11/2026 | 25/11/2026 | [DynamoDB stream failure handling](https://docs.aws.amazon.com/lambda/latest/dg/services-dynamodb-errors.html) |
+| Thursday | Prepare a log/metric runbook, seven-day log retention, and 30-day artifact retention; compare settings with the stack and define a bounded verification run. | 26/11/2026 | 26/11/2026 | [Amazon CloudWatch](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html) |
+| Friday | Review responsive WebP assets, content-hash caching, and Brotli/gzip; define before/after measurements without substituting local timings for AWS results. | 27/11/2026 | 27/11/2026 | [Asset performance and limits](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/docs/PERFORMANCE-500.md) |
 
-### Weekly Achievements
+### Deliverables and Reviewed Results
 
-The project source is available on GitHub, with commits recorded on 28–29 November 2026.
+**Required deliverables:**
+
+- A background-processing flow, retry/idempotency rules, and failure-path diagram.
+- A log/alarm/retention/asset checklist and a verification scenario bounded by requests, duration, and stop conditions.
+
+**Evidence reviewed on 30 November 2026:** Git contains metadata from 28–29 November. W62 records the stack and worker in the 30 November rollout; worker E2E and large-load verification are not established.
+
+[JD Match CV source](https://github.com/HauTrungThanh/JD-Match-Cv) · [W62 AWS rollout](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/docs/AWS_ROLLOUT_2026-11-30.md) · [Asynchronous review design](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/docs/AWS-ASYNC-REVIEW.md)
 
 ### Reference Materials
 
-- [JD Match CV source](https://github.com/HauTrungThanh/JD-Match-Cv)
-- [AWS SAM template](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/infra/template.yaml)
 - [Asynchronous review design](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/docs/AWS-ASYNC-REVIEW.md)
-- [Asset performance and limits](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/docs/PERFORMANCE-500.md)
 - [Lambda and DynamoDB Streams](https://docs.aws.amazon.com/lambda/latest/dg/with-ddb.html)
-- [AWS Lambda](https://docs.aws.amazon.com/lambda/latest/dg/welcome.html)
 - [DynamoDB stream failure handling](https://docs.aws.amazon.com/lambda/latest/dg/services-dynamodb-errors.html)
-- [Public job contract](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/docs/API_DOCUMENTATION.md)
-
-References assembled on 30 November 2026; use during this calendar week has not been established.
+- [Amazon CloudWatch](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html)
+- [Asset performance and limits](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/docs/PERFORMANCE-500.md)
+- [JD Match CV source](https://github.com/HauTrungThanh/JD-Match-Cv)
+- [W62 AWS rollout](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/docs/AWS_ROLLOUT_2026-11-30.md)

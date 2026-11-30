@@ -1,0 +1,15 @@
+✔ twelve consecutive weeks begin on Monday and stay within the supplied internship duration (1.5973ms)
+✔ sixty daily activities have valid, ordered dates inside their weekly windows (1.0593ms)
+✔ EN and VI use one source, complete descriptions, and HTTPS references (0.3607ms)
+✔ assigned dates remain explicitly separate from historical completion (0.1953ms)
+✔ rendered Markdown contains actual dates for every EN and VI row without repeated plan labels (1.8922ms)
+✔ known observed results retain the actual November review date (0.1161ms)
+✔ twenty-six content files match the shared schedule generator without any write (51.4179ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 123.262

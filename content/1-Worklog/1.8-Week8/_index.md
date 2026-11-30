@@ -8,30 +8,39 @@ pre: " <b> 1.8. </b> "
 
 **Calendar window:** 09/11/2026–15/11/2026
 
+**Topic:** HR workflows, company members, and application messaging
+
 ### Weekly Objectives
 
-Complete a forward-only application workflow and separate HR personal profiles from company profiles.
+Complete application handling after CV submission and comparison. Allocate two sessions to forward-only status synchronization and two to company-scoped permissions.
 
 ### Daily Tasks
 
+Start and completion dates allocate activities within the twelve-week schedule; the evidence section below records separately sourced results.
+
 | Day | Task | Start Date | Completion Date | Reference Material |
 |---|---|---|---|---|
-| Monday | **Planned:** Show recruitment milestones on a progress bar, support one-click advancement, and prevent backward transitions. | — | — | [Application API](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/backend/api.mjs) |
-| Tuesday | **Planned:** Synchronize HR/candidate status displays and review milestone alignment and feedback. | — | — | [Public job contract](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/docs/API_DOCUMENTATION.md) |
-| Wednesday | **Planned:** Separate company listing/detail pages and add industry, description, address, size, and website. | — | — | [Public job contract](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/docs/API_DOCUMENTATION.md) |
-| Thursday | **Planned:** Support company logos with upload authorization; keep HR personal settings separate from company settings. | — | — | [Amazon S3](https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html) |
-| Friday | **Planned:** Review multi-HR companies, email-bound invitations, and member data-access permissions. | — | — | [Application API](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/backend/api.mjs) |
+| Monday | Design an aligned milestone bar; support single-click advancement and block backward transitions at the backend. | 09/11/2026 | 09/11/2026 | [Application API](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/backend/api.mjs) |
+| Tuesday | Synchronize HR/candidate status; review competing updates and access to the JD, read-only profile, and application-specific CV. | 10/11/2026 | 10/11/2026 | [Application API](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/backend/api.mjs) |
+| Wednesday | Separate HR personal settings from company profiles; handle multiple HR members, invitations, and data-access permissions. | 11/11/2026 | 11/11/2026 | [Application API](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/backend/api.mjs) |
+| Thursday | Review company- and application-scoped HR permissions; add demo-position filters while preserving real-account query boundaries. | 12/11/2026 | 12/11/2026 | [Public job contract](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/docs/API_DOCUMENTATION.md) |
+| Friday | Organize messages by sender and spacing; move recruitment notices to the top and review the CV library and light/dark modes. | 13/11/2026 | 13/11/2026 | [JD Match CV source](https://github.com/HauTrungThanh/JD-Match-Cv) |
 
-### Weekly Achievements
+### Deliverables and Reviewed Results
 
-—
+**Required deliverables:**
+
+- A forward-only HR application workflow and matching candidate tracking.
+- A multi-HR authorization matrix, separate company settings, demo filters, and a UI review checklist.
+
+**Evidence reviewed on 30 November 2026:** These workflows appear in the reviewed source. Local profile and theme changes are newer than the AWS version recorded by W62; not every UI change is claimed deployed.
+
+[Application API](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/backend/api.mjs) · [R55 regression results](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/docs/verification/2026-11-30-r55-check.txt) · [W62 AWS rollout](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/docs/AWS_ROLLOUT_2026-11-30.md)
 
 ### Reference Materials
 
-- [JD Match CV source](https://github.com/HauTrungThanh/JD-Match-Cv)
 - [Application API](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/backend/api.mjs)
-- [Recorded local regression checks](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/docs/verification/2026-11-30-r55-check.txt)
 - [Public job contract](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/docs/API_DOCUMENTATION.md)
-- [Amazon S3](https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html)
-
-References assembled on 30 November 2026; use during this calendar week has not been established.
+- [JD Match CV source](https://github.com/HauTrungThanh/JD-Match-Cv)
+- [R55 regression results](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/docs/verification/2026-11-30-r55-check.txt)
+- [W62 AWS rollout](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/docs/AWS_ROLLOUT_2026-11-30.md)

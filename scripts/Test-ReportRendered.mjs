@@ -3,6 +3,7 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {execFileSync} from 'node:child_process';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const schedule = JSON.parse(fs.readFileSync(path.join(root, 'data/worklog-schedule.json'), 'utf8'));
 const git = (...args) => execFileSync('git', args, {cwd: root, encoding: 'utf8', maxBuffer: 8 * 1024 * 1024});
 const base = 'https://hautrungthanh.github.io/fcj-internship-report/';
 // Resolve references once so a concurrent fetch cannot mix two builds in one check.
@@ -39,6 +40,16 @@ for (const lang of ['', 'vi/']) {
   if (!self.includes('☐')) findings.push({lang, error: 'Self assessment table missing'});
   const costs = git('show', `${pagesCommit}:${lang}5-workshop/5.5-verification/index.html`);
   if (!costs.includes('Cost Explorer') || !costs.includes('242') || !costs.includes('Estimated')) findings.push({lang, error: 'Billing evidence missing'});
+  const index = git('show', `${pagesCommit}:${lang}1-worklog/index.html`);
+  if (!index.includes('30/11/2026') && !index.includes('30 November 2026')) findings.push({lang, error: 'Schedule review date missing'});
+  for (const week of schedule.weeks) {
+    const file = `${lang}1-worklog/1.${week.week}-week${week.week}/index.html`;
+    const html = git('show', `${pagesCommit}:${file}`);
+    if (/Kế hoạch:|Planned:/.test(html)) findings.push({p: file, error: 'Old repeated plan label remains'});
+    for (const task of week.tasks) for (const iso of [task.scheduledStartDate, task.scheduledEndDate]) {
+      if (!html.includes(iso.split('-').reverse().join('/'))) findings.push({p: file, error: 'Assigned schedule date missing', date: iso});
+    }
+  }
 }
 if ([...paths].some(p => p.startsWith('1-worklog/summary/') || p.startsWith('vi/1-worklog/summary/'))) findings.push({error: 'Removed wrap-up remains rendered'});
 const result = {

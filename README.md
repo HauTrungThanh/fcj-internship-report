@@ -11,7 +11,9 @@ Báo cáo song ngữ theo template thienluhoan/fcj-workshop-template. Giữ Hugo
 
 Giữ bảy nhóm của template, 12 tuần Worklog và sáu chương Workshop theo JD Match CV. Ba blog nhóm giữ tác giả và link bài gốc theo xác nhận người dùng ngày 30/11/2026. Mô tả tự đánh giá giữ nguyên template; mức đánh giá chưa chọn.
 
-Công việc chưa có ngày thực hiện được trình bày như kế hoạch. Sự kiện chưa có dữ liệu để trống. Ghi chú biên soạn và thông tin còn thiếu nằm tại docs/, không đưa vào navigation hoặc nội dung báo cáo.
+Worklog có lịch phân bổ 12 tuần và 60 đầu việc, với ngày bắt đầu/kết thúc, đầu ra và phần đối chiếu có nguồn riêng. Mốc lịch không được coi là ngày hoàn thành thực tế; các kết quả giữ ngày ghi nhận. Sự kiện chưa có dữ liệu để trống. Ghi chú biên soạn và thông tin còn thiếu nằm tại docs/, không đưa vào navigation hoặc nội dung báo cáo.
+
+Nguồn lịch: `data/worklog-schedule.json`. Dựng nội dung: `node scripts/Render-Worklog.mjs`; kiểm tra không ghi: `node scripts/Render-Worklog.mjs --check`. Kiểm tra lịch: `node --test scripts/Test-WorklogSchedule.mjs`. Chi tiết: [docs/WORKLOG_SCHEDULE_REVIEW_2026-11-30.md](docs/WORKLOG_SCHEDULE_REVIEW_2026-11-30.md).
 
 ## Chi phí
 

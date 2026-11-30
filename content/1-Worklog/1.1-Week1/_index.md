@@ -8,31 +8,35 @@ pre: " <b> 1.1. </b> "
 
 **Calendar window:** 21/09/2026–27/09/2026
 
+**Topic:** FCAJ orientation, AWS accounts, and the Portal
+
 ### Weekly Objectives
 
-Understand program requirements, distinguish FCAJ Portal from AWS Management Console, and prepare secure account access before project work.
+Understand program requirements and learning access before choosing a project. The first week focuses on accounts, the Console, and safe AWS usage.
 
 ### Daily Tasks
 
+Start and completion dates allocate activities within the twelve-week schedule; the evidence section below records separately sourced results.
+
 | Day | Task | Start Date | Completion Date | Reference Material |
 |---|---|---|---|---|
-| Monday | **Planned:** Read program rules, project requirements, and the report template; list worklog, blog, event, and workshop deliverables. | — | — | [FCAJ report requirements](https://hcm-rules.awsfcaj.com/project/content) |
-| Tuesday | **Planned:** Read Explore AWS Services; classify compute, storage, database, networking, and monitoring with application examples. | — | — | [Explore AWS Services](https://cloudjourney.awsfcaj.com/1-explore/) |
-| Wednesday | **Planned:** Study FCAJ Portal registration, email verification, and profile setup; locate Notifications and History. Create an account only if one does not exist. | — | — | [FCAJ Portal](https://hcm-portal.awsfcaj.com/self-service/history) |
-| Thursday | **Planned:** Study AWS account creation, MFA, and identity management; review the existing account rather than creating another. Do not use root access keys. | — | — | [Create an AWS account](https://docs.aws.amazon.com/accounts/latest/reference/manage-acct.html) |
-| Friday | **Planned:** Explore the Console: select a region, locate IAM, S3, Lambda, and DynamoDB; study Billing/Budgets and shared responsibility. | — | — | [AWS Budgets](https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html) |
+| Monday | Read FCAJ rules and report structure; list the Worklog, Proposal, Blog, Event, Workshop, and submission requirements. | 21/09/2026 | 21/09/2026 | [FCAJ report requirements](https://hcm-rules.awsfcaj.com/project/content) |
+| Tuesday | Learn the FCAJ Portal: register or update an account, verify email, locate notifications and activity history; distinguish it from the AWS Console. | 22/09/2026 | 22/09/2026 | [FCAJ Portal](https://hcm-portal.awsfcaj.com/self-service/history) |
+| Wednesday | Study AWS account setup, contact details, and MFA; identify the root account role and the sign-in method for everyday use. | 23/09/2026 | 23/09/2026 | [Create an AWS account](https://docs.aws.amazon.com/accounts/latest/reference/manage-acct.html) |
+| Thursday | Explore the AWS Console: choose a region and find services; use Explore AWS Services to classify compute, storage, database, and monitoring. | 24/09/2026 | 24/09/2026 | [Explore AWS Services](https://cloudjourney.awsfcaj.com/1-explore/) |
+| Friday | Study Billing, Free Tier, and AWS Budgets; record what budget alerts cover and how shared responsibility applies to cloud exercises. | 25/09/2026 | 25/09/2026 | [AWS Budgets](https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html) |
 
-### Weekly Achievements
+### Deliverables and Reviewed Results
 
-—
+**Required deliverables:**
+
+- A checklist of program requirements and report sections.
+- An access map distinguishing the FCAJ Portal, AWS Console, root account, and everyday roles, with notes on MFA, regions, and budget alerts.
 
 ### Reference Materials
 
 - [FCAJ report requirements](https://hcm-rules.awsfcaj.com/project/content)
-- [Explore AWS Services](https://cloudjourney.awsfcaj.com/1-explore/)
 - [FCAJ Portal](https://hcm-portal.awsfcaj.com/self-service/history)
 - [Create an AWS account](https://docs.aws.amazon.com/accounts/latest/reference/manage-acct.html)
-- [IAM roles](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html)
+- [Explore AWS Services](https://cloudjourney.awsfcaj.com/1-explore/)
 - [AWS Budgets](https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html)
-
-References assembled on 30 November 2026; use during this calendar week has not been established.
