@@ -10,8 +10,6 @@ chapter: false
 
 ### Thông tin sinh viên
 
-<img src="/fcj-internship-report/images/jd-match-cv/student-avatar.png" alt="Ảnh chân dung Hấu Trung Thành" width="144">
-
 &emsp; **Họ và tên:** Hấu Trung Thành
 
 &emsp; **Số điện thoại:** 0382654367
@@ -29,6 +27,8 @@ chapter: false
 &emsp; **Vị trí thực tập:** Workforce Bootcamp - First Cloud AI Journey
 
 &emsp; **Thời gian thực tập:** 21/09/2026–21/12/2026
+
+<img src="/fcj-internship-report/images/jd-match-cv/student-avatar.png" alt="Ảnh chân dung Hấu Trung Thành" width="594" style="display:block;margin:0 auto;max-width:100%">
 
 
 ### Nội dung báo cáo

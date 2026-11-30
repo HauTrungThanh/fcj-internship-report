@@ -10,8 +10,6 @@ chapter: false
 
 ### Student Information
 
-<img src="/fcj-internship-report/images/jd-match-cv/student-avatar.png" alt="Portrait of Hấu Trung Thành" width="144">
-
 &emsp; **Full Name:** Hấu Trung Thành
 
 &emsp; **Phone Number:** 0382654367
@@ -29,6 +27,8 @@ chapter: false
 &emsp; **Internship Position:** Workforce Bootcamp - First Cloud AI Journey
 
 &emsp; **Internship Duration:** 21/09/2026–21/12/2026
+
+<img src="/fcj-internship-report/images/jd-match-cv/student-avatar.png" alt="Portrait of Hấu Trung Thành" width="594" style="display:block;margin:0 auto;max-width:100%">
 
 
 ### Report Content
