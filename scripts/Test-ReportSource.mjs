@@ -11,6 +11,7 @@ const findings = [], counts = {};
 const baselineManifest = JSON.parse(fs.readFileSync(path.join(root, 'docs/verification/template-baseline.json'), 'utf8'));
 const groupBlogs = JSON.parse(fs.readFileSync(path.join(root, 'docs/verification/2026-11-30-group-blog-source.json'), 'utf8'));
 const assessmentTemplate = JSON.parse(fs.readFileSync(path.join(root, 'docs/verification/template-self-assessment.json'), 'utf8'));
+const assessment = JSON.parse(fs.readFileSync(path.join(root, 'data/self-assessment.json'), 'utf8'));
 const gitBlob = bytes => createHash('sha1').update(`blob ${bytes.length}\0`).update(bytes).digest('hex');
 const matchesBlob = (bytes, expected) => gitBlob(bytes) === expected ||
   (!bytes.includes(0) && gitBlob(Buffer.from(bytes.toString('utf8').replaceAll('\r\n', '\n'))) === expected);
@@ -102,10 +103,20 @@ for (const lang of ['en', 'vi']) {
     check(!/!\[/.test(texts.get(event) || ''), 'no copied attendance pictures', event);
   }
   const self = `content/6-Self-evaluation/_index${suffix}.md`;
-  check(!/✅|☑/.test(texts.get(self) || ''), 'self ratings unselected', self);
-  check((texts.get(self)?.match(/\| ☐ \| ☐ \| ☐ \|/g) || []).length === 12, '12 unselected rating rows', self);
+  const ratingRows = (texts.get(self) || '').split('\n').filter(row => /^\| \d+ \|/.test(row));
+  check(ratingRows.length === 12, '12 self-assessment rating rows', self);
+  for (const row of ratingRows) {
+    const cells = row.split('|').map(cell => cell.trim());
+    const selected = assessment.ratingsByCriterion[Number(cells[1]) - 1];
+    check([1, 2, 3].includes(selected), 'valid user-confirmed self rating', self, cells[1]);
+    check(JSON.stringify(cells.slice(4, 7)) === JSON.stringify([1, 2, 3].map(value => value === selected ? '☑' : '☐')), 'rating matches explicit user choice', self, cells[1]);
+  }
   const actualCriteria = (texts.get(self) || '').split('\n').filter(row => /^\| \d+ \|/.test(row)).map(row => row.split('|').slice(1, 4).map(cell => cell.trim()));
   check(JSON.stringify(actualCriteria) === JSON.stringify(assessmentTemplate[lang]), 'original template criteria and descriptions verbatim', self);
+  const feedback = texts.get(`content/7-Feedback/_index${suffix}.md`) || '';
+  check(!/JD Match CV|React|rubric|HR|UPDATE_COMPLETE|77 tests|16\/16/.test(feedback), 'feedback concerns AWS/FCAJ experience rather than project implementation', `content/7-Feedback/_index${suffix}.md`);
+  check(/FCAJ/.test(feedback) && /AWS/.test(feedback), 'feedback names program and AWS', `content/7-Feedback/_index${suffix}.md`);
+  check((feedback.match(/^\*\*[1-6]\. /gm) || []).length === 6, 'six template feedback topics', `content/7-Feedback/_index${suffix}.md`);
   const home = texts.get(`content/_index${suffix}.md`) || '';
   check(home.includes('**Email:** trungthanhh0410@gmail.com'), 'confirmed contact email', `content/_index${suffix}.md`);
   check(/\*\*(?:Class|Lớp):\*\* AWS082025\s*\n/.test(home), 'class without editorial suffix', `content/_index${suffix}.md`);

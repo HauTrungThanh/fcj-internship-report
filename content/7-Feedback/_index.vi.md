@@ -8,16 +8,44 @@ pre: " <b> 7. </b> "
 
 ### Đánh giá chung
 
-JD Match CV kết nối kiến thức Công nghệ thông tin với một bài toán tuyển dụng cụ thể: quản lý tin, hồ sơ, quyền truy cập và trạng thái ứng tuyển. Phần frontend dùng React/TypeScript; backend Node.js làm việc với S3, DynamoDB và Lambda. Việc phân biệt môi trường local với AWS giúp xác định phần nào đã có kết quả kiểm tra và phần nào cần kiểm chứng tiếp.
+**1. Môi trường làm việc**
 
-### Những vấn đề rút ra từ dự án
+Mình đánh giá môi trường học tập của FCAJ phù hợp với sinh viên muốn tìm hiểu điện toán đám mây một cách chủ động. Tài liệu Cloud Journey, Portal và AWS Console tạo thành những phần việc cụ thể để người học tự tìm hiểu và thực hành. Khó khăn của mình là thông tin nằm ở nhiều website, nên thời gian đầu cần đọc và đối chiếu khá nhiều để hiểu quy trình tham gia và yêu cầu đầu ra.
 
-Một trang web hiển thị đúng chưa đủ để kết luận hệ thống hoạt động đúng. Quyền xem hồ sơ phải được kiểm tra ở backend; CV cần giữ riêng tư; đơn ứng tuyển phải giữ phiên bản JD và CV để HR có thể đối chiếu về sau. Trạng thái tuyển dụng một chiều giúp hạn chế việc thay đổi làm mất dấu quá trình xử lý.
+**2. Sự hỗ trợ của mentor / team admin**
 
-Về AWS, IAM execution role và quyền của tài khoản HR giải quyết hai phạm vi khác nhau. Role giới hạn Lambda được truy cập tài nguyên nào; logic ứng dụng quyết định HR được xem hồ sơ của công ty nào. Tương tự, stack UPDATE_COMPLETE chỉ xác nhận quá trình cập nhật hạ tầng, còn luồng nộp CV và worker cần được kiểm thử riêng.
+Với người mới, hướng dẫn rõ về lộ trình, điều kiện hoàn thành và cách đặt câu hỏi sẽ giúp việc học hiệu quả hơn. Mình mong có đầu mối hỏi đáp dễ tìm trên Portal và các buổi trao đổi ngắn về những lỗi thường gặp khi sử dụng AWS. Khi gửi câu hỏi, bản thân mình cũng cần chuẩn bị thông báo lỗi, cấu hình liên quan và những bước đã thử để người hỗ trợ có đủ thông tin.
 
-Việc đối soát chi phí cũng cần xem cả lượng sử dụng và kỳ dữ liệu. Cost Explorer có độ trễ; số 0,00 USD tại thời điểm tra cứu không có nghĩa website sẽ không phát sinh phí khi số request, dung lượng CV và log tăng lên.
+**3. Sự phù hợp giữa công việc và chuyên ngành học**
 
-### Đề xuất và định hướng
+Nội dung AWS phù hợp với ngành Information Technology mình đang học tại UMT. Các kiến thức về mạng, cơ sở dữ liệu, lập trình và bảo mật có thể nối với những khái niệm như IAM, lưu trữ S3, DynamoDB và Lambda. Điều mình thấy cần bổ sung là khả năng giải thích vì sao chọn một dịch vụ, quyền truy cập nào thực sự cần thiết và hệ thống sẽ được theo dõi như thế nào sau khi triển khai.
 
-Tôi muốn tiếp tục củng cố kiến thức IAM, xử lý bất đồng bộ và giám sát AWS; ưu tiên kiểm thử luồng ứng tuyển trên cloud trước khi bổ sung mô hình NLP. Những buổi trao đổi dựa trên source, sơ đồ và lỗi cụ thể sẽ giúp tôi giải thích được quyết định kỹ thuật và hiểu rõ hơn cách vận hành hệ thống.
+**4. Cơ hội học hỏi & phát triển kỹ năng**
+
+Qua việc tìm hiểu và sử dụng AWS, mình hiểu rõ hơn mối liên hệ giữa cấu hình, bảo mật, vận hành và chi phí. Mình cũng nhận ra cần đọc tài liệu chính thức kỹ hơn, giữ lại kết quả kiểm tra và phân biệt số liệu quan sát được với giả định. Kỹ năng mình muốn tiếp tục rèn luyện là đọc IAM policy, lần theo log để tìm nguyên nhân lỗi và trình bày kiến trúc sao cho người khác có thể kiểm tra lại.
+
+**5. Văn hóa & tinh thần đồng đội**
+
+Mình coi trọng cách chia sẻ kiến thức có nguồn tham khảo và góp ý dựa trên vấn đề cụ thể trong cộng đồng AWS. Với công việc nhóm, thống nhất cách ghi tài liệu, phân chia trách nhiệm và rà kết quả của nhau giúp tránh hiểu khác về yêu cầu. Mình muốn cải thiện cách trình bày câu hỏi và báo cáo tiến độ để các thành viên có thể phối hợp thuận lợi hơn.
+
+**6. Chính sách / phúc lợi cho thực tập sinh**
+
+Điều mình quan tâm ở điều kiện tham gia là sự rõ ràng về thời gian, yêu cầu báo cáo, hình thức hỗ trợ và chi phí khi thực hành trên AWS. Với sinh viên mới, hướng dẫn về Free Tier, cảnh báo ngân sách và dọn tài nguyên nên xuất hiện ngay trong phần nhập môn. Các thông tin này được trình bày tập trung sẽ giúp người học chủ động chuẩn bị và yên tâm hơn khi thực hành.
+
+### Một số câu hỏi khác
+
+**Điều mình hài lòng nhất trong quá trình tìm hiểu chương trình**
+
+Lộ trình gắn kiến thức dịch vụ với yêu cầu thực hành và tài liệu đầu ra. Cách tiếp cận này giúp mình nhận ra những phần đã hiểu và những phần còn cần kiểm chứng, thay vì chỉ đọc qua tên dịch vụ.
+
+**Điều chương trình có thể cải thiện**
+
+Mình đề xuất có một trang hướng dẫn bắt đầu, tập hợp thứ tự học, các đường dẫn Portal, quy định và checklist báo cáo. Một số ví dụ về minh chứng hợp lệ, kèm cách che thông tin nhạy cảm trong ảnh Console, cũng sẽ giúp sinh viên chuẩn bị đúng từ đầu.
+
+**Mình có giới thiệu chương trình cho bạn bè không?**
+
+Mình sẽ giới thiệu FCAJ cho các bạn muốn học AWS và sẵn sàng dành thời gian tự học. Khi giới thiệu, mình cũng sẽ nói rõ việc đọc tài liệu, thực hành, ghi nhật ký và theo dõi tài nguyên cần được duy trì đều đặn trong suốt quá trình tham gia.
+
+### Đề xuất & mong muốn
+
+Mình mong chương trình có thêm các buổi trao đổi theo chủ đề như IAM cơ bản, đọc CloudWatch Logs và kiểm soát chi phí lab. Mỗi buổi có một tình huống, cách tìm nguyên nhân và phần tổng kết ngắn sẽ dễ theo dõi với người mới. Về phía mình, mình muốn tiếp tục củng cố nền tảng AWS, chủ động hỏi sớm khi chưa rõ và ghi lại quá trình học đầy đủ hơn.

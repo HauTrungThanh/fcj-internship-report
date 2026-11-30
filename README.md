@@ -9,7 +9,7 @@ Báo cáo song ngữ theo template thienluhoan/fcj-workshop-template. Giữ Hugo
 
 ## Nội dung
 
-Giữ bảy nhóm của template, 12 tuần Worklog và sáu chương Workshop theo JD Match CV. Ba blog nhóm giữ tác giả và link bài gốc theo xác nhận người dùng ngày 30/11/2026. Mô tả tự đánh giá giữ nguyên template; mức đánh giá chưa chọn.
+Giữ bảy nhóm của template, 12 tuần Worklog và sáu chương Workshop theo JD Match CV. Ba blog nhóm giữ tác giả và link bài gốc theo xác nhận người dùng ngày 30/11/2026. Mô tả tự đánh giá giữ nguyên template; 12 mức đánh giá đã điền theo xác nhận ngày 30/11/2026 trong `data/self-assessment.json` (8 Tốt, 4 Khá). Sharing and Feedback tập trung vào AWS và chương trình FCAJ. Hai phần này đồng bộ EN/VI; chi tiết tại [docs/FEEDBACK_ASSESSMENT_REVIEW_2026-11-30.md](docs/FEEDBACK_ASSESSMENT_REVIEW_2026-11-30.md).
 
 Worklog có lịch phân bổ 12 tuần và 60 đầu việc, với ngày bắt đầu/kết thúc, đầu ra và phần đối chiếu có nguồn riêng. Mốc lịch không được coi là ngày hoàn thành thực tế; các kết quả giữ ngày ghi nhận. Sự kiện chưa có dữ liệu để trống. Ghi chú biên soạn và thông tin còn thiếu nằm tại docs/, không đưa vào navigation hoặc nội dung báo cáo.
 
