@@ -6,63 +6,51 @@ chapter: false
 pre: " <b> 5.4. </b> "
 ---
 
-### Step 1 — Review the deployment boundary
+### Objective
 
-Choose the account, region, resource names and budget for the lab. Update an existing stack through a change set while retaining its data; do not recreate or reseed it as a new lab.
+Deploy JD Match CV from source to an HTTPS website on AWS, then trace public job browsing, candidate CV submission, and HR application review. Each child page provides actions, configuration, expected checks, and spaces for real evidence screenshots.
 
-The W62 record describes jd-match-cv-demo and an artifact stack in ap-southeast-1. API 512 MB/30 s, worker 512 MB/60 s, Node22/x86_64, two GSIs scope/secondary with projection ALL, Streams KEYS_ONLY. CV/logo bucket private, artifact lifecycle 30 days, logs seven days, three alarms with no actions. Account concurrency was 10 at observation; this is not proof of supporting 500 simultaneous users.
+The system uses **AWS SAM / CloudFormation** to provision resources from `infra/template.yaml`. Console pages are for observing and verifying stack-managed resources; do not manually create duplicate functions, tables, or buckets.
 
-### Step 2 — Authenticate safely after approval
+### Walkthrough
 
-For a configured SSO profile, use aws sso login. For a personal Console-backed temporary session, follow AWS CLI aws login documentation. Do not create root access keys or put credentials into this report. Verify account identity in your private terminal; do not publish its full output.
+| Section | Instructions | Required output |
+| --- | --- | --- |
+| 5.4.1 | [Prepare the environment and authenticate]({{< relref "5-Workshop/5.4-AWS/5.4.1-preparation" >}}) | Correct revision, identity, region, and lab boundary |
+| 5.4.2 | [Validate and package the application]({{< relref "5-Workshop/5.4-AWS/5.4.2-package" >}}) | Passing local checks and complete Lambda package |
+| 5.4.3 | [Prepare the artifact bucket]({{< relref "5-Workshop/5.4-AWS/5.4.3-artifacts" >}}) | Private deployment bucket, encryption, and lifecycle |
+| 5.4.4 | [Create and execute a change set]({{< relref "5-Workshop/5.4-AWS/5.4.4-deploy" >}}) | Reviewed change set, completed stack, and Outputs |
+| 5.4.5 | [Verify DynamoDB, S3, and IAM]({{< relref "5-Workshop/5.4-AWS/5.4.5-data-access" >}}) | Table/index/stream, private CVs, and scoped permissions |
+| 5.4.6 | [Initialize the lab and open the website]({{< relref "5-Workshop/5.4-AWS/5.4.6-application" >}}) | Lab accounts, Function URL, web and API on one origin |
+| 5.4.7 | [Inspect asynchronous review]({{< relref "5-Workshop/5.4-AWS/5.4.7-worker" >}}) | Mapping, retries, failure queue, and review state |
+| 5.4.8 | [Run end-to-end checks]({{< relref "5-Workshop/5.4-AWS/5.4.8-end-to-end" >}}) | A synthetic CV traced through the application and AWS |
+| 5.4.9 | [Monitor and troubleshoot]({{< relref "5-Workshop/5.4-AWS/5.4.9-operations" >}}) | Logs, alarms, limits, rollback, and lab cleanup |
 
-```powershell
-aws login --profile jdmatch-deploy --region ap-southeast-1
-aws sts get-caller-identity --profile jdmatch-deploy --region ap-southeast-1
-```
+### Scope and configuration
 
-### Step 3 — Build and validate locally
+This guide uses **Asia Pacific (Singapore), `ap-southeast-1`**. A fresh lab is named `jd-match-cv-workshop`; the existing deployment is `jd-match-cv-demo`. Work only in the approved environment. Resource changes, IAM changes, seeding, and write tests require scope and cost review before execution.
 
-```powershell
-npm.cmd run check
-npm.cmd run package:aws
-sam validate --lint --template-file infra/template.yaml --region ap-southeast-1
-```
+| Component | Template configuration |
+| --- | --- |
+| API Lambda and Function URL | Node.js 22, 512 MB, x86_64, 30-second timeout; `AuthType: NONE`, application session and authorization checks |
+| DynamoDB | On-demand, `key` partition key, `scope` and `secondary` GSIs, `expires` TTL |
+| CV/logo S3 | Private, Block Public Access, SSE-S3, BucketOwnerEnforced, TLS-only |
+| Review worker | `EnableAsyncReview=true`; 512 MB, x86_64, 60-second timeout; separate IAM role |
+| DynamoDB Streams | `KEYS_ONLY`; mapping filters application INSERT events with `application:` prefix |
+| SQS | Mapping failure destination, 14-day retention, SQS-managed encryption |
+| CloudWatch | Two log groups with seven-day retention; three alarms for errors, backlog, and failed records |
 
-The package excludes .local, personal CVs and credentials. Confirm actual package contents and hash; do not assume a new build matches W62.
+CloudFront, API Gateway, VPC, NAT Gateway, Cognito, and NLP are outside this version. The API Lambda serves both frontend and API traffic.
 
-### Step 4 — Prepare a fresh approved lab, not an existing stack
+### Reading the evidence
 
-The following commands can create billable resources and IAM roles. Run only after reviewing the named resources and cost. Use stack/bucket names for your own approved lab. The source guide contains guided parameters and recovery details.
+**“Image … — to be added”** blocks reserve space for actual deployment screenshots. An empty space does not establish successful acceptance. Capture region, resource context with sensitive fields redacted, time, and relevant results using synthetic data. Exclude passwords, access keys, tokens, cookies, and personal CVs.
 
-```powershell
-aws cloudformation deploy --template-file infra/artifacts.yaml --stack-name jd-match-cv-artifacts --region ap-southeast-1 --profile jdmatch-deploy
-sam deploy --guided --template-file infra/template.yaml --profile jdmatch-deploy --region ap-southeast-1 --no-execute-changeset
-```
-
-Choose the created artifact bucket, unique TableName/CvBucketName where needed, AdminEmail for a fictional lab account, EnableAsyncReview=true, EnableMeasurement=false, 512 MB, x86_64, logs seven days. AdminEmail is not an AWS credential. Inspect the generated change set before execution; acknowledge CAPABILITY_IAM only after reviewing scoped roles. Existing stacks use previous parameters, separate code/data rollback, and a reviewed change set rather than this fresh-stack recipe.
-
-Execute only the exact reviewed change set in the AWS CloudFormation console. After stack completion, read FunctionUrl and CvBucketName outputs. Bootstrap accounts are seeded separately; the template does not take a plaintext admin password.
-
-### Step 5 — Seed only the dedicated lab after approval
-
-```powershell
-$env:AWS_PROFILE = 'jdmatch-deploy'
-$env:AWS_REGION = 'ap-southeast-1'
-node scripts/seed-aws.mjs --table YOUR_APPROVED_LAB_TABLE --bucket YOUR_APPROVED_CV_BUCKET --admin-email hr.admin@jdmatch.example --seed-demo
-```
-
-Replace both placeholders with outputs of your dedicated lab. Seed writes fictional jobs/accounts and stores random web credentials locally under protected permissions. Do not print/share the access file or use it as an AWS password. Repeated seed does not reset existing passwords. Never run seed against shared/production data without separate review.
-
-### Step 6 — Observe, then validate
-
-In Singapore: CloudFormation → Stacks → lab stack → Events/Resources/Outputs. Lambda → Functions → API/worker → Monitor → View CloudWatch logs. DynamoDB → Tables → table → Indexes/Exports and streams. S3 → approved buckets → Permissions/Properties; do not open real CV objects for evidence. CloudWatch → Alarms → All alarms. SQS → failure queue → Monitoring; preserve records before recovery. Billing and Cost Management → Budgets/Cost Explorer, accounting for data delay.
-
-Missing alarm actions mean no operational email is delivered automatically; budget email is separate. Stream failure SQS holds metadata, not a guaranteed CV payload. DynamoDB Streams has limited retention; investigate source state before replay.
+The **30 November 2026** record confirms the existing stack is `UPDATE_COMPLETE`, both Lambda package hashes match, and 16 public/guest checks passed. That record does **not** contain authenticated CV/HR/worker cloud end-to-end proof. Section 5.4.8 describes how to collect the missing evidence, not a completed execution.
 
 ### References
 
-- [Deployment instructions and parameters](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/docs/DEPLOY-AWS.md)
-- [W62 scoped update evidence](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/docs/AWS_ROLLOUT_2026-11-30.md)
-- [CloudFormation change sets](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-changesets.html)
-- [SAM deploy options](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-cli-command-reference-sam-deploy.html)
+- [Project AWS template](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/infra/template.yaml)
+- [Repository deployment guide](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/docs/DEPLOY-AWS.md)
+- [30 November 2026 rollout record](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/docs/AWS_ROLLOUT_2026-11-30.md)
+- [Deploying with AWS SAM](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/using-sam-cli-deploy.html)

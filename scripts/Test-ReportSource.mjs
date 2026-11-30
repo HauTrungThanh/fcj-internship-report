@@ -12,6 +12,7 @@ const baselineManifest = JSON.parse(fs.readFileSync(path.join(root, 'docs/verifi
 const groupBlogs = JSON.parse(fs.readFileSync(path.join(root, 'docs/verification/2026-11-30-group-blog-source.json'), 'utf8'));
 const assessmentTemplate = JSON.parse(fs.readFileSync(path.join(root, 'docs/verification/template-self-assessment.json'), 'utf8'));
 const assessment = JSON.parse(fs.readFileSync(path.join(root, 'data/self-assessment.json'), 'utf8'));
+const awsSteps = ['preparation', 'package', 'artifacts', 'deploy', 'data-access', 'application', 'worker', 'end-to-end', 'operations'];
 const gitBlob = bytes => createHash('sha1').update(`blob ${bytes.length}\0`).update(bytes).digest('hex');
 const matchesBlob = (bytes, expected) => gitBlob(bytes) === expected ||
   (!bytes.includes(0) && gitBlob(Buffer.from(bytes.toString('utf8').replaceAll('\r\n', '\n'))) === expected);
@@ -103,16 +104,33 @@ for (const lang of ['en', 'vi']) {
     check(!/!\[/.test(texts.get(event) || ''), 'no copied attendance pictures', event);
   }
   const self = `content/6-Self-evaluation/_index${suffix}.md`;
+  const selfText = texts.get(self) || '';
+  const introduction = selfText.split(/^\| /m)[0];
+  check(introduction.includes('**Amazon Web Services Viet Nam Company Limited**') && introduction.includes('**Workforce Bootcamp - First Cloud AI Journey**') && introduction.includes('JD Match CV') && introduction.includes('UMT'), 'personalized self-assessment introduction before table', self);
+  check(lang === 'vi' ? introduction.includes('**21/09/2026**') && introduction.includes('**21/12/2026**') && introduction.includes('**30/11/2026**') : introduction.includes('**21 September 2026**') && introduction.includes('**21 December 2026**') && introduction.includes('**30 November 2026**'), 'confirmed internship dates with assessment cutoff', self);
+  const improvements = selfText.split(lang === 'vi' ? '### Cần cải thiện' : '### Areas for Improvement')[1] || '';
+  check((improvements.match(/^- /gm) || []).length === 4, 'four concrete improvement areas', self);
   const ratingRows = (texts.get(self) || '').split('\n').filter(row => /^\| \d+ \|/.test(row));
   check(ratingRows.length === 12, '12 self-assessment rating rows', self);
   for (const row of ratingRows) {
     const cells = row.split('|').map(cell => cell.trim());
     const selected = assessment.ratingsByCriterion[Number(cells[1]) - 1];
     check([1, 2, 3].includes(selected), 'valid user-confirmed self rating', self, cells[1]);
-    check(JSON.stringify(cells.slice(4, 7)) === JSON.stringify([1, 2, 3].map(value => value === selected ? '☑' : '☐')), 'rating matches explicit user choice', self, cells[1]);
+    check(JSON.stringify(cells.slice(4, 7)) === JSON.stringify([1, 2, 3].map(value => value === selected ? '✅' : '☐')), 'rating matches explicit user choice', self, cells[1]);
   }
   const actualCriteria = (texts.get(self) || '').split('\n').filter(row => /^\| \d+ \|/.test(row)).map(row => row.split('|').slice(1, 4).map(cell => cell.trim()));
   check(JSON.stringify(actualCriteria) === JSON.stringify(assessmentTemplate[lang]), 'original template criteria and descriptions verbatim', self);
+  const awsIndex = texts.get(`content/5-Workshop/5.4-AWS/_index${suffix}.md`) || '';
+  for (const [index, step] of awsSteps.entries()) {
+    const section = `5-Workshop/5.4-AWS/5.4.${index + 1}-${step}`;
+    const file = `content/${section}/_index${suffix}.md`, body = texts.get(file) || '';
+    check(awsIndex.includes(`relref "${section}"`), 'AWS index links each walkthrough step', file);
+    check(body.match(/^weight: (\d+)$/m)?.[1] === String(index + 1), 'AWS child page order', file);
+    const actualIds = [...body.matchAll(/\*\*(?:Ảnh|Image) (5\.4\.\d+-[A-D]) —/g)].map(match => match[1]);
+    const expectedIds = (index === 4 ? ['A', 'B', 'C'] : index === 7 ? ['A', 'B', 'C', 'D'] : ['A', 'B']).map(letter => `5.4.${index + 1}-${letter}`);
+    check(JSON.stringify(actualIds) === JSON.stringify(expectedIds), 'matching numbered screenshot slots in EN/VI', file);
+    check((body.match(/^### /gm) || []).length >= 4 && /https:\/\/docs\.aws\.amazon\.com\//.test(body), 'step instructions, acceptance and AWS reference', file);
+  }
   const feedback = texts.get(`content/7-Feedback/_index${suffix}.md`) || '';
   check(!/JD Match CV|React|rubric|HR|UPDATE_COMPLETE|77 tests|16\/16/.test(feedback), 'feedback concerns AWS/FCAJ experience rather than project implementation', `content/7-Feedback/_index${suffix}.md`);
   check(/FCAJ/.test(feedback) && /AWS/.test(feedback), 'feedback names program and AWS', `content/7-Feedback/_index${suffix}.md`);

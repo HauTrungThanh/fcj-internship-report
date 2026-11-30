@@ -5,6 +5,7 @@ import {execFileSync} from 'node:child_process';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const schedule = JSON.parse(fs.readFileSync(path.join(root, 'data/worklog-schedule.json'), 'utf8'));
 const assessment = JSON.parse(fs.readFileSync(path.join(root, 'data/self-assessment.json'), 'utf8'));
+const awsSteps = ['preparation', 'package', 'artifacts', 'deploy', 'data-access', 'application', 'worker', 'end-to-end', 'operations'];
 const git = (...args) => execFileSync('git', args, {cwd: root, encoding: 'utf8', maxBuffer: 8 * 1024 * 1024});
 const base = 'https://hautrungthanh.github.io/fcj-internship-report/';
 // Resolve references once so a concurrent fetch cannot mix two builds in one check.
@@ -38,11 +39,15 @@ for (const lang of ['', 'vi/']) {
   if (!home.includes('trungthanhh0410@gmail.com') || !home.includes('AWS082025')) findings.push({lang, error: 'Home metadata missing'});
   if (/retained from the template|giữ theo mẫu|Profile Picture|Ảnh đại diện/.test(home)) findings.push({lang, error: 'Removed personal-note still rendered'});
   const self = git('show', `${pagesCommit}:${lang}6-self-evaluation/index.html`);
+  const intro = self.split('<table>')[0];
+  if (!intro.includes('Amazon Web Services Viet Nam Company Limited') || !intro.includes('Workforce Bootcamp - First Cloud AI Journey') || !intro.includes('JD Match CV') || !self.includes(lang ? 'Cần cải thiện' : 'Areas for Improvement')) {
+    findings.push({lang, error: 'Personalized introduction or improvement section missing'});
+  }
   const ratingRows = [...(self.match(/<tbody\b[^>]*>([\s\S]*?)<\/tbody>/i)?.[1] || '').matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/gi)];
   if (ratingRows.length !== 12) findings.push({lang, error: 'Expected 12 rendered self-assessment rows'});
   ratingRows.forEach((row, index) => {
     const cells = [...row[1].matchAll(/<td\b[^>]*>([\s\S]*?)<\/td>/gi)].map(match => match[1].replace(/<[^>]*>/g, '').trim());
-    const expected = [1, 2, 3].map(value => value === assessment.ratingsByCriterion[index] ? '☑' : '☐');
+    const expected = [1, 2, 3].map(value => value === assessment.ratingsByCriterion[index] ? '✅' : '☐');
     if (cells.length !== 6 || cells[0] !== String(index + 1) || JSON.stringify(cells.slice(3)) !== JSON.stringify(expected)) {
       findings.push({lang, criterion: index + 1, error: 'Rendered rating differs from user choice'});
     }
@@ -54,6 +59,13 @@ for (const lang of ['', 'vi/']) {
   }
   const costs = git('show', `${pagesCommit}:${lang}5-workshop/5.5-verification/index.html`);
   if (!costs.includes('Cost Explorer') || !costs.includes('242') || !costs.includes('Estimated')) findings.push({lang, error: 'Billing evidence missing'});
+  for (const [index, step] of awsSteps.entries()) {
+    const p = `${lang}5-workshop/5.4-aws/5.4.${index + 1}-${step}/index.html`;
+    if (!paths.has(p)) { findings.push({p, error: 'AWS walkthrough page missing'}); continue; }
+    const html = git('show', `${pagesCommit}:${p}`);
+    const slots = index === 4 ? ['A', 'B', 'C'] : index === 7 ? ['A', 'B', 'C', 'D'] : ['A', 'B'];
+    for (const letter of slots) if (!html.includes(`5.4.${index + 1}-${letter}`)) findings.push({p, error: 'Screenshot slot missing', letter});
+  }
   const index = git('show', `${pagesCommit}:${lang}1-worklog/index.html`);
   if (!index.includes('30/11/2026') && !index.includes('30 November 2026')) findings.push({lang, error: 'Schedule review date missing'});
   for (const week of schedule.weeks) {
@@ -69,7 +81,7 @@ if ([...paths].some(p => p.startsWith('1-worklog/summary/') || p.startsWith('vi/
 const result = {
   reviewDate: '2026-11-30', checkedAt: new Date().toISOString(),
   sourceCommit, pagesCommit,
-  method: 'Read the actual Hugo-generated gh-pages Git tree. Check project-subpath href/src targets, public editorial markers, metadata, confirmed self ratings, AWS/FCAJ feedback, billing content and removed wrap-up.',
+  method: 'Read the actual Hugo-generated gh-pages Git tree. Check project-subpath href/src targets, public editorial markers, metadata, nine-step AWS walkthrough and screenshot slots, personalized self introduction, green confirmed ratings, improvement section, AWS/FCAJ feedback, billing content and removed wrap-up.',
   limits: 'No network availability, external URL, browser rendering or pixel comparison is inferred. Original root-level template logo link is outside the project subpath and excluded.',
   htmlFiles: htmlPaths.length, linksChecked, imageReferences, status: findings.length ? 'FAIL' : 'PASS_RENDERED_TREE_CHECK', findings,
 };

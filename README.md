@@ -11,6 +11,8 @@ Báo cáo song ngữ theo template thienluhoan/fcj-workshop-template. Giữ Hugo
 
 Giữ bảy nhóm của template, 12 tuần Worklog và sáu chương Workshop theo JD Match CV. Ba blog nhóm giữ tác giả và link bài gốc theo xác nhận người dùng ngày 30/11/2026. Mô tả tự đánh giá giữ nguyên template; 12 mức đánh giá đã điền theo xác nhận ngày 30/11/2026 trong `data/self-assessment.json` (8 Tốt, 4 Khá). Sharing and Feedback tập trung vào AWS và chương trình FCAJ. Hai phần này đồng bộ EN/VI; chi tiết tại [docs/FEEDBACK_ASSESSMENT_REVIEW_2026-11-30.md](docs/FEEDBACK_ASSESSMENT_REVIEW_2026-11-30.md).
 
+Workshop 5.4 có chín trang con theo luồng triển khai SAM, từ chuẩn bị đến kiểm thử E2E và giám sát, với 21 vị trí ảnh mỗi ngôn ngữ. Hướng dẫn bổ sung ảnh tại [docs/WORKSHOP_EVIDENCE_GUIDE.md](docs/WORKSHOP_EVIDENCE_GUIDE.md). Tự đánh giá có lời mở đầu đã cá nhân hóa, dấu ✅ theo template và bốn ý cần cải thiện; giữ nguyên các mức đã chọn.
+
 Worklog có lịch phân bổ 12 tuần và 60 đầu việc, với ngày bắt đầu/kết thúc, đầu ra và phần đối chiếu có nguồn riêng. Mốc lịch không được coi là ngày hoàn thành thực tế; các kết quả giữ ngày ghi nhận. Sự kiện chưa có dữ liệu để trống. Ghi chú biên soạn và thông tin còn thiếu nằm tại docs/, không đưa vào navigation hoặc nội dung báo cáo.
 
 Nguồn lịch: `data/worklog-schedule.json`. Dựng nội dung: `node scripts/Render-Worklog.mjs`; kiểm tra không ghi: `node scripts/Render-Worklog.mjs --check`. Kiểm tra lịch: `node --test scripts/Test-WorklogSchedule.mjs`. Chi tiết: [docs/WORKLOG_SCHEDULE_REVIEW_2026-11-30.md](docs/WORKLOG_SCHEDULE_REVIEW_2026-11-30.md).

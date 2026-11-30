@@ -6,63 +6,51 @@ chapter: false
 pre: " <b> 5.4. </b> "
 ---
 
-### Bước 1 — Rà phạm vi triển khai
+### Mục tiêu
 
-Xác định account, region, tên tài nguyên và ngân sách cho môi trường lab. Với stack đang hoạt động, tạo change set cập nhật và giữ dữ liệu hiện có; không tạo lại hoặc seed lại như một lab mới.
+Triển khai JD Match CV từ mã nguồn tới một website HTTPS trên AWS, sau đó đối chiếu luồng khách xem tin, ứng viên nộp CV và HR xử lý đơn. Mỗi trang con nêu thao tác, cấu hình, kết quả cần kiểm tra và vị trí bổ sung ảnh minh chứng.
 
-W62 ghi jd-match-cv-demo và stack artifact tại ap-southeast-1. API 512 MB/30 s, worker 512 MB/60 s, Node22/x86_64; hai GSI scope/secondary, projection ALL; Streams KEYS_ONLY. Bucket CV/logo private, artifact lifecycle 30 ngày, logs 7 ngày, ba alarm chưa có actions. Quota account ghi nhận 10 tại lúc quan sát; chưa chứng minh phục vụ 500 người đồng thời.
+Hệ thống dùng **AWS SAM / CloudFormation** để tạo tài nguyên từ `infra/template.yaml`. Các trang Console dùng để theo dõi và xác minh tài nguyên do stack quản lý; không tạo thủ công một bộ Lambda, bảng hoặc bucket trùng với template.
 
-### Bước 2 — Đăng nhập an toàn sau duyệt
+### Trình tự thực hiện
 
-Profile SSO đã cấu hình dùng aws sso login. Phiên tạm thời từ Console cá nhân theo tài liệu aws login. Không tạo root access key hoặc ghi credential vào báo cáo. Xác minh danh tính ở terminal riêng, không công khai toàn bộ output.
+| Mục | Nội dung | Đầu ra cần kiểm tra |
+| --- | --- | --- |
+| 5.4.1 | [Chuẩn bị môi trường và đăng nhập]({{< relref "5-Workshop/5.4-AWS/5.4.1-preparation" >}}) | Đúng revision, danh tính, region và phạm vi lab |
+| 5.4.2 | [Kiểm tra và đóng gói ứng dụng]({{< relref "5-Workshop/5.4-AWS/5.4.2-package" >}}) | Kiểm tra local đạt, gói Lambda đủ module |
+| 5.4.3 | [Chuẩn bị bucket artifact]({{< relref "5-Workshop/5.4-AWS/5.4.3-artifacts" >}}) | Bucket triển khai private, mã hóa và lifecycle |
+| 5.4.4 | [Tạo và thực thi change set]({{< relref "5-Workshop/5.4-AWS/5.4.4-deploy" >}}) | Change set được rà soát, stack hoàn tất, có Outputs |
+| 5.4.5 | [Xác minh DynamoDB, S3 và IAM]({{< relref "5-Workshop/5.4-AWS/5.4.5-data-access" >}}) | Bảng/index/stream, CV private và quyền giới hạn |
+| 5.4.6 | [Khởi tạo lab và mở website]({{< relref "5-Workshop/5.4-AWS/5.4.6-application" >}}) | Tài khoản lab, Function URL, web và API cùng origin |
+| 5.4.7 | [Kiểm tra worker bất đồng bộ]({{< relref "5-Workshop/5.4-AWS/5.4.7-worker" >}}) | Mapping, retry, failure queue và trạng thái review |
+| 5.4.8 | [Kiểm thử end-to-end]({{< relref "5-Workshop/5.4-AWS/5.4.8-end-to-end" >}}) | Một CV giả được đối chiếu xuyên suốt ứng dụng và AWS |
+| 5.4.9 | [Giám sát và xử lý sự cố]({{< relref "5-Workshop/5.4-AWS/5.4.9-operations" >}}) | Logs, alarm, giới hạn, rollback và dọn lab |
 
-```powershell
-aws login --profile jdmatch-deploy --region ap-southeast-1
-aws sts get-caller-identity --profile jdmatch-deploy --region ap-southeast-1
-```
+### Phạm vi và cấu hình
 
-### Bước 3 — Build và validate local
+Region dùng trong hướng dẫn là **Asia Pacific (Singapore), `ap-southeast-1`**. Lab mới dùng tên `jd-match-cv-workshop`; hệ thống đã triển khai dùng `jd-match-cv-demo`. Chỉ thao tác trên đúng môi trường được phê duyệt. Những bước tạo/cập nhật tài nguyên, IAM, seed hoặc kiểm thử ghi dữ liệu cần được rà phạm vi và chi phí trước khi thực hiện.
 
-```powershell
-npm.cmd run check
-npm.cmd run package:aws
-sam validate --lint --template-file infra/template.yaml --region ap-southeast-1
-```
+| Thành phần | Cấu hình theo template |
+| --- | --- |
+| API Lambda và Function URL | Node.js 22, 512 MB, x86_64, timeout 30 giây; `AuthType: NONE`, ứng dụng kiểm tra phiên và quyền |
+| DynamoDB | On-demand, khóa `key`, GSI `scope` và `secondary`, TTL `expires` |
+| S3 CV/logo | Private, Block Public Access, SSE-S3, BucketOwnerEnforced, TLS-only |
+| Review worker | Bật bằng `EnableAsyncReview=true`; 512 MB, x86_64, timeout 60 giây; IAM role riêng |
+| DynamoDB Streams | `KEYS_ONLY`; mapping lọc INSERT của `application:` |
+| SQS | Failure destination của mapping, giữ 14 ngày, mã hóa do SQS quản lý |
+| CloudWatch | Hai log group giữ 7 ngày; ba alarm về lỗi, backlog và hàng đợi lỗi |
 
-Gói loại .local, CV cá nhân và credentials. Kiểm tra nội dung/hash thật, không tự coi build mới khớp W62.
+CloudFront, API Gateway, VPC, NAT Gateway, Cognito và NLP không thuộc phiên bản này. Frontend và API được phục vụ bởi cùng API Lambda.
 
-### Bước 4 — Chuẩn bị lab mới đã duyệt, không áp vào stack đang dùng
+### Cách đọc minh chứng
 
-Các lệnh sau có thể tạo tài nguyên tính phí và IAM role. Chỉ chạy sau review tài nguyên/chi phí; dùng tên stack/bucket đúng lab của mình. Tài liệu nguồn có các tham số guided và cách khôi phục.
+Các khung **“Ảnh … — bổ sung sau”** dành cho ảnh chụp thật của lần triển khai. Chưa có ảnh không có nghĩa bước đó đã được nghiệm thu. Chụp kèm region, tên tài nguyên đã che phần nhạy cảm, thời gian và kết quả liên quan; dùng dữ liệu giả. Không đưa mật khẩu, access key, token, cookie hoặc CV cá nhân vào báo cáo.
 
-```powershell
-aws cloudformation deploy --template-file infra/artifacts.yaml --stack-name jd-match-cv-artifacts --region ap-southeast-1 --profile jdmatch-deploy
-sam deploy --guided --template-file infra/template.yaml --profile jdmatch-deploy --region ap-southeast-1 --no-execute-changeset
-```
-
-Chọn artifact bucket vừa tạo, TableName/CvBucketName riêng khi cần, AdminEmail giả cho lab, EnableAsyncReview=true, EnableMeasurement=false, 512 MB, x86_64, logs 7 ngày. AdminEmail không phải credential AWS. Rà change set trước execute; chỉ chấp thuận CAPABILITY_IAM sau khi đọc role có giới hạn. Stack hiện có giữ tham số trước đó, rollback code/data riêng và change set đã review thay vì công thức tạo mới này.
-
-Chỉ execute đúng change set đã duyệt tại AWS CloudFormation Console. Khi stack hoàn tất, đọc output FunctionUrl/CvBucketName. Bootstrap account seed riêng; template không nhận plaintext admin password.
-
-### Bước 5 — Chỉ seed lab riêng sau duyệt
-
-```powershell
-$env:AWS_PROFILE = 'jdmatch-deploy'
-$env:AWS_REGION = 'ap-southeast-1'
-node scripts/seed-aws.mjs --table YOUR_APPROVED_LAB_TABLE --bucket YOUR_APPROVED_CV_BUCKET --admin-email hr.admin@jdmatch.example --seed-demo
-```
-
-Thay hai placeholder bằng output lab riêng. Seed ghi tin/account giả, mật khẩu web ngẫu nhiên lưu local có quyền bảo vệ. Không in/chia sẻ file truy cập hoặc dùng làm mật khẩu AWS. Seed lại không reset password hiện có. Không chạy lên dữ liệu dùng chung/production khi chưa review riêng.
-
-### Bước 6 — Quan sát rồi nghiệm thu
-
-Chọn Singapore: CloudFormation → Stacks → stack lab → Events/Resources/Outputs. Lambda → Functions → API/worker → Monitor → View CloudWatch logs. DynamoDB → Tables → table → Indexes/Exports and streams. S3 → bucket đã duyệt → Permissions/Properties; không mở CV thật để chụp minh chứng. CloudWatch → Alarms → All alarms. SQS → failure queue → Monitoring; giữ record trước phục hồi. Billing and Cost Management → Budgets/Cost Explorer, lưu ý độ trễ.
-
-Alarm chưa có action thì không tự gửi email vận hành; email budget là cấu hình khác. SQS failure destination chứa metadata, không đảm bảo giữ payload CV. Streams có retention hữu hạn; kiểm tra record nguồn trước replay.
+Bản ghi ngày **30/11/2026** xác nhận stack hiện có `UPDATE_COMPLETE`, hai gói Lambda khớp hash và 16 kiểm tra công khai/quyền khách đạt. Luồng đăng nhập, nộp CV và worker trên AWS **chưa có minh chứng end-to-end** trong bản ghi đó. Mục 5.4.8 là quy trình thu thập phần minh chứng còn thiếu, không phải tuyên bố đã chạy thành công.
 
 ### Tài liệu tham khảo
 
-- [Hướng dẫn và tham số deploy](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/docs/DEPLOY-AWS.md)
-- [Bằng chứng cập nhật W62](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/docs/AWS_ROLLOUT_2026-11-30.md)
-- [CloudFormation change sets](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-changesets.html)
-- [SAM deploy options](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-cli-command-reference-sam-deploy.html)
+- [Template AWS của dự án](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/infra/template.yaml)
+- [Hướng dẫn triển khai trong repository](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/docs/DEPLOY-AWS.md)
+- [Biên bản cập nhật ngày 30/11/2026](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/docs/AWS_ROLLOUT_2026-11-30.md)
+- [Deploy ứng dụng bằng AWS SAM](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/using-sam-cli-deploy.html)
