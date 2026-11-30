@@ -22,7 +22,11 @@ Các bước dưới đây là **hướng dẫn dự kiến**, không phải b�
 2. Mở **CloudFormation → Stacks**. Tìm chính xác `jd-match-cv-workshop`; mở **Stack info**.
 3. Đối chiếu tên, region, trạng thái, thời gian cập nhật và Tags với hồ sơ lab. Nếu account, owner hoặc stack khác dự kiến, dừng.
 
-**Ảnh cần bổ sung — `MISSING EVIDENCE`:** Console thật hiển thị stack lab, region và tags đã che dữ liệu nhạy cảm. Chưa có ảnh phù hợp; ảnh stack trong thư mục Cleanup hiện tại là của lab mẫu khác.
+**Kiểm tra hiện trạng — chưa có lab stack:** Ảnh dưới đây chụp CloudFormation tại `ap-southeast-1`. Account chỉ hiển thị `jd-match-cv-demo` và `jd-match-cv-artifacts`; không có `jd-match-cv-workshop`. Đây là bằng chứng kiểm tra môi trường, **không phải bằng chứng cleanup lab**. Không dùng hai stack demo này thay cho lab.
+
+![CloudFormation hiện chỉ có stack demo](../../../images/5-Workshop/5.6-Cleanup/aws-console-stacks-list.png)
+
+**Ảnh bằng chứng lab — `MISSING EVIDENCE`:** Chỉ thay thế ghi chú này khi stack `jd-match-cv-workshop` thật sự tồn tại và ảnh đã che account ID/ARN nhạy cảm.
 
 ### Bước 2 — Ghi nhận tài nguyên và phụ thuộc
 

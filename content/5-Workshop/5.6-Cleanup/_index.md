@@ -22,7 +22,11 @@ Steps below are **instructions only**, not evidence that cleanup ran. This page 
 2. Open **CloudFormation → Stacks**. Find the exact stack `jd-match-cv-workshop` and open **Stack info**.
 3. Compare name, Region, status, last update, and Tags with the lab record. Stop if account, owner, or stack differs from the expected lab.
 
-**Evidence to add — `MISSING EVIDENCE`:** a real Console capture showing the lab stack, Region, and tags with sensitive data redacted. No suitable capture exists; current Cleanup-folder stack image belongs to a different sample lab.
+**Environment check — lab stack absent:** The capture below shows CloudFormation in `ap-southeast-1`. This account currently lists only `jd-match-cv-demo` and `jd-match-cv-artifacts`; `jd-match-cv-workshop` is absent. This is environment-check evidence, **not cleanup-lab evidence**. Do not substitute either demo stack for the lab.
+
+![CloudFormation currently lists only demo stacks](../../../images/5-Workshop/5.6-Cleanup/aws-console-stacks-list.png)
+
+**Lab evidence to add — `MISSING EVIDENCE`:** Replace this note only when `jd-match-cv-workshop` exists and the capture has sensitive account IDs/ARNs redacted.
 
 ### Step 2 — Record resources and dependencies
 
