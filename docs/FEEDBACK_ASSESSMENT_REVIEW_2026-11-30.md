@@ -46,3 +46,19 @@ Source checker đối chiếu từng ô với dữ liệu xác nhận và giữ 
 Hugo local bị Windows Application Control chặn. Build thật dùng workflow gốc với Hugo extended 0.134.3 trên GitHub Actions. Kết quả nguồn, output và trình duyệt được ghi riêng; source check không thay thế build hoặc kiểm tra trang công khai.
 
 Kiểm tra local trước xuất bản: source check đạt 64 trang, không có finding; 335 file template được bảo vệ không đổi. Kiểm tra lịch đạt 7/7; generator đối chiếu 26 trang, không có thay đổi; `git diff --check` đạt.
+
+## Kết quả xuất bản
+
+- Source: `3650e6317c80080f848aa56b0d659dc46b5b2067`.
+- Output Hugo: `a1b858dbec62f0a407d92c7bc8cd7a8a586ef57d`.
+- Hugo build: success, https://github.com/HauTrungThanh/fcj-internship-report/actions/runs/46341617104
+- Pages deployment: success, https://github.com/HauTrungThanh/fcj-internship-report/actions/runs/46341633573
+- Rendered checker: PASS, 71 HTML, 4.225 tham chiếu nội bộ, 80 tham chiếu ảnh. Từng ô đánh giá EN/VI và sáu chủ đề phản hồi đạt. Bằng chứng: `docs/verification/2026-11-30-rendered-report-check.json`.
+- Trình duyệt công khai: cả hai trang EN/VI hiển thị nội dung mới; chuyển ngôn ngữ thành công. Trang tự đánh giá từng có cache cũ, reload hiển thị đúng 12 lựa chọn. Screenshot desktop xác nhận checkbox nằm đúng cột. Chưa kiểm tra mọi viewport hoặc so sánh pixel.
+
+Trang đã kiểm tra:
+
+- https://hautrungthanh.github.io/fcj-internship-report/vi/6-self-evaluation/
+- https://hautrungthanh.github.io/fcj-internship-report/vi/7-feedback/
+- https://hautrungthanh.github.io/fcj-internship-report/6-self-evaluation/
+- https://hautrungthanh.github.io/fcj-internship-report/7-feedback/
