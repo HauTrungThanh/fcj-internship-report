@@ -135,7 +135,7 @@ The CSV retains the tool's exported precision, such as `0.42000000000000004` for
 | In recorded release | Image compression, Brotli, hashed-asset caching | No measured savings percentage for this scenario |
 | Recorded | USD 5/month Budget, actual alerts at 80%/100% | Account-wide, not a hard cap |
 | Proposed after measurement | Bounded cloud E2E, memory/architecture comparison, index/access/retention review | Compare correctness, billed duration and usage before claiming savings |
-| After approved lab cleanup | Preserve needed data; remove lab stacks and inspect retained buckets/logs/queue/alarms | Do not delete the demo or real data for screenshots |
+| Production retirement after owner approval | Follow section 5.6: preserve and verify retained data, stop ingress, review DeletionPolicy, handle application/artifact stacks separately, inspect retained resources | The report documents the sequence only; production service and resources have not been stopped or deleted |
 
 Turning off the local computer does not stop AWS resources. No measured savings, 500/10,000-user concurrency capacity or model accuracy is promised.
 

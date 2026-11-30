@@ -24,7 +24,7 @@ The system uses **AWS SAM / CloudFormation** to provision resources from `infra/
 | 5.4.6 | [Initialize the lab and open the website]({{< relref "5-Workshop/5.4-AWS/5.4.6-application" >}}) | Lab accounts, Function URL, web and API on one origin |
 | 5.4.7 | [Inspect asynchronous review]({{< relref "5-Workshop/5.4-AWS/5.4.7-worker" >}}) | Mapping, retries, failure queue, and review state |
 | 5.4.8 | [Run end-to-end checks]({{< relref "5-Workshop/5.4-AWS/5.4.8-end-to-end" >}}) | A synthetic CV traced through the application and AWS |
-| 5.4.9 | [Monitor and troubleshoot]({{< relref "5-Workshop/5.4-AWS/5.4.9-operations" >}}) | Logs, alarms, limits, rollback, and lab cleanup |
+| 5.4.9 | [Monitor and troubleshoot]({{< relref "5-Workshop/5.4-AWS/5.4.9-operations" >}}) | Logs, alarms, limits, rollback, and production retirement reference |
 
 ### Scope and configuration
 

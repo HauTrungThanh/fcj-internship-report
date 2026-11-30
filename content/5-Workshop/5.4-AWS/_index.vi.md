@@ -24,7 +24,7 @@ Hệ thống dùng **AWS SAM / CloudFormation** để tạo tài nguyên từ `i
 | 5.4.6 | [Khởi tạo lab và mở website]({{< relref "5-Workshop/5.4-AWS/5.4.6-application" >}}) | Tài khoản lab, Function URL, web và API cùng origin |
 | 5.4.7 | [Kiểm tra worker bất đồng bộ]({{< relref "5-Workshop/5.4-AWS/5.4.7-worker" >}}) | Mapping, retry, failure queue và trạng thái review |
 | 5.4.8 | [Kiểm thử end-to-end]({{< relref "5-Workshop/5.4-AWS/5.4.8-end-to-end" >}}) | Một CV giả được đối chiếu xuyên suốt ứng dụng và AWS |
-| 5.4.9 | [Giám sát và xử lý sự cố]({{< relref "5-Workshop/5.4-AWS/5.4.9-operations" >}}) | Logs, alarm, giới hạn, rollback và dọn lab |
+| 5.4.9 | [Giám sát và xử lý sự cố]({{< relref "5-Workshop/5.4-AWS/5.4.9-operations" >}}) | Logs, alarm, giới hạn, rollback và tham chiếu kế hoạch retirement production |
 
 ### Phạm vi và cấu hình
 

@@ -57,13 +57,13 @@ Open **CloudWatch → Alarms → All alarms** and filter by stack name.
 | Manual CV | Readable text and document format | Human review; not automatically an infrastructure fault |
 | Failure queue message | Error, record age, source item | Preserve investigation data; metadata is not a replayable CV payload |
 
-### 4. Costs, rollback, and cleanup
+### 4. Costs, rollback, and production retirement
 
 Use **Billing and Cost Management → Budgets / Cost Explorer** after data refresh. The existing account's USD 5 budget is an alert, not a spending cap. This template does not create a new lab budget. State account/region scope and billing delay with any cost result.
 
 If an update breaks acceptance checks, restore the preserved code/template through the reviewed rollback plan while retaining application data. Code rollback does not restore changed data. Verify old packages still exist despite the artifact bucket's 30-day lifecycle.
 
-Use [Resource cleanup]({{< relref "5-Workshop/5.6-Cleanup" >}}) only for the approved disposable lab. Retained buckets, objects, logs, and alarms can remain billable after the local machine shuts down. Do not delete the live application to finish a workshop.
+Section [Production resource retirement]({{< relref "5-Workshop/5.6-Cleanup" >}}) documents a retirement sequence for `jd-match-cv-demo`; **it is a note only, and no resources were deleted for this workshop**. Proceed only after the owner approves the service shutdown window, data retention, and deletion scope. Retained buckets, objects, logs, and alarms can continue to incur charges.
 
 **Acceptance:** logs/metrics tied to the test, understood error and recovery limits, and recorded retained resources. Historical measurements and costs remain under [Verification, monitoring, and costs]({{< relref "5-Workshop/5.5-Verification" >}}).
 

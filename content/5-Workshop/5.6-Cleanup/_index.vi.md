@@ -1,30 +1,29 @@
 ---
-title: "Dọn tài nguyên"
+title: "Dọn tài nguyên production"
 date: 2026-11-30T00:00:00+07:00
 weight: 6
 chapter: false
 pre: " <b> 5.6. </b> "
 ---
 
-### Phạm vi dọn tài nguyên
+### Ghi chú, chưa thực hiện
 
-Thực hiện khi không còn sử dụng môi trường workshop. Xác định đúng account, region, stack và bucket; sao lưu dữ liệu cần giữ trước khi xóa. Giữ nguyên tài nguyên dùng chung hoặc website đang phục vụ người dùng.
+Đây là kế hoạch dọn **production JD Match CV**, không phải bước thực hành để kết thúc workshop. Hệ thống đang dùng stack `jd-match-cv-demo` và stack artifact `jd-match-cv-demo-artifacts` tại `ap-southeast-1`. Function URL API hiện có `AuthType=NONE`; dữ liệu CV và hồ sơ nằm trong các tài nguyên riêng của ứng dụng. **Mình chưa dừng dịch vụ, xóa stack, bucket, dữ liệu hay tài nguyên AWS nào.** Chỉ bắt đầu sau khi chủ dự án duyệt thời điểm ngừng dịch vụ và phạm vi lưu/xóa dữ liệu.
 
-1. Lưu evidence đã che nhạy cảm, metrics và manifest tài nguyên lab. Export dữ liệu cần giữ, đọc DeletionPolicy; rollback code không khôi phục database/CV.
-2. Dừng traffic/producer lab, disable event source mapping đã duyệt trước dọn. Kiểm tra record lỗi; không purge queue chung hoặc coi metadata có thể replay payload stream đã hết hạn.
-3. Rà object S3, version/delete marker và multipart upload nếu có, chỉ trong lab riêng. Backup hoặc xin phép rõ trước xóa CV; không dùng lệnh empty bucket toàn account.
-4. Chỉ delete stack ứng dụng lab đã duyệt tại CloudFormation. Theo dõi DELETE_COMPLETE/DELETE_FAILED. Bucket không rỗng hoặc tài nguyên Retain có thể khiến dọn chưa hết; rà từng tài nguyên còn lại.
-5. Artifact stack/bucket có lifecycle riêng và Retain. Xóa stack artifact có thể vẫn giữ bucket. Chỉ xóa artifact/bucket lab đã review sau duyệt; lifecycle không xóa tức thì toàn bộ object.
-6. Rà DynamoDB tables/indexes/backups, S3 objects/buckets, CloudWatch logs/alarms, SQS queues, IAM roles và budget alerts còn lại. Giữ tài nguyên chung, ghi retained thay vì tuyên bố hóa đơn bằng 0.
-7. Xem Billing/Cost Explorer sau khi cập nhật dữ liệu. Tắt máy chỉ dừng process local, không dừng traffic AWS hay phí storage/alarm.
+### Trình tự đề xuất khi chủ dự án duyệt dừng production
 
-### Tài nguyên vẫn có thể tính phí
-
-S3 CV/logo/artifact storage và requests; DynamoDB table/index/backup nếu có; CloudWatch log còn giữ và ba alarm; invocations/queue operations/transfer do producer hoặc khách còn truy cập. Budget 5 USD là cảnh báo, không phải trần. Không mặc định có CloudFront/VPC/NAT trong lần triển khai này.
+1. **Chốt phạm vi và thời điểm:** xác nhận AWS account, region `ap-southeast-1`, owner, người dùng còn phụ thuộc và thời gian ngừng dịch vụ. Đọc lại CloudFormation stacks, Resources, Outputs, Tags và DeletionPolicy để lập danh sách tài nguyên thực tế; không xác định tài nguyên chỉ bằng tên.
+2. **Giữ bằng chứng và mã nguồn:** lưu commit/template đang chạy, Outputs, change set, log cần lưu và danh sách tài nguyên. Bucket artifact có lifecycle 30 ngày nên gói rollback có thể tự hết hạn; xác nhận đã lưu gói cần thiết trước đó.
+3. **Bảo toàn dữ liệu cần giữ:** lập bản xuất DynamoDB và bản sao S3 cho CV/đối tượng cần giữ; nếu versioning bật thì ghi nhận phiên bản và delete marker. Kiểm tra số lượng, khả năng đọc và checksum bản sao trước khi xóa nguồn. Ảnh Console ngày 30/11 ghi PITR DynamoDB đang **Off**, nên không dựa vào PITR như bản sao lưu có sẵn.
+4. **Ngừng nhận request có kiểm soát:** API dùng Lambda Function URL với `AuthType=NONE`; chỉ gỡ đường dẫn khỏi nơi công bố là chưa đủ để chặn request. Sau khi thông báo người dùng, chuẩn bị change set CloudFormation đã rà để vô hiệu hóa Function URL; xác minh endpoint không còn nhận request trước khi xóa compute. Không sửa trực tiếp hoặc bỏ xác thực ứng dụng để “tắt nhanh”.
+5. **Xóa stack ứng dụng sau khi dữ liệu đã được chốt:** dùng CloudFormation với stack `jd-match-cv-demo`; đọc từng resource và DeletionPolicy trước khi xác nhận. Theo dõi đến `DELETE_COMPLETE` hoặc xử lý `DELETE_FAILED`. Stack có thể giữ lại bucket hoặc dữ liệu theo policy; không xem stack đã xóa là bằng chứng mọi tài nguyên đã biến mất.
+6. **Xử lý artifact riêng:** stack `jd-match-cv-demo-artifacts` có bucket artifact `jd-match-cv-demo-artifacts-artifactbucket-sqs4pf02mhog`, lifecycle 30 ngày và Retain. Giữ đến hết thời hạn cần rollback. Chỉ khi đã duyệt xóa mới xử lý object/version/multipart upload trong đúng bucket, rồi kiểm tra bucket rỗng trước khi gỡ phần Retain.
+7. **Rà tài nguyên còn lại:** đối chiếu CloudFormation, Lambda/Function URL, DynamoDB, S3, event source mapping, SQS, CloudWatch log groups/alarms, IAM roles và budget alerts. Giữ tài nguyên dùng chung; không purge queue hoặc dùng lệnh làm rỗng bucket trên phạm vi account.
+8. **Xác nhận dừng và phí còn lại:** kiểm tra endpoint không nhận request, không còn tài nguyên ứng dụng chưa giải thích; ghi rõ resource retained. Xem Cost Explorer sau khi dữ liệu cập nhật. Log, bucket, alarm hoặc tài nguyên Retain còn tồn tại vẫn có thể phát sinh phí; Budget 5 USD là cảnh báo, không phải giới hạn chi tiêu.
 
 ### Tài liệu tham khảo
 
 - [Xóa stack CloudFormation](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/cfn-console-delete-stack.html)
-- [Lưu ý empty S3 bucket](https://docs.aws.amazon.com/AmazonS3/latest/userguide/empty-bucket.html)
+- [Lưu ý khi làm rỗng bucket S3](https://docs.aws.amazon.com/AmazonS3/latest/userguide/empty-bucket.html)
 - [DeletionPolicy](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-attribute-deletionpolicy.html)
-- [Hướng dẫn dọn dự án](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/docs/DEPLOY-AWS.md)
+- [Hướng dẫn triển khai AWS của dự án](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/docs/DEPLOY-AWS.md)

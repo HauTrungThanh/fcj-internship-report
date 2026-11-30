@@ -57,13 +57,13 @@ Vào **CloudWatch → Alarms → All alarms**, lọc theo tên stack:
 | CV ở manual | PDF đọc được văn bản không; định dạng tài liệu | HR xem thủ công; không coi là lỗi hạ tầng mặc định |
 | Failure queue có message | Loại lỗi, tuổi record và item nguồn | Giữ message phục vụ điều tra; không coi metadata là toàn bộ CV để replay |
 
-### 4. Chi phí, rollback và dọn lab
+### 4. Chi phí, rollback và kế hoạch dừng production
 
 Mở **Billing and Cost Management → Budgets / Cost Explorer** để theo dõi sau khi dữ liệu cập nhật. Budget 5 USD của tài khoản hiện có là cảnh báo, không phải mức chặn phí; template này không tự tạo budget cho lab mới. Ghi rõ phạm vi account/region và độ trễ khi dùng số liệu chi phí.
 
 Nếu cập nhật code làm canary thất bại, quay về gói/template đã lưu theo change set rollback được duyệt, giữ bảng và CV. Rollback code không khôi phục dữ liệu đã sửa. Artifact lifecycle 30 ngày có thể làm mất gói cũ nên cần kiểm tra trước khi hứa có thể quay lại.
 
-Sau khi hoàn tất, thực hiện [Dọn tài nguyên]({{< relref "5-Workshop/5.6-Cleanup" >}}) trên đúng lab được phép xóa. Bucket Retain, object, log và alarm còn tồn tại có thể tiếp tục phát sinh phí dù máy local đã tắt. Không xóa stack đang phục vụ người dùng để kết thúc workshop.
+Mục [Kế hoạch dọn production]({{< relref "5-Workshop/5.6-Cleanup" >}}) chỉ ghi trình tự dừng `jd-match-cv-demo`; **không phải lệnh thực hiện và không có tài nguyên nào được xóa trong workshop này**. Chỉ tiến hành sau khi chủ dự án duyệt thời điểm dừng dịch vụ, dữ liệu cần giữ và phạm vi xóa. Stack, bucket Retain, object, log và alarm còn tồn tại có thể tiếp tục phát sinh phí.
 
 **Kết quả cần kiểm tra:** đủ log/metric gắn với lần thử, biết tín hiệu lỗi và giới hạn phục hồi, ghi rõ tài nguyên giữ lại. Số liệu chi phí và kết quả trước đây nằm tại [Kiểm thử, giám sát và chi phí]({{< relref "5-Workshop/5.5-Verification" >}}).
 

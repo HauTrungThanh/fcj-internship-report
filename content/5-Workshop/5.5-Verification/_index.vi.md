@@ -135,7 +135,7 @@ CSV giữ cả độ chính xác do công cụ xuất, ví dụ DynamoDB là `0.
 | Có trong bản triển khai ghi nhận | Nén ảnh, Brotli, cache assets theo hash | Chưa có phần trăm tiết kiệm được đo cho kịch bản này |
 | Đã ghi nhận | Budget 5 USD/tháng, cảnh báo actual 80%/100% | Account-wide, không hard cap |
 | Đề xuất sau đo | Cloud E2E giới hạn; so memory/architecture; rà index, access pattern và retention CV | Cần so correctness, billed duration và usage trước/sau |
-| Khi đã duyệt dọn lab | Giữ dữ liệu cần thiết, xóa đúng stack lab và rà bucket Retain/log/queue/alarm còn lại | Không xóa demo/dữ liệu thật để lấy ảnh |
+| Dừng production sau khi chủ dự án duyệt | Theo kế hoạch 5.6: giữ và xác minh dữ liệu cần lưu, ngừng request vào API, rà DeletionPolicy, xử lý riêng stack ứng dụng/artifact, kiểm tra tài nguyên Retain | Report hiện chỉ ghi chú trình tự; chưa dừng dịch vụ hoặc xóa tài nguyên production |
 
 Tắt máy local không dừng tài nguyên AWS. Chưa có số đo tiết kiệm, năng lực phục vụ 500/10.000 người đồng thời hoặc độ chính xác mô hình để đưa ra cam kết.
 
