@@ -1,0 +1,277 @@
+- banner:
+  - link "AWS Pricing Calculator":
+    - /url: "#/"
+    - img "AWS Pricing Calculator"
+  - button "Feedback":
+    - generic: Feedback
+  - 'button "Language: English"':
+    - generic: "Language: English"
+  - link "Contact Sales Opens in a new tab":
+    - /url: https://aws.amazon.com/contact-us/?sc_ichannel=ha&sc_icampaign=acq_awspricingcalculatorcontactus&sc_icontent=pricingcalculatorcu&sc_detail=ctabutton&sc_isegment=en&sc_iplace=cta%20button&trkCampaign=aws_contact_us_sales&trk=awspricingcalculatorcta
+    - generic: Contact Sales
+  - link "Create an AWS Account Opens in a new tab":
+    - /url: https://portal.aws.amazon.com/billing/signup#/start/email
+    - generic: Create an AWS Account
+- main:
+  - region "Notifications"
+  - navigation "Breadcrumbs":
+    - list:
+      - link "AWS Pricing Calculator":
+        - /url: javascript:void(0)
+        - generic: AWS Pricing Calculator
+      - link "JD Match CV - Singapore MVP - 2026-11-30":
+        - /url: javascript:void(0)
+        - generic: JD Match CV - Singapore MVP - 2026-11-30
+      - link "Edit Amazon CloudWatch" [disabled]:
+        - generic: Edit Amazon CloudWatch
+    - list:
+      - link:
+        - /url: javascript:void(0)
+        - generic: AWS Pricing Calculator
+      - link:
+        - /url: javascript:void(0)
+        - generic: JD Match CV - Singapore MVP - 2026-11-30
+      - generic: Edit Amazon CloudWatch
+  - heading "Edit Amazon CloudWatch" [level=1]
+  - button "Amazon CloudWatch Info": Info
+  - generic: Description
+  - textbox "Description - optional":
+    - /placeholder: Enter a description for your estimate
+    - text: JD Match CV - 3 alarms - 0.5 GB logs - calculator one-month archive upper bound
+  - text: Choose a location type
+  - button "Info for location type": Info
+  - button "Choose a location typeInfo for location type Region":
+    - generic: Region
+  - generic: Choose a Region
+  - button "Choose a Region Asia Pacific (Singapore)":
+    - generic: Asia Pacific (Singapore)
+  - heading "Metrics" [level=3]:
+    - generic: Metrics
+  - button "Metrics Info": Info
+  - generic: The calculations below exclude free tier discounts.
+  - generic: Number of Metrics (includes detailed and custom metrics)
+  - textbox "Number of Metrics (includes detailed and custom metrics) Enter the amount":
+    - /placeholder: Enter the amount
+  - heading "Show calculations for Metrics" [level=4]:
+    - button "Show calculations for Metrics":
+      - generic: Show calculations
+  - heading "APIs" [level=3]:
+    - generic: APIs
+  - button "APIs Info": Info
+  - generic: The calculations below exclude Free Tier discounts.
+  - generic: "GetMetricData: Number of metrics requested"
+  - 'textbox "GetMetricData: Number of metrics requested Enter the amount"':
+    - /placeholder: Enter the amount
+    - text: "10000"
+  - generic: "GetMetricWidgetImage: Number of metrics requested"
+  - 'textbox "GetMetricWidgetImage: Number of metrics requested Enter the amount"':
+    - /placeholder: Enter the amount
+  - generic: Number of other API requests
+  - generic: GetMetricStatistics, ListMetrics, PutMetricData, GetDashboard, ListDashboards, PutDashboard and DeleteDashboards requests are the other request types which are billed at the same price.
+  - textbox "Number of other API requests Enter the amount":
+    - /placeholder: Enter the amount
+    - text: "1000"
+  - heading "Show calculations for APIs" [level=4]:
+    - button "Show calculations for APIs" [expanded]:
+      - generic: Show calculations
+  - group "Show calculations for APIs":
+    - generic: "10,000 metrics x 0.00001 USD = 0.10 USD (GetMetricData: Number of metrics requested cost)"
+    - generic: 1,000 requests x 0.00001 USD = 0.01 USD (ListMetrics, PutMetricData and other request types cost)
+    - generic: 0.10 USD + 0.01 USD = 0.11 USD (CloudWatch API metrics and requests cost)
+    - generic: "CloudWatch API requests cost (monthly): 0.11 USD"
+  - heading "Database Insights Pricing for Aurora and RDS Provisioned Instances" [level=3]:
+    - generic: Database Insights Pricing for Aurora and RDS Provisioned Instances
+  - button "Database Insights Pricing for Aurora and RDS Provisioned Instances Info": Info
+  - generic: Number of vCPUs monitored by Database Insights
+  - spinbutton "Number of vCPUs monitored by Database Insights Value"
+  - generic: Unit
+  - button "Unit Number of vCPUs monitored by Database Insights per hour":
+    - generic: per hour
+  - heading "Show calculations for Database Insights Pricing for Aurora and RDS Provisioned Instances" [level=4]:
+    - button "Show calculations for Database Insights Pricing for Aurora and RDS Provisioned Instances":
+      - generic: Show calculations
+  - heading "Database Insights Pricing for Aurora Serverless v2 Instances" [level=3]:
+    - generic: Database Insights Pricing for Aurora Serverless v2 Instances
+  - button "Database Insights Pricing for Aurora Serverless v2 Instances Info": Info
+  - generic: Number of Aurora Capacity Units (ACUs) monitored by Database Insights
+  - spinbutton "Number of Aurora Capacity Units (ACUs) monitored by Database Insights Value"
+  - generic: Unit
+  - button "Unit Number of Aurora Capacity Units (ACUs) monitored by Database Insights per hour":
+    - generic: per hour
+  - heading "Show calculations for Database Insights Pricing for Aurora Serverless v2 Instances" [level=4]:
+    - button "Show calculations for Database Insights Pricing for Aurora Serverless v2 Instances":
+      - generic: Show calculations
+  - heading "Database Insights Pricing for Aurora Limitless Databases" [level=3]:
+    - generic: Database Insights Pricing for Aurora Limitless Databases
+  - button "Database Insights Pricing for Aurora Limitless Databases Info": Info
+  - generic: Number of Aurora Capacity Units (ACUs) monitored by Database Insights
+  - spinbutton "Number of Aurora Capacity Units (ACUs) monitored by Database Insights Value"
+  - generic: Unit
+  - button "Unit Number of Aurora Capacity Units (ACUs) monitored by Database Insights per hour":
+    - generic: per hour
+  - heading "Show calculations for Database Insights Pricing for Aurora Limitless Databases" [level=4]:
+    - button "Show calculations for Database Insights Pricing for Aurora Limitless Databases":
+      - generic: Show calculations
+  - button "Logs Logs Info" [expanded]:
+    - heading "Logs" [level=3]:
+      - generic: Logs
+    - button "Logs Info": Info
+  - group "Logs Logs Info":
+    - generic: The calculations below exclude Free Tier discounts.
+    - generic: "Standard Logs: Data Ingested"
+    - 'spinbutton "Standard Logs: Data Ingested Value"': "0.5"
+    - generic: Unit
+    - 'button "Unit Standard Logs: Data Ingested GB"':
+      - generic: GB
+    - generic: "Infrequent Access Logs: Data Ingested"
+    - 'spinbutton "Infrequent Access Logs: Data Ingested Value"'
+    - generic: Unit
+    - 'button "Unit Infrequent Access Logs: Data Ingested GB"':
+      - generic: GB
+    - generic: Standard Logs Delivered to CloudWatch Logs
+    - generic: VPC and Route53 logs qualify for this pricing.
+    - generic: Value
+    - spinbutton "Standard Logs Delivered to CloudWatch Logs Value"
+    - generic: Unit
+    - button "Standard Logs Delivered to CloudWatch Logs Unit GB":
+      - generic: GB
+    - generic: Infrequent Access Logs Delivered to CloudWatch Logs
+    - spinbutton "Infrequent Access Logs Delivered to CloudWatch Logs Value"
+    - generic: Unit
+    - button "Unit Infrequent Access Logs Delivered to CloudWatch Logs GB":
+      - generic: GB
+    - generic: Log Storage/Archival (Standard and Vended Logs)
+    - generic: Log volume archived is estimated to be 15% of Log volume ingested (due to compression). Storage/Archival costs are estimated assuming customer choses a retention period of one (1) month. Default retention setting is ‘never expire’.
+    - 'button "Log Storage/Archival (Standard and Vended Logs) Yes to Store Logs: Assuming 1 month retention"':
+      - generic: "Yes to Store Logs: Assuming 1 month retention"
+    - generic: "Logs Delivered to S3: Data Ingested"
+    - generic: VPC flow logs and Global Accelerator flow logs also qualify for this pricing.
+    - generic: Value
+    - 'spinbutton "Logs Delivered to S3: Data Ingested Value"'
+    - generic: Unit
+    - 'button "Logs Delivered to S3: Data Ingested Unit GB"':
+      - generic: GB
+    - generic: "Logs Delivered to S3: Format Converted to Apache Parquet"
+    - generic: VPC Flow Logs can optionally be delivered to Amazon S3 in an Apache Parquet format
+    - 'button "Logs Delivered to S3: Format Converted to Apache Parquet Disabled"':
+      - generic: Disabled
+    - heading "Show calculations for Logs" [level=4]:
+      - button "Show calculations for Logs" [expanded]:
+        - generic: Show calculations
+    - group "Show calculations for Logs":
+      - generic: 0.50 GB x 0.70 USD = 0.35 USD
+      - strong: "Standard Logs Data Ingested cost: 0.35 USD"
+      - strong: "Infrequent Access Logs Data Ingested cost: 0 USD"
+      - strong: "Standard CloudWatch Logs Data Ingested tiered pricing cost: 0 USD"
+      - strong: "Infrequent Access logs delivered to cloudwatch logs tiered pricing cost: 0 USD"
+      - generic: 0.50 GB per month x 0.15 Storage compression factor x 1 Logs retention factor x 0.03 USD = 0.00225 USD
+      - strong: "Standard/Vended Logs data storage cost: 0.00225 USD"
+      - strong: "Logs delivered to S3 Data Ingested cost: 0 USD"
+      - strong: "Logs converted to Apache Parquet format cost: 0 USD"
+      - generic: 0.35 USD + 0.00225 USD = 0.35225 USD
+      - generic: "CloudWatch Logs Ingested and Storage cost (monthly): 0.35 USD"
+  - button "Logs Insights Queries (Analyse Log Data) Logs Insights Queries (Analyse Log Data) Info" [expanded]:
+    - heading "Logs Insights Queries (Analyse Log Data)" [level=3]:
+      - generic: Logs Insights Queries (Analyse Log Data)
+    - button "Logs Insights Queries (Analyse Log Data) Info": Info
+  - group "Logs Insights Queries (Analyse Log Data) Logs Insights Queries (Analyse Log Data) Info":
+    - generic: Expected Logs Data scanned
+    - spinbutton "Expected Logs Data scanned Value": "1"
+    - generic: Unit
+    - button "Unit Expected Logs Data scanned GB":
+      - generic: GB
+    - heading "Show calculations for Logs Insights Queries (Analyse Log Data)" [level=4]:
+      - button "Show calculations for Logs Insights Queries (Analyse Log Data)" [expanded]:
+        - generic: Show calculations
+    - group "Show calculations for Logs Insights Queries (Analyse Log Data)":
+      - generic: 1 GB x 0.007 USD = 0.007 USD (Logs Insights cost)
+      - generic: "CloudWatch Logs Insights cost (monthly): 0.01 USD"
+  - button "Dashboards and Alarms Dashboards and Alarms Info" [expanded]:
+    - heading "Dashboards and Alarms" [level=3]:
+      - generic: Dashboards and Alarms
+    - button "Dashboards and Alarms Info": Info
+  - group "Dashboards and Alarms Dashboards and Alarms Info":
+    - generic: The calculations for dashboards below include Free Tier discounts.
+    - generic: Number of Dashboards
+    - textbox "Number of Dashboards Enter the amount":
+      - /placeholder: Enter the amount
+    - generic: Number of Standard Resolution Alarm Metrics
+    - generic: Standard Resolution Alarms (60 seconds).
+    - textbox "Number of Standard Resolution Alarm Metrics Enter the amount":
+      - /placeholder: Enter the amount
+      - text: "3"
+    - generic: Number of High Resolution Alarm Metrics
+    - generic: High Resolution Alarm (10 seconds).
+    - textbox "Number of High Resolution Alarm Metrics Enter the amount":
+      - /placeholder: Enter the amount
+    - generic: Number of composite alarms
+    - generic: Composite alarms can combine any type of CloudWatch alarm. Metric alarms are billed based on the number of metrics per alarm, while composite alarms are billed per alarm unit.
+    - textbox "Number of composite alarms Enter the amount":
+      - /placeholder: Enter the amount
+    - generic: Number of alarms defined with a Metrics Insights query
+    - textbox "Number of alarms defined with a Metrics Insights query Enter the amount":
+      - /placeholder: Enter the amount
+    - generic: Average number of metrics scanned by each Metrics Insights query
+    - textbox "Average number of metrics scanned by each Metrics Insights query Enter the amount":
+      - /placeholder: Enter the amount
+    - heading "Show calculations for Dashboards and Alarms" [level=4]:
+      - button "Show calculations for Dashboards and Alarms" [expanded] [active]:
+        - generic: Show calculations
+    - group "Show calculations for Dashboards and Alarms":
+      - generic: 3 alarm metrics x 0.10 USD = 0.30 USD (Standard Resolution Alarms cost)
+      - generic: "CloudWatch Dashboards and Alarms cost (monthly): 0.30 USD"
+  - button "Canaries Canaries Info":
+    - heading "Canaries" [level=3]:
+      - generic: Canaries
+    - button "Canaries Info": Info
+  - button "Contributor Insights for CloudWatch Logs Contributor Insights for CloudWatch Logs Info":
+    - heading "Contributor Insights for CloudWatch Logs" [level=3]:
+      - generic: Contributor Insights for CloudWatch Logs
+    - button "Contributor Insights for CloudWatch Logs Info": Info
+  - button "Contributor Insights for DynamoDB Contributor Insights for DynamoDB Info":
+    - heading "Contributor Insights for DynamoDB" [level=3]:
+      - generic: Contributor Insights for DynamoDB
+    - button "Contributor Insights for DynamoDB Info": Info
+  - button "Lambda Insights Lambda Insights Info":
+    - heading "Lambda Insights" [level=3]:
+      - generic: Lambda Insights
+    - button "Lambda Insights Info": Info
+  - button "RUM RUM Info":
+    - heading "RUM" [level=3]:
+      - generic: RUM
+    - button "RUM Info": Info
+  - button "Internet Monitor Internet Monitor Info":
+    - heading "Internet Monitor" [level=3]:
+      - generic: Internet Monitor
+    - button "Internet Monitor Info": Info
+  - button "Application Signals Application Signals Info":
+    - heading "Application Signals" [level=3]:
+      - generic: Application Signals
+    - button "Application Signals Info": Info
+  - button "Transaction Search & Application Signals Transaction Search & Application Signals Info":
+    - heading "Transaction Search & Application Signals" [level=3]:
+      - generic: Transaction Search & Application Signals
+    - button "Transaction Search & Application Signals Info": Info
+  - heading "Acknowledgement" [level=5]
+  - text: AWS Pricing Calculator provides only an estimate of your AWS fees and doesn't include any taxes that might apply. Your actual fees depend on a variety of factors, including your actual usage of AWS services.
+  - link "Learn more":
+    - /url: https://aws.amazon.com/calculator/calculator-assumptions/
+    - text: Learn more
+    - img "about Pricing assumption. Opens in a new tab":
+- complementary "Help panel":
+  - button "Open help panel":
+- strong: "Total Upfront cost:"
+- text: 0.00 USD
+- strong: "Total Monthly cost:"
+- text: 0.77 USD
+- button "Show Details":
+  - text: Show Details
+- button "Cancel"
+- button "Update"
+- list:
+  - link "Privacy":
+    - /url: https://aws.amazon.com/privacy
+  - link "Site terms":
+    - /url: https://aws.amazon.com/terms
+  - button "Cookie preferences"
+  - generic: © 2026, Amazon Web Services, Inc. or its affiliates. All rights reserved.

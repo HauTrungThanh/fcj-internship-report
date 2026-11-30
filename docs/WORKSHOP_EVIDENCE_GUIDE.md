@@ -10,6 +10,8 @@ Mỗi trang có thao tác, cấu hình, kết quả cần kiểm tra, khung ản
 
 ## Danh mục 21 ảnh
 
+[Hướng dẫn chi tiết từng menu AWS Console, URL truy cập và khung ảnh cần chụp](AWS_DEPLOY_SCREENSHOT_GUIDE_VI.md) tách tài nguyên hiện có với lab triển khai mới. File này cũng hướng dẫn năm nhóm ảnh chi phí 5.5-A–E và cách gửi ảnh đã che thông tin nhạy cảm.
+
 Thư mục nội dung chung: `content/5-Workshop/5.4-AWS/`. Mỗi thư mục con có `_index.md` và `_index.vi.md`.
 
 | ID | Trang con | Nội dung cần chụp |

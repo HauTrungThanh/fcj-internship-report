@@ -1,0 +1,191 @@
+- banner:
+  - link "AWS Pricing Calculator":
+    - /url: "#/"
+    - img "AWS Pricing Calculator"
+  - button "Feedback":
+    - generic: Feedback
+  - 'button "Language: English"':
+    - generic: "Language: English"
+  - link "Contact Sales Opens in a new tab":
+    - /url: https://aws.amazon.com/contact-us/?sc_ichannel=ha&sc_icampaign=acq_awspricingcalculatorcontactus&sc_icontent=pricingcalculatorcu&sc_detail=ctabutton&sc_isegment=en&sc_iplace=cta%20button&trkCampaign=aws_contact_us_sales&trk=awspricingcalculatorcta
+    - generic: Contact Sales
+  - link "Create an AWS Account Opens in a new tab":
+    - /url: https://portal.aws.amazon.com/billing/signup#/start/email
+    - generic: Create an AWS Account
+- main:
+  - region "Notifications"
+  - navigation "Breadcrumbs":
+    - list:
+      - link "AWS Pricing Calculator":
+        - /url: javascript:void(0)
+        - generic: AWS Pricing Calculator
+      - link "JD Match CV - Singapore MVP - 2026-11-30":
+        - /url: javascript:void(0)
+        - generic: JD Match CV - Singapore MVP - 2026-11-30
+      - link "Edit Amazon DynamoDB" [disabled]:
+        - generic: Edit Amazon DynamoDB
+    - list:
+      - link:
+        - /url: javascript:void(0)
+        - generic: AWS Pricing Calculator
+      - link:
+        - /url: javascript:void(0)
+        - generic: JD Match CV - Singapore MVP - 2026-11-30
+      - generic: Edit Amazon DynamoDB
+  - heading "Edit Amazon DynamoDB" [level=1]
+  - button "Amazon DynamoDB Info": Info
+  - generic: Description
+  - textbox "Description - optional":
+    - /placeholder: Enter a description for your estimate
+    - text: JD Match CV - table plus 2 GSIs - normalized 500000 RRU and 100000 WRU
+  - text: Choose a location type
+  - button "Info for location type": Info
+  - button "Choose a location typeInfo for location type Region":
+    - generic: Region
+  - generic: Choose a Region
+  - button "Choose a Region Asia Pacific (Singapore)":
+    - generic: Asia Pacific (Singapore)
+  - heading "Choose DynamoDB features" [level=3]:
+    - generic: Choose DynamoDB features
+  - paragraph: Choose the DynamoDB features whose pricing you want to estimate.
+  - checkbox "DynamoDB on-demand capacity" [checked]
+  - generic: DynamoDB on-demand capacity
+  - checkbox "DynamoDB provisioned capacity"
+  - generic: DynamoDB provisioned capacity
+  - checkbox "DynamoDB Accelerator (DAX) clusters"
+  - generic: DynamoDB Accelerator (DAX) clusters
+  - checkbox "DynamoDB Streams"
+  - generic: DynamoDB Streams
+  - checkbox "DynamoDB Backup and restore"
+  - generic: DynamoDB Backup and restore
+  - checkbox "DynamoDB change data capture"
+  - generic: DynamoDB change data capture
+  - checkbox "DynamoDB Data export to Amazon S3"
+  - generic: DynamoDB Data export to Amazon S3
+  - checkbox "DynamoDB Data Import from Amazon S3"
+  - generic: DynamoDB Data Import from Amazon S3
+  - heading "DynamoDB on-demand capacity feature" [level=2]
+  - heading "Table Class" [level=3]:
+    - generic: Table Class
+  - button "Table Class Info": Info
+  - generic: DynamoDB offers two table classes designed to help you optimize for cost. The DynamoDB Standard table class is the default and recommended for the vast majority of workloads. The DynamoDB Standard-Infrequent Access (DynamoDB Standard-IA) table class is optimized for tables that store data that is accessed infrequently, where storage is the dominant cost. Each table class offers different pricing for data storage as well as read and write requests.
+  - generic: Table class
+  - generic: Select table class
+  - button "Table class Standard":
+    - generic: Standard
+  - button "Data storage" [expanded]:
+    - heading "Data storage" [level=3]:
+      - generic: Data storage
+  - group "Data storage":
+    - generic: The calculations in this section exclude AWS Free Tier discounts.
+    - generic: Data storage size
+    - spinbutton "Data storage size Value": "1"
+    - generic: Unit
+    - button "Unit Data storage size GB":
+      - generic: GB
+    - generic: Average item size (all attributes)
+    - spinbutton "Average item size (all attributes) Value": "1"
+    - generic: Unit
+    - button "Unit Average item size (all attributes) KB":
+      - generic: KB
+    - heading "Show calculations for Data storage" [level=4]:
+      - button "Show calculations for Data storage" [expanded]:
+        - generic: Show calculations
+    - group "Show calculations for Data storage":
+      - generic: 1 GB x 0.285 USD = 0.28 USD (Data storage cost)
+      - generic: "DynamoDB data storage cost (monthly): 0.28 USD"
+  - button "On-demand write settings" [expanded]:
+    - heading "On-demand write settings" [level=3]:
+      - generic: On-demand write settings
+  - group "On-demand write settings":
+    - generic: Specify the transaction type of your workload.
+    - generic: Standard writes
+    - spinbutton "Standard writes Enter the percentage": "100"
+    - generic: "%"
+    - generic: Transactional writes
+    - spinbutton "Transactional writes Enter the percentage": "0"
+    - generic: "%"
+    - generic: Number of writes
+    - spinbutton "Number of writes Value": "0.1"
+    - generic: Unit
+    - button "Unit Number of writes million per month":
+      - generic: million per month
+    - heading "Show calculations for On-demand write settings" [level=4]:
+      - button "Show calculations for On-demand write settings" [expanded]:
+        - generic: Show calculations
+    - group "Show calculations for On-demand write settings":
+      - heading "Unit conversions" [level=5]
+      - list:
+        - listitem: "Standard writes: 100 / 100 = 1"
+        - listitem: "Transactional writes: 0 / 100 = 0"
+        - listitem: "Number of writes: 0.1 million per month * 1000000 multiplier = 100000 per month"
+      - heading "Pricing calculations" [level=5]
+      - generic: 1 KB average item size / 1 KB = 1.00 unrounded write request units needed per item
+      - generic: RoundUp (1.000000000) = 1 write request units needed per item
+      - generic: 100,000 number of writes x 1 standard portion x 1 write request units for standard writes x 1 write request units needed per item = 100,000.00 write request units for standard writes
+      - generic: 100,000 number of writes x 0 transactional portion x 2 write request units for transactional writes x 1 write request units needed per item = 0.00 write request units for transactional writes
+      - generic: 100,000.00 write request units for standard writes + 0.00 write request units for transactional writes = 100,000.00 total write request units
+      - generic: 100,000.00 total write request units x 0.00000071 USD = 0.07 USD write request cost
+      - generic: "Monthly write cost (monthly): 0.07 USD"
+  - button "On-demand read settings" [expanded]:
+    - heading "On-demand read settings" [level=3]:
+      - generic: On-demand read settings
+  - group "On-demand read settings":
+    - generic: The calculations in this section exclude AWS Free Tier discounts.
+    - generic: Specify the read consistency of your workload.
+    - generic: Eventually consistent percentage
+    - spinbutton "Eventually consistent percentage Enter the percentage": "100"
+    - generic: "%"
+    - generic: Strongly consistent percentage
+    - spinbutton "Strongly consistent percentage Enter the percentage": "0"
+    - generic: "%"
+    - generic: Transactional percentage
+    - spinbutton "Transactional percentage Enter the percentage": "0"
+    - generic: "%"
+    - generic: Number of reads
+    - spinbutton "Number of reads Value": "1"
+    - generic: Unit
+    - button "Unit Number of reads million per month":
+      - generic: million per month
+    - heading "Show calculations for On-demand read settings" [level=4]:
+      - button "Show calculations for On-demand read settings" [expanded] [active]:
+        - generic: Show calculations
+    - group "Show calculations for On-demand read settings":
+      - heading "Unit conversions" [level=5]
+      - list:
+        - listitem: "Eventually consistent percentage: 100 / 100 = 1"
+        - listitem: "Strongly consistent percentage: 0 / 100 = 0"
+        - listitem: "Transactional percentage: 0 / 100 = 0"
+        - listitem: "Number of reads: 1 million per month * 1000000 multiplier = 1000000 per month"
+      - heading "Pricing calculations" [level=5]
+      - generic: 1 KB average item size / 4 KB = 0.25 unrounded read request units needed per item
+      - generic: RoundUp (0.250000000) = 1 read request units needed per item
+      - generic: 1,000,000 number of reads x 1 eventually consistent portion x 0.5 read request units for eventually consistent reads x 1 read request units needed per item = 500,000.00 read request units for eventually consistent reads
+      - generic: 1,000,000 number of reads x 0 strongly consistent portion x 1 read request units for strongly consistent reads x 1 read request units needed per item = 0.00 read request units for strongly consistent reads
+      - generic: 1,000,000 number of reads x 0 transactional portion x 2 read request units for transactional reads x 1 read request units needed per item = 0.00 read request units for transactional reads
+      - generic: 500,000.00 read request units for eventually consistent reads + 0.00 read request units for strongly consistent reads + 0.00 read request units for transactional reads = 500,000.00 total read request units
+      - generic: 500,000.00 total read request units x 0.0000001425 USD = 0.07 USD read request cost
+      - generic: "Monthly read cost (monthly): 0.07 USD"
+  - heading "Acknowledgement" [level=5]
+  - text: AWS Pricing Calculator provides only an estimate of your AWS fees and doesn't include any taxes that might apply. Your actual fees depend on a variety of factors, including your actual usage of AWS services.
+  - link "Learn more":
+    - /url: https://aws.amazon.com/calculator/calculator-assumptions/
+    - text: Learn more
+    - img "about Pricing assumption. Opens in a new tab":
+- complementary "Help panel":
+  - button "Open help panel":
+- strong: "Total Upfront cost:"
+- text: 0.00 USD
+- strong: "Total Monthly cost:"
+- text: 0.42 USD
+- button "Show Details":
+  - text: Show Details
+- button "Cancel"
+- button "Update"
+- list:
+  - link "Privacy":
+    - /url: https://aws.amazon.com/privacy
+  - link "Site terms":
+    - /url: https://aws.amazon.com/terms
+  - button "Cookie preferences"
+  - generic: © 2026, Amazon Web Services, Inc. or its affiliates. All rights reserved.

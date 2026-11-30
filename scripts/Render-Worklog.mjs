@@ -37,13 +37,13 @@ for (const lang of ['en', 'vi']) {
   const front = old.match(/^---\n[\s\S]*?\n---\n/)[0];
   const rows = schedule.weeks.map(week => `| ${week.week} | ${date(week.startDate)}–${date(week.endDate)} | [${week.title[lang]}]({{< relref "1-Worklog/1.${week.week}-Week${week.week}" >}}) |`).join('\n');
   const description = vi
-    ? 'Lịch trình gồm 12 tuần và 60 đầu việc, đi từ nền tảng AWS tới nghiệp vụ JD Match CV, hạ tầng, kiểm chứng và bàn giao. Hai tuần đầu dành cho chương trình và dịch vụ nền tảng; các phần có nhiều ràng buộc như phân quyền, CV, rubric và worker được tách thành nhiều buổi liên tiếp.'
-    : 'The schedule assigns 60 activities across twelve weeks, from AWS foundations to JD Match CV workflows, infrastructure, verification, and handoff. The first two weeks cover orientation and core services; authorization, CVs, rubrics, and workers span several sessions.';
+    ? 'Mình dùng worklog để nối lại từng bước học AWS và xây dựng JD Match CV: bắt đầu từ việc làm quen với chương trình, tài khoản và các dịch vụ nền tảng, rồi đi dần vào thiết kế, phát triển và triển khai ứng dụng. Bảng bên dưới chia nội dung thành 12 tuần; mỗi tuần có công việc hằng ngày, đầu ra cần đạt và tài liệu để tra cứu lại khi thực hành.'
+    : 'I use this worklog to connect the steps of learning AWS and building JD Match CV, starting with the program, account setup and core services, then moving into application design, development and deployment. The table below organizes these topics into twelve weeks, with daily activities, intended outcomes and references to revisit during practice.';
   const semantics = vi
-    ? '**Phạm vi thời gian:** Khung 12 tuần chạy từ **21/09 đến 13/12/2026**. Các ngày trong bảng thể hiện lịch phân bổ công việc; kết quả thực hiện đi kèm ngày ghi nhận và nguồn tham chiếu riêng. Báo cáo cập nhật đến **30/11/2026**; các mốc sau ngày này thuộc lịch trình tiếp theo.'
-    : '**Date scope:** The twelve-week calendar spans **21 September–13 December 2026**. Table dates allocate activities; actual results retain their observed dates and separate references. The report is updated through **30 November 2026**; later dates belong to the subsequent schedule.';
+    ? 'Lịch trình trải từ **21/09 đến 13/12/2026**, cập nhật đến **30/11/2026**. Ngày trong bảng là thời gian phân bổ; kết quả đã kiểm chứng được ghi riêng ở từng tuần, còn những ngày sau thời điểm cập nhật là phần việc tiếp theo.'
+    : 'The schedule runs from **21 September to 13 December 2026** and is updated through **30 November 2026**. Table dates allocate activities; verified results appear separately in each week, while dates after this update remain upcoming work.';
   const title = vi ? '| Tuần | Thời gian | Nội dung trọng tâm |' : '| Week | Dates | Focus |';
-  save(indexPath, `${front}\n${description}\n\n${semantics}\n\n${title}\n|---|---|---|\n${rows}\n\n${vi ? '**Mốc bàn giao:** Bản ngày 30/11 gồm nội dung EN/VI, nguồn kiểm chứng, ba blog nhóm và bảng chi phí. Tuần 12 dành cho diễn tập demo, rà khả năng tái lập và hồ sơ nộp.' : '**Handoff milestone:** The 30 November edition includes EN/VI content, evidence references, group blogs, and the cost table. Week 12 covers demo rehearsal, reproducibility, and submission review.'}\n`);
+  save(indexPath, `${front}\n${description}\n\n${semantics}\n\n${title}\n|---|---|---|\n${rows}\n`);
 }
 console.log(JSON.stringify({pages: 26, changed, weeks: schedule.weeks.length, activities: schedule.weeks.reduce((n, week) => n + week.tasks.length, 0)}));
 if (checkOnly && changed) process.exitCode = 1;

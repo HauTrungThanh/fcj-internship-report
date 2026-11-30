@@ -12,6 +12,8 @@ const baselineManifest = JSON.parse(fs.readFileSync(path.join(root, 'docs/verifi
 const groupBlogs = JSON.parse(fs.readFileSync(path.join(root, 'docs/verification/2026-11-30-group-blog-source.json'), 'utf8'));
 const assessmentTemplate = JSON.parse(fs.readFileSync(path.join(root, 'docs/verification/template-self-assessment.json'), 'utf8'));
 const assessment = JSON.parse(fs.readFileSync(path.join(root, 'data/self-assessment.json'), 'utf8'));
+const calculatorExport = JSON.parse(fs.readFileSync(path.join(root, 'static/images/jd-match-cv/cost/2026-11-30-calculator-export.json'), 'utf8'));
+const calculatorCsv = fs.readFileSync(path.join(root, 'static/images/jd-match-cv/cost/2026-11-30-calculator-export.csv'));
 const awsSteps = ['preparation', 'package', 'artifacts', 'deploy', 'data-access', 'application', 'worker', 'end-to-end', 'operations'];
 const gitBlob = bytes => createHash('sha1').update(`blob ${bytes.length}\0`).update(bytes).digest('hex');
 const matchesBlob = (bytes, expected) => gitBlob(bytes) === expected ||
@@ -94,6 +96,17 @@ for (const lang of ['en', 'vi']) {
   }
   const proposal = `content/2-Proposal/_index${suffix}.md`;
   check((texts.get(proposal)?.match(/^### [1-8]\. /gm) || []).length === 8, 'eight proposal sections', proposal);
+  const costFile = `content/5-Workshop/5.5-Verification/_index${suffix}.md`;
+  const costText = texts.get(costFile) || '';
+  check(JSON.stringify([...costText.matchAll(/^### 5\.5\.(\d)\. /gm)].map(m => Number(m[1]))) === JSON.stringify([1, 2, 3, 4, 5, 6]), 'six numbered cost sections', costFile);
+  for (const [label, key] of [['Upfront Cost', 'upfront'], ['Estimated Monthly Cost', 'monthly'], ['Estimated 12-Month Cost', '12 months']]) {
+    check(costText.includes(`| ${label} | **${calculatorExport['Total Cost'][key]}** |`), 'cost totals match original AWS export', costFile, label);
+  }
+  const costRows = costText.split('### 5.5.3.')[1]?.split('### 5.5.4.')[0].split('\n').filter(line => /^\| (?:Lambda API|Lambda review|DynamoDB|S3|CloudWatch|SQS|Data Transfer) \|/.test(line)) || [];
+  check(costRows.length === calculatorExport.Groups.Services.length, 'same seven estimated service rows as Calculator', costFile);
+  costRows.forEach((row, index) => check(row.split('|')[4]?.trim() === calculatorExport.Groups.Services[index]?.['Service Cost'].monthly, 'service monthly value matches AWS export', costFile, row));
+  check(costText.includes('ap-southeast-1') && costText.includes('29d1ac87c73803a97c602642ba601f9f97988ba8') && costText.includes('calculator-export.csv') && costText.includes('calculator-export.json'), 'region and real Calculator evidence linked', costFile);
+  check(costText.includes('Cost Explorer') && costText.includes('242') && costText.includes('Estimated'), 'actual Billing evidence retained separately', costFile);
   for (let i = 1; i <= 3; i++) {
     const blog = `content/3-BlogsPosted/3.${i}-Blog${i}/_index${suffix}.md`;
     const post = texts.get(blog) || '';
@@ -140,6 +153,11 @@ for (const lang of ['en', 'vi']) {
   check(/\*\*(?:Class|Lớp):\*\* AWS082025\s*\n/.test(home), 'class without editorial suffix', `content/_index${suffix}.md`);
   check(!/Profile Picture|Ảnh đại diện/.test(home), 'photo deferred without public placeholder', `content/_index${suffix}.md`);
 }
+check(calculatorExport.Groups.Services.every(service => service.Region === 'Asia Pacific (Singapore)'), 'all estimate services in deployed region', 'calculator-export.json');
+check(createHash('sha256').update(calculatorCsv).digest('hex') === '0f0a4c2a1acc8543b6a8db8995edf83c45bb86577f96d8e629e31eb8a2f7dd70', 'original downloaded CSV retained byte for byte', 'calculator-export.csv');
+check(calculatorCsv.toString('utf8').split(/\r?\n/)[2] === '0,2.08,24.96,USD', 'CSV and JSON total agreement', 'calculator-export.csv');
+const screenshotGuide = fs.readFileSync(path.join(root, 'docs/AWS_DEPLOY_SCREENSHOT_GUIDE_VI.md'), 'utf8');
+check((screenshotGuide.match(/^### Ảnh 5\.4\.\d+-[A-D] —/gm) || []).length === 21 && (screenshotGuide.match(/^### Ảnh 5\.5-[A-E] —/gm) || []).length === 5, 'detailed guide covers 21 deployment and five cost groups', 'docs/AWS_DEPLOY_SCREENSHOT_GUIDE_VI.md');
 for (const entry of groupBlogs.files) {
   const current = (texts.get(entry.path) || '').replaceAll('\r\n', '\n');
   check(createHash('sha256').update(current).digest('hex') === entry.publishedSha256, 'shared blog content matches approved source adaptation', entry.path);

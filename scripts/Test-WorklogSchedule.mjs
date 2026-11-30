@@ -93,3 +93,12 @@ test('twenty-six content files match the shared schedule generator without any w
   assert.equal(result.changed, 0);
   assert.equal(result.activities, 60);
 });
+test('worklog introduction is personal, retains evidence dates and has no handoff footer', () => {
+  for (const suffix of ['', '.vi']) {
+    const text = fs.readFileSync(path.join(root, `content/1-Worklog/_index${suffix}.md`), 'utf8');
+    assert.doesNotMatch(text, /Mốc bàn giao|Handoff milestone/);
+    assert.match(text, suffix ? /Mình dùng worklog/ : /I use this worklog/);
+    assert.match(text, suffix ? /kết quả đã kiểm chứng/ : /verified results/);
+    assert.match(text, suffix ? /30\/11\/2026/ : /30 November 2026/);
+  }
+});

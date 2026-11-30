@@ -6,9 +6,9 @@ chapter: false
 pre: " <b> 1. </b> "
 ---
 
-Lịch trình gồm 12 tuần và 60 đầu việc, đi từ nền tảng AWS tới nghiệp vụ JD Match CV, hạ tầng, kiểm chứng và bàn giao. Hai tuần đầu dành cho chương trình và dịch vụ nền tảng; các phần có nhiều ràng buộc như phân quyền, CV, rubric và worker được tách thành nhiều buổi liên tiếp.
+Mình dùng worklog để nối lại từng bước học AWS và xây dựng JD Match CV: bắt đầu từ việc làm quen với chương trình, tài khoản và các dịch vụ nền tảng, rồi đi dần vào thiết kế, phát triển và triển khai ứng dụng. Bảng bên dưới chia nội dung thành 12 tuần; mỗi tuần có công việc hằng ngày, đầu ra cần đạt và tài liệu để tra cứu lại khi thực hành.
 
-**Phạm vi thời gian:** Khung 12 tuần chạy từ **21/09 đến 13/12/2026**. Các ngày trong bảng thể hiện lịch phân bổ công việc; kết quả thực hiện đi kèm ngày ghi nhận và nguồn tham chiếu riêng. Báo cáo cập nhật đến **30/11/2026**; các mốc sau ngày này thuộc lịch trình tiếp theo.
+Lịch trình trải từ **21/09 đến 13/12/2026**, cập nhật đến **30/11/2026**. Ngày trong bảng là thời gian phân bổ; kết quả đã kiểm chứng được ghi riêng ở từng tuần, còn những ngày sau thời điểm cập nhật là phần việc tiếp theo.
 
 | Tuần | Thời gian | Nội dung trọng tâm |
 |---|---|---|
@@ -24,5 +24,3 @@ Lịch trình gồm 12 tuần và 60 đầu việc, đi từ nền tảng AWS t�
 | 10 | 23/11/2026–29/11/2026 | [Xử lý bất đồng bộ, giám sát và hiệu năng tài nguyên]({{< relref "1-Worklog/1.10-Week10" >}}) |
 | 11 | 30/11/2026–06/12/2026 | [Kiểm chứng hệ thống và hoàn thiện bản báo cáo ngày 30/11]({{< relref "1-Worklog/1.11-Week11" >}}) |
 | 12 | 07/12/2026–13/12/2026 | [Diễn tập, đối chiếu hồ sơ nộp và bàn giao]({{< relref "1-Worklog/1.12-Week12" >}}) |
-
-**Mốc bàn giao:** Bản ngày 30/11 gồm nội dung EN/VI, nguồn kiểm chứng, ba blog nhóm và bảng chi phí. Tuần 12 dành cho diễn tập demo, rà khả năng tái lập và hồ sơ nộp.

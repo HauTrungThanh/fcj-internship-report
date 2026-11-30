@@ -6,9 +6,9 @@ chapter: false
 pre: " <b> 1. </b> "
 ---
 
-The schedule assigns 60 activities across twelve weeks, from AWS foundations to JD Match CV workflows, infrastructure, verification, and handoff. The first two weeks cover orientation and core services; authorization, CVs, rubrics, and workers span several sessions.
+I use this worklog to connect the steps of learning AWS and building JD Match CV, starting with the program, account setup and core services, then moving into application design, development and deployment. The table below organizes these topics into twelve weeks, with daily activities, intended outcomes and references to revisit during practice.
 
-**Date scope:** The twelve-week calendar spans **21 September–13 December 2026**. Table dates allocate activities; actual results retain their observed dates and separate references. The report is updated through **30 November 2026**; later dates belong to the subsequent schedule.
+The schedule runs from **21 September to 13 December 2026** and is updated through **30 November 2026**. Table dates allocate activities; verified results appear separately in each week, while dates after this update remain upcoming work.
 
 | Week | Dates | Focus |
 |---|---|---|
@@ -24,5 +24,3 @@ The schedule assigns 60 activities across twelve weeks, from AWS foundations to 
 | 10 | 23/11/2026–29/11/2026 | [Asynchronous processing, monitoring, and asset performance]({{< relref "1-Worklog/1.10-Week10" >}}) |
 | 11 | 30/11/2026–06/12/2026 | [System verification and the 30 November report edition]({{< relref "1-Worklog/1.11-Week11" >}}) |
 | 12 | 07/12/2026–13/12/2026 | [Rehearsal, submission review, and handoff]({{< relref "1-Worklog/1.12-Week12" >}}) |
-
-**Handoff milestone:** The 30 November edition includes EN/VI content, evidence references, group blogs, and the cost table. Week 12 covers demo rehearsal, reproducibility, and submission review.

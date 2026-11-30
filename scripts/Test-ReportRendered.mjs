@@ -59,6 +59,8 @@ for (const lang of ['', 'vi/']) {
   }
   const costs = git('show', `${pagesCommit}:${lang}5-workshop/5.5-verification/index.html`);
   if (!costs.includes('Cost Explorer') || !costs.includes('242') || !costs.includes('Estimated')) findings.push({lang, error: 'Billing evidence missing'});
+  const costSections = [...costs.matchAll(/<h3\b[^>]*>([\s\S]*?)<\/h3>/g)].map(m => m[1].replace(/<[^>]*>/g, '').trim()).filter(text => /^5\.5\.[1-6]\. /.test(text));
+  if (costSections.length !== 6 || !costs.includes('24.96') || !costs.includes('2.08') || !costs.includes('calculator-export.csv') || !costs.includes('calculator-services-2026-11-30.jpg')) findings.push({lang, error: 'Six cost sections, Calculator totals or downloadable evidence missing'});
   for (const [index, step] of awsSteps.entries()) {
     const p = `${lang}5-workshop/5.4-aws/5.4.${index + 1}-${step}/index.html`;
     if (!paths.has(p)) { findings.push({p, error: 'AWS walkthrough page missing'}); continue; }
@@ -67,6 +69,7 @@ for (const lang of ['', 'vi/']) {
     for (const letter of slots) if (!html.includes(`5.4.${index + 1}-${letter}`)) findings.push({p, error: 'Screenshot slot missing', letter});
   }
   const index = git('show', `${pagesCommit}:${lang}1-worklog/index.html`);
+  if (/Mốc bàn giao|Handoff milestone/.test(index)) findings.push({lang, error: 'Removed handoff footer remains rendered'});
   if (!index.includes('30/11/2026') && !index.includes('30 November 2026')) findings.push({lang, error: 'Schedule review date missing'});
   for (const week of schedule.weeks) {
     const file = `${lang}1-worklog/1.${week.week}-week${week.week}/index.html`;
