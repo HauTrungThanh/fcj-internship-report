@@ -10,6 +10,8 @@ chapter: false
 
 ### Thông tin sinh viên
 
+<img src="/fcj-internship-report/images/student-avatar.png" alt="Ảnh chân dung Hấu Trung Thành" width="144" height="144" style="width:144px;height:144px;object-fit:cover;object-position:center 22%;border-radius:50%;margin:0.5rem 0 1rem">
+
 &emsp; **Họ và tên:** Hấu Trung Thành
 
 &emsp; **Số điện thoại:** 0382654367
