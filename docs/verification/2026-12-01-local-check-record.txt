@@ -1,0 +1,21 @@
+Local verification record — 2026-12-01
+
+Project repository: https://github.com/HauTrungThanh/Match-JD-CV
+Project branch: feat/auth-profile-docs
+Project revision: f606681038f11bb664a09c220502237c5a6f8c50
+Scope: local source checks and SAM package validation; no AWS deployment.
+
+Commands run in the project checkout:
+  npm.cmd run check
+Result: ESLint passed; TypeScript passed; 78/78 Node.js tests passed; Vite production build passed.
+
+  npm.cmd run check:security
+Result: scanned 174 source files; no findings. This source-pattern check is not a comprehensive security audit.
+
+  npm.cmd run package:aws
+Result: local .aws-build package created.
+
+  sam validate --lint --template-file infra/template.yaml
+Result: template validation passed.
+
+The local checks were run on feat/auth-profile-docs at the revision above. They do not establish that main contains this revision or that this revision is deployed to AWS. GitHub CI was not run for this verification. No AWS resource was created or updated by these checks.

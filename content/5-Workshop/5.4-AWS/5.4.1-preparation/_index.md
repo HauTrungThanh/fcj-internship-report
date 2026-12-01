@@ -41,7 +41,9 @@ sam --version
 
 The project requires Node.js `22.13.0` or later; npm is included with Node.js. Use AWS CLI v2 and install SAM CLI separately. Mark a version as valid only after reading actual terminal output; do not substitute an example. If PowerShell does not recognize `aws` or `sam`, check the installation and Windows **Path** variable: Start → **Edit environment variables for your account** → **Environment Variables → User variables → Path → Edit → New**. Add the actual installation folder, save, then open a new PowerShell window. Do not guess the installation path.
 
-> **Image 5.4.1-A — `MISSING EVIDENCE`:** Capture a landscape PowerShell window showing only the commands and their commit, Node.js, npm, AWS CLI, and SAM CLI output. Use hollow outline boxes around the correct revision and each version that meets requirements; add hollow numbered circles (1)–(5). Do not mark an unmet version as valid; state that an update is needed. Exclude credentials, tokens, MFA codes, and sign-in windows.
+![Image 5.4.1-A — source revision and verified tool version output](../../../../images/jd-match-cv/workshop/5-4-1-a-tool-versions-2026-12-01.svg)
+
+**Image 5.4.1-A — Source revision and tool versions.** The outlined values come from command output recorded on 1 December 2026. AWS CLI and SAM CLI versions were read from their installed executables because this shell did not resolve the `aws` and `sam` command names. The image is a vector summary of the outputs, not a direct PowerShell screenshot. If your PowerShell cannot find either command, update **Path** and open a new window before continuing.
 
 ### 3. Verify the AWS Console before proceeding
 

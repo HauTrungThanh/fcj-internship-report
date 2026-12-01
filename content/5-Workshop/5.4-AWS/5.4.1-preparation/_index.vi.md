@@ -41,7 +41,9 @@ sam --version
 
 Yêu cầu dự án là Node.js `22.13.0` trở lên; npm đi kèm Node.js. AWS CLI cần phiên bản v2; SAM CLI cần cài riêng. Chỉ đánh dấu phiên bản hợp lệ sau khi đọc kết quả terminal, không thay bằng số mẫu. Nếu PowerShell không nhận lệnh `aws` hoặc `sam`, kiểm tra ứng dụng đã cài và cập nhật **Path** theo các bước: mở **Start** → tìm **Edit environment variables for your account** → chọn **Environment Variables** → trong **User variables** chọn **Path** → **Edit** → **New** → thêm đúng thư mục cài công cụ → xác nhận bằng **OK** trong từng cửa sổ. Mở cửa sổ PowerShell mới để kiểm tra lại. Không đoán đường dẫn cài đặt.
 
-> **Ảnh 5.4.1-A — `THIẾU MINH CHỨNG`:** Chụp cửa sổ PowerShell theo khung ngang, chỉ gồm lệnh và kết quả commit, Node.js, npm, AWS CLI, SAM CLI. Đặt khung viền rỗng màu xanh quanh commit đúng và từng phiên bản đạt yêu cầu; thêm vòng tròn viền rỗng đánh số (1)–(5). Nếu phiên bản chưa đạt, không khoanh xanh; ghi rõ cần cập nhật. Không chụp thông tin xác thực, token, mã MFA hay cửa sổ đăng nhập.
+![Ảnh 5.4.1-A — revision mã nguồn và kết quả phiên bản công cụ](../../../../images/jd-match-cv/workshop/5-4-1-a-tool-versions-2026-12-01.svg)
+
+**Ảnh 5.4.1-A — Mốc mã nguồn và phiên bản công cụ.** Các giá trị có khung viền được lấy từ output lệnh ngày 01/12/2026. Shell dùng để kiểm tra chưa nhận tên lệnh `aws` và `sam`, nên phiên bản được đọc trực tiếp từ file cài đặt. Đây là bản trình bày vector từ output thực tế, không phải ảnh chụp cửa sổ PowerShell. Nếu PowerShell của bạn không nhận hai lệnh này, cập nhật **Path** rồi mở cửa sổ mới trước khi tiếp tục.
 
 ### 3. Xác nhận AWS Console trước thao tác
 

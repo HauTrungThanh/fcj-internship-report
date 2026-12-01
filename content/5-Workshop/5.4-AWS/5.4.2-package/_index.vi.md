@@ -18,7 +18,9 @@ npm.cmd run check:security
 
 `check` gồm ESLint, TypeScript, test Node.js và build Vite. `check:security` kiểm tra một số mẫu rủi ro trong source, không thay thế kiểm thử bảo mật toàn diện. Lưu ngày, commit, số test và kết quả thực tế; không lấy 77 tests của lần ghi nhận trước làm kết quả chạy mới.
 
-> **Ảnh 5.4.2-A — `MISSING EVIDENCE`:** Chụp PowerShell ngang ở độ phân giải gốc, gồm `git rev-parse HEAD` và phần kết thúc lint, type check, tests, build. Khoanh khung viền rỗng quanh revision đúng và kết quả thực tế; đánh số thứ tự. Không tự ghi số tests hoặc trạng thái thay cho terminal.
+![Ảnh 5.4.2-A — kiểm tra local trên nhánh dự án Match-JD-CV](../../../../images/jd-match-cv/workshop/5-4-2-a-local-checks-2026-12-01.svg)
+
+**Ảnh 5.4.2-A — Kết quả kiểm tra local trên `feat/auth-profile-docs`.** Revision `f606681` đạt lint, TypeScript, 78 tests và production build. Bộ quét mẫu bảo mật kiểm tra 174 file, không có finding; đây không phải audit bảo mật toàn diện. Hình được dựng từ output lệnh thực tế, không phải ảnh chụp trực tiếp cửa sổ PowerShell và không chứng minh đã deploy AWS.
 
 ### 2. Tạo gói Lambda
 
@@ -39,11 +41,13 @@ Script `scripts/package-aws.mjs` tạo `.aws-build` từ danh sách module runti
 
 Đối chiếu `CodeUri: ../.aws-build/` trong template. Kiểm tra gói không có `.local`, SQLite, CV thật, credential hoặc file truy cập demo. Không mở các file chứa bí mật để chụp ảnh.
 
-> **Ảnh 5.4.2-B — `MISSING EVIDENCE`:** Chụp ngang phần danh sách thư mục cấp đầu của `.aws-build` cùng kết quả `sam validate`. Không mở file môi trường, `.local`, credential hoặc CV.
+![Ảnh 5.4.2-B — các mục trong gói Lambda và kết quả SAM validation](../../../../images/jd-match-cv/workshop/5-4-2-b-package-sam-2026-12-01.svg)
+
+**Ảnh 5.4.2-B — Gói Lambda và kiểm tra template.** Gói local được tạo từ revision `f606681`; file `infra/template.yaml` cùng Git blob với `main` tại `d350ca3`. SAM validation đạt. Danh sách gói và kết quả validation không chứng minh stack đã được deploy.
 
 ### 3. Ghi nhận trước upload
 
-Lưu revision, thời gian build và manifest/hash của gói nếu có trong quy trình triển khai. Hai Lambda dùng chung CodeUri nhưng handler khác nhau. Hash của gói mới chỉ được đối chiếu với AWS sau triển khai; không mặc định khớp lần W62.
+Lưu revision, thời gian build và manifest/hash của gói nếu có trong quy trình triển khai. Hai Lambda dùng chung CodeUri nhưng handler khác nhau. Chỉ đối chiếu hash với AWS sau khi được phép deploy; lần cập nhật report này không thay đổi AWS. Gói trong ảnh thuộc feature revision `f606681`, không xem là gói của `main`.
 
 **Kết quả cần kiểm tra:** các lệnh đạt, frontend tồn tại, entry point đúng và template hợp lệ. Kiểm tra local chưa chứng minh quyền IAM, trigger hoặc luồng CV trên AWS hoạt động.
 

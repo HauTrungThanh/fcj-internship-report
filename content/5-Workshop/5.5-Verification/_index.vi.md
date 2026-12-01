@@ -6,22 +6,22 @@ chapter: false
 pre: " <b> 5.5. </b> "
 ---
 
-### 5.5.1. Cost Estimation Overview
+### 5.5.1. Tổng quan dự toán chi phí
 
-Để hình dung ngân sách duy trì JD Match CV ở quy mô MVP, mình lập kịch bản trên **AWS Pricing Calculator ngày 30/11/2026**: region **Asia Pacific (Singapore), ap-southeast-1**, **On-Demand**, tiền tệ **USD**, không trừ Free Tier hoặc credit. Region khớp stack `jd-match-cv-demo`. Đây là dự toán theo giả định, được trình bày riêng với lượng sử dụng và chi phí AWS đã ghi nhận.
+Để người xem dễ hình dung chi phí, mình tách số AWS đã ghi nhận khỏi phần dự toán. Mức **2,08 USD/tháng** được nhập vào **AWS Pricing Calculator ngày 30/11/2026**, tại **Asia Pacific (Singapore), `ap-southeast-1`**, theo giá **On-Demand**, đơn vị **USD**; chưa trừ Free Tier, credit hay thuế. Đây là profile có bật review bất đồng bộ, không phải mặc định của template repo mới và cũng không phải hóa đơn.
 
 | Phạm vi | Thành phần |
 |---|---|
-| Đã triển khai, đưa vào dự toán | Hai Lambda và Function URL; DynamoDB với hai GSI và Streams; S3 CV/logo và artifact; SQS nhận lỗi; CloudWatch logs và ba alarm |
-| Quản trị hiện có | SAM/CloudFormation, hai IAM role riêng, Budget account-wide 5 USD/tháng |
-| Chưa hoàn tất trên cloud | Document worker tổng quát và thay đổi index/phân trang mới; không cộng thêm tài nguyên cho phần này |
-| Future improvements | CloudFront, OCR/NLP và semantic matching, ngoài tổng dự toán |
+| Profile async-review trong Calculator | Hai Lambda; DynamoDB On-Demand, hai GSI và Streams; hai bucket S3; SQS nhận lỗi; CloudWatch logs và ba alarm |
+| Mặc định trong repo `Match-JD-CV` | `EnableAsyncReview=false`: một API Lambda, DynamoDB On-Demand, bucket CV và log retention 7 ngày; không có worker, SQS hoặc alarm review |
+| Trạng thái repo mới | Template là căn cứ lập dự toán; repo chưa deploy AWS theo biên bản triển khai trong repo |
+| Cải tiến chưa tính | CloudFront, OCR/NLP, đối sánh ngữ nghĩa và worker tài liệu tổng quát |
 
-Không có EC2, API Gateway, VPC, NAT Gateway, load balancer, public IPv4 cấp riêng hoặc Route 53 trong topology đang tính. Matching dùng từ khóa/rubric; không thêm chi phí AI/ML. [Source và template](https://github.com/HauTrungThanh/JD-Match-Cv/tree/2390f6897a3f830c53497370ea0a9df41a280e0e) là nguồn đối chiếu; W62 ghi code AWS `5f3bf15`, chưa gồm mọi thay đổi UI local mới hơn.
+Template hiện tại không có EC2, API Gateway, VPC, NAT Gateway, load balancer, public IPv4 riêng hoặc Route 53. Đối chiếu bằng từ khóa và rubric, chưa dùng AI/ML. [Mã nguồn và template trong repo dự án](https://github.com/HauTrungThanh/Match-JD-CV/tree/f606681038f11bb664a09c220502237c5a6f8c50) là căn cứ cho kịch bản mới; dữ liệu triển khai hiện có được ghi riêng với trạng thái repo.
 
-### 5.5.2. Usage Assumptions
+### 5.5.2. Giả định về lượng sử dụng
 
-Các giá trị là **Planning Assumptions**, chưa phải số đo production hoặc thử tải.
+Các con số dưới đây là giả định để nhập Calculator. Lần thử AWS có 16 request; chưa có thử tải 500 hoặc 1.000 người đồng thời.
 
 | Thông số | Giả định mỗi tháng | Cơ sở / giới hạn |
 |---|---|---|
@@ -37,13 +37,15 @@ Các giá trị là **Planning Assumptions**, chưa phải số đo production h
 | SQS Standard | 30 request units | 10 gửi + 10 nhận + 10 xóa; payload ≤64 KB; không poll rỗng |
 | Internet outbound | 5 GB tổng từ Function URL | Response/ảnh/CV qua backend, không cộng lại cùng byte ở S3 |
 
-**Quy đổi DynamoDB:** trong Calculator, item 1 KB, 1 triệu eventual reads và 0,1 triệu standard writes biểu diễn 500.000 RRU/100.000 WRU. Đây là quy đổi đơn vị; code vẫn có strongly consistent reads và transactions. Storage 1 GB đã gồm GSI, không nhân ba. Lambda-trigger không tính phí DynamoDB Streams GetRecords theo pricing; không thêm paid stream reads cho cùng trigger.
+**Quy đổi DynamoDB:** Calculator dùng item 1 KB, 1 triệu lượt đọc eventual và 0,1 triệu standard writes để biểu diễn 500.000 RRU/100.000 WRU. Đây là cách quy đổi đơn vị tính phí; mã nguồn vẫn có lượt đọc strongly consistent và transaction. 1 GB storage đã gồm hai GSI. Không tính trùng lượt đọc Streams cho Lambda-trigger.
 
 **Retention:** AWS giữ log 7 ngày, còn form CloudWatch Calculator giả định một tháng sau nén 15%, tương ứng 0,075 GB-month. Đây là dự phòng archive trong công cụ, không phải cấu hình đã deploy. S3 là dung lượng trung bình tháng; CV chưa có lifecycle tự xóa. Nếu giữ thêm CV mỗi tháng, phải tính lại phần tích lũy.
 
-### 5.5.3. AWS Service Cost Breakdown
+### 5.5.3. Chi phí profile async-review theo dịch vụ AWS
 
-| AWS Service | Cấu hình | Mức dùng giả định | Monthly Cost (USD) | Mục đích |
+Bảng này giữ mức dự toán 2,08 USD/tháng của profile có bật worker review. Template repo mới mặc định tắt tính năng đó; kịch bản mặc định được tính riêng ở mục 5.5.4.
+
+| Dịch vụ AWS | Cấu hình | Lượng dùng giả định | Chi phí/tháng (USD) | Mục đích |
 |---|---|---|---:|---|
 | Lambda API | 512 MB, x86_64 | 100.000 × 200 ms | 0.19 | Web/API |
 | Lambda review | 512 MB, x86_64 | 1.000 × 2.000 ms | 0.02 | Đối chiếu CV |
@@ -54,27 +56,66 @@ Các giá trị là **Planning Assumptions**, chưa phải số đo production h
 | Data Transfer | Singapore → Internet | 5 GB, chưa trừ allowance | 0.60 | Response qua Function URL |
 | **Total** | | | **2.08** | |
 
-Các dòng khớp [Calculator đã lưu](https://calculator.aws/#/estimate?id=29d1ac87c73803a97c602642ba601f9f97988ba8), giá ngày **30/11/2026**. SAM/IAM không có phí riêng cho cách dùng này; CloudFormation quản lý tài nguyên AWS không thêm phí máy chủ cố định. Function URL không có dòng phí API Gateway.
+Các dòng khớp [bản dự toán đã lưu trong AWS Pricing Calculator](https://calculator.aws/#/estimate?id=29d1ac87c73803a97c602642ba601f9f97988ba8), tính theo giá ngày **30/11/2026**. SAM, IAM và CloudFormation không thêm máy chủ chạy thường trực trong cấu hình này. Function URL cũng không tạo dòng phí API Gateway.
 
 Công thức Lambda: requests × đơn giá request + requests × billed seconds × memory GB × đơn giá GB-s. API: `100000 × 0.0000002 + 100000 × 0.2 × 0.5 × 0.0000166667 ≈ 0.186667 USD`, hiển thị **0.19 USD**. Transfer: `5 × 0.12 = 0.60 USD`. SQS: `30 × 0.0000004 = 0.000012 USD`, làm tròn **0.00 USD**, không phải vận hành miễn phí.
 
 Calculator làm tròn ở nhiều cấp; công thức chưa làm tròn có thể lệch số hiển thị vài phần nhỏ của cent. Giữ nguyên export AWS. [Inputs, công thức và giới hạn chi tiết](https://github.com/HauTrungThanh/fcj-internship-report/blob/main/docs/COST_ESTIMATION_2026-11-30.md) ghi cách quy đổi đơn vị và đối chiếu giá.
 
-### 5.5.4. Total Estimated Cost
+### 5.5.4. Tổng chi phí dự kiến và số liệu Billing
 
 | Khoản | USD |
 |---|---:|
-| Upfront Cost | **0.00** |
-| Estimated Monthly Cost | **2.08** |
-| Estimated 12-Month Cost | **24.96** |
+| Chi phí ban đầu | **0.00** |
+| Chi phí ước tính mỗi tháng | **2.08** |
+| Chi phí ước tính 12 tháng | **24.96** |
 
 Dự phóng 12 tháng giữ nguyên tải và dung lượng trung bình, không dự báo tăng trưởng CV/người dùng. Dùng tổng annual cấp estimate, không cộng lại annual riêng từng dòng đã làm tròn khác cấp: CloudWatch export là 9.23 USD, trong khi 0.77 × 12 là 9.24 USD.
 
-**Chưa gồm:** thuế, Support trả phí, domain/email bên thứ ba, tài nguyên dùng chung; build/redeploy/request vượt giả định; Cost Explorer API và S3 optional request metrics; backup/PITR hiện chưa bật; retry, init, scan hoặc storage vượt ngân sách. Ba alarm chưa có AlarmActions nên không ghi SNS/email là dịch vụ đã triển khai. Chi phí thực tế tùy lượng dùng, region, biểu giá và ưu đãi account. Không truy vấn Billing mới trong lần sửa báo cáo này.
+**Chưa gồm:** thuế, Support trả phí, domain/email bên thứ ba, tài nguyên dùng chung, build/redeploy, backup/PITR, retry và lượng dùng vượt giả định. Ba alarm chưa có AlarmActions nên không cộng SNS/email. Chi phí thay đổi theo số request, kích thước dữ liệu, region, biểu giá và ưu đãi tài khoản.
 
-#### Chi phí AWS ghi nhận
+#### Kịch bản 500 và 1.000 lượt truy cập đồng thời
 
-Đối chiếu trực tiếp AWS Cost Explorer ngày **30/11/2026**. Truy vấn từ 29/11 đến trước 01/12/2026 theo UTC, lọc region **ap-southeast-1**; dữ liệu trả về hiện có ngày **29/11/2026**, tương ứng từ 07:00 ngày 29/11 đến 07:00 ngày 30/11 theo giờ Việt Nam. AWS vẫn đánh dấu **Estimated**; số liệu ngày 30/11 chưa xuất hiện trong lần truy vấn này.
+Số người cùng mở trang chưa đủ để tính hóa đơn; cần biết mỗi người gửi bao nhiêu request và tần suất lặp. Theo giả định dưới đây, **một thao tác đọc** tốn khoảng **0,00001151442 USD**. Một người thực hiện thao tác này mỗi ngày trong 30 ngày phát sinh 0,0003454326 USD tiền request; cộng phần dung lượng nền giả định, tổng mô hình tháng là **0,34 USD**. Với kịch bản đông người, mỗi người gửi **một request chỉ đọc mỗi ngày**, cùng thời điểm, trong 30 ngày. Mỗi request chạy một Lambda x86_64 512 MB trong 200 ms, đọc một mục DynamoDB 1 KB theo strong consistency và trả khoảng 50 KB dữ liệu. Lượng log CloudWatch được ước tính theo tỷ lệ 0,5 GB/100.000 request trong Calculator. Đây là giả định, chưa phải thời gian đo của request production.
+
+| Người dùng / lượt đồng thời | Request mỗi tháng | Phí request tăng thêm | Ước tính/tháng gồm dung lượng và log lưu 7 ngày |
+|---:|---:|---:|---:|
+| 1 người × 1 thao tác/ngày | 30 | **0,00001151442 USD/request** | **0,34 USD** |
+| 500 người × 1 request | 15.000 | **0,0058 USD/lượt** | **0,51 USD** |
+| 1.000 người × 1 request | 30.000 | **0,0115 USD/lượt** | **0,68 USD** |
+
+Phí tăng thêm của một lượt đồng thời chỉ tính Lambda, một lần đọc DynamoDB, dữ liệu trả ra Internet và CloudWatch log. Ước tính tháng còn gồm 1 GB DynamoDB và 2,1 GB S3; log giữ 7 ngày theo template. Chi tiết chưa làm tròn và từng dịch vụ nằm trong [tệp tính toán có thể chạy lại](verification/2026-12-01-concurrent-cost-estimates.json).
+
+| Thành phần/tháng | 500 người | 1.000 người |
+|---|---:|---:|
+| DynamoDB 1 GB + S3 2,1 GB | 0,3375 USD | 0,3375 USD |
+| Lambda API | 0,0280 USD | 0,0560 USD |
+| DynamoDB read | 0,0021 USD | 0,0043 USD |
+| Internet transfer | 0,0900 USD | 0,1800 USD |
+| CloudWatch logs, gồm lưu 7 ngày | 0,0526 USD | 0,1052 USD |
+| **Tổng dự kiến** | **0,51 USD** | **0,68 USD** |
+
+Đây là workload riêng, **không cộng** với profile async-review 2,08 USD/tháng. Hai con số dùng lượng request và tài nguyên khác nhau. Kịch bản mặc định không có upload CV, S3 requests, worker, SQS hay alarms. Nếu một lượt vào trang phát sinh thêm API/asset request hoặc nộp hồ sơ, phải tính lại.
+
+![So sánh chi phí: một request đọc mỗi người mỗi ngày với 500 và 1.000 người; tổng dự toán tháng và phí một lượt](../../../images/jd-match-cv/cost/concurrent-read-cost-2026-12-01.svg)
+
+**Hình 5.5-C — Mô hình một request chỉ đọc/người/ngày.** Hình tóm tắt giả định và phép tính ở trên, không phải kết quả kiểm thử tải. [Input và công thức chi tiết theo dịch vụ](../../../docs/verification/2026-12-01-concurrent-cost-estimates.json).
+
+Con số đồng thời mô tả một đợt request, không chứng minh website chịu được tải đó. Chưa có kiểm thử tải AWS cho 500/1.000 người; độ trễ, giới hạn đồng thời Lambda, partition DynamoDB và số request thực tế có thể làm thay đổi trải nghiệm lẫn chi phí.
+
+#### Lý do chọn nhóm dịch vụ
+
+Template repo mới dùng Lambda Function URL và DynamoDB On-Demand: tính theo lượt chạy, request unit và dung lượng, không dành sẵn compute/read-write capacity cho giờ ít truy cập. Function URL không thêm dòng API Gateway. Đây là lý do phù hợp với MVP có tải chưa ổn định, **không phải bằng chứng luôn rẻ hơn EC2 hay provisioned capacity**. Chưa có dự toán đối chứng nên không khẳng định khoản hoặc tỷ lệ tiết kiệm.
+
+#### Chi phí tài khoản đã ghi nhận
+
+Ảnh thẻ tổng quan Billing chụp ngày **01/12/2026** hiển thị chi phí từ đầu tháng **0,00 USD** và thẻ “last month's total cost” là **0,03 USD**. Khi kiểm tra trực tiếp trang **Bills** lúc **16:53 GMT+7**, kỳ tháng 11 có trạng thái **Pending**, tổng ước tính **0,00 USD**; AWS thông báo credit của Free Plan chi trả chi phí trong gói. Trên cùng trang Bills, thẻ riêng “Highest AWS Region spend” hiển thị **0,03 USD** tại **US East (N. Virginia)**. Đây là các góc nhìn cấp tài khoản khác nhau; hóa đơn tháng 11 chưa chốt và chưa có số nào được phân bổ riêng cho JD Match CV.
+
+![Tóm tắt Billing đã cắt vùng nhạy cảm: (1) tháng hiện tại, (2) tổng tháng trước](../../../images/jd-match-cv/cost/billing-cost-summary-cropped-annotated-2026-12-01.png)
+
+**Đọc ảnh:** (1) **Month-to-date cost: 0,00 USD**; (2) thẻ tổng tháng trước của dashboard: **0,03 USD**. Khung viền rỗng đánh dấu hai giá trị. Trang Bills kiểm tra sau đó hiển thị ước tính tháng 11 là 0,00 USD và trạng thái Pending; không xem thẻ dashboard là khoản phải trả đã chốt. Tên tài khoản, số tài khoản và danh tính đăng nhập không nằm trong ảnh.
+
+Snapshot AWS Cost Explorer lưu ngày **30/11/2026** truy vấn từ 29/11 đến trước 01/12 theo UTC, lọc region **ap-southeast-1**. Phản hồi có dữ liệu ngày **29/11/2026** (07:00 ngày 29/11 đến 07:00 ngày 30/11 giờ Việt Nam), được AWS đánh dấu **Estimated**; chưa phải kỳ đã chốt. Ảnh Billing và snapshot Cost Explorer đều ở phạm vi tài khoản, không chứng minh chi phí riêng của ứng dụng.
 
 **Cách tự kiểm tra trên Console:**
 
@@ -95,9 +136,9 @@ Lần trích xuất hiện có không lưu breakdown Credits/Refunds hay xác nh
 | Amazon CloudWatch | Có dữ liệu sử dụng alarm và log ingestion | 0,00 |
 | AWS CloudFormation | 42 resource operations | 0,00 |
 
-Mức 0,00 USD là số AWS đang ghi nhận ở độ chính xác hai chữ số thập phân, chưa phải hóa đơn chốt hoặc chi phí vận hành trước ưu đãi. Stack đã gắn tag Project=JDMatchCv, nhưng Cost Explorer trả nhóm Project chưa phân bổ; vì vậy bảng trên phản ánh tài khoản tại Singapore, chưa tách riêng từng tài nguyên của dự án. Lượng sử dụng DynamoDB chưa tách table và GSI; nhóm request S3 cũng chưa tách từng bucket. Dữ liệu có thể thay đổi khi AWS cập nhật, áp dụng ưu đãi hoặc điều chỉnh làm tròn.
+Mức 0,00 USD của Cost Explorer là số hiển thị đến hai chữ số thập phân, chưa phải hóa đơn chốt hoặc chi phí trước credit. AWS Bills hiển thị kỳ tháng 11 Pending với tổng ước tính 0,00 USD và thông báo credit của Free Plan chi trả chi phí hợp lệ. Stack có tag `Project=JDMatchCv`, nhưng nhóm Project trong snapshot Cost Explorer vẫn chưa phân bổ. Bảng dưới phản ánh lượng dùng ở tài khoản Singapore; chưa tách được table/GSI hay từng bucket S3. AWS có thể cập nhật số liệu sau đó.
 
-Lần lấy dữ liệu trước đó dùng **ba truy vấn Cost Explorer**. API có thể tính 0,01 USD mỗi trang yêu cầu, tương ứng khoảng **0,03 USD** cho ba phản hồi một trang; đây là phí truy vấn dự kiến, chưa xuất hiện trong snapshot. Lần bổ sung dự toán này tái sử dụng snapshot, không truy vấn Billing mới.
+Lần lấy dữ liệu trước đó dùng **ba truy vấn Cost Explorer**. API có thể tính 0,01 USD mỗi trang yêu cầu, tương ứng khoảng **0,03 USD** cho ba phản hồi một trang; đây là phí truy vấn dự kiến, chưa xuất hiện trong snapshot.
 
 #### Đối chiếu lượng sử dụng với chi phí tính theo đơn giá
 
@@ -113,41 +154,54 @@ Mẫu kiểm tra triển khai có 16 request được ghép với đúng 16 dòn
 
 | Hạng mục | Kết quả ghi nhận ngày 30/11/2026 |
 |---|---|
-| Local: lint, TypeScript, test và build | Đạt; 77 tests thành công, CI trên GitHub thành công. |
+| Kiểm tra local: lint, TypeScript, test và build | Đạt trên nhánh `feat/auth-profile-docs`, revision `f606681`; 78 tests thành công. Lần kiểm tra này không chạy GitHub CI. |
 | Triển khai AWS | Stack jd-match-cv-demo ở trạng thái UPDATE_COMPLETE; hai gói Lambda khớp hash triển khai. |
 | Kiểm tra API công khai và quyền khách | 16/16 checks đạt: trang web, assets, danh sách/chi tiết việc làm, ngày đăng/hạn nộp, dữ liệu công khai và chặn API riêng tư. |
 | Lambda của mẫu kiểm tra | 16 REPORT; tổng billed duration 1.245 ms, cấu hình 512 MB; Max Memory Used lớn nhất 133 MB. |
 
 Website: [JD Match CV](https://rzknkxhn4fzh7jyinbmeckhtba0mwxmp.lambda-url.ap-southeast-1.on.aws/). Đợt kiểm tra AWS trên chỉ dùng request đọc. Luồng có đăng nhập và worker xử lý CV chưa được kiểm thử end-to-end trong đợt này; chưa có kết quả thử tải 500 hoặc 10.000 người đồng thời. Giao diện hồ sơ và sáng/tối ở bản local mới hơn phiên bản AWS.
 
-### 5.5.5. AWS Pricing Calculator Reference
+Các kiểm tra local ở trên chạy trên nhánh `feat/auth-profile-docs` của repo mới, tại revision `f606681`. Kết quả này không xác nhận `main` đã có các thay đổi đó hoặc revision này đã được deploy lên AWS. Hình bên dưới tóm tắt kết quả lệnh và kiểm tra gói; đây là hình minh hoạ nội dung biên bản, không phải ảnh chụp terminal. Xem [biên bản kiểm tra local ngày 01/12/2026](https://github.com/HauTrungThanh/fcj-internship-report/blob/main/docs/verification/2026-12-01-local-check-record.txt) để biết lệnh và phạm vi.
+
+**Ảnh 5.5-D — Kết quả kiểm tra mã nguồn trên nhánh riêng của repo mới.**
+
+![Tóm tắt lint, TypeScript, 78 tests đạt, build và kiểm tra một số mẫu rủi ro trên feat/auth-profile-docs tại f606681](../../images/jd-match-cv/workshop/5-4-2-a-local-checks-2026-12-01.svg)
+
+**Ảnh 5.5-E — Nội dung gói SAM và kết quả kiểm tra template.**
+
+![Tóm tắt nội dung gói Lambda và SAM template validation thành công; kiểm tra gói không có nghĩa là đã deploy](../../images/jd-match-cv/workshop/5-4-2-b-package-sam-2026-12-01.svg)
+
+### 5.5.5. Căn cứ từ AWS Pricing Calculator
 
 - [Public Share Link — JD Match CV, Singapore MVP](https://calculator.aws/#/estimate?id=29d1ac87c73803a97c602642ba601f9f97988ba8), đã mở lại bản lưu với ngày giá 30/11/2026; Calculator thông báo thời hạn link một năm.
 - [CSV xuất trực tiếp từ AWS Pricing Calculator](../../../images/jd-match-cv/cost/2026-11-30-calculator-export.csv), lưu nguyên file tải về ngày 30/11/2026.
 - [JSON tải thật qua Calculator Export](../../../images/jd-match-cv/cost/2026-11-30-calculator-export.json), giữ nguyên nội dung. JSON rút gọn thiếu một số input, nên cần đối chiếu thêm hồ sơ inputs.
-- [Hồ sơ giả định và thông số nhập](https://github.com/HauTrungThanh/fcj-internship-report/blob/main/docs/COST_ESTIMATION_2026-11-30.md).
+- [Hồ sơ giả định dự toán MVP](https://github.com/HauTrungThanh/fcj-internship-report/blob/main/docs/COST_ESTIMATION_2026-11-30.md).
+- [Tính toán 500/1.000 người đồng thời](https://github.com/HauTrungThanh/fcj-internship-report/blob/main/docs/COST_ESTIMATION_2026-12-01.md) và [kết quả chi tiết dạng JSON](../../../docs/verification/2026-12-01-concurrent-cost-estimates.json).
 - [Hướng dẫn từng menu Console và khung ảnh cần chụp](https://github.com/HauTrungThanh/fcj-internship-report/blob/main/docs/AWS_DEPLOY_SCREENSHOT_GUIDE_VI.md).
 
-**Ảnh 5.5-A — My Estimate, chụp thật ngày 30/11/2026.**
+**Ảnh 5.5-A — Tổng dự toán trong AWS Pricing Calculator, chụp ngày 30/11/2026.**
 
-![Calculator: JD Match CV, 2.08 USD/tháng và 24.96 USD/12 tháng](../../../images/jd-match-cv/calculator-summary-2026-11-30.jpg)
+![Tổng dự toán: (1) 2,08 USD/tháng, (2) 24,96 USD/12 tháng](../../../images/jd-match-cv/cost/calculator-summary-cropped-annotated-2026-11-30.png)
 
-![Bảng bảy dòng dự toán tại Singapore trên AWS Pricing Calculator](../../../images/jd-match-cv/calculator-services-2026-11-30.jpg)
+**Ảnh 5.5-B — Cột chi phí/tháng của bảy dịch vụ tại Singapore.**
 
-CSV giữ cả độ chính xác do công cụ xuất, ví dụ DynamoDB là `0.42000000000000004`; bảng hiển thị **0.42 USD** như giao diện. [Phép tính DynamoDB](https://github.com/HauTrungThanh/fcj-internship-report/blob/main/docs/verification/2026-11-30-calculator-ddb.txt) và [CloudWatch](https://github.com/HauTrungThanh/fcj-internship-report/blob/main/docs/verification/2026-11-30-calculator-cloudwatch.txt) được lưu từ nội dung Calculator để đối chiếu. Ảnh inputs từng dịch vụ vẫn chờ bổ sung. Mục 5.4 có ảnh production và HR ngày 30/11; còn thiếu ảnh công cụ/đóng gói ban đầu và ảnh rà change set trước Execute. Ca thứ hai xác minh ứng viên thấy trạng thái và thông báo trong ứng dụng; tải CV gốc của HR lỗi xác thực nên toàn E2E vẫn PARTIAL. Minh chứng Calculator không thay thế bằng chứng ứng dụng chạy.
+![AWS Pricing Calculator: (3) chi phí từng dịch vụ mỗi tháng](../../../images/jd-match-cv/cost/calculator-services-cropped-annotated-2026-11-30.png)
 
-### 5.5.6. Cost Optimization Strategy
+CSV giữ nguyên độ chính xác do Calculator xuất, ví dụ DynamoDB là `0.42000000000000004`; báo cáo trình bày **0,42 USD** như trên giao diện. Các input và công thức đầy đủ nằm trong hồ sơ dự toán và JSON kịch bản, để người đọc có thể kiểm tra lại. Ảnh bảng dịch vụ chỉ làm rõ cột tổng theo tháng; nó không thay thế bằng chứng ứng dụng đang chạy. Mục 5.4 đã có phiên bản công cụ, kết quả kiểm tra local và SAM package. Ảnh change set trước Execute vẫn cần bổ sung. Ca thứ hai xác minh ứng viên thấy trạng thái và thông báo trong ứng dụng; tải CV gốc của HR gặp lỗi xác thực nên toàn E2E vẫn PARTIAL.
+
+### 5.5.6. Lựa chọn công nghệ và kiểm soát chi phí
 
 | Trạng thái | Biện pháp | Giới hạn |
 |---|---|---|
-| Đã có trong template/biên bản | Lambda/DynamoDB on-demand; không duy trì EC2/NAT | Storage/alarm có thể tính phí dù không có truy cập |
+| Đã có trong template/biên bản | Lambda và DynamoDB On-Demand; topology không có EC2/NAT | Tránh dành sẵn compute/throughput cho giờ ít tải; storage và alarm vẫn có thể tính phí |
 | Đã cấu hình | Logs 7 ngày; artifact lifecycle 30 ngày, abort multipart 1 ngày | Giữ bằng chứng/rollback trước expiry; không tự áp lifecycle này lên CV |
 | Có trong bản triển khai ghi nhận | Nén ảnh, Brotli, cache assets theo hash | Chưa có phần trăm tiết kiệm được đo cho kịch bản này |
 | Đã ghi nhận | Budget 5 USD/tháng, cảnh báo actual 80%/100% | Account-wide, không hard cap |
 | Đề xuất sau đo | Cloud E2E giới hạn; so memory/architecture; rà index, access pattern và retention CV | Cần so correctness, billed duration và usage trước/sau |
 | Dừng production sau khi chủ dự án duyệt | Theo kế hoạch 5.6: giữ và xác minh dữ liệu cần lưu, ngừng request vào API, rà DeletionPolicy, xử lý riêng stack ứng dụng/artifact, kiểm tra tài nguyên Retain | Report hiện chỉ ghi chú trình tự; chưa dừng dịch vụ hoặc xóa tài nguyên production |
 
-Tắt máy local không dừng tài nguyên AWS. Chưa có số đo tiết kiệm, năng lực phục vụ 500/10.000 người đồng thời hoặc độ chính xác mô hình để đưa ra cam kết.
+Tắt máy local không dừng tài nguyên AWS. Kịch bản 500/1.000 người là phép tính một request/người/ngày; chưa có số đo tiết kiệm so với EC2/provisioned capacity hoặc kiểm thử tải để cam kết năng lực phục vụ.
 
 ### Tài liệu tham khảo
 
@@ -164,13 +218,12 @@ Tắt máy local không dừng tài nguyên AWS. Chưa có số đo tiết kiệ
 - [CloudFormation pricing](https://aws.amazon.com/cloudformation/pricing/)
 - [AWS Budgets pricing](https://aws.amazon.com/aws-cost-management/aws-budgets/pricing/)
 - [Cost Optimization Pillar](https://docs.aws.amazon.com/wellarchitected/latest/cost-optimization-pillar/welcome.html)
-- [W60 service rates, SKUs and lookup dates](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/docs/verification/2026-11-30-w60-prices.json)
-- [W60 transfer rates](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/docs/verification/2026-11-30-w60-transfer-prices.json)
+- [Đơn giá dịch vụ Singapore trong repo dự án Match-JD-CV](https://github.com/HauTrungThanh/Match-JD-CV/blob/f606681038f11bb664a09c220502237c5a6f8c50/scripts/measurement/prices-snapshot.json)
 - [Dữ liệu Cost Explorer theo dịch vụ và usage type](https://github.com/HauTrungThanh/fcj-internship-report/blob/main/docs/verification/2026-11-30-singapore-service-usage-daily.json)
 - [Đối chiếu phân bổ tag Project](https://github.com/HauTrungThanh/fcj-internship-report/blob/main/docs/verification/2026-11-30-singapore-project-tag-cost.json)
 - [AWS Cost Explorer: thời gian cập nhật dữ liệu](https://docs.aws.amazon.com/cost-management/latest/userguide/ce-what-is.html)
 - [Cost Explorer GetCostAndUsage API](https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_GetCostAndUsage.html)
-- [Kết quả kiểm thử local](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/docs/verification/2026-11-30-r55-check.txt)
+- [Biên bản kiểm tra local trên nhánh `feat/auth-profile-docs`](https://github.com/HauTrungThanh/fcj-internship-report/blob/main/docs/verification/2026-12-01-local-check-record.txt)
 - [Biên bản triển khai và Lambda REPORT](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/docs/AWS_ROLLOUT_2026-11-30.md)
 - [AWS Lambda pricing](https://aws.amazon.com/lambda/pricing/)
 - [AWS Cost Explorer pricing](https://aws.amazon.com/aws-cost-management/aws-cost-explorer/pricing/)

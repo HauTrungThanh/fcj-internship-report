@@ -1,0 +1,15 @@
+Tool version record — 2026-12-01
+Source: Match-JD-CV main ref
+git rev-parse main
+d350ca3a4cb40bd83214fe92adc490ac27f6a663
+git --version
+git version 2.56.0.windows.4
+node --version
+v26.13.0
+npm.cmd --version
+11.20.0
+& 'C:\Program Files\Amazon\AWSCLIV2\aws.exe' --version
+aws-cli/2.42.7 Python/3.14.10 Windows/11 exe/AMD64
+& 'C:\Program Files\Amazon\AWSSAMCLI\bin\sam.cmd' --version
+SAM CLI, version 1.174.1
+Note: this execution shell did not resolve aws/sam by command name; installed binaries were verified by full path.

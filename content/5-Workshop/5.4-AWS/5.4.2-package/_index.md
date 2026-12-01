@@ -18,7 +18,9 @@ npm.cmd run check:security
 
 `check` runs ESLint, TypeScript, Node.js tests, and the Vite build. The security script checks selected source patterns, not complete application security. Record the actual date, commit, test count, and result rather than reusing the historical 77-test result.
 
-> **Image 5.4.2-A — `MISSING EVIDENCE`:** Capture a landscape PowerShell window at native resolution with `git rev-parse HEAD` and the final lint, type-check, test, and build results. Use hollow outline boxes for the correct revision and actual results; number the sequence. Do not substitute a test count or status for terminal output.
+![Image 5.4.2-A — local checks on the Match-JD-CV feature branch](../../../../images/jd-match-cv/workshop/5-4-2-a-local-checks-2026-12-01.svg)
+
+**Image 5.4.2-A — Local checks on `feat/auth-profile-docs`.** Revision `f606681` passed lint, TypeScript, 78 tests, and the production build. The pattern-based security scan checked 174 files and returned no findings; it is not a complete security audit. This vector summary uses actual command output; it is not a direct PowerShell screenshot and does not show a deployment to AWS.
 
 ### 2. Create the Lambda package
 
@@ -39,11 +41,13 @@ sam validate --lint --template-file infra/template.yaml --region ap-southeast-1
 
 Verify `CodeUri: ../.aws-build/`. Exclude `.local`, SQLite data, personal CVs, credentials, and demo access files. Do not open secret files for screenshots.
 
-> **Image 5.4.2-B — `MISSING EVIDENCE`:** Capture the top-level `.aws-build` folder list and `sam validate` result in landscape. Do not open environment files, `.local`, credentials, or CVs.
+![Image 5.4.2-B — Lambda package entries and SAM validation output](../../../../images/jd-match-cv/workshop/5-4-2-b-package-sam-2026-12-01.svg)
+
+**Image 5.4.2-B — Lambda package and template validation.** The local package was created from revision `f606681`; `infra/template.yaml` is byte-for-byte the same Git blob on `main` at `d350ca3`. SAM validation passed. The package listing and validation output do not show that the stack was deployed.
 
 ### 3. Record the build
 
-Keep revision, build time, and the deployment package manifest/hash when available. Both functions use the same CodeUri with different handlers. Compare the new package hash with AWS after deployment; do not assume it matches W62.
+Keep revision, build time, and the deployment package manifest/hash when available. Both functions use the same CodeUri with different handlers. Compare the new package hash with AWS only after an authorized deployment; this report made no AWS changes. The captured package comes from feature revision `f606681`, so do not treat it as a `main` release package.
 
 **Acceptance:** passing commands, existing frontend output, correct entry points, and valid template. Local checks do not establish cloud IAM, trigger, or CV-flow correctness.
 
