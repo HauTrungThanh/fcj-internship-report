@@ -49,7 +49,7 @@ Yêu cầu dự án là Node.js `22.13.0` trở lên; npm đi kèm Node.js. AWS 
 2. Ở bộ chọn khu vực AWS góc trên bên phải, chọn **Asia Pacific (Singapore)**. Xác nhận mã khu vực là `ap-southeast-1`.
 3. Tìm **CloudFormation**, mở **Stacks** và đối chiếu các stack hiện có. Ảnh hiện trạng ngày **29/11/2026** cho thấy `jd-match-cv-demo` ở `UPDATE_COMPLETE` và `jd-match-cv-artifacts` ở `CREATE_COMPLETE`; đây là hai stack đã có, không phải môi trường thực hành mới.
 
-![Ảnh 5.4.1-B — region Singapore và hai stack đã có, chụp 29/11/2026](../../../../images/jd-match-cv/workshop/5-4-1-b-stacks-landscape-annotated.png)
+![Ảnh 5.4.1-B — khu vực Singapore và hai stack đã có, chụp 29/11/2026](../../../../images/jd-match-cv/workshop/5-4-1-b-stacks-landscape-annotated.png)
 
 **Cách đọc ảnh:** (1) khu vực `Asia Pacific (Singapore)`; (2) tên và trạng thái stack ứng dụng; (3) tên và trạng thái stack chứa gói triển khai. Khung và số thứ tự là nét viền rỗng, không che nội dung.
 
@@ -59,7 +59,7 @@ Chỉ tiếp tục các trang sau khi đã xác nhận commit, công cụ, tài 
 
 ### Tài liệu tham khảo
 
-- [Repo dự án Match-JD-CV](https://github.com/HauTrungThanh/Match-JD-CV/tree/d350ca3a4cb40bd83214fe92adc490ac27f6a663)
+- [Kho mã nguồn dự án Match-JD-CV](https://github.com/HauTrungThanh/Match-JD-CV/tree/d350ca3a4cb40bd83214fe92adc490ac27f6a663)
 - [AWS CLI — CloudJourney](https://000011.awsfcaj.com/vi/)
 - [Cài AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html)
 - [Cài AWS SAM CLI](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/install-sam-cli.html)
