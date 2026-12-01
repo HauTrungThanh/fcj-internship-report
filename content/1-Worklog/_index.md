@@ -6,7 +6,7 @@ chapter: false
 pre: " <b> 1. </b> "
 ---
 
-I use this worklog to connect the steps of learning AWS and building JD Match CV, starting with the program, account setup and core services, then moving into application design, development and deployment. The table below organizes these topics into twelve weeks, with daily activities, intended outcomes and references to revisit during practice.
+This worklog reports the twelve-week progression of AWS study and JD Match CV development, from program orientation and core AWS concepts through application design, implementation, verification, and deployment preparation. Each week records planned activities, intended outputs, and references. CloudJourney lessons are the primary learning source for services covered by the course; AWS documentation supplements details absent from the course. Verified results are identified separately; planned work is not presented as completed work.
 
 The schedule runs from **21 September to 13 December 2026** and is updated through **30 November 2026**. Table dates allocate activities; verified results appear separately in each week, while dates after this update remain upcoming work.
 

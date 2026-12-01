@@ -22,9 +22,9 @@ Start and completion dates allocate activities within the twelve-week schedule; 
 |---|---|---|---|---|
 | Monday | Map DynamoDB access patterns and scope/secondary GSIs; review keys, projections, and on-demand capacity for job/account/company flows. | 16/11/2026 | 16/11/2026 | [AWS SAM template](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/infra/template.yaml) |
 | Tuesday | Review SAM for the Node.js 22 API Lambda, Function URL, private S3, and log group; distinguish actual template resources from proposed additions. | 17/11/2026 | 17/11/2026 | [AWS SAM template](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/infra/template.yaml) |
-| Wednesday | Review execution-role actions/resources, Block Public Access, and SSE-S3; check application authorization with AuthType NONE on the Function URL. | 18/11/2026 | 18/11/2026 | [IAM roles](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html) |
+| Wednesday | Review execution-role actions/resources, Block Public Access, and SSE-S3; check application authorization with AuthType NONE on the Function URL. | 18/11/2026 | 18/11/2026 | [IAM — CloudJourney](https://000002.awsfcaj.com/vi/) |
 | Thursday | Prepare a temporary-session profile and build package; review backend/shared modules, asset hashes, required configuration, and keeping secrets out of Git. | 19/11/2026 | 19/11/2026 | [Deployment guide](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/docs/DEPLOY-AWS.md) |
-| Friday | Review the change set, cost assumptions, stop conditions, and rollback; document approval before creating or updating billable resources. | 20/11/2026 | 20/11/2026 | [AWS SAM deployment](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/using-sam-cli-deploy.html) |
+| Friday | Review the change set, cost assumptions, stop conditions, and rollback; document approval before creating or updating billable resources. | 20/11/2026 | 20/11/2026 | [AWS SAM — CloudJourney](https://000080.awsfcaj.com/vi/) |
 
 ### Deliverables and Reviewed Results
 
@@ -40,7 +40,7 @@ Start and completion dates allocate activities within the twelve-week schedule; 
 ### Reference Materials
 
 - [AWS SAM template](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/infra/template.yaml)
-- [IAM roles](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html)
+- [IAM — CloudJourney](https://000002.awsfcaj.com/vi/)
 - [Deployment guide](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/docs/DEPLOY-AWS.md)
-- [AWS SAM deployment](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/using-sam-cli-deploy.html)
+- [AWS SAM — CloudJourney](https://000080.awsfcaj.com/vi/)
 - [W62 AWS rollout](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/docs/AWS_ROLLOUT_2026-11-30.md)

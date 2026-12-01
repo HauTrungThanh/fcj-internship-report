@@ -24,7 +24,7 @@ Ngày bắt đầu và kết thúc trong bảng là mốc phân bổ công việ
 | Thứ 3 | Làm quen FCAJ Portal: đăng ký hoặc cập nhật tài khoản, xác thực email, xem thông báo và lịch sử hoạt động; phân biệt Portal với AWS Console. | 22/09/2026 | 22/09/2026 | [FCAJ Portal](https://hcm-portal.awsfcaj.com/self-service/history) |
 | Thứ 4 | Tìm hiểu quy trình tạo tài khoản AWS, thông tin liên hệ và MFA; xác định vai trò của root và phương thức đăng nhập dùng hằng ngày. | 23/09/2026 | 23/09/2026 | [Create an AWS account](https://docs.aws.amazon.com/accounts/latest/reference/manage-acct.html) |
 | Thứ 5 | Khảo sát AWS Console: chọn region, tìm dịch vụ bằng thanh tìm kiếm; phân nhóm compute, storage, database và monitoring qua Explore AWS Services. | 24/09/2026 | 24/09/2026 | [Explore AWS Services](https://cloudjourney.awsfcaj.com/1-explore/) |
-| Thứ 6 | Tìm hiểu Billing, Free Tier và AWS Budgets; ghi phạm vi cảnh báo ngân sách và trách nhiệm chia sẻ khi thực hành trên cloud. | 25/09/2026 | 25/09/2026 | [AWS Budgets](https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html) |
+| Thứ 6 | Tìm hiểu Billing, Free Tier và AWS Budgets; ghi phạm vi cảnh báo ngân sách và trách nhiệm chia sẻ khi thực hành trên cloud. | 25/09/2026 | 25/09/2026 | [AWS Budgets — CloudJourney](https://000007.awsfcaj.com/vi/) |
 
 ### Đầu ra và kết quả đối chiếu
 
@@ -39,4 +39,4 @@ Ngày bắt đầu và kết thúc trong bảng là mốc phân bổ công việ
 - [FCAJ Portal](https://hcm-portal.awsfcaj.com/self-service/history)
 - [Create an AWS account](https://docs.aws.amazon.com/accounts/latest/reference/manage-acct.html)
 - [Explore AWS Services](https://cloudjourney.awsfcaj.com/1-explore/)
-- [AWS Budgets](https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html)
+- [AWS Budgets — CloudJourney](https://000007.awsfcaj.com/vi/)

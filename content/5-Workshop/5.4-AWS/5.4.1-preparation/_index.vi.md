@@ -1,71 +1,66 @@
 ---
-title: "Chuẩn bị môi trường và đăng nhập"
-date: 2026-11-30T00:00:00+07:00
+title: "Chuẩn bị mã nguồn, công cụ và phiên AWS"
+date: 2026-12-01T00:00:00+07:00
 weight: 1
 chapter: false
 pre: " <b> 5.4.1. </b> "
 ---
 
-### 1. Chuẩn bị mã nguồn
+### 1. Tạo thư mục làm việc và lấy mã nguồn
 
-Dùng một checkout riêng cho workshop để không ghi đè môi trường đang phát triển. Revision dưới đây là mốc mã nguồn được báo cáo tham chiếu, không phải gói W62 đã triển khai trước đó.
+Hướng dẫn này dùng đúng kho mã nguồn dự án [Match-JD-CV](https://github.com/HauTrungThanh/Match-JD-CV), nhánh `main`, commit `d350ca3a4cb40bd83214fe92adc490ac27f6a663`.
+
+- **Thư mục cha:** `D:\FCJ`
+- **Đường dẫn repo sau khi clone:** `D:\FCJ\Match-JD-CV`
+
+Mở PowerShell. Tạo thư mục cha, chuyển vào đó, rồi sao chép mã nguồn dự án về máy:
 
 ```powershell
-git clone https://github.com/HauTrungThanh/JD-Match-Cv.git JD-Match-Cv-workshop
-Set-Location JD-Match-Cv-workshop
-git switch --detach 2390f6897a3f830c53497370ea0a9df41a280e0e
+New-Item -ItemType Directory -Path 'D:\FCJ' -Force
+Set-Location 'D:\FCJ'
+git clone https://github.com/HauTrungThanh/Match-JD-CV.git
+Set-Location 'D:\FCJ\Match-JD-CV'
+git switch --detach d350ca3a4cb40bd83214fe92adc490ac27f6a663
 git status --short
 git rev-parse HEAD
+```
+
+`git clone` tạo thư mục `D:\FCJ\Match-JD-CV`. Nếu thư mục này đã tồn tại, không sao chép đè; mở thư mục hiện có và kiểm tra `git status --short`. Kết quả `git rev-parse HEAD` phải khớp commit ở trên.
+
+### 2. Ghi nhận phiên bản công cụ
+
+Tại cùng cửa sổ PowerShell, chạy:
+
+```powershell
+git --version
 node --version
 npm.cmd --version
 aws --version
 sam --version
 ```
 
-Node.js cần từ 22.13 trở lên. Nếu thiếu AWS CLI v2 hoặc SAM CLI, cài từ trang chính thức bên dưới. Trên máy dự án có thể nạp PATH bằng `. .\scripts\aws-env.ps1`; công cụ lưu trong Temp có thể đã bị dọn.
+Yêu cầu dự án là Node.js `22.13.0` trở lên; npm đi kèm Node.js. AWS CLI cần phiên bản v2; SAM CLI cần cài riêng. Chỉ đánh dấu phiên bản hợp lệ sau khi đọc kết quả terminal, không thay bằng số mẫu. Nếu PowerShell không nhận lệnh `aws` hoặc `sam`, kiểm tra ứng dụng đã cài và cập nhật **Path** theo các bước: mở **Start** → tìm **Edit environment variables for your account** → chọn **Environment Variables** → trong **User variables** chọn **Path** → **Edit** → **New** → thêm đúng thư mục cài công cụ → xác nhận bằng **OK** trong từng cửa sổ. Mở cửa sổ PowerShell mới để kiểm tra lại. Không đoán đường dẫn cài đặt.
 
-> **Ảnh 5.4.1-A — bổ sung sau:** Terminal hiển thị commit và phiên bản Node.js, AWS CLI, SAM CLI. Không chụp thông tin đăng nhập.
+> **Ảnh 5.4.1-A — `THIẾU MINH CHỨNG`:** Chụp cửa sổ PowerShell theo khung ngang, chỉ gồm lệnh và kết quả commit, Node.js, npm, AWS CLI, SAM CLI. Đặt khung viền rỗng màu xanh quanh commit đúng và từng phiên bản đạt yêu cầu; thêm vòng tròn viền rỗng đánh số (1)–(5). Nếu phiên bản chưa đạt, không khoanh xanh; ghi rõ cần cập nhật. Không chụp thông tin xác thực, token, mã MFA hay cửa sổ đăng nhập.
 
-### 2. Đăng nhập bằng phiên tạm thời
+### 3. Xác nhận AWS Console trước thao tác
 
-Với IAM Identity Center đã được tổ chức cấp, cấu hình profile một lần bằng `aws configure sso --profile jdmatch-deploy`, sau đó chạy:
+1. Mở AWS Console cùng người lớn chịu trách nhiệm về tài khoản/chi phí hoặc người hướng dẫn được ủy quyền. Không chia sẻ mật khẩu hoặc mã MFA trong báo cáo.
+2. Ở bộ chọn khu vực AWS góc trên bên phải, chọn **Asia Pacific (Singapore)**. Xác nhận mã khu vực là `ap-southeast-1`.
+3. Tìm **CloudFormation**, mở **Stacks** và đối chiếu các stack hiện có. Ảnh hiện trạng ngày **29/11/2026** cho thấy `jd-match-cv-demo` ở `UPDATE_COMPLETE` và `jd-match-cv-artifacts` ở `CREATE_COMPLETE`; đây là hai stack đã có, không phải môi trường thực hành mới.
 
-```powershell
-aws sso login --profile jdmatch-deploy
-```
+![Ảnh 5.4.1-B — region Singapore và hai stack đã có, chụp 29/11/2026](../../../../images/jd-match-cv/workshop/5-4-1-b-stacks-landscape-annotated.png)
 
-Nhập Start URL/Issuer URL, SSO region và permission set trực tiếp ở terminal khi cấu hình. SSO region có thể khác region chạy ứng dụng. Không thay profile sẵn có nếu chưa xác định đúng danh tính.
+**Cách đọc ảnh:** (1) khu vực `Asia Pacific (Singapore)`; (2) tên và trạng thái stack ứng dụng; (3) tên và trạng thái stack chứa gói triển khai. Khung và số thứ tự là nét viền rỗng, không che nội dung.
 
-Máy triển khai được ghi nhận dùng luồng Console tạm thời của AWS CLI, chưa phải SSO. Khi tiếp tục đúng môi trường đó, nạp cấu hình dự án rồi đăng nhập:
+### 4. Điều kiện dừng
 
-```powershell
-. .\scripts\aws-env.ps1 -ProjectCredentials
-aws login --profile jdmatch-deploy --region ap-southeast-1
-```
-
-`aws login` cần phiên bản CLI hỗ trợ luồng sign-in theo tài liệu chính thức. Nếu lệnh không tồn tại, kiểm tra phiên bản và cách xác thực được cấp; không tạo root access key để thay thế.
-
-### 3. Xác minh phạm vi
-
-```powershell
-aws sts get-caller-identity --profile jdmatch-deploy --region ap-southeast-1
-```
-
-Đối chiếu account và danh tính trong terminal riêng. Trên Console chọn **Asia Pacific (Singapore)**, mở **CloudFormation → Stacks** để phân biệt stack đang có với lab mới. Bản hướng dẫn dùng lab `jd-match-cv-workshop`; không thay tên này bằng stack đang phục vụ người dùng nếu chưa rà kế hoạch cập nhật.
-
-**Ảnh 5.4.1-B — hai stack hiện có tại Singapore, chụp 30/11/2026.**
-
-1. Mở **CloudFormation**, chọn region **Asia Pacific (Singapore)**.
-2. Chọn **Stacks**, giữ bộ lọc **Active**. Lần thu có `jd-match-cv-demo` và `jd-match-cv-artifacts`.
-3. Đối chiếu tên trước khi mở stack; đây là môi trường đã có, không phải lần tạo lab mới.
-
-![Danh sách stack hiện có / Existing stacks](../../../../images/jd-match-cv/e2e-2026-11-30/50-stack-list.jpg)
-
-**Kết quả cần kiểm tra:** đúng revision, đủ công cụ, phiên hợp lệ, quyền triển khai đã cấp và phạm vi/ngân sách lab được xác nhận. Chưa tạo tài nguyên ở bước này.
+Chỉ tiếp tục các trang sau khi đã xác nhận commit, công cụ, tài khoản, khu vực AWS, quyền triển khai và phạm vi thay đổi cùng người lớn chịu trách nhiệm về tài khoản/chi phí hoặc người hướng dẫn. Nếu cần cập nhật stack đang phục vụ website, dừng và đối chiếu change set theo trang 5.4.4; không tạo stack thực hành hoặc thay đổi môi trường đang chạy theo suy đoán. Trang này không đăng nhập, không tạo tài nguyên và không thay đổi AWS.
 
 ### Tài liệu tham khảo
 
+- [Repo dự án Match-JD-CV](https://github.com/HauTrungThanh/Match-JD-CV/tree/d350ca3a4cb40bd83214fe92adc490ac27f6a663)
+- [AWS CLI — CloudJourney](https://000011.awsfcaj.com/vi/)
 - [Cài AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html)
 - [Cài AWS SAM CLI](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/install-sam-cli.html)
-- [Cấu hình IAM Identity Center](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-sso.html)
-- [Đăng nhập AWS CLI bằng phiên Console](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-sign-in.html)
+- [Đăng nhập AWS CLI bằng phiên tạm thời](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-sign-in.html)

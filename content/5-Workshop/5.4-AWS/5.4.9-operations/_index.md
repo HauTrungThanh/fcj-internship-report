@@ -6,7 +6,7 @@ chapter: false
 pre: " <b> 5.4.9. </b> "
 ---
 
-### 1. Collect logs and metrics for the test window
+### 1. Collect logs and metrics for the recorded test window
 
 Open **Lambda → Functions → API/worker → Monitor → View CloudWatch logs**. Select the test time window and relevant stream. Record request ID, safe error information, Duration, Billed Duration, Memory Size, Max Memory Used, and Init Duration when present. Missing Init Duration alone does not prove every invocation was warm.
 
@@ -51,25 +51,27 @@ Open **CloudWatch → Alarms → All alarms** and filter by stack name.
 | --- | --- | --- |
 | Expired CLI / deployment AccessDenied | Identity, profile, region, session, deploy permissions | Sign in again or request scoped permissions; no account-wide wildcard shortcut |
 | Stack rollback | First relevant resource error, name collision, quota | Fix the cause and review the next change set |
-| API data failure in new lab | Seed/table/AdminEmail and API role | Do not overwrite shared data or expose passwords |
+| API data failure | Table and API role named in the existing deployment outputs | Compare read-only configuration and logs; do not seed or change shared data |
 | API transaction failure | Item actions/ConditionCheckItem and concurrency conditions | Inspect policy and logs; preserve concurrency checks |
 | Pending CV | Async flag, mapping/filter, stream, worker logs, S3 GetObject | Fix cause; check record availability before recovery |
 | Manual CV | Readable text and document format | Human review; not automatically an infrastructure fault |
 | Failure queue message | Error, record age, source item | Preserve investigation data; metadata is not a replayable CV payload |
 
-### 4. Costs, rollback, and production retirement
+### 4. Costs, rollback, and lab cleanup scope
 
-Use **Billing and Cost Management → Budgets / Cost Explorer** after data refresh. The existing account's USD 5 budget is an alert, not a spending cap. This template does not create a new lab budget. State account/region scope and billing delay with any cost result.
+Use **Billing and Cost Management → Budgets / Cost Explorer** after data refresh. The existing account's USD 5 budget is an alert, not a spending cap. State account/region scope and billing delay with any cost result. No budget or resource is created by this report.
 
 If an update breaks acceptance checks, restore the preserved code/template through the reviewed rollback plan while retaining application data. Code rollback does not restore changed data. Verify old packages still exist despite the artifact bucket's 30-day lifecycle.
 
-Section [Production resource retirement]({{< relref "5-Workshop/5.6-Cleanup" >}}) documents a retirement sequence for `jd-match-cv-demo`; **it is a note only, and no resources were deleted for this workshop**. Proceed only after the owner approves the service shutdown window, data retention, and deletion scope. Retained buckets, objects, logs, and alarms can continue to incur charges.
+Section [Lab resource cleanup]({{< relref "5-Workshop/5.6-Cleanup" >}}) describes how to reach the CloudFormation **Delete** confirmation dialog for a verified lab stack and then stop. It does not cover the website stack, does not confirm deletion, and does not claim that any resource was deleted. Retained buckets, objects, logs, and alarms can continue to incur charges.
 
 **Acceptance:** logs/metrics tied to the test, understood error and recovery limits, and recorded retained resources. Historical measurements and costs remain under [Verification, monitoring, and costs]({{< relref "5-Workshop/5.5-Verification" >}}).
 
 ### References
 
 - [Viewing Lambda logs](https://docs.aws.amazon.com/lambda/latest/dg/monitoring-cloudwatchlogs-view.html)
+- [CloudWatch — CloudJourney](https://000008.awsfcaj.com/vi/)
 - [CloudWatch alarms](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/AlarmThatSendsEmail.html)
+- [AWS Budgets — CloudJourney](https://000007.awsfcaj.com/vi/)
 - [AWS Budgets](https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html)
 - [Deleting a CloudFormation stack](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/cfn-console-delete-stack.html)

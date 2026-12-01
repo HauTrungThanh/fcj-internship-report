@@ -8,6 +8,8 @@ pre: " <b> 5.4.8. </b> "
 
 Mục 1–6 giữ minh chứng **ca đầu**. **Mục 7** bổ sung ca thứ hai đã xác minh phía ứng viên và thông báo. Lỗi tải CV gốc vẫn chưa giải quyết.
 
+> **Minh chứng lịch sử:** trang này ghi nhận lần chạy ngày 30/11/2026 trên website hiện có, trước khi source được cập nhật ngày 01/12. Không lặp lại đăng ký ứng viên, nộp CV hoặc đổi trạng thái HR trên production để chụp ảnh. Ảnh không xác nhận E2E của revision mới.
+
 ### 1. Chuẩn bị một tình huống có thể đối chiếu
 
 Lần thu minh chứng ngày **30/11/2026** sử dụng production hiện có, một ứng viên giả và một PDF có văn bản, sau khi được duyệt. Bắt đầu gửi thành công lúc **11:32:20 giờ Việt Nam / 04:32:20 UTC**; ảnh đơn đã nộp thu lúc **11:33:36 / 04:33:36 UTC**. Timestamp DynamoDB đã đối chiếu ở bước 3. Storage, kết quả review và chuyển trạng thái HR đã có minh chứng; tải CV qua HR gặp lỗi xác thực và ứng viên ca đầu chưa đăng nhập lại để xác minh mốc mới (ca thứ hai đã xác minh ở mục 7). Toàn ca E2E chưa đạt.
@@ -22,69 +24,40 @@ Lần thu minh chứng ngày **30/11/2026** sử dụng production hiện có, m
 | File | [workshop-candidate-e2e.pdf](../../../../images/jd-match-cv/e2e-2026-11-30/workshop-candidate-e2e.pdf), 2.925 bytes, một trang |
 | Phạm vi | Một tài khoản giả, một đơn được xác nhận trên UI; không thử tải |
 
-Nếu tái lập, dùng tài khoản giả riêng của bạn và giữ lại thông tin truy cập ở nơi riêng tư. Không dùng mật khẩu AWS cho ứng dụng. Mỗi lượt chỉ dùng một vai trò; các tab chung trình duyệt chia sẻ phiên đăng nhập.
+Lần chạy lịch sử dùng một ứng viên giả, JD Published còn hạn và PDF tổng hợp không có dữ liệu cá nhân. Bảng dưới ghi thông tin đã quan sát; không tạo dữ liệu hay gửi request production để dựng lại ảnh.
 
-HR tạo hoặc chọn một tin đang Published, còn hạn nộp và có tiêu chí hợp lệ. Dùng vị trí “Frontend Developer — Workshop” nếu cần tin riêng. CV giả có tên “Ứng viên Workshop”, thông tin liên hệ thuộc `.example`, không có dữ liệu cá nhân. Ví dụ nội dung để xuất PDF:
+**Ảnh 5.4.8-A — minh chứng JD và rubric lịch sử.**
 
-```text
-Workshop Candidate — synthetic CV for testing only.
-Built a React and TypeScript application for managing sample job listings.
-Implemented form validation and worked with a Node.js API.
-Designed sample data and deployed a learning application using AWS Lambda.
-This document contains fictional experience and must not be used for recruitment.
-```
+> **Ảnh 5.4.8-A — `MISSING EVIDENCE`:** Chụp lại JD công khai, công ty, hạn nộp và yêu cầu đăng nhập theo khung ngang; dùng khung viền rỗng đánh số.
+>
+> **Ảnh 5.4.8-A2 — `MISSING EVIDENCE`:** Chụp lại rubric HR theo khung ngang, đủ nét đọc và có khung viền rỗng.
+>
+> **Ảnh 5.4.8-A3 — `MISSING EVIDENCE`:** Chụp lại trạng thái 0 hồ sơ trước lần gửi theo khung ngang; không phóng ảnh dọc cũ.
 
-Chọn từ khóa theo JD do HR quản lý để biết phần nào cần xuất hiện trong kết quả. Không đặt trước điểm số kỳ vọng nếu chưa đối chiếu rubric. Kiểm tra định dạng và kích thước theo giới hạn upload thực tế của form.
+### 2. Minh chứng đơn ứng tuyển
 
-**Ảnh 5.4.8-A — JD và tiêu chí trước nộp, chụp thật 30/11/2026.**
+Lần chạy lịch sử ghi nhận ứng viên giả mở trang đăng nhập từ JD, chọn `workshop-candidate-e2e.pdf` và gửi một đơn. Ảnh có sẵn ghi tên file trước khi gửi; ảnh đăng nhập/đăng ký dọc cần thay lại. Không lặp lại đăng ký hoặc gửi đơn trên production để tạo ảnh.
 
-1. Mở website, chọn **Việc làm** rồi chọn **Frontend Developer Intern**.
-2. Đối chiếu công ty **Mạch số Studio**, hạn nộp **28/01/2027** và yêu cầu công khai. Khi chưa đăng nhập, cuối trang có nút **Đăng nhập để ứng tuyển**.
+> **Ảnh 5.4.8-B1 — `MISSING EVIDENCE`:** Chụp lại trang đăng nhập theo khung ngang, có ngữ cảnh JD và không lộ thông tin tài khoản.
+>
+> **Ảnh 5.4.8-B2 — `MISSING EVIDENCE`:** Chụp lại form đăng ký trống theo khung ngang, không có thông tin xác thực hoặc dữ liệu cá nhân.
 
-![JD công khai và yêu cầu đăng nhập trước ứng tuyển](../../../../images/jd-match-cv/e2e-2026-11-30/03-job-detail-guest.jpg)
+**Ảnh 5.4.8-B — tệp đã chọn trước khi gửi, chụp 30/11/2026.**
 
-3. HR có quyền mở **Quản lý tuyển dụng**, chọn đúng **Frontend Developer Intern** ở cột vị trí rồi bấm **Tiêu chí JD**. Lần thử ghi nhận phiên bản 1: JavaScript 30, CSS 25, React 20, Git 15, Dự án cá nhân 10. Đây là màn hình HR, không phải dữ liệu trả cho ứng viên.
+![Ảnh ngang 5.4.8-B — CV PDF giả đã chọn trước khi gửi; (1) tệp, (2) nút gửi](../../../../images/jd-match-cv/workshop/5-4-8-11-cv-submit-landscape.png)
 
-![HR kiểm tra rubric của đúng tin trước lần nộp](../../../../images/jd-match-cv/e2e-2026-11-30/10-hr-job-rubric.jpg)
+Trang đơn đã nộp ghi nhận đúng tin, công ty, tệp và trạng thái đầu **Đã nộp**. HTTP status không được thu.
 
-4. Bấm **Đóng tiêu chí**. Trước lần nộp thành công, HR thấy **0 hồ sơ** của đúng tin. Không thay rubric chỉ để ép kết quả của CV mẫu.
-
-![Tin được chọn có 0 hồ sơ trước khi nộp](../../../../images/jd-match-cv/e2e-2026-11-30/09-hr-job-empty.jpg)
-
-### 2. Kiểm tra ứng viên nộp hồ sơ
-
-1. Ở cuối JD, bấm **Đăng nhập để ứng tuyển**. Trang đăng nhập giữ Job ID để quay lại đúng vị trí.
-
-![Màn hình đăng nhập giữ vị trí đang ứng tuyển](../../../../images/jd-match-cv/e2e-2026-11-30/04-login-required.jpg)
-
-2. Nếu chưa có tài khoản, bấm **Đăng ký**. Điền tên giả, email thuộc `.example` và mật khẩu riêng ít nhất 8 ký tự, rồi bấm **Tạo tài khoản**. Không công khai mật khẩu trong ảnh.
-
-![Form tạo tài khoản ứng viên trước khi nhập thông tin](../../../../images/jd-match-cv/e2e-2026-11-30/05-register-empty.jpg)
-
-3. Sau đăng nhập, kiểm tra góc phải ghi **Workshop Candidate E2E / Ứng viên**. Mở lại đúng JD, xuống **Ứng tuyển vị trí này**, bấm **Chọn CV PDF hoặc DOCX**.
-4. Chọn PDF mẫu, kiểm tra tên `workshop-candidate-e2e.pdf`. Giới hạn form là PDF/DOCX tối đa 3 MB; lần thử dùng PDF để kiểm tra review worker.
-
-**Ảnh 5.4.8-B — chọn file và đơn đã nộp, chụp thật 30/11/2026.**
-
-![Ứng viên giả chọn đúng CV PDF trước khi gửi](../../../../images/jd-match-cv/e2e-2026-11-30/11-candidate-cv-ready.jpg)
-
-5. Bấm **Nộp CV** một lần; chờ kết quả. Không gửi lại khi chưa biết request trước đã lưu hay chưa. Nếu tự dùng DevTools Network, chỉ ghi status/thời gian; không công khai cookie, token hoặc request body. Lần thu này ghi kết quả UI, chưa thu HTTP status của request nộp.
-6. Trang **Đơn đã nộp** hiển thị đúng JD, công ty, file và trạng thái **Đã nộp**. Ảnh dưới xác nhận bước ứng viên chạy trên production.
-
-![Ứng viên thấy đúng một đơn của PDF mẫu với trạng thái Đã nộp](../../../../images/jd-match-cv/e2e-2026-11-30/12-candidate-application-submitted.jpg)
-
+> **Ảnh 5.4.8-B3 — `MISSING EVIDENCE`:** Chụp lại đơn đã nộp theo khung ngang, đủ nét và có khung viền rỗng đánh số. Không gửi đơn mới trên production.
 ### 3. Đối chiếu S3, DynamoDB và worker
 
 **Ảnh 5.4.8-C — cùng một đơn trên DynamoDB, S3 và worker, chụp 30/11/2026.**
 
-1. Mở **DynamoDB → PartiQL editor**. Chỉ truy vấn khóa của đơn giả, không scan toàn bảng:
+Người phụ trách đã đối chiếu một application giả trong DynamoDB. Báo cáo chỉ ghi các trường của đơn này; không đọc user, session hoặc đơn khác.
 
-```sql
-SELECT "key", "value" FROM "jd-match-cv-demo"
-WHERE "key" = 'application:7b1e26306ffeac86417dc03f24bbbb02b0e1467faf2d5068762318490cec0fb0'
-```
 
-2. Bấm **Run → JSON view**. Trường `value` là chuỗi JSON; đối chiếu các giá trị dưới, không chụp user/session hoặc đơn khác:
+
+Các trường đã ghi nhận trong item lịch sử:
 
 | Trường | Giá trị thực tế |
 | --- | --- |
@@ -98,7 +71,7 @@ WHERE "key" = 'application:7b1e26306ffeac86417dc03f24bbbb02b0e1467faf2d506876231
 
 ![JSON của đúng application giả](../../../../images/jd-match-cv/e2e-2026-11-30/43-synthetic-application-json.jpg)
 
-3. Mở **S3 → bucket CV → Objects**. Lọc đúng key `cv/a8bd87d0-acf5-49a7-beb7-5fc42353248d.pdf`, rồi bấm object.
+Ảnh S3 lịch sử ghi nhận object key `cv/a8bd87d0-acf5-49a7-beb7-5fc42353248d.pdf`.
 
 ![S3 lọc đúng object của CV giả](../../../../images/jd-match-cv/e2e-2026-11-30/22-s3-filtered-object.jpg)
 
@@ -108,7 +81,7 @@ WHERE "key" = 'application:7b1e26306ffeac86417dc03f24bbbb02b0e1467faf2d506876231
 
 ![SSE-S3 và CRC32 của object thật](../../../../images/jd-match-cv/e2e-2026-11-30/24-s3-object-encryption.jpg)
 
-5. Mở **CloudWatch → Logs → /aws/lambda/jd-match-cv-demo-review**, chọn stream có sự kiện **04:32:20–04:32:21 UTC**. START `04:32:20.856Z`, END/REPORT `04:32:21.951Z`; `reviewedAt` của đơn nằm trong khoảng này. Duration **1094.68 ms**, Billed **1583 ms**, Max Memory **122 MB**, Init **487.85 ms**. Log không chứa application ID khi thành công; không gọi đây là trace xuyên dịch vụ. Hai timestamp item chênh **2,296 giây (2296 ms)** trong mẫu này, không phải benchmark tải.
+Log CloudWatch lịch sử của worker trong khoảng **04:32:20–04:32:21 UTC** ghi: START `04:32:20.856Z`, END/REPORT `04:32:21.951Z`; `reviewedAt` của đơn nằm trong khoảng này. Duration **1094.68 ms**, Billed **1583 ms**, Max Memory **122 MB**, Init **487.85 ms**. Log không chứa application ID khi thành công; không gọi đây là trace xuyên dịch vụ. Hai timestamp item chênh **2,296 giây (2296 ms)** trong mẫu này, không phải benchmark tải.
 
 ![Invocation worker trong cửa sổ xử lý đơn giả](../../../../images/jd-match-cv/e2e-2026-11-30/31-worker-invocation-log.jpg)
 
@@ -118,21 +91,21 @@ Worker `completed` chỉ nghĩa là đã kết thúc xử lý. HR thấy **0/100
 
 **Ảnh 5.4.8-D — HR đọc kết quả và chuyển trạng thái; tải CV còn lỗi.**
 
-1. Đăng nhập HR có quyền; mở **Quản lý tuyển dụng → Frontend Developer Intern** của **Mạch số Studio**. Chọn **Workshop Candidate E2E**. Kiểm tra có đúng một hồ sơ và tên file `workshop-candidate-e2e.pdf`.
-2. Mở tiêu chí **JavaScript** để đọc đoạn trích **Trang 1**. Điểm quan sát là **0/100**, trạng thái review cần HR xác nhận.
+Ảnh HR lịch sử ghi một hồ sơ giả, file `workshop-candidate-e2e.pdf` và đúng tin **Frontend Developer Intern / Mạch số Studio**.
+Rubric **JavaScript** có trích dẫn **Trang 1**, điểm **0/100** và yêu cầu HR xác nhận.
 
-![HR thấy đúng ứng viên giả và kết quả đối chiếu](../../../../images/jd-match-cv/e2e-2026-11-30/44-hr-synthetic-review.jpg)
+![Ảnh ngang 5.4.8-D — HR xem ứng viên giả; (1) đơn được chọn, (2) phần kết quả](../../../../images/jd-match-cv/workshop/5-4-8-44-hr-review-landscape.png)
 
-3. Tại **Trạng thái tuyển dụng**, chọn **Đang xem xét**. Tải lại danh sách, chọn lại đúng JD. Trạng thái vẫn giữ; **Đã nộp** và **Đang xem xét** bị khóa chuyển lùi.
+Sau khi HR chuyển sang **Đang xem xét**, trạng thái vẫn còn khi danh sách được tải lại.
 4. Lịch sử ghi HR cập nhật lúc **13:31 ngày 30/11/2026**. Truy vấn lại đúng khóa DynamoDB: `status="Đang xem xét"`, sự kiện `previousStatus="Đã nộp"`, `newStatus="Đang xem xét"`, `changedAt="2026-11-30T06:31:08.464Z"`. Không thay đổi hồ sơ thật.
 
-![HR chuyển trạng thái và lịch sử lưu sau tải lại](../../../../images/jd-match-cv/e2e-2026-11-30/45-hr-under-review.jpg)
+![Ảnh ngang 5.4.8-D — trạng thái HR đã chuyển sang Đang xem xét](../../../../images/jd-match-cv/workshop/5-4-8-45-hr-status-landscape.png)
 
-5. Bấm **Tải CV gốc**. Lần thu chuyển tới `/api/admin/applications/<applicationId>/cv` và trả `{"error":"Vui lòng đăng nhập để tiếp tục."}`. Chưa thu status HTTP của lần này. Download không hoàn tất; không đánh dấu PASS. Sau quay lại, giao diện yêu cầu đăng nhập. Chưa xác định nguyên nhân; cần đối chiếu cơ chế phiên của luồng tải trước sửa.
+Lần thử tải CV trả `{"error":"Vui lòng đăng nhập để tiếp tục."}`; không thu status HTTP và file không tải được. Chưa xác định nguyên nhân.
 
 ![Lỗi xác thực khi HR mở link tải CV giả](../../../../images/jd-match-cv/e2e-2026-11-30/46-hr-download-auth-error.jpg)
 
-6. Đăng nhập lại **đúng Workshop Candidate E2E**, mở **Đơn đã nộp** và kiểm tra **Đang xem xét**. Bước này chưa hoàn tất với ca đầu; ca thứ hai đã xác minh độc lập ở mục 7; nhãn “Ứng viên thấy trạng thái” trên màn HR không thay minh chứng ở tài khoản ứng viên.
+Ứng viên ca đầu chưa đăng nhập lại để xác minh trạng thái; ca thứ hai được ghi nhận độc lập ở mục 7.
 7. Kiểm tra HR khác công ty/ứng viên thứ hai chỉ trên account và đơn giả được duyệt. Lần này chưa chạy ca truy cập chéo quyền; không suy ra từ S3 private hoặc khách bị chặn.
 
 ### 5. Ghi kết quả thật
@@ -147,7 +120,7 @@ Worker `completed` chỉ nghĩa là đã kết thúc xử lý. HR thấy **0/100
 | HR tải CV gốc | FAIL: yêu cầu đăng nhập; chưa hoàn tất download | 5.4.8-D |
 | Ứng viên thấy trạng thái mới; truy cập ngoài quyền bị chặn | Chưa nghiệm thu toàn ca | 5.4.8-D |
 
-Các bước đã chạy dùng production hiện có; ca đầu chưa PASS vì lỗi tải CV và thiếu quan sát ứng viên; ca thứ hai đã bổ sung quan sát ứng viên ở mục 7, lỗi tải CV vẫn còn. W62 `5f3bf15` là bằng chứng cũ. Console hiện có change set `main-2390f68-20261130` sửa hai Lambda; chưa dùng tên change set để xác nhận code hash của toàn bộ gói đang chạy. Nếu lỗi HTTP 5xx, AccessDenied, file không khớp hoặc trạng thái không cập nhật, dừng gửi mới và kiểm tra log.
+Các ảnh E2E bên dưới là hồ sơ lịch sử chụp **30/11/2026**, trước revision dự án mới `d350ca3a4cb40bd83214fe92adc490ac27f6a663` được cập nhật lên website ngày 01/12/2026. Chúng ghi nhận ca đầu chưa PASS do tải CV lỗi và thiếu quan sát ứng viên; ca thứ hai bổ sung quan sát trạng thái ứng viên, nhưng lỗi tải CV còn. Các ảnh này không chứng minh luồng E2E sau cập nhật 01/12. Chưa có ảnh E2E ngang mới cho revision hiện tại. Không chạy lại luồng ghi dữ liệu trên website đang dùng chỉ để tạo ảnh nếu chưa có người lớn phụ trách account/chi phí giám sát. Khi có lỗi HTTP 5xx, AccessDenied, tệp không khớp hoặc trạng thái không cập nhật, dừng và giao người phụ trách kiểm tra log.
 
 ### 6. Xử lý tình huống đổi phiên giữa các tab
 
@@ -170,52 +143,29 @@ Ca thứ hai được duyệt riêng: tạo thêm **một ứng viên giả**, n
 | HR chuyển trạng thái | `2026-11-30T07:30:28.527Z` = **14:30:28 giờ Việt Nam** |
 | Kết quả ứng viên | **Đang xem xét**, **1 thông báo chưa đọc** |
 
-1. Đăng nhập ứng viên giả thứ hai. Kiểm tra góc tài khoản là **Workshop Candidate E2E 2 / Ứng viên**, mở **Frontend Developer Intern / Mạch số Studio**. Không nộp lại bằng ca đầu.
+Ca thứ hai ghi nhận ứng viên giả **Workshop Candidate E2E 2**, đúng JD/company và một application với PDF mẫu. Ảnh lịch sử cho thấy trạng thái **Đã nộp**; lần thu không tạo benchmark tải.
 
 ![Ứng viên giả thứ hai đăng nhập đúng vai trò](../../../../images/jd-match-cv/e2e-2026-11-30/56-run2-candidate-signed-in.jpg)
 
-2. Tại **Ứng tuyển vị trí này**, chọn `workshop-candidate-e2e.pdf` (2.925 bytes), kiểm tra tên file rồi bấm **Nộp CV** đúng một lần.
+> **Ảnh 5.4.8-B4 — `MISSING EVIDENCE`:** Ảnh PDF sẵn trước khi gửi hiện có cần chụp lại ngang, sắc nét; không gửi application mới trên production.
 
-![PDF giả sẵn sàng trước khi gửi ca thứ hai](../../../../images/jd-match-cv/e2e-2026-11-30/57-run2-pdf-ready.jpg)
+> **Ảnh 5.4.8-C2 — `MISSING EVIDENCE`:** Ảnh DynamoDB ca hai bị cắt ngang, không đọc đủ trường. Chụp lại bằng người phụ trách từ đúng item giả; không suy diễn nội dung ngoài khung.
 
-3. Mở **Đơn đã nộp**. Xác nhận đúng một đơn của tài khoản mới, đúng tin/file và mốc **Đã nộp**. Hai hồ sơ trên màn HR sau đó thuộc hai tài khoản giả khác nhau.
+Ảnh HR lịch sử ghi rubric JavaScript với trích dẫn trang 1, nhãn **Cần HR xác nhận** và tổng **0/100**. HR chuyển trạng thái sang **Đang xem xét** lúc **14:30:28 giờ Việt Nam**; dữ liệu lịch sử có `changedAt=2026-11-30T07:30:28.527Z` và request ID `08f844fe-e22f-4e3a-9c2b-97c6a83106b4`.
 
-![Ca thứ hai có một đơn Đã nộp](../../../../images/jd-match-cv/e2e-2026-11-30/annotated/58-run2-application-submitted-annotated.jpg)
+> **Ảnh 5.4.8-D3 — `MISSING EVIDENCE`:** Ảnh HR ca hai quá hẹp khi hiển thị; cần ảnh ngang mới, đủ độ phân giải.
+>
+> **Ảnh 5.4.8-D4 — `MISSING EVIDENCE`:** Ảnh trạng thái và lịch sử sau reload cần chụp ngang, có đủ nội dung đọc được.
+>
+> **Ảnh 5.4.8-C4 — `MISSING EVIDENCE`:** Ảnh DynamoDB sau HR transition không đọc đủ JSON; chụp lại khung cần thiết, giữ thông tin giả và che định danh nhạy cảm.
+>
+> **Ảnh 5.4.8-E — `MISSING EVIDENCE`:** Ảnh trạng thái/notification của candidate quá hẹp; chụp lại ngang ở độ phân giải đủ đọc.
 
-4. Trong **DynamoDB → PartiQL editor**, lọc index `scope` theo job và tên giả bằng truy vấn dưới, xác nhận kết quả đúng application ID ở bảng trên, bấm **Run → JSON view**. Đọc `value` dạng chuỗi JSON: `reviewState=completed`, `criteriaVersion=1`, snapshot 5 tiêu chí và hai timestamp ở bảng trên. Ảnh đầu bị cắt ngang; dùng manifest cùng nội dung Console đã đọc để đối chiếu đầy đủ, không suy các trường ngoài ảnh.
+Ảnh S3 ca hai ghi metadata/checksum cùng PDF mẫu. Log worker ghi START **07:19:36.375Z**, END/REPORT **07:19:37.605Z**, duration **1229.61 ms**, billed **1698 ms**, memory **118 MB**, init **468.27 ms**. Log không có application ID nên đây là tương quan thời gian/item, không phải distributed trace. Không đo tải.
 
-```sql
-SELECT "key", "value" FROM "jd-match-cv-demo"."scope"
-WHERE "scope" = 'job:demo-machso-frontend-intern'
-AND contains("value", 'Workshop Candidate E2E 2')
-```
-
-![Ảnh Console ban đầu bị cắt ngang; đối chiếu manifest](../../../../images/jd-match-cv/e2e-2026-11-30/59-run2-dynamodb-review.jpg)
-
-5. Đăng xuất ứng viên; đăng nhập HR có quyền. Chọn **Quản lý tuyển dụng → Frontend Developer Intern → Workshop Candidate E2E 2**. Mở **JavaScript**: có đoạn trích **Trang 1**, nhãn **Cần HR xác nhận**, điểm tổng **0/100**. Không xác nhận bằng chứng hoặc sửa điểm trong lượt thu này.
-
-![HR đọc đánh giá của Workshop Candidate E2E 2](../../../../images/jd-match-cv/e2e-2026-11-30/60-run2-hr-review.jpg)
-
-6. Tại **Trạng thái tuyển dụng**, chọn **Đang xem xét**. Chờ lưu, tải lại trang rồi chọn lại đúng JD và ứng viên. Lịch sử vẫn có **Đã nộp 14:19** và **Đang xem xét 14:30**, trước khi đổi vai trò.
-
-![Trạng thái và lịch sử ca thứ hai giữ sau tải lại](../../../../images/jd-match-cv/e2e-2026-11-30/annotated/61-run2-hr-status-persisted-annotated.jpg)
-
-7. Chạy lại truy vấn của bước 4. Đối chiếu `status="Đang xem xét"`, history chuyển `Đã nộp` sang `Đang xem xét`, role `recruiter`, `changedAt=2026-11-30T07:30:28.527Z`, request ID `08f844fe-e22f-4e3a-9c2b-97c6a83106b4`. Chuỗi JSON dài nằm trên một dòng; ảnh không hiển thị toàn bộ nội dung.
-
-![Đúng application ca thứ hai trên DynamoDB sau HR cập nhật](../../../../images/jd-match-cv/e2e-2026-11-30/63-run2-dynamodb-status-history.jpg)
-
-8. Đăng xuất HR; đăng nhập lại **đúng ứng viên thứ hai**. Chọn **Đơn đã nộp**. Quan sát tiến trình **Đang xem xét** và hộp **Thông báo trạng thái: 1 chưa đọc**, đúng tin, lúc **14:30 30/11/26**. Đây là xác minh trong tài khoản ứng viên, không chỉ là nhãn trên màn HR. Không coi thông báo trong ứng dụng là email/SNS hay cảnh báo sự cố CloudWatch.
-
-![Ứng viên thứ hai thấy Đang xem xét và một thông báo](../../../../images/jd-match-cv/e2e-2026-11-30/annotated/62-run2-candidate-status-notification-annotated.jpg)
-
-9. Trong **S3 → bucket CV → Objects**, mở đúng key ca thứ hai. **Properties** ghi Last modified **14:19:36 UTC+07**, **2.9 KB**, **SSE-S3**, `application/pdf`, ETag `30f3fd7a63279d33cf9ceffaca83daa7`, CRC32 `zzO+/w==`. Hai ca dùng cùng PDF nên checksum giống nhau; file key và thời gian khác nhau. Chưa có so byte từ file HR tải về.
-
-![S3 object ca thứ hai, mã hóa và checksum](../../../../images/jd-match-cv/e2e-2026-11-30/64-run2-s3-object.jpg)
-
-10. Mở **Lambda → jd-match-cv-demo-review → Monitor → View CloudWatch logs**. Chọn stream `2026/11/30/[$LATEST]6b563f9c56d14a7784a6a0de9cb126ff`. Đối chiếu START **07:19:36.375Z**, END/REPORT **07:19:37.605Z**, request ID `d970ef20-5004-4645-9088-79df38bac3c1`. Duration **1229.61 ms**, Billed **1698 ms**, Max Memory **118 MB**, Init **468.27 ms**. `reviewedAt` nằm trong cửa sổ invocation. Log không có application ID: chỉ tương quan thời gian/item, chưa có distributed trace. Chênh submittedAt/reviewedAt **2094 ms** là một quan sát, không phải benchmark.
+> **Ảnh 5.4.8-C3 — `MISSING EVIDENCE`:** Ảnh metadata object S3 cần chụp lại ngang, giữ key, thời gian, kích thước, mã hóa và checksum đọc được.
 
 ![START END REPORT trong cửa sổ ca thứ hai](../../../../images/jd-match-cv/e2e-2026-11-30/65-run2-worker-log.jpg)
-
 | Phạm vi ca thứ hai | Kết quả |
 | --- | --- |
 | Nộp PDF, thấy đơn, review hoàn tất | PASS theo UI và item Console |
@@ -244,6 +194,7 @@ AND contains("value", 'Workshop Candidate E2E 2')
 
 ### Tài liệu tham khảo
 
-- [API tạo đơn và kiểm tra quyền](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/backend/api.mjs)
-- [Worker review PDF](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/backend/review-worker.mjs)
+- [API tạo đơn và kiểm tra quyền](https://github.com/HauTrungThanh/Match-JD-CV/blob/d350ca3a4cb40bd83214fe92adc490ac27f6a663/backend/api.mjs)
+- [Worker review PDF](https://github.com/HauTrungThanh/Match-JD-CV/blob/d350ca3a4cb40bd83214fe92adc490ac27f6a663/backend/review-worker.mjs)
+- [Lambda, DynamoDB và xử lý serverless — CloudJourney](https://000078.awsfcaj.com/vi/)
 - [Xem CloudWatch Logs của Lambda](https://docs.aws.amazon.com/lambda/latest/dg/monitoring-cloudwatchlogs-view.html)

@@ -69,4 +69,6 @@ Record the time and open **Lambda → Monitor → View CloudWatch logs** for the
 
 - [Lambda with DynamoDB Streams](https://docs.aws.amazon.com/lambda/latest/dg/with-ddb.html)
 - [DynamoDB event-source errors](https://docs.aws.amazon.com/lambda/latest/dg/services-dynamodb-errors.html)
-- [Project worker](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/backend/review-worker.mjs)
+- [Project worker](https://github.com/HauTrungThanh/Match-JD-CV/blob/d350ca3a4cb40bd83214fe92adc490ac27f6a663/backend/review-worker.mjs)
+- [Serverless Lambda/S3/DynamoDB — CloudJourney](https://000078.awsfcaj.com/vi/)
+- [SQS/SNS — CloudJourney](https://000077.awsfcaj.com/vi/)

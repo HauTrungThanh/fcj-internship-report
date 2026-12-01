@@ -69,4 +69,6 @@ Trước khi nộp CV giả ở mục sau, ghi mốc thời gian và kiểm tra 
 
 - [Lambda với DynamoDB Streams](https://docs.aws.amazon.com/lambda/latest/dg/with-ddb.html)
 - [Xử lý lỗi DynamoDB event source](https://docs.aws.amazon.com/lambda/latest/dg/services-dynamodb-errors.html)
-- [Worker của dự án](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/backend/review-worker.mjs)
+- [Worker của dự án](https://github.com/HauTrungThanh/Match-JD-CV/blob/d350ca3a4cb40bd83214fe92adc490ac27f6a663/backend/review-worker.mjs)
+- [Serverless Lambda/S3/DynamoDB — CloudJourney](https://000078.awsfcaj.com/vi/)
+- [SQS/SNS — CloudJourney](https://000077.awsfcaj.com/vi/)

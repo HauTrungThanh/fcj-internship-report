@@ -6,32 +6,27 @@ chapter: false
 pre: " <b> 5.4.3. </b> "
 ---
 
-### 1. Phân biệt hai loại bucket
+### 1. Xác định bucket artifact hiện có
 
 Bucket artifact chứa gói triển khai và template do SAM upload. Bucket CV/logo chứa dữ liệu ứng dụng. Hai bucket có quyền và vòng đời khác nhau; không dùng bucket CV để chứa gói triển khai.
 
-Nếu môi trường đã có artifact bucket được phê duyệt trong cùng region, kiểm tra và tái sử dụng thay vì tạo mới. Lệnh dưới chỉ dành cho **lab mới đã duyệt**; nó tạo tài nguyên có thể phát sinh phí:
-
-```powershell
-aws cloudformation deploy --template-file infra/artifacts.yaml --stack-name jd-match-cv-workshop-artifacts --region ap-southeast-1 --profile jdmatch-deploy
-```
+Hệ thống đang dùng stack artifact `jd-match-cv-artifacts` tại `ap-southeast-1`. Mục này chỉ kiểm tra và tái sử dụng stack/bucket đã được phê duyệt; không tạo stack artifact khác.
 
 ### 2. Theo dõi CloudFormation
 
-1. Mở **CloudFormation → Stacks → jd-match-cv-workshop-artifacts** tại Singapore.
-2. Trong **Events**, kiểm tra kết quả tạo stack; nếu thất bại, đọc lý do trước khi thử lại.
-3. Trong **Resources**, tìm logical ID `ArtifactBucket` và mở bucket từ physical ID.
-4. Trong **Outputs**, lưu giá trị `ArtifactBucketName` để chọn ở bước SAM deploy.
+1. Mở CloudFormation, chọn region **Asia Pacific (Singapore)**, rồi chọn **Stacks**.
+2. Tìm đúng `jd-match-cv-artifacts` và mở **Stack info**. Nếu tên hoặc region khác, dừng.
+3. Chọn **Resources**, tìm logical ID `ArtifactBucket`; ghi nhận physical ID để lần theo bucket.
+4. Chọn **Outputs**, đọc `ArtifactBucketName`. Dùng đúng giá trị này ở bước đóng gói/deploy; không đoán bucket từ tên stack.
 
-**Ảnh 5.4.3-A — stack artifact đã có, chụp 30/11/2026.**
+**Ảnh 5.4.3-A — danh sách stack đã có, chụp 29/11/2026.**
 
-1. Chọn `jd-match-cv-artifacts` trong **CloudFormation → Stacks**.
-2. Tab **Stack info** hiển thị `CREATE_COMPLETE`.
-3. Chọn **Outputs**, ghi `ArtifactBucketName = jd-match-cv-artifacts-artifactbucket-sqs4pf02mhog`. Đây là bucket gói triển khai, không phải bucket CV. Ảnh Resources riêng chưa thu.
+1. Ảnh ngang đánh dấu (1) region và (2) tên/trạng thái stack artifact.
+2. Ảnh này xác nhận stack xuất hiện trong danh sách tại thời điểm chụp, không thay thế ảnh **Resources** hoặc **Outputs**.
 
-![Trạng thái stack artifact / Artifact stack status](../../../../images/jd-match-cv/e2e-2026-11-30/51-artifact-stack-overview.jpg)
+![Ảnh ngang region và stack artifact hiện có](../../../../images/jd-match-cv/workshop/5-4-1-b-stacks-landscape-annotated.png)
 
-![Output bucket artifact / Artifact bucket output](../../../../images/jd-match-cv/e2e-2026-11-30/annotated/52-artifact-stack-output-annotated.jpg)
+**Ảnh 5.4.3-A2 — `MISSING EVIDENCE`:** Chụp trang CloudFormation **Resources** và **Outputs** theo hai ảnh ngang riêng. Khoanh `ArtifactBucket`, `ArtifactBucketName` bằng khung viền rỗng; che ID nhạy cảm.
 
 ### 3. Kiểm tra thuộc tính S3
 
@@ -46,7 +41,7 @@ Mở **S3 → bucket artifact → Permissions / Properties / Management** và đ
 | Lifecycle | Expire object sau 30 ngày; abort multipart upload chưa hoàn tất sau 1 ngày |
 | CloudFormation policy | `DeletionPolicy: Retain`, `UpdateReplacePolicy: Retain` |
 
-**Ảnh 5.4.3-B — thuộc tính bucket artifact thực tế.**
+**Ảnh 5.4.3-B — thuộc tính bucket artifact thực tế.** Ảnh cũ còn chờ thay bằng ảnh ngang rõ nét nếu khung không đọc được ở độ phân giải gốc.
 
 1. Mở bucket từ Output, chọn **Permissions**; **Block all public access** đang **On**.
 2. Chọn **Properties → Default encryption**; ghi nhận **SSE-S3**.
@@ -62,6 +57,7 @@ Mở **S3 → bucket artifact → Permissions / Properties / Management** và đ
 
 ### Tài liệu tham khảo
 
-- [Template artifact của dự án](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/infra/artifacts.yaml)
+- [Template artifact của dự án](https://github.com/HauTrungThanh/Match-JD-CV/blob/d350ca3a4cb40bd83214fe92adc490ac27f6a663/infra/artifacts.yaml)
+- [Amazon S3 — CloudJourney](https://000057.awsfcaj.com/vi/)
 - [S3 Block Public Access](https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html)
 - [S3 Lifecycle](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lifecycle-mgmt.html)

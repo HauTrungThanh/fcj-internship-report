@@ -1,6 +1,6 @@
 ---
 title: "Verify DynamoDB, S3, and IAM"
-date: 2026-11-30T00:00:00+07:00
+date: 2026-12-01T00:00:00+07:00
 weight: 5
 chapter: false
 pre: " <b> 5.4.5. </b> "
@@ -40,7 +40,7 @@ The application creates `cv/` and `logos/` prefixes when writing objects; an emp
 
 **Image 5.4.5-B — private CV bucket and encrypted sample object.**
 
-1. Open `jd-match-cv-demo-cvbucket-msge9gz7gkvk` from `CvBucketName`.
+1. Open the bucket using the exact `CvBucketName` output; do not guess its name.
 2. Under **Permissions**, **Block all public access = On**.
 3. Open the synthetic CV object → **Properties → Server-side encryption settings**: **SSE-S3**. This verifies encryption of the actual object; it does not prove an unauthorized-access test or a full bucket-policy capture.
 
@@ -79,3 +79,6 @@ The worker's `dynamodb:ListStreams` uses Resource `*` with a region condition in
 - [DynamoDB Streams](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Streams.html)
 - [S3 encryption](https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingServerSideEncryption.html)
 - [Lambda execution role](https://docs.aws.amazon.com/lambda/latest/dg/lambda-intro-execution-role.html)
+- [DynamoDB — CloudJourney](https://000060.awsfcaj.com/vi/)
+- [Amazon S3 — CloudJourney](https://000057.awsfcaj.com/vi/)
+- [IAM — CloudJourney](https://000002.awsfcaj.com/vi/)

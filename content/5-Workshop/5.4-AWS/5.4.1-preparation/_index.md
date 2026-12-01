@@ -1,71 +1,66 @@
 ---
-title: "Prepare the environment and authenticate"
-date: 2026-11-30T00:00:00+07:00
+title: "Prepare source, tools, and AWS session"
+date: 2026-12-01T00:00:00+07:00
 weight: 1
 chapter: false
 pre: " <b> 5.4.1. </b> "
 ---
 
-### 1. Prepare source and tools
+### 1. Create a working folder and get the source
 
-Use a separate checkout to preserve ongoing development. This revision is the report's source reference, not the previously deployed W62 package.
+This guide uses the correct project repository [Match-JD-CV](https://github.com/HauTrungThanh/Match-JD-CV), branch `main`, revision `d350ca3a4cb40bd83214fe92adc490ac27f6a663`.
+
+- **Parent folder:** `D:\FCJ`
+- **Repository path after cloning:** `D:\FCJ\Match-JD-CV`
+
+Open PowerShell. Create the parent folder, move into it, then clone the project repository:
 
 ```powershell
-git clone https://github.com/HauTrungThanh/JD-Match-Cv.git JD-Match-Cv-workshop
-Set-Location JD-Match-Cv-workshop
-git switch --detach 2390f6897a3f830c53497370ea0a9df41a280e0e
+New-Item -ItemType Directory -Path 'D:\FCJ' -Force
+Set-Location 'D:\FCJ'
+git clone https://github.com/HauTrungThanh/Match-JD-CV.git
+Set-Location 'D:\FCJ\Match-JD-CV'
+git switch --detach d350ca3a4cb40bd83214fe92adc490ac27f6a663
 git status --short
 git rev-parse HEAD
+```
+
+`git clone` creates `D:\FCJ\Match-JD-CV`. If that folder already exists, do not clone over it; open the existing folder and check `git status --short`. `git rev-parse HEAD` must match the revision above.
+
+### 2. Record tool versions
+
+In the same PowerShell window, run:
+
+```powershell
+git --version
 node --version
 npm.cmd --version
 aws --version
 sam --version
 ```
 
-Use Node.js 22.13 or newer. Install missing CLI tools from official sources. On the project machine, `. .\scripts\aws-env.ps1` loads configured tool paths; tools in Temp might have been removed.
+The project requires Node.js `22.13.0` or later; npm is included with Node.js. Use AWS CLI v2 and install SAM CLI separately. Mark a version as valid only after reading actual terminal output; do not substitute an example. If PowerShell does not recognize `aws` or `sam`, check the installation and Windows **Path** variable: Start → **Edit environment variables for your account** → **Environment Variables → User variables → Path → Edit → New**. Add the actual installation folder, save, then open a new PowerShell window. Do not guess the installation path.
 
-> **Image 5.4.1-A — to be added:** Commit and Node.js/AWS CLI/SAM CLI versions, without authentication information.
+> **Image 5.4.1-A — `MISSING EVIDENCE`:** Capture a landscape PowerShell window showing only the commands and their commit, Node.js, npm, AWS CLI, and SAM CLI output. Use hollow outline boxes around the correct revision and each version that meets requirements; add hollow numbered circles (1)–(5). Do not mark an unmet version as valid; state that an update is needed. Exclude credentials, tokens, MFA codes, and sign-in windows.
 
-### 2. Authenticate with temporary credentials
+### 3. Verify the AWS Console before proceeding
 
-For an organization-provided IAM Identity Center configuration, run `aws configure sso --profile jdmatch-deploy` once, then:
+1. Open the AWS Console with the adult responsible for the account/costs or an authorized instructor. Do not include passwords or MFA codes in the report.
+2. Select **Asia Pacific (Singapore)** in the Region selector at the top right. Confirm the Region is `ap-southeast-1`.
+3. Find **CloudFormation**, open **Stacks**, and identify the existing stacks. The environment capture dated **29 November 2026** shows `jd-match-cv-demo` in `UPDATE_COMPLETE` and `jd-match-cv-artifacts` in `CREATE_COMPLETE`; these are existing stacks, not a new lab.
 
-```powershell
-aws sso login --profile jdmatch-deploy
-```
+![Image 5.4.1-B — Singapore Region and two existing stacks, captured 29 November 2026](../../../../images/jd-match-cv/workshop/5-4-1-b-stacks-landscape-annotated.png)
 
-Enter the supplied Start/Issuer URL, SSO region, account, and permission set directly in the configuration flow. SSO region can differ from application region. Preserve existing profiles until the intended identity is confirmed.
+**How to read the image:** (1) `Asia Pacific (Singapore)` Region; (2) application stack name and status; (3) artifact stack name and status. Boxes and numbers use hollow outlines and do not cover the content.
 
-The recorded deployment used AWS CLI Console sign-in, not SSO. To continue that specific project configuration:
+### 4. Stop conditions
 
-```powershell
-. .\scripts\aws-env.ps1 -ProjectCredentials
-aws login --profile jdmatch-deploy --region ap-southeast-1
-```
-
-`aws login` requires a CLI version supporting the documented sign-in flow. If unavailable, verify the tool version and approved authentication method; do not create a root access key as a workaround.
-
-### 3. Verify the boundary
-
-```powershell
-aws sts get-caller-identity --profile jdmatch-deploy --region ap-southeast-1
-```
-
-Check account and identity privately. In the Console select **Asia Pacific (Singapore) → CloudFormation → Stacks**. Distinguish existing resources from the new `jd-match-cv-workshop` lab. Do not substitute a live stack without reviewing an update plan.
-
-**Image 5.4.1-B — existing Singapore stacks, captured 30 November 2026.**
-
-1. Open **CloudFormation** in **Asia Pacific (Singapore)**.
-2. Open **Stacks** with the **Active** filter. This run lists `jd-match-cv-demo` and `jd-match-cv-artifacts`.
-3. Verify names before opening a stack. This is an existing environment, not a fresh lab deployment.
-
-![Danh sách stack hiện có / Existing stacks](../../../images/jd-match-cv/e2e-2026-11-30/50-stack-list.jpg)
-
-**Acceptance:** correct revision, working tools, valid session, approved deployment permissions, lab scope, and budget. No resources are created in this step.
+Continue only after the revision, tools, account, Region, deployment permissions, and change scope have been confirmed with the adult responsible for the account/costs or the instructor. If the task would update the website's active stack, stop and review the change set in 5.4.4; do not guess or create a lab stack. This page does not sign in, create resources, or change AWS.
 
 ### References
 
+- [Match-JD-CV project repository](https://github.com/HauTrungThanh/Match-JD-CV/tree/d350ca3a4cb40bd83214fe92adc490ac27f6a663)
+- [AWS CLI — CloudJourney](https://000011.awsfcaj.com/vi/)
 - [Install AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html)
 - [Install AWS SAM CLI](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/install-sam-cli.html)
-- [Configure IAM Identity Center](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-sso.html)
-- [AWS CLI Console sign-in](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-sign-in.html)
+- [Temporary AWS CLI sign-in](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-sign-in.html)

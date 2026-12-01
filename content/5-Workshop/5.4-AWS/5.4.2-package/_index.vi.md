@@ -18,7 +18,7 @@ npm.cmd run check:security
 
 `check` gồm ESLint, TypeScript, test Node.js và build Vite. `check:security` kiểm tra một số mẫu rủi ro trong source, không thay thế kiểm thử bảo mật toàn diện. Lưu ngày, commit, số test và kết quả thực tế; không lấy 77 tests của lần ghi nhận trước làm kết quả chạy mới.
 
-> **Ảnh 5.4.2-A — bổ sung sau:** Kết quả lint, type check, tests và build, kèm revision đang dùng.
+> **Ảnh 5.4.2-A — `MISSING EVIDENCE`:** Chụp PowerShell ngang ở độ phân giải gốc, gồm `git rev-parse HEAD` và phần kết thúc lint, type check, tests, build. Khoanh khung viền rỗng quanh revision đúng và kết quả thực tế; đánh số thứ tự. Không tự ghi số tests hoặc trạng thái thay cho terminal.
 
 ### 2. Tạo gói Lambda
 
@@ -39,7 +39,7 @@ Script `scripts/package-aws.mjs` tạo `.aws-build` từ danh sách module runti
 
 Đối chiếu `CodeUri: ../.aws-build/` trong template. Kiểm tra gói không có `.local`, SQLite, CV thật, credential hoặc file truy cập demo. Không mở các file chứa bí mật để chụp ảnh.
 
-> **Ảnh 5.4.2-B — bổ sung sau:** Cấu trúc gói ở mức thư mục và kết quả SAM validate thành công.
+> **Ảnh 5.4.2-B — `MISSING EVIDENCE`:** Chụp ngang phần danh sách thư mục cấp đầu của `.aws-build` cùng kết quả `sam validate`. Không mở file môi trường, `.local`, credential hoặc CV.
 
 ### 3. Ghi nhận trước upload
 
@@ -49,5 +49,6 @@ Lưu revision, thời gian build và manifest/hash của gói nếu có trong qu
 
 ### Tài liệu tham khảo
 
-- [Script đóng gói của dự án](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/scripts/package-aws.mjs)
+- [Script đóng gói của dự án](https://github.com/HauTrungThanh/Match-JD-CV/blob/d350ca3a4cb40bd83214fe92adc490ac27f6a663/scripts/package-aws.mjs)
+- [AWS SAM — CloudJourney](https://000080.awsfcaj.com/vi/)
 - [SAM validate](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-cli-command-reference-sam-validate.html)

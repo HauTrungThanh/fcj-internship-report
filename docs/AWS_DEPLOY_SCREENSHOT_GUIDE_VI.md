@@ -1,18 +1,22 @@
 # JD Match CV — hướng dẫn triển khai và chụp minh chứng AWS
 
-Cập nhật: **30/11/2026**, múi giờ **Asia/Ho_Chi_Minh**. Hướng dẫn khớp chín đầu mục 5.4 của report, gồm **21 nhóm ảnh**; một nhóm được phép có nhiều ảnh để chữ đủ rõ.
+Cập nhật: **01/12/2026**, múi giờ **Asia/Ho_Chi_Minh**. Hướng dẫn khớp chín đầu mục 5.4 của report, gồm **21 nhóm ảnh**; một nhóm được phép có nhiều ảnh để chữ đủ rõ.
 
 ## 0. Chọn đúng cách thực hiện
 
-**Hệ thống đã có:** chụp tài nguyên của `jd-match-cv-demo` và `jd-match-cv-artifacts` tại **Asia Pacific (Singapore), ap-southeast-1**. Bắt đầu từ bước 5.4.1-B, rồi xem tài nguyên. Không chạy lại deploy hoặc seed chỉ để có ảnh. Ảnh chụp hôm nay chứng minh trạng thái hôm nay, không chứng minh từng thao tác đã diễn ra trong tháng 9 hoặc tháng 10.
+**Phạm vi report:** chỉ ghi nhận hai stack đã thấy trong ảnh ngày 29/11/2026: `jd-match-cv-demo` và `jd-match-cv-artifacts` tại **Asia Pacific (Singapore), ap-southeast-1**. Không tạo stack, deploy, seed, nộp CV mới hoặc xóa tài nguyên để bổ sung ảnh. Người lớn phụ trách AWS mới được thao tác trên tài khoản; phần report chỉ dùng ảnh quan sát có sẵn hoặc ảnh do người phụ trách cung cấp. Ảnh hiện trạng không chứng minh thao tác lịch sử.
 
-**Lab mới:** dùng `jd-match-cv-workshop` và `jd-match-cv-workshop-artifacts` khi đã duyệt riêng phạm vi, chi phí và quyền. Các lệnh tạo stack, upload gói, seed, nộp CV và dọn tài nguyên dưới đây là hướng dẫn để thực hiện sau khi được duyệt; không được chạy trong lần biên soạn tài liệu. Lab mới có thêm storage, alarm và request; không coi dự toán của một stack là ngân sách cho hai stack.
+**Không có lab mới đã xác minh.** Không dùng tên stack `jd-match-cv-workshop` hoặc `jd-match-cv-workshop-artifacts` làm bằng chứng; không đưa lệnh tạo stack, seed hay xóa tài nguyên vào quy trình chụp report.
 
 **Ảnh lịch sử:** nếu change set trước execute, bản package hoặc log cũ không còn, ghi “chưa có minh chứng”. Không tạo lại trạng thái giả, không xóa hệ thống đang chạy để diễn lại. Log giữ 7 ngày; ảnh log cần lấy sớm.
 
 ### Chuẩn bị ảnh
 
-1. Đăng nhập AWS bằng danh tính đã được cấp quyền; không đưa mật khẩu, access key, token hoặc cookie vào ảnh/chat/Git.
+Chụp ngang, căn sát nội dung cần đọc, giữ độ phân giải gốc. Dùng khung viền rỗng và số thứ tự; không tô đặc để highlight. Không phóng ảnh dọc thành ảnh ngang. Nếu nội dung không đọc được, ghi `MISSING EVIDENCE`.
+
+Ảnh AWS Console chỉ do người lớn phụ trách tài khoản chụp hoặc cung cấp. Dùng khung ngang, căn sát nội dung cần đọc và giữ độ phân giải gốc. Dùng khung viền rỗng, đánh số thứ tự; không tô đặc để highlight. Không phóng ảnh dọc thành ảnh ngang. Nếu chữ hoặc trường cần chứng minh không đọc được, ghi `MISSING EVIDENCE`.
+
+1. Không đưa mật khẩu, access key, token hoặc cookie vào ảnh/chat/Git.
 2. Dùng màn hình 1440 px trở lên nếu có, zoom khoảng 100%. Thu sidebar khi cần. Chụp riêng từng tab thay vì ghép chữ quá nhỏ.
 3. Giữ tên dịch vụ, tên tài nguyên, region và trường cấu hình đang giải thích. Che account ID trong ARN, email đăng nhập và mọi dữ liệu cá nhân. **Không chụp tab Environment variables, credentials, session/user items hoặc mật khẩu seed.**
 4. Dùng `Windows + Shift + S`, chọn khung cần lấy, lưu PNG. Giữ ảnh gốc riêng; chỉ gửi ảnh đã che thông tin nhạy cảm.
@@ -42,7 +46,7 @@ Report: https://hautrungthanh.github.io/fcj-internship-report/vi/5-workshop/5.4-
 
 ### Ảnh 5.4.1-A — source và công cụ
 
-1. Mở PowerShell tại `C:\Users\ADMIN\Documents\ChatGPT\Jd match cv\JD-Match-Cv`.
+1. Mở PowerShell tại `C:\Users\ADMIN\Documents\ChatGPT\Jd match cv\Match-JD-CV`.
 2. Chạy các lệnh chỉ kiểm tra local sau. Nếu công cụ chưa có, theo tài liệu cài đặt AWS ở cuối file; không coi lỗi command not found là đã cài.
 
 ```powershell
@@ -56,7 +60,7 @@ sam --version
 ```
 
 3. **Chụp:** lệnh và kết quả revision, trạng thái working tree, phiên bản Node/AWS CLI/SAM. Nếu dài, tách `5-4-1-a-01.png` và `-02.png`.
-4. **Đối chiếu:** tài liệu đang tham chiếu source `2390f6897a3f830c53497370ea0a9df41a280e0e`. Revision mới hơn phải ghi đúng revision mới; không checkout đè thay đổi đang có. Source local và gói AWS có thể khác, cần ghi riêng.
+4. **Đối chiếu:** tài liệu đang tham chiếu source `d350ca3a4cb40bd83214fe92adc490ac27f6a663`. Revision mới hơn phải ghi đúng revision mới; không checkout đè thay đổi đang có. Source local và gói AWS có thể khác, cần ghi riêng.
 
 ### Ảnh 5.4.1-B — chọn account và region đúng
 
@@ -64,7 +68,7 @@ sam --version
 2. Ở bộ chọn region góc trên, chọn **Asia Pacific (Singapore)**.
 3. Chọn **Stacks**, tìm `jd-match-cv-demo`, mở **Stack info**.
 4. **Chụp:** tên stack, region, trạng thái hiện tại và thời điểm cập nhật. Che account ID trong Stack ID. Không chụp mật khẩu hoặc mã MFA.
-5. Với CLI, dùng phiên tạm thời hiện có: `. .\scripts\aws-env.ps1 -ProjectCredentials`, rồi `aws login --profile jdmatch-deploy --region ap-southeast-1` nếu phiên hết hạn. Luồng hiện có dùng `aws login`; chỉ dùng `aws sso login` khi đã cấu hình profile SSO đúng. Không cần chụp màn hình đăng nhập.
+5. Không đăng nhập hoặc cấu hình AWS credentials để bổ sung ảnh. Người lớn phụ trách tài khoản mới được xác minh thông tin phiên ở quy trình nội bộ; không chụp màn hình đăng nhập.
 
 ## 5.4.2. Kiểm tra và đóng gói local
 
@@ -98,11 +102,7 @@ Report: https://hautrungthanh.github.io/fcj-internship-report/vi/5-workshop/5.4-
 1. CloudFormation → **Stacks → jd-match-cv-artifacts → Events**. Chụp trạng thái hoàn tất cùng thời gian.
 2. Mở **Resources**, tìm logical ID **ArtifactBucket**. Chụp dòng có physical ID và loại `AWS::S3::Bucket`.
 3. Mở **Outputs**, chụp key **ArtifactBucketName** và tên bucket. Ghi tên để mở ở bước sau; không đoán tên bucket do CloudFormation sinh.
-4. Lab mới đã duyệt mới chạy lệnh dưới; không chạy với mục đích bổ sung ảnh cho stack cũ:
-
-```powershell
-aws cloudformation deploy --template-file infra/artifacts.yaml --stack-name jd-match-cv-workshop-artifacts --region ap-southeast-1 --profile jdmatch-deploy
-```
+4. Không tạo stack artifact mới để bổ sung ảnh. Nếu stack hoặc output hiện có không đọc được, ghi `MISSING EVIDENCE` và xin người phụ trách cung cấp ảnh phù hợp.
 
 ### Ảnh 5.4.3-B — bảo vệ bucket và lifecycle
 
@@ -112,31 +112,24 @@ aws cloudformation deploy --template-file infra/artifacts.yaml --stack-name jd-m
 4. **Properties → Default encryption**: chụp **SSE-S3**. **Management → Lifecycle rules**: mở rule **ExpireOldDeploymentPackages**; chụp Enabled, hết hạn sau **30 ngày**, abort multipart sau **1 ngày**.
 5. Dùng nhiều ảnh `5-4-3-b-01.png`… Không bấm Edit/Save để tạo trạng thái mới. `Retain` xem trong template CloudFormation; không phải thuộc tính hiển thị trên S3.
 
-## 5.4.4. Tạo change set và triển khai
+## 5.4.4. Ghi nhận change set đã có
 
 Report: https://hautrungthanh.github.io/fcj-internship-report/vi/5-workshop/5.4-aws/5.4.4-deploy/
 
-### Ảnh 5.4.4-A — thay đổi trước khi execute
+Ảnh hiện có ghi nhận change set lịch sử ngày 01/12/2026. Chỉ người lớn phụ trách AWS mới mở Console/tài khoản. Không tạo change set hoặc thực thi thay đổi để lấy ảnh report.
 
-1. **Với stack cũ:** CloudFormation → `jd-match-cv-demo` → **Change sets** → tìm change set đã lưu. Nếu không còn, ảnh này thiếu; ảnh Events hiện tại không thay thế được bằng chứng rà trước execute.
-2. **Với lab mới được duyệt:** sau khi package xong, chạy:
+### Ảnh 5.4.4-A — change set
 
-```powershell
-sam deploy --guided --template-file infra/template.yaml --stack-name jd-match-cv-workshop --profile jdmatch-deploy --region ap-southeast-1 --no-execute-changeset
-```
+1. Người phụ trách mở **CloudFormation → Stacks → `jd-match-cv-demo` → Change sets**.
+2. Chỉ xem change set hiện có; nếu không còn trạng thái trước execute, ghi `MISSING EVIDENCE`. Không dùng ảnh Events để thay ảnh change set.
+3. Chụp ngang phần **Changes**, đọc được stack, tên change set, Action, Logical ID, Resource type và Replacement. Dùng khung viền rỗng, số thứ tự; che ID/email/secrets.
 
-3. Trong guided: chọn bucket artifact vừa kiểm tra; `TableName=jd-match-cv-workshop`; `CvBucketName` để trống; `AdminEmail=hr.admin@jdmatch.example`; `EnableAsyncReview=true`; `EnableMeasurement=false`; memory `512`; architecture `x86_64`; log retention `7`; email reset để trống. Giữ rollback mặc định. Chỉ chấp thuận IAM capability sau khi đã đọc quyền và duyệt phạm vi.
-4. Mở stack lab → **Change sets → change set mới → Changes**. **Chụp:** tên change set, stack, Creation time, Action/Add/Modify, Logical ID, Resource type, Replacement.
-5. Lab mới chủ yếu Add. Cập nhật hệ thống cũ phải dùng kế hoạch UPDATE riêng; dừng nếu có Remove/Replacement bảng hoặc bucket ngoài phạm vi. **Không áp thông số lab lên demo đang chạy.**
+### Ảnh 5.4.4-B — kết quả đã triển khai
 
-### Ảnh 5.4.4-B — kết quả triển khai
-
-1. Chỉ khi change set đã được duyệt mới chọn **Execute change set**, xác nhận rollback và theo dõi **Events**.
-2. **Chụp Events:** tên stack và dòng `CREATE_COMPLETE` cho lab mới hoặc `UPDATE_COMPLETE` cho cập nhật, kèm thời gian; nếu lỗi, chụp Status reason thật.
-3. **Chụp Outputs riêng:** `FunctionUrl`, `TableName`, `CvBucketName`, `ReviewWorkerName`, `ReviewFailureQueueUrl`.
-4. **Chụp Resources nếu cần:** logical IDs và loại tài nguyên. Không chụp tham số NoEcho hoặc Environment variables.
-5. Stack hoàn tất mới chỉ xác nhận hạ tầng, chưa xác nhận CV/HR chạy end-to-end.
-
+1. Người phụ trách mở **CloudFormation → Stacks → `jd-match-cv-demo` → Events**.
+2. Chụp trạng thái thực tế và thời gian; giữ nguyên lỗi nếu có. Không thực thi lại change set.
+3. Mở **Outputs** và chụp riêng tên/URL cần báo cáo; che giá trị nhạy cảm.
+4. `UPDATE_COMPLETE` chỉ chứng minh CloudFormation hoàn tất, không thay thế kiểm chứng chức năng ở 5.4.8.
 ## 5.4.5. DynamoDB, S3 và IAM
 
 Report: https://hautrungthanh.github.io/fcj-internship-report/vi/5-workshop/5.4-aws/5.4.5-data-access/
@@ -168,10 +161,10 @@ Report: https://hautrungthanh.github.io/fcj-internship-report/vi/5-workshop/5.4-
 
 Report: https://hautrungthanh.github.io/fcj-internship-report/vi/5-workshop/5.4-aws/5.4.6-application/
 
-### Ảnh 5.4.6-A — catalogue giả
+### Ảnh 5.4.6-A — catalogue hiện có
 
 1. Với demo hiện có, mở website → **Việc làm**, chọn một tin mẫu; chụp danh sách và chi tiết có tên tin, công ty, ngày đăng, hạn nộp. Không cần seed lại.
-2. Với lab mới được duyệt seed riêng, dùng `scripts/seed-aws.mjs` theo `docs/DEPLOY-AWS.md`; phải truyền đúng table/bucket của lab. Không dùng tên demo cho lab. File truy cập tài khoản chỉ giữ local, không chụp nó.
+2. Không seed hoặc sửa dữ liệu để có ảnh. Nếu không có ảnh catalogue hiện trạng phù hợp, ghi `MISSING EVIDENCE`.
 3. Nếu chụp terminal seed, chỉ lấy summary số bản ghi và tên môi trường, che toàn bộ email/mật khẩu không phải dữ liệu giả. Dữ liệu không xuất hiện thì kiểm tra lỗi, không tự ghi seed thành công.
 
 ### Ảnh 5.4.6-B — Lambda và Function URL
@@ -200,27 +193,27 @@ Report: https://hautrungthanh.github.io/fcj-internship-report/vi/5-workshop/5.4-
 3. **Monitoring**: chọn cùng khoảng thời gian, chụp **ApproximateNumberOfMessagesVisible** và sent/received nếu có dữ liệu. Không có data hoặc giá trị 0 phải giữ nguyên.
 4. Không chọn **Send and receive messages**, không poll/purge hoặc gây lỗi cố ý chỉ để có ảnh. Monitoring không chứng minh đã kiểm tra phục hồi khi queue chưa nhận lỗi.
 
-## 5.4.8. Kiểm chứng end-to-end bằng dữ liệu giả
+## 5.4.8. Đối chiếu end-to-end bằng minh chứng đã có
 
 Report: https://hautrungthanh.github.io/fcj-internship-report/vi/5-workshop/5.4-aws/5.4.8-end-to-end/
 
-**Phạm vi thao tác ghi:** đăng ký/nộp CV/cập nhật ATS tạo dữ liệu và có request tính phí. Chỉ thực hiện khi đợt E2E và dữ liệu giả đã được duyệt. W62 trước đây chỉ có public/guest checks; không có ảnh để khẳng định authenticated E2E đã đạt.
+**Phạm vi report:** dùng ảnh E2E lịch sử đã có. Không tạo tài khoản, nộp CV, cập nhật ATS hoặc phát sinh request AWS mới để chụp ảnh. Thiếu ảnh thì ghi `MISSING EVIDENCE`; không diễn lại luồng trên production.
 
-### Ảnh 5.4.8-A — chuẩn bị JD và PDF giả
+### Ảnh 5.4.8-A — JD và PDF giả trong minh chứng lịch sử
 
-1. Chọn một JD demo còn hạn, ghi lại tên tin hoặc ID, công ty và phiên bản tiêu chí ở phía HR.
-2. Tạo PDF văn bản 1–2 trang bằng Word/Print to PDF: tên **Ứng viên thử nghiệm**, email `candidate.workshop@example.com`, kỹ năng giả có chủ đích khớp/không khớp JD. Không dùng CV người thật.
+1. Dùng ảnh và manifest của lần chạy lịch sử. Nếu cần chụp lại giao diện hiện có, người phụ trách chỉ quan sát và không sửa JD.
+2. Không tạo hoặc nộp CV mới trên AWS để bổ sung ảnh. Nếu ảnh mẫu lịch sử không đủ rõ, ghi `MISSING EVIDENCE`.
 3. **Chụp:** JD công khai và PDF giả mở cạnh nhau, tên file/kích thước file ở Properties. Tiêu chí nội bộ chỉ chụp bằng tài khoản HR đã có quyền.
-4. Ghi thời điểm bắt đầu, revision cloud, số lượt nộp dự định **1**, không làm thử tải.
+4. Ghi ngày của ảnh lịch sử; E2E ngày 30/11 không chứng minh revision cập nhật ngày 01/12.
 
-### Ảnh 5.4.8-B — ứng viên nộp và xem đơn
+### Ảnh 5.4.8-B — đơn ứng viên trong minh chứng lịch sử
 
-1. Đăng nhập candidate thử nghiệm trên **website AWS**, không phải localhost.
-2. Vào **Việc làm → JD đã chọn → Ứng tuyển**, chọn PDF giả rồi nộp **một lần**.
+1. Dùng ảnh đã có từ phiên candidate lịch sử; không đăng nhập hoặc thay đổi tài khoản để diễn lại luồng.
+2. Đối chiếu ảnh **Việc làm → JD → Ứng tuyển** đã lưu. Không gửi application mới.
 3. **Chụp:** thông báo nhận đơn và **Đơn đã nộp**, tên JD, trạng thái ứng tuyển; ghi ID/thời gian tương ứng nếu giao diện có.
 4. Nếu lỗi hoặc pending, chụp trạng thái đó rồi kiểm tra log. Không chuyển local để thay ảnh cloud.
 
-### Ảnh 5.4.8-C — nối cùng một đơn qua các dịch vụ
+### Ảnh 5.4.8-C — đối chiếu cùng một đơn qua các dịch vụ
 
 1. DynamoDB → **Tables → bảng app → Explore table items**. Dùng **Query**, nhập partition key chính xác `application:...` của đơn thử nghiệm đã xác định từ dữ liệu được phép xem. Không Scan cả bảng, không mở `session:`/`user:`.
 2. Chỉ mở **một** application giả, chụp các trường cần chứng minh: `reviewState`, thời gian, phiên bản tiêu chí và ID đơn. Dữ liệu `value` có thể là JSON string; không lộ CV thật hoặc tiêu chí cho người không có quyền.
@@ -228,15 +221,15 @@ Report: https://hautrungthanh.github.io/fcj-internship-report/vi/5-workshop/5.4-
 4. Lambda worker → **Monitor → View CloudWatch logs**; mở log stream quanh thời gian nộp. **Chụp:** START/END/REPORT, thời gian, request ID; giữ lỗi thật nếu có. Worker hiện không log ID đơn khi thành công, nên thời gian gần nhau không đủ để chứng minh quan hệ tuyệt đối: đối chiếu thêm record nguồn và kết quả phía HR.
 5. Tách ảnh `5-4-8-c-01.png` DynamoDB, `-02.png` S3, `-03.png` log; không ghi worker hoàn tất nếu `reviewState` chưa chuyển hoặc kết quả không có.
 
-### Ảnh 5.4.8-D — HR và phân quyền
+### Ảnh 5.4.8-D — HR và phân quyền trong minh chứng lịch sử trong minh chứng lịch sử
 
-1. Trong phiên trình duyệt riêng, đăng nhập HR được cấp quyền công ty của JD.
+1. Dùng ảnh HR lịch sử do người phụ trách cung cấp; không đăng nhập hoặc đổi trạng thái để tái tạo ảnh.
 2. Vào **Quản trị tuyển dụng → JD đã chọn → Danh sách ứng viên**. Chụp đúng đơn, CV đã nộp, kết quả review hoặc yêu cầu xem thủ công. Không dùng điểm để tự động tuyển/loại.
-3. Nếu đã duyệt cập nhật trạng thái cho tài khoản giả, chuyển tới bước tiếp theo; chụp thanh trạng thái HR rồi candidate của **cùng đơn**. Quy trình một chiều; không diễn việc quay lại trạng thái cũ.
-4. Đăng xuất, thử mở chính màn hình quản lý từ navigation/URL đã biết và chụp yêu cầu đăng nhập hoặc từ chối quyền. Kiểm tra truy cập chéo HR chỉ trong phạm vi và tài khoản thử được duyệt; không đổi ngẫu nhiên ID dữ liệu thật.
+3. Đối chiếu ảnh thanh trạng thái HR và candidate của **cùng đơn**. Không cập nhật trạng thái mới để tạo ảnh.
+4. Chỉ mô tả kiểm tra quyền đã có bằng chứng; không thử truy cập chéo bằng tài khoản thật hoặc sửa ID. Nếu chưa chạy, ghi `NOT TESTED`.
 5. Ảnh danh sách chỉ giữ một dòng thử nghiệm, che thông tin ứng viên thật. Một ảnh thành công không chứng minh toàn bộ nhánh phân quyền đã kiểm thử.
 
-## 5.4.9. Log, alarm và dọn tài nguyên
+## 5.4.9. Log và alarm trong trạng thái đã ghi nhận
 
 Report: https://hautrungthanh.github.io/fcj-internship-report/vi/5-workshop/5.4-aws/5.4.9-operations/
 
@@ -255,15 +248,12 @@ Report: https://hautrungthanh.github.io/fcj-internship-report/vi/5-workshop/5.4-
 3. Mở từng alarm → **Details / Configuration**: chụp namespace, metric, threshold và period. Đối chiếu Errors `>0 / 300 s`; IteratorAge `>120000 ms / 3×60 s`; SQS visible `>0 / 60 s`.
 4. Mở **Actions** và chụp hiện trạng. Template hiện **chưa có AlarmActions**, không ghi đã gửi email/SNS. `Insufficient data` cũng là trạng thái hợp lệ cần ghi nhận.
 
-### Dọn lab — chỉ khi đã được duyệt xóa
+### 5.6. Dọn lab — dừng tại hộp thoại xác nhận
 
-1. Dừng ở bước rà soát nếu còn dữ liệu cần giữ. Ghi đúng account/region/tên lab; không chọn `jd-match-cv-demo` để dọn thử.
-2. Lưu ảnh, log và dữ liệu giả cần làm bằng chứng; kiểm tra queue lỗi trước khi xóa.
-3. Với **bucket lab được duyệt xóa**, S3 → bucket → **Empty**, đọc và xác nhận thao tác xóa không khôi phục được. Sau đó CloudFormation → app stack lab → **Delete**. Không thực hiện nếu chưa có phê duyệt xóa rõ ràng.
-4. CloudFormation → artifact stack lab → **Delete** vẫn có thể giữ bucket do **Retain**. Chỉ Empty/Delete bucket artifact sau khi xác minh không dùng chung và đã duyệt xóa.
-5. Chụp stack lab đã xóa và kiểm tra tài nguyên còn lại qua Resources/service list. Nếu chưa dọn, ghi “hướng dẫn dọn”, không ghi “đã dọn”.
-6. Storage S3/DynamoDB, log, alarm và tài nguyên Retain còn tồn tại vẫn có thể tính phí. Tắt máy local không dừng AWS. Giữ Budget nếu vẫn cần cảnh báo cho account; Budget không tự chặn chi tiêu.
-
+1. Người lớn phụ trách mở **CloudFormation → Stacks** và xác minh đúng lab cùng region. Ảnh hiện có chưa xác nhận stack workshop tồn tại.
+2. Chỉ với lab đã xác minh, mở stack rồi chọn **Delete**.
+3. Khi hộp thoại xác nhận xuất hiện, chụp ảnh ngang và dừng. **Không xác nhận xóa.** Không xóa bucket, object, bảng, log hoặc role. Không chọn `jd-match-cv-demo` hay `jd-match-cv-artifacts`.
+4. Nếu không có stack lab xác nhận được, ghi `MISSING EVIDENCE`; không diễn lập trạng thái hoặc suy ra rằng tài nguyên đã xóa.
 ## 5.5. Minh chứng chi phí và Calculator
 
 Report: https://hautrungthanh.github.io/fcj-internship-report/vi/5-workshop/5.5-verification/
@@ -315,7 +305,7 @@ Report: https://hautrungthanh.github.io/fcj-internship-report/vi/5-workshop/5.5-
 
 ## Tài liệu AWS và nguồn đối chiếu
 
-- Source/IaC: https://github.com/HauTrungThanh/JD-Match-Cv/tree/2390f6897a3f830c53497370ea0a9df41a280e0e
+- Source/IaC: https://github.com/HauTrungThanh/Match-JD-CV/tree/d350ca3a4cb40bd83214fe92adc490ac27f6a663
 - AWS CLI: https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html
 - CLI login: https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-sign-in.html
 - SAM deploy: https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-cli-command-reference-sam-deploy.html

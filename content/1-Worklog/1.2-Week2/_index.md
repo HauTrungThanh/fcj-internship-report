@@ -20,11 +20,11 @@ Start and completion dates allocate activities within the twelve-week schedule; 
 
 | Day | Task | Start Date | Completion Date | Reference Material |
 |---|---|---|---|---|
-| Monday | Study IAM identities, policies, and roles; analyze Allow/Deny examples and least privilege for users and Lambda. | 28/09/2026 | 28/09/2026 | [IAM roles](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html) |
-| Tuesday | Study S3 buckets/objects, Block Public Access, and encryption; describe a private CV file lifecycle from upload to authorized retrieval. | 29/09/2026 | 29/09/2026 | [Amazon S3](https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html) |
-| Wednesday | Study Lambda runtimes, memory, timeouts, and Function URLs; distinguish synchronous requests, cold starts, and background processing at the architectural level. | 30/09/2026 | 30/09/2026 | [AWS Lambda](https://docs.aws.amazon.com/lambda/latest/dg/welcome.html) |
-| Thursday | Study DynamoDB items, partition/sort keys, GSIs, and on-demand capacity; outline account-, company-, and job-scoped access patterns. | 01/10/2026 | 01/10/2026 | [Amazon DynamoDB](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html) |
-| Friday | Prepare Git, Node.js, and CLI/SAM; study temporary sign-in sessions, CloudWatch logs/metrics, and read-only configuration checks. | 02/10/2026 | 02/10/2026 | [AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html) |
+| Monday | Study IAM identities, policies, and roles; analyze Allow/Deny examples and least privilege for users and Lambda. | 28/09/2026 | 28/09/2026 | [IAM — CloudJourney](https://000002.awsfcaj.com/vi/) |
+| Tuesday | Study S3 buckets/objects, Block Public Access, and encryption; describe a private CV file lifecycle from upload to authorized retrieval. | 29/09/2026 | 29/09/2026 | [Amazon S3 — CloudJourney](https://000057.awsfcaj.com/vi/) |
+| Wednesday | Study Lambda runtimes, memory, timeouts, and Function URLs; distinguish synchronous requests, cold starts, and background processing at the architectural level. | 30/09/2026 | 30/09/2026 | [AWS Lambda — CloudJourney](https://000022.awsfcaj.com/vi/) |
+| Thursday | Study DynamoDB items, partition/sort keys, GSIs, and on-demand capacity; outline account-, company-, and job-scoped access patterns. | 01/10/2026 | 01/10/2026 | [Amazon DynamoDB — CloudJourney](https://000060.awsfcaj.com/vi/) |
+| Friday | Prepare Git, Node.js, and CLI/SAM; study temporary sign-in sessions, CloudWatch logs/metrics, and read-only configuration checks. | 02/10/2026 | 02/10/2026 | [AWS CLI — CloudJourney](https://000011.awsfcaj.com/vi/) |
 
 ### Deliverables and Reviewed Results
 
@@ -35,8 +35,10 @@ Start and completion dates allocate activities within the twelve-week schedule; 
 
 ### Reference Materials
 
-- [IAM roles](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html)
-- [Amazon S3](https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html)
-- [AWS Lambda](https://docs.aws.amazon.com/lambda/latest/dg/welcome.html)
-- [Amazon DynamoDB](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html)
-- [AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html)
+- [IAM — CloudJourney](https://000002.awsfcaj.com/vi/)
+- [Amazon S3 — CloudJourney](https://000057.awsfcaj.com/vi/)
+- [AWS Lambda — CloudJourney](https://000022.awsfcaj.com/vi/)
+- [Amazon DynamoDB — CloudJourney](https://000060.awsfcaj.com/vi/)
+- [AWS CLI — CloudJourney](https://000011.awsfcaj.com/vi/)
+- [AWS SAM — CloudJourney](https://000080.awsfcaj.com/vi/)
+- [CloudWatch — CloudJourney](https://000008.awsfcaj.com/vi/)

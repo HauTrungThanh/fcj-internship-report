@@ -8,6 +8,8 @@ pre: " <b> 5.4.8. </b> "
 
 Sections 1–6 preserve **run 1**. **Section 7** adds run 2 with candidate-side status and notification verification. Original CV download remains unresolved.
 
+> **Historical evidence:** this page records the 30 November 2026 run on the existing website, before the 1 December source update. Do not repeat candidate registration, CV submission, or HR status changes on production to recreate screenshots. These images do not establish E2E behavior for the updated revision.
+
 ### 1. Prepare a traceable scenario
 
 The **30 November 2026** evidence run used the existing production application, one fictional candidate and a text-readable PDF, after approval. The successful submission attempt started at **11:32:20 Vietnam time / 04:32:20 UTC**; the submitted-application image was captured at **11:33:36 / 04:33:36 UTC**. DynamoDB timestamps have now been correlated in step 3. Storage, review completion and the HR transition are evidenced. HR CV download hit an authentication error, and the run 1 candidate has not signed back in to verify the new status (run 2 is verified in section 7). Full E2E acceptance remains incomplete.
@@ -22,69 +24,36 @@ The **30 November 2026** evidence run used the existing production application, 
 | File | [workshop-candidate-e2e.pdf](../../../images/jd-match-cv/e2e-2026-11-30/workshop-candidate-e2e.pdf), 2,925 bytes, one page |
 | Scope | One fictional account, one application confirmed in the UI; no load test |
 
-For reproduction, use your own fictional account and keep access details private. Do not reuse AWS passwords. Use one role at a time; tabs in the same browser share the application session.
+The recorded run used one fictional candidate, a published job with a valid deadline, and a text-readable synthetic PDF. The values below describe that historical run; they are not instructions to create data or send another production request.
 
-HR selects or creates a Published job with a valid deadline and rubric, such as “Frontend Developer — Workshop.” Use “Workshop Candidate,” `.example` contact information, and no personal data. Example text to export as PDF:
+**Image 5.4.8-A — historical job and rubric evidence.**
 
-```text
-Workshop Candidate — synthetic CV for testing only.
-Built a React and TypeScript application for managing sample job listings.
-Implemented form validation and worked with a Node.js API.
-Designed sample data and deployed a learning application using AWS Lambda.
-This document contains fictional experience and must not be used for recruitment.
-```
+> **Image 5.4.8-A — `MISSING EVIDENCE`:** Recapture the public job, company, deadline, and sign-in requirement in landscape with hollow numbered outlines.
+>
+> **Image 5.4.8-A2 — `MISSING EVIDENCE`:** Recapture the HR rubric in landscape at readable resolution with hollow outline callouts.
+>
+> **Image 5.4.8-A3 — `MISSING EVIDENCE`:** Recapture the pre-submission zero-application state in landscape; do not enlarge the old portrait capture.
 
-Choose terms from the HR-managed JD so the result can be checked. Do not preassign a score without reviewing the rubric. Follow the actual form's format and size limits.
+### 2. Candidate submission evidence
 
-**Image 5.4.8-A — job and rubric before submission, captured on 30 November 2026.**
+The historical run records the candidate reaching the selected job's sign-in page, then choosing `workshop-candidate-e2e.pdf` and submitting one application. The report has one landscape image of the selected file; the portrait sign-in and registration captures need replacement. Do not repeat candidate registration or submission on production to recreate these images.
 
-1. Open the website, select **Việc làm**, then **Frontend Developer Intern**.
-2. Verify **Mạch số Studio**, the deadline **28/01/2027**, and public requirements. Guests see **Đăng nhập để ứng tuyển** at the bottom.
+> **Image 5.4.8-B1 — `MISSING EVIDENCE`:** Recapture the sign-in page in landscape, with selected-job context and no account details.
+>
+> **Image 5.4.8-B2 — `MISSING EVIDENCE`:** Recapture the empty registration form in landscape without credentials or personal data.
 
-![Public job details and sign-in requirement](../../../images/jd-match-cv/e2e-2026-11-30/03-job-detail-guest.jpg)
+**Image 5.4.8-B — file selected before submission, captured 30 November 2026.**
 
-3. Authorized HR opens **Quản lý tuyển dụng**, selects **Frontend Developer Intern** in the job list, then clicks **Tiêu chí JD**. The recorded version 1 contains JavaScript 30, CSS 25, React 20, Git 15 and personal projects 10. This is an HR screen, not a candidate response.
+![Landscape evidence: fictional candidate selected the PDF before submission; (1) file, (2) submit control](../../../images/jd-match-cv/workshop/5-4-8-11-cv-submit-landscape.png)
 
-![HR verifies the selected job rubric before submission](../../../images/jd-match-cv/e2e-2026-11-30/10-hr-job-rubric.jpg)
+The submitted-application screen recorded the intended job, company, file, and initial **Đã nộp** state. The HTTP status was not captured. The old image needs a landscape recapture with numbered hollow callouts.
 
-4. Click **Đóng tiêu chí**. HR observed **0 applications** for this job before the successful submission. Do not alter the rubric to force a sample score.
-
-![The selected job had zero applications before submission](../../../images/jd-match-cv/e2e-2026-11-30/09-hr-job-empty.jpg)
-
-### 2. Submit as the candidate
-
-1. At the bottom of the JD, click **Đăng nhập để ứng tuyển**. The sign-in page retains the selected Job ID.
-
-![Sign-in page retains the intended job](../../../images/jd-match-cv/e2e-2026-11-30/04-login-required.jpg)
-
-2. For a new candidate, click **Đăng ký**. Enter a fictional name, `.example` email and a unique password of at least eight characters, then click **Tạo tài khoản**. Never publish the password.
-
-![Candidate registration form before entering account details](../../../images/jd-match-cv/e2e-2026-11-30/05-register-empty.jpg)
-
-3. After sign-in, verify **Workshop Candidate E2E / Ứng viên** in the header. Reopen the intended JD, scroll to **Ứng tuyển vị trí này**, and click **Chọn CV PDF hoặc DOCX**.
-4. Select the sample PDF and verify `workshop-candidate-e2e.pdf`. The form accepts PDF/DOCX up to 3 MB; this run uses PDF for the review-worker path.
-
-**Image 5.4.8-B — file selection and submitted application, captured on 30 November 2026.**
-
-![Fictional candidate selects the correct PDF before submission](../../../images/jd-match-cv/e2e-2026-11-30/11-candidate-cv-ready.jpg)
-
-5. Click **Nộp CV** once and wait. Do not retry while the previous write outcome is unknown. When using DevTools Network, record status/time without cookies, tokens or request bodies. This evidence run records the UI result, not the submission HTTP status.
-6. **Đơn đã nộp** shows the correct job, company, filename and initial **Đã nộp** status. This image confirms the candidate step ran on production.
-
-![Candidate sees one submitted sample PDF application](../../../images/jd-match-cv/e2e-2026-11-30/12-candidate-application-submitted.jpg)
-
+> **Image 5.4.8-B3 — `MISSING EVIDENCE`:** Recapture the submitted application in landscape at readable resolution; no new production submission is needed for this report.
 ### 3. Correlate storage and worker processing
 
 **Image 5.4.8-C — the same application in DynamoDB, S3 and worker evidence, captured 30 November 2026.**
 
-1. Open **DynamoDB → PartiQL editor**. Query only the synthetic application key, without scanning the table:
-
-```sql
-SELECT "key", "value" FROM "jd-match-cv-demo"
-WHERE "key" = 'application:7b1e26306ffeac86417dc03f24bbbb02b0e1467faf2d5068762318490cec0fb0'
-```
-
-2. Click **Run → JSON view**. `value` holds serialized JSON. Compare the fields below; do not inspect users, sessions or other applications:
+The responsible operator correlated one synthetic application key in DynamoDB. Only fields for this application are recorded; no user, session, or other application items were inspected.
 
 | Field | Observed value |
 | --- | --- |
@@ -98,17 +67,17 @@ WHERE "key" = 'application:7b1e26306ffeac86417dc03f24bbbb02b0e1467faf2d506876231
 
 ![JSON view of the synthetic application](../../../images/jd-match-cv/e2e-2026-11-30/43-synthetic-application-json.jpg)
 
-3. Open **S3 → CV bucket → Objects**. Filter the exact key `cv/a8bd87d0-acf5-49a7-beb7-5fc42353248d.pdf` and open the object.
+The historical S3 record shows object key `cv/a8bd87d0-acf5-49a7-beb7-5fc42353248d.pdf`.
 
 ![S3 filtered to the synthetic CV object](../../../images/jd-match-cv/e2e-2026-11-30/22-s3-filtered-object.jpg)
 
-4. Under **Properties**, compare last modified **11:32:20 UTC+07** and Console size **2.9 KB** with the **2,925-byte** sample. The Singapore object uses **SSE-S3**. ETag `30f3fd7a63279d33cf9ceffaca83daa7` matches the sample MD5, and CRC32 `zzO+/w==` also matches. A downloaded byte-for-byte comparison was not completed; the result covers metadata/checksums.
+The historical **Properties** capture records last modified **11:32:20 UTC+07**, Console size **2.9 KB**, **SSE-S3**, ETag `30f3fd7a63279d33cf9ceffaca83daa7`, and CRC32 `zzO+/w==`. Byte-for-byte comparison was not completed; result covers metadata/checksums.
 
 ![Synthetic object key, time and size, with owner redacted](../../../images/jd-match-cv/e2e-2026-11-30/23-s3-object-overview.jpg)
 
 ![Actual object SSE-S3 and CRC32](../../../images/jd-match-cv/e2e-2026-11-30/24-s3-object-encryption.jpg)
 
-5. Open **CloudWatch → Logs → /aws/lambda/jd-match-cv-demo-review**, then the stream with **04:32:20–04:32:21 UTC** events. START `04:32:20.856Z`, END/REPORT `04:32:21.951Z`; the item's `reviewedAt` falls within this window. Duration **1094.68 ms**, Billed **1583 ms**, Max Memory **122 MB**, Init **487.85 ms**. Success logs contain no application ID; this is not a distributed trace. Item timestamps differ by **2,296 ms (2.296 seconds)** for this one observation, not a load benchmark.
+The historical worker CloudWatch log in the **04:32:20–04:32:21 UTC** window records: START `04:32:20.856Z`, END/REPORT `04:32:21.951Z`; the item's `reviewedAt` falls within this window. Duration **1094.68 ms**, Billed **1583 ms**, Max Memory **122 MB**, Init **487.85 ms**. Success logs contain no application ID; this is not a distributed trace. Item timestamps differ by **2,296 ms (2.296 seconds)** for this one observation, not a load benchmark.
 
 ![Worker invocation in the synthetic application window](../../../images/jd-match-cv/e2e-2026-11-30/31-worker-invocation-log.jpg)
 
@@ -118,23 +87,19 @@ WHERE "key" = 'application:7b1e26306ffeac86417dc03f24bbbb02b0e1467faf2d506876231
 
 **Image 5.4.8-D — HR review and status transition; CV download still fails.**
 
-1. Sign in as authorized HR. Open **Quản lý tuyển dụng → Frontend Developer Intern**, **Mạch số Studio**. Select **Workshop Candidate E2E**. Verify one application and `workshop-candidate-e2e.pdf`.
-2. Expand **JavaScript** and inspect the **Trang 1** quote. The observed score is **0/100**, with evidence requiring HR confirmation.
+The historical HR capture records one fictional application and `workshop-candidate-e2e.pdf` for **Frontend Developer Intern / Mạch số Studio**. Its JavaScript rubric shows a page 1 quotation, **0/100**, and **Cần HR xác nhận**. HR changed the status to **Đang xem xét** at **13:31 on 30 November 2026**; the status persisted after reload. The matching DynamoDB history records `previousStatus="Đã nộp"`, `newStatus="Đang xem xét"`, and `changedAt="2026-11-30T06:31:08.464Z"`.
 
-![HR sees the correct synthetic candidate and review](../../../images/jd-match-cv/e2e-2026-11-30/44-hr-synthetic-review.jpg)
+![Landscape evidence: HR review of the fictional candidate; (1) selected application, (2) review result](../../../images/jd-match-cv/workshop/5-4-8-44-hr-review-landscape.png)
 
-3. Under **Trạng thái tuyển dụng**, select **Đang xem xét**. Reload the list and select the same job again. The status persists; previous states are disabled.
-4. History records the HR transition at **13:31 on 30 November 2026**. Query the same DynamoDB key: `status="Đang xem xét"`, `previousStatus="Đã nộp"`, `newStatus="Đang xem xét"`, `changedAt="2026-11-30T06:31:08.464Z"`. No real application was changed.
+![Landscape evidence: HR status changed to Under review](../../../images/jd-match-cv/workshop/5-4-8-45-hr-status-landscape.png)
 
-![HR transition and persisted history after reloading](../../../images/jd-match-cv/e2e-2026-11-30/45-hr-under-review.jpg)
+The original CV download returned `{"error":"Vui lòng đăng nhập để tiếp tục."}`; HTTP status was not captured and download did not complete. Root cause remains undiagnosed.
 
-5. Click **Tải CV gốc**. This run navigated to `/api/admin/applications/<applicationId>/cv` and returned `{"error":"Vui lòng đăng nhập để tiếp tục."}`. The HTTP status was not captured. Download did not complete and is not PASS. Returning to the app showed sign-in was required. The cause remains undiagnosed; inspect the download/session flow before changing it.
+> **Image 5.4.8-D1 — `MISSING EVIDENCE`:** Recapture the download error in landscape with the address path and error readable; omit tokens and session details.
+>
+> **Image 5.4.8-D2 — `MISSING EVIDENCE`:** Recapture persisted HR status and history in landscape; the available portrait image is not suitable for enlargement.
 
-![Authentication error from the synthetic CV download link](../../../images/jd-match-cv/e2e-2026-11-30/46-hr-download-auth-error.jpg)
-
-6. Sign back in as **the same Workshop Candidate E2E**, open **Đơn đã nộp**, and verify **Đang xem xét**. This step remains incomplete for run 1; run 2 is independently verified in section 7. HR's “Ứng viên thấy trạng thái” label does not substitute for a candidate-side observation.
-7. Cross-company HR and second-candidate authorization checks require approved fictional accounts and records. They were not run here; private S3 and guest rejection do not prove them.
-
+Run 1 did not verify candidate-side status. Cross-company HR and other authorization cases were not tested. Private S3 and guest rejection do not prove those cases.
 ### 5. Record actual results
 
 | Check | Result / time | Evidence |
@@ -147,15 +112,13 @@ WHERE "key" = 'application:7b1e26306ffeac86417dc03f24bbbb02b0e1467faf2d506876231
 | HR downloads original CV | FAIL: sign-in required; download incomplete | 5.4.8-D |
 | Candidate sees update; unauthorized access rejected | Full case not accepted yet | 5.4.8-D |
 
-The observed steps ran on the existing production deployment. Run 1 is not PASS because CV download failed and candidate-side status was not confirmed; run 2 adds candidate confirmation in section 7, while download remains unresolved. W62 `5f3bf15` is historical evidence. Console now shows `main-2390f68-20261130` changing two Lambdas; its name is not used to prove the running package code hash. Stop new submissions on HTTP 5xx, AccessDenied, file mismatch or no status update, and inspect logs.
+These E2E observations were captured on the existing production deployment on 30 November 2026, before the 1 December source update. They are historical evidence and do not establish that revision `d350ca3a4cb40bd83214fe92adc490ac27f6a663` has passed the same E2E checks. Run 1 is not PASS because CV download failed and candidate-side status was not confirmed; run 2 adds candidate confirmation in section 7, while download remains unresolved. W62 `5f3bf15` is historical evidence. The 1 December change-set name does not prove the running package code hash. Do not submit new applications for this report; investigate HTTP 5xx, AccessDenied, file mismatch or missing status updates from approved logs.
 
 ### 6. Handle a session-role change between tabs
 
 An earlier submission was rejected with **“Trang này dành cho ứng viên.”** Reloading revealed a **Nhà tuyển dụng** session. Before the successful attempt, HR verified **0 applications** for the selected job. After signing out of HR and back into the fictional candidate, exactly one application appeared. This observation shows why the role must be checked after account switches; it does not establish why the session changed.
 
-1. On this message, stop submitting and reload to inspect the current role.
-2. Sign out and sign into the intended candidate; inspect submitted applications before retrying.
-3. When switching to HR acceptance, avoid simultaneous role changes in tabs sharing the session. Retain the error image for troubleshooting instead of fabricating success.
+The recorded role mismatch explains why the application attempt was rejected; reloading showed a recruiter session. After switching back to the fictional candidate, one application was submitted. This historical observation does not establish the root cause of session switching.
 
 ### 7. Additional run: verify both roles on the same fictional application
 
@@ -170,52 +133,27 @@ Run 2 received separate approval for **one additional fictional candidate**, **o
 | HR transition | `2026-11-30T07:30:28.527Z` = **14:30:28 Vietnam time** |
 | Candidate observation | **Đang xem xét**, **1 unread status notification** |
 
-1. Sign into the second fictional candidate. Verify **Workshop Candidate E2E 2 / Ứng viên** in the header, then open **Frontend Developer Intern / Mạch số Studio**. Do not resubmit using run 1.
+Run 2 records the second fictional candidate, one application for the published job, and the subsequent HR status transition. The candidate-side capture reports **Đang xem xét** and one unread in-app notification. No new production application or status change is needed to update this report.
 
 ![Second fictional candidate signed in](../../../images/jd-match-cv/e2e-2026-11-30/56-run2-candidate-signed-in.jpg)
 
-2. Under **Ứng tuyển vị trí này**, choose `workshop-candidate-e2e.pdf` (2,925 bytes), verify the filename, and click **Nộp CV** once.
+> **Image 5.4.8-B4 — `MISSING EVIDENCE`:** Recapture the selected PDF and submitted application in landscape at readable resolution; do not create a new production submission.
+>
+> **Image 5.4.8-C2 — `MISSING EVIDENCE`:** The run 2 DynamoDB capture is clipped. Replace it with a readable landscape capture from the responsible operator; do not infer off-screen fields.
+>
+> **Image 5.4.8-D3 — `MISSING EVIDENCE`:** Recapture the run 2 HR review in landscape at readable native resolution; the source is too narrow for report enlargement.
+>
+> **Image 5.4.8-D4 — `MISSING EVIDENCE`:** Recapture persisted HR status and history in landscape.
+>
+> **Image 5.4.8-C4 — `MISSING EVIDENCE`:** Recapture the DynamoDB status history in landscape; keep synthetic record readable and redact sensitive identifiers.
+>
+> **Image 5.4.8-E — `MISSING EVIDENCE`:** Recapture candidate status and notification in landscape at readable resolution; the source is too narrow for report enlargement.
+>
+> **Image 5.4.8-C3 — `MISSING EVIDENCE`:** Recapture S3 object metadata in landscape, keeping key, time, size, encryption and checksum legible.
 
-![Synthetic PDF ready for run 2](../../../images/jd-match-cv/e2e-2026-11-30/57-run2-pdf-ready.jpg)
+The historical worker log records START **07:19:36.375Z**, END/REPORT **07:19:37.605Z**, Duration **1229.61 ms**, Billed **1698 ms**, Max Memory **118 MB**, and Init **468.27 ms**. The log has no application ID; timestamps correlate with the item but do not form a distributed trace. The **2,094 ms** interval is one observation, not a load benchmark.
 
-3. Open **Đơn đã nộp**. Verify exactly one application for this new account, the correct job/file and **Đã nộp**. The two applications subsequently visible to HR belong to two different fictional accounts.
-
-![Run 2 has one submitted application](../../../images/jd-match-cv/e2e-2026-11-30/annotated/58-run2-application-submitted-annotated.jpg)
-
-4. Open **DynamoDB → PartiQL editor**, filter the `scope` index by job and fictional name using the query below, confirm the result matches the application ID above, and choose **Run → JSON view**. Read the JSON string in `value`: `reviewState=completed`, `criteriaVersion=1`, five snapshot criteria and the timestamps above. The initial screenshot is horizontally clipped; correlate with the manifest and the Console text that was read rather than inferring off-screen fields.
-
-```sql
-SELECT "key", "value" FROM "jd-match-cv-demo"."scope"
-WHERE "scope" = 'job:demo-machso-frontend-intern'
-AND contains("value", 'Workshop Candidate E2E 2')
-```
-
-![Initial clipped Console capture; correlate with manifest](../../../images/jd-match-cv/e2e-2026-11-30/59-run2-dynamodb-review.jpg)
-
-5. Sign out of the candidate and into authorized HR. Select **Quản lý tuyển dụng → Frontend Developer Intern → Workshop Candidate E2E 2**. Expand **JavaScript**: a **Trang 1** quote is present with **Cần HR xác nhận** and **0/100** total. No evidence confirmation or score change was made during capture.
-
-![HR reviews Workshop Candidate E2E 2](../../../images/jd-match-cv/e2e-2026-11-30/60-run2-hr-review.jpg)
-
-6. Under **Trạng thái tuyển dụng**, select **Đang xem xét**. Wait for persistence, reload, and select the same job and candidate again. History retains **Đã nộp 14:19** and **Đang xem xét 14:30** before changing roles.
-
-![Run 2 status and history persist after reload](../../../images/jd-match-cv/e2e-2026-11-30/annotated/61-run2-hr-status-persisted-annotated.jpg)
-
-7. Rerun step 4's query. Compare `status="Đang xem xét"`, the transition from `Đã nộp` to `Đang xem xét`, role `recruiter`, `changedAt=2026-11-30T07:30:28.527Z`, and request ID `08f844fe-e22f-4e3a-9c2b-97c6a83106b4`. The long JSON string occupies one line; the image does not display its full contents.
-
-![Run 2 DynamoDB item after HR transition](../../../images/jd-match-cv/e2e-2026-11-30/63-run2-dynamodb-status-history.jpg)
-
-8. Sign out of HR and sign back into **the same second candidate**. Open **Đơn đã nộp**. Observe **Đang xem xét** in the progress tracker and **1 unread** status notification for this job at **14:30 30/11/26**. This verifies the candidate account, beyond HR's display label. In-app notification does not prove email/SNS delivery or CloudWatch incident notification.
-
-![Second candidate sees updated status and one notification](../../../images/jd-match-cv/e2e-2026-11-30/annotated/62-run2-candidate-status-notification-annotated.jpg)
-
-9. In **S3 → CV bucket → Objects**, open run 2's exact key. **Properties** shows Last modified **14:19:36 UTC+07**, **2.9 KB**, **SSE-S3**, `application/pdf`, ETag `30f3fd7a63279d33cf9ceffaca83daa7`, and CRC32 `zzO+/w==`. Both runs use the same PDF, so checksums match; keys and times differ. No byte comparison from an HR download is available.
-
-![Run 2 S3 object, encryption and checksum](../../../images/jd-match-cv/e2e-2026-11-30/64-run2-s3-object.jpg)
-
-10. Open **Lambda → jd-match-cv-demo-review → Monitor → View CloudWatch logs**. Select stream `2026/11/30/[$LATEST]6b563f9c56d14a7784a6a0de9cb126ff`. Compare START **07:19:36.375Z**, END/REPORT **07:19:37.605Z**, request ID `d970ef20-5004-4645-9088-79df38bac3c1`. Duration **1229.61 ms**, Billed **1698 ms**, Max Memory **118 MB**, Init **468.27 ms**. `reviewedAt` falls within this invocation. Successful logs omit application ID: this is time/item correlation, not a distributed trace. The **2094 ms** submittedAt/reviewedAt difference is one observation, not a benchmark.
-
-![START END REPORT within the second run window](../../../images/jd-match-cv/e2e-2026-11-30/65-run2-worker-log.jpg)
-
+![Worker START END REPORT within the second run window](../../../images/jd-match-cv/e2e-2026-11-30/65-run2-worker-log.jpg)
 | Run 2 scope | Result |
 | --- | --- |
 | PDF submission, visible application, completed review | PASS based on UI and Console item |
@@ -244,6 +182,6 @@ AND contains("value", 'Workshop Candidate E2E 2')
 
 ### References
 
-- [Application API and authorization](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/backend/api.mjs)
-- [PDF review worker](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/backend/review-worker.mjs)
+- [Application API and authorization](https://github.com/HauTrungThanh/Match-JD-CV/blob/d350ca3a4cb40bd83214fe92adc490ac27f6a663/backend/api.mjs)
+- [PDF review worker](https://github.com/HauTrungThanh/Match-JD-CV/blob/d350ca3a4cb40bd83214fe92adc490ac27f6a663/backend/review-worker.mjs)
 - [Viewing Lambda CloudWatch logs](https://docs.aws.amazon.com/lambda/latest/dg/monitoring-cloudwatchlogs-view.html)

@@ -6,7 +6,7 @@ chapter: false
 pre: " <b> 3. </b> "
 ---
 
-This section lists the technical blog posts published by our team on the [AWS Study Group](https://www.facebook.com/groups/awsstudygroupfcj) community during our internship at **First Cloud AI Journey (FCAJ)**:
+This section records three technical articles published by the team in the [AWS Study Group](https://www.facebook.com/groups/awsstudygroupfcj) community during the **First Cloud AI Journey (FCAJ)** internship. Author names and article content follow the source publication.
 
 ### [Blog 1 - Handling Flash Sales on AWS: Why Scaling AWS Lambda Can Crash Your Database, and How to Queue Requests with SQS FIFO + Step Functions](3.1-blog1/)
 *Author: Do Anh Kiet* — Breaks down three classic failure modes in naive serverless flash-sale architectures (**Connection Storm**, **Overselling**, and **partial transaction failures**), and walks through a resilient redesign using **API Gateway Direct Integration**, **Amazon SQS FIFO** with `MaximumConcurrency`, **Amazon DynamoDB Conditional Writes**, and **AWS Step Functions (Saga Pattern)**.

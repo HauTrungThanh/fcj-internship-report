@@ -6,7 +6,7 @@ chapter: false
 pre: " <b> 3. </b> "
 ---
 
-Tại đây là danh sách các bài blog kỹ thuật mà nhóm mình đã chia sẻ trên cộng đồng [AWS Study Group](https://www.facebook.com/groups/awsstudygroupfcj) trong quá trình thực tập tại **First Cloud AI Journey (FCAJ)**:
+Mục này tổng hợp ba bài viết kỹ thuật của nhóm đã đăng trên cộng đồng [AWS Study Group](https://www.facebook.com/groups/awsstudygroupfcj) trong thời gian thực tập tại **First Cloud AI Journey (FCAJ)**. Tên tác giả và nội dung từng bài được giữ theo bản đăng nguồn.
 
 ### [Blog 1 - Xử lý bài toán Flash Sale trên AWS: Tại sao càng dùng Lambda thì Database càng dễ sập, và cách "xếp hàng" bằng SQS FIFO + Step Functions](3.1-blog1/)
 *Tác giả: Đỗ Anh Kiệt* — Bài viết phân tích 3 vấn đề kinh điển khi xây dựng hệ thống đặt vé / săn voucher giờ cao điểm bằng kiến trúc Serverless cơ bản (**Connection Storm**, **Overselling**, và **lỗi giao dịch dở dang**), đồng thời trình bày cách thiết kế lại luồng xử lý bằng **API Gateway Direct Integration**, **Amazon SQS FIFO** kết hợp giới hạn `MaximumConcurrency`, **Amazon DynamoDB Conditional Writes** và **AWS Step Functions (Saga Pattern)**.

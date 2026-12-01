@@ -1,6 +1,6 @@
 ---
 title: "Hướng dẫn triển khai AWS"
-date: 2026-11-30T00:00:00+07:00
+date: 2026-12-01T00:00:00+07:00
 weight: 4
 chapter: false
 pre: " <b> 5.4. </b> "
@@ -8,49 +8,47 @@ pre: " <b> 5.4. </b> "
 
 ### Mục tiêu
 
-Triển khai JD Match CV từ mã nguồn tới một website HTTPS trên AWS, sau đó đối chiếu luồng khách xem tin, ứng viên nộp CV và HR xử lý đơn. Mỗi trang con nêu thao tác, cấu hình, kết quả cần kiểm tra và vị trí bổ sung ảnh minh chứng.
+Mục này mô tả cách rà và cập nhật website AWS hiện có bằng mã nguồn từ repo dự án riêng [Match-JD-CV](https://github.com/HauTrungThanh/Match-JD-CV), revision `d350ca3a4cb40bd83214fe92adc490ac27f6a663`. Quy trình dùng stack và website đã có; không tạo host thứ hai, không tạo stack lab thay thế và không chạy seed lên dữ liệu hiện tại.
 
-Hệ thống dùng **AWS SAM / CloudFormation** để tạo tài nguyên từ `infra/template.yaml`. Các trang Console dùng để theo dõi và xác minh tài nguyên do stack quản lý; không tạo thủ công một bộ Lambda, bảng hoặc bucket trùng với template.
+Các thao tác thay đổi AWS chỉ do người lớn chịu trách nhiệm về tài khoản/chi phí hoặc người hướng dẫn được ủy quyền thực hiện. Trong mỗi trang, cần xác nhận đúng account, `ap-southeast-1`, stack và change set trước khi chọn nút làm thay đổi tài nguyên. Ảnh mô tả trạng thái đã quan sát không thay thế bằng chứng của lần cập nhật khác.
 
 ### Trình tự thực hiện
 
 | Mục | Nội dung | Đầu ra cần kiểm tra |
 | --- | --- | --- |
-| 5.4.1 | [Chuẩn bị môi trường và đăng nhập]({{< relref "5-Workshop/5.4-AWS/5.4.1-preparation" >}}) | Đúng revision, danh tính, region và phạm vi lab |
-| 5.4.2 | [Kiểm tra và đóng gói ứng dụng]({{< relref "5-Workshop/5.4-AWS/5.4.2-package" >}}) | Kiểm tra local đạt, gói Lambda đủ module |
-| 5.4.3 | [Chuẩn bị bucket artifact]({{< relref "5-Workshop/5.4-AWS/5.4.3-artifacts" >}}) | Bucket triển khai private, mã hóa và lifecycle |
-| 5.4.4 | [Tạo và thực thi change set]({{< relref "5-Workshop/5.4-AWS/5.4.4-deploy" >}}) | Change set được rà soát, stack hoàn tất, có Outputs |
-| 5.4.5 | [Xác minh DynamoDB, S3 và IAM]({{< relref "5-Workshop/5.4-AWS/5.4.5-data-access" >}}) | Bảng/index/stream, CV private và quyền giới hạn |
-| 5.4.6 | [Khởi tạo lab và mở website]({{< relref "5-Workshop/5.4-AWS/5.4.6-application" >}}) | Tài khoản lab, Function URL, web và API cùng origin |
-| 5.4.7 | [Kiểm tra worker bất đồng bộ]({{< relref "5-Workshop/5.4-AWS/5.4.7-worker" >}}) | Mapping, retry, failure queue và trạng thái review |
-| 5.4.8 | [Kiểm thử end-to-end]({{< relref "5-Workshop/5.4-AWS/5.4.8-end-to-end" >}}) | Một CV giả được đối chiếu xuyên suốt ứng dụng và AWS |
-| 5.4.9 | [Giám sát và xử lý sự cố]({{< relref "5-Workshop/5.4-AWS/5.4.9-operations" >}}) | Logs, alarm, giới hạn, rollback và tham chiếu kế hoạch retirement production |
+| 5.4.1 | [Chuẩn bị mã nguồn, công cụ và phiên AWS]({{< relref "5-Workshop/5.4-AWS/5.4.1-preparation" >}}) | Repo/revision mới, version công cụ, account và region đúng |
+| 5.4.2 | [Kiểm tra và đóng gói ứng dụng]({{< relref "5-Workshop/5.4-AWS/5.4.2-package" >}}) | Kiểm tra local, package mới, SAM template hợp lệ |
+| 5.4.3 | [Xác minh bucket artifact hiện có]({{< relref "5-Workshop/5.4-AWS/5.4.3-artifacts" >}}) | Đúng artifact bucket, quyền và retention đã kiểm tra |
+| 5.4.4 | [Rà và cập nhật stack bằng change set]({{< relref "5-Workshop/5.4-AWS/5.4.4-deploy" >}}) | Thay đổi đúng phạm vi, không có replacement ngoài kế hoạch |
+| 5.4.5 | [Xác minh DynamoDB, S3 và IAM]({{< relref "5-Workshop/5.4-AWS/5.4.5-data-access" >}}) | Tài nguyên hiện có, quyền và dữ liệu được đối chiếu |
+| 5.4.6 | [Mở website và xác minh API]({{< relref "5-Workshop/5.4-AWS/5.4.6-application" >}}) | Website hiện có và Function URL cùng một hệ thống |
+| 5.4.7 | [Xác minh worker bất đồng bộ]({{< relref "5-Workshop/5.4-AWS/5.4.7-worker" >}}) | Mapping, retry, failure destination và logs |
+| 5.4.8 | [Đối chiếu luồng end-to-end]({{< relref "5-Workshop/5.4-AWS/5.4.8-end-to-end" >}}) | Kết quả được phân biệt rõ theo revision và ngày kiểm tra |
+| 5.4.9 | [Giám sát và xử lý sự cố]({{< relref "5-Workshop/5.4-AWS/5.4.9-operations" >}}) | Logs, alarms, giới hạn và đường dừng an toàn |
 
-### Phạm vi và cấu hình
+### Phạm vi hệ thống
 
-Region dùng trong hướng dẫn là **Asia Pacific (Singapore), `ap-southeast-1`**. Lab mới dùng tên `jd-match-cv-workshop`; hệ thống đã triển khai dùng `jd-match-cv-demo`. Chỉ thao tác trên đúng môi trường được phê duyệt. Những bước tạo/cập nhật tài nguyên, IAM, seed hoặc kiểm thử ghi dữ liệu cần được rà phạm vi và chi phí trước khi thực hiện.
+Website hiện chạy tại Singapore, `ap-southeast-1`, trên stack `jd-match-cv-demo`; stack artifact là `jd-match-cv-artifacts`. Tên này nhận diện hệ thống đã có, không phải đề xuất tạo thêm. Mỗi lần cập nhật phải dùng thay đổi đã rà trên stack mục tiêu, giữ nguyên resource và dữ liệu ngoài phạm vi. Không bấm **Create stack**, không chạy seed, không đổi IAM hoặc cấu hình runtime nếu change set không giải thích được.
 
-| Thành phần | Cấu hình theo template |
+| Thành phần | Vai trò cần xác minh |
 | --- | --- |
-| API Lambda và Function URL | Node.js 22, 512 MB, x86_64, timeout 30 giây; `AuthType: NONE`, ứng dụng kiểm tra phiên và quyền |
-| DynamoDB | On-demand, khóa `key`, GSI `scope` và `secondary`, TTL `expires` |
-| S3 CV/logo | Private, Block Public Access, SSE-S3, BucketOwnerEnforced, TLS-only |
-| Review worker | Bật bằng `EnableAsyncReview=true`; 512 MB, x86_64, timeout 60 giây; IAM role riêng |
-| DynamoDB Streams | `KEYS_ONLY`; mapping lọc INSERT của `application:` |
-| SQS | Failure destination của mapping, giữ 14 ngày, mã hóa do SQS quản lý |
-| CloudWatch | Hai log group giữ 7 ngày; ba alarm về lỗi, backlog và hàng đợi lỗi |
+| API Lambda / Function URL | Phục vụ frontend/API; backend vẫn kiểm tra phiên và quyền ứng dụng |
+| DynamoDB | Metadata công ty, tin tuyển dụng, hồ sơ và đơn theo access pattern của ứng dụng |
+| S3 CV/logo | Lưu trữ riêng tư; kiểm tra Block Public Access, mã hóa và policy |
+| Review worker | Xử lý bất đồng bộ nếu được bật trên stack |
+| SQS / CloudWatch | Failure destination, logs và alarm theo cấu hình đã triển khai |
 
-CloudFront, API Gateway, VPC, NAT Gateway, Cognito và NLP không thuộc phiên bản này. Frontend và API được phục vụ bởi cùng API Lambda.
+Không suy ra giá trị tham số từ tên stack. Đối chiếu template trong repo tại revision được đóng gói với trạng thái stack hiện tại trước khi lập change set. Hạ tầng đang chạy có thể có giá trị được giữ từ lần triển khai trước.
 
-### Cách đọc minh chứng
+### Quy cách ảnh minh chứng
 
-Ảnh chụp production ngày **30/11/2026** minh họa trạng thái đã quan sát; ảnh không thay cho thao tác hướng dẫn hoặc kết quả của lần chạy mới. Các ghi chú **“bổ sung sau”** ở 5.4.1–5.4.2 là ảnh terminal chưa thu, nên chưa có hình chứng minh phiên bản công cụ và kết quả đóng gói. Ảnh hẹp/dọc được giữ đúng tỷ lệ; khung turquoise chỉ có ở một số ảnh có vùng cần nhấn mạnh rõ. Chụp lần mới ở viewport desktop, giữ ngữ cảnh, che dữ liệu nhạy cảm và dùng dữ liệu giả. Không đưa mật khẩu, access key, token, cookie hoặc CV cá nhân vào báo cáo.
+Ảnh phải nằm ngang, chụp ở độ phân giải gốc và cắt sát khu vực đang hướng dẫn. Giữ breadcrumb/menu, region, tên stack hoặc kết quả cần đọc. Đánh số thứ tự bằng vòng tròn viền rỗng; đánh dấu vùng cần chú ý bằng khung chữ nhật rỗng. Không dùng mảng màu tô kín, không phóng lớn ảnh nhỏ và không gộp nhiều màn hình đến mức chữ khó đọc.
 
-Bản ghi W62 ngày **30/11/2026** xác nhận stack `UPDATE_COMPLETE`, hai gói Lambda khớp hash và 16 kiểm tra công khai/quyền khách đạt. Lần thu ảnh tiếp theo đã ghi nhận PDF giả qua S3, DynamoDB, review worker và cập nhật HR; ca thứ hai xác nhận ứng viên nhìn thấy trạng thái mới cùng một thông báo trong ứng dụng. **Nghiệm thu E2E vẫn PARTIAL:** HR tải CV gốc bị lỗi yêu cầu đăng nhập. Chưa xác minh truy cập chéo công ty, email/SNS, thử tải, recovery hoặc code hash đang chạy so với gói mới.
+Ảnh hiện trạng stack có sẵn là ảnh ngày **29/11/2026**. Ảnh commit/version terminal và ảnh change set mới còn thiếu; chúng phải được chụp từ kết quả thật. Che account ID, ARN, email đăng nhập, username, token và dữ liệu cá nhân. Không chụp Environment variables, mật khẩu, mã MFA, credential cache hoặc CV thật.
 
 ### Tài liệu tham khảo
 
-- [Template AWS của dự án](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/infra/template.yaml)
-- [Hướng dẫn triển khai trong repository](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/docs/DEPLOY-AWS.md)
-- [Biên bản cập nhật ngày 30/11/2026](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/docs/AWS_ROLLOUT_2026-11-30.md)
-- [Deploy ứng dụng bằng AWS SAM](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/using-sam-cli-deploy.html)
+- [Repo Match-JD-CV tại revision được hướng dẫn](https://github.com/HauTrungThanh/Match-JD-CV/tree/d350ca3a4cb40bd83214fe92adc490ac27f6a663)
+- [AWS SAM — CloudJourney](https://000080.awsfcaj.com/vi/)
+- [CloudFormation — CloudJourney](https://000037.awsfcaj.com/vi/)
+- [AWS SAM deploy options](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-cli-command-reference-sam-deploy.html)

@@ -18,7 +18,7 @@ npm.cmd run check:security
 
 `check` runs ESLint, TypeScript, Node.js tests, and the Vite build. The security script checks selected source patterns, not complete application security. Record the actual date, commit, test count, and result rather than reusing the historical 77-test result.
 
-> **Image 5.4.2-A — to be added:** Lint, type checks, tests, build results, and source revision.
+> **Image 5.4.2-A — `MISSING EVIDENCE`:** Capture a landscape PowerShell window at native resolution with `git rev-parse HEAD` and the final lint, type-check, test, and build results. Use hollow outline boxes for the correct revision and actual results; number the sequence. Do not substitute a test count or status for terminal output.
 
 ### 2. Create the Lambda package
 
@@ -39,7 +39,7 @@ sam validate --lint --template-file infra/template.yaml --region ap-southeast-1
 
 Verify `CodeUri: ../.aws-build/`. Exclude `.local`, SQLite data, personal CVs, credentials, and demo access files. Do not open secret files for screenshots.
 
-> **Image 5.4.2-B — to be added:** Package directory structure and successful SAM validation.
+> **Image 5.4.2-B — `MISSING EVIDENCE`:** Capture the top-level `.aws-build` folder list and `sam validate` result in landscape. Do not open environment files, `.local`, credentials, or CVs.
 
 ### 3. Record the build
 
@@ -49,5 +49,6 @@ Keep revision, build time, and the deployment package manifest/hash when availab
 
 ### References
 
-- [Project packaging script](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/scripts/package-aws.mjs)
+- [Project packaging script](https://github.com/HauTrungThanh/Match-JD-CV/blob/d350ca3a4cb40bd83214fe92adc490ac27f6a663/scripts/package-aws.mjs)
+- [AWS SAM — CloudJourney](https://000080.awsfcaj.com/vi/)
 - [SAM validate](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-cli-command-reference-sam-validate.html)

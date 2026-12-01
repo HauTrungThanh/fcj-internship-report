@@ -24,7 +24,7 @@ Start and completion dates allocate activities within the twelve-week schedule; 
 | Tuesday | Learn the FCAJ Portal: register or update an account, verify email, locate notifications and activity history; distinguish it from the AWS Console. | 22/09/2026 | 22/09/2026 | [FCAJ Portal](https://hcm-portal.awsfcaj.com/self-service/history) |
 | Wednesday | Study AWS account setup, contact details, and MFA; identify the root account role and the sign-in method for everyday use. | 23/09/2026 | 23/09/2026 | [Create an AWS account](https://docs.aws.amazon.com/accounts/latest/reference/manage-acct.html) |
 | Thursday | Explore the AWS Console: choose a region and find services; use Explore AWS Services to classify compute, storage, database, and monitoring. | 24/09/2026 | 24/09/2026 | [Explore AWS Services](https://cloudjourney.awsfcaj.com/1-explore/) |
-| Friday | Study Billing, Free Tier, and AWS Budgets; record what budget alerts cover and how shared responsibility applies to cloud exercises. | 25/09/2026 | 25/09/2026 | [AWS Budgets](https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html) |
+| Friday | Study Billing, Free Tier, and AWS Budgets; record what budget alerts cover and how shared responsibility applies to cloud exercises. | 25/09/2026 | 25/09/2026 | [AWS Budgets — CloudJourney](https://000007.awsfcaj.com/vi/) |
 
 ### Deliverables and Reviewed Results
 
@@ -39,4 +39,4 @@ Start and completion dates allocate activities within the twelve-week schedule; 
 - [FCAJ Portal](https://hcm-portal.awsfcaj.com/self-service/history)
 - [Create an AWS account](https://docs.aws.amazon.com/accounts/latest/reference/manage-acct.html)
 - [Explore AWS Services](https://cloudjourney.awsfcaj.com/1-explore/)
-- [AWS Budgets](https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html)
+- [AWS Budgets — CloudJourney](https://000007.awsfcaj.com/vi/)

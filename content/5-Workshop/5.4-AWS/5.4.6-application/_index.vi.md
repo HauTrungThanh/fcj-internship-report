@@ -6,34 +6,25 @@ chapter: false
 pre: " <b> 5.4.6. </b> "
 ---
 
-### 1. Khởi tạo dữ liệu cho lab mới
+### 1. Mở website hiện có
 
-`AdminEmail` trong template không tự tạo tài khoản với mật khẩu. Một lab trống cần seed trước khi nghiệm thu API. Chỉ chạy bước ghi dữ liệu này trên bảng/bucket lab riêng đã duyệt; môi trường đã seed không cần chạy lại.
+Không chạy seed, tạo account HR, hoặc ghi dữ liệu lên website hiện có để lấy ảnh. Người phụ trách account mở URL đã xác nhận trong CloudFormation Outputs; mục này chỉ kiểm tra màn hình công khai và cấu hình đọc được.
 
-Lấy đúng `TableName` và `CvBucketName` từ Outputs. Ví dụ dưới dùng tên bảng lab; thay `YOUR_APPROVED_CV_BUCKET` bằng output bucket thật trước khi chạy:
+**Ảnh 5.4.6-A — catalogue website hiện có, chụp 30/11/2026.** Ảnh lịch sử cho thấy dữ liệu giả đã có; không chạy lại seed.
 
-```powershell
-$env:AWS_PROFILE = 'jdmatch-deploy'
-$env:AWS_REGION = 'ap-southeast-1'
-node scripts/seed-aws.mjs --table jd-match-cv-workshop --bucket YOUR_APPROVED_CV_BUCKET --admin-email hr.admin@jdmatch.example --seed-demo
-```
-
-Seed tạo dữ liệu giả và mật khẩu web ngẫu nhiên trong file local được bảo vệ. Không đưa file truy cập vào Git, chat hoặc ảnh báo cáo. Chạy lại seed không đặt lại mật khẩu account đã tồn tại; nếu mất file truy cập, dùng quy trình khôi phục riêng. Không nhập mật khẩu AWS vào form ứng dụng.
-
-**Ảnh 5.4.6-A — catalogue production, chụp thật 30/11/2026.** Lần thu này dùng môi trường đã có dữ liệu, không chạy lại seed.
-
-1. Mở Function URL của stack. Trang chủ giới thiệu luồng đăng JD, nộp CV và HR duyệt hồ sơ.
+1. Trong CloudFormation, mở **Stacks → `jd-match-cv-demo` → Outputs**; chọn giá trị `FunctionUrl`. Nếu URL không khớp website được duyệt, dừng.
+2. Mở URL trong trình duyệt. Trang chủ giới thiệu luồng việc làm và ứng tuyển.
 
 ![Trang chủ JD Match CV trên production](../../../../images/jd-match-cv/e2e-2026-11-30/01-public-home.jpg)
 
-2. Bấm **Việc làm** trên thanh điều hướng. Chờ danh sách tải xong; lần quan sát ghi nhận tổng **54 vị trí**.
-3. Nhập từ khóa vào **Tìm việc làm**, hoặc chọn **Vị trí tuyển dụng**, **Địa điểm**, **Kinh nghiệm yêu cầu**. Chọn một tin để mở chi tiết. Lần E2E sử dụng **Frontend Developer Intern / Mạch số Studio**.
+3. Chọn **Việc làm** trên thanh điều hướng. Chờ danh sách tải xong; ảnh lịch sử ghi nhận **54 vị trí** ngày 30/11/2026.
+4. Nhập từ khóa hoặc dùng bộ lọc **Vị trí tuyển dụng**, **Địa điểm**, **Kinh nghiệm yêu cầu**; mở một tin để xem chi tiết. Không gửi form hoặc tải CV ở mục chỉ đọc này.
 
 ![Bộ lọc và danh sách việc làm đã tải trên production](../../../../images/jd-match-cv/e2e-2026-11-30/02-public-jobs.jpg)
 
 ### 2. Xác minh API Lambda và Function URL
 
-1. Từ **CloudFormation → Resources → ApiFunction**, mở Lambda.
+1. Mở **CloudFormation → Stacks → `jd-match-cv-demo` → Resources**. Chọn physical ID của `ApiFunction` để mở Lambda.
 2. Kiểm tra runtime Node.js 22, architecture x86_64, memory 512 MB, timeout 30 giây và update status thành công.
 3. Trong **Configuration → Function URL**, đối chiếu URL với output `FunctionUrl`.
 4. Kiểm tra handler là `backend/lambda.handler`. Frontend build và API cùng nằm trong gói của function này.
@@ -62,5 +53,6 @@ Khách được xem việc làm và công ty. Các endpoint GET `/api/jobs` và 
 ### Tài liệu tham khảo
 
 - [Lambda Function URLs](https://docs.aws.amazon.com/lambda/latest/dg/urls-configuration.html)
-- [Entry point Lambda của dự án](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/backend/lambda.mjs)
-- [Script seed của dự án](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/scripts/seed-aws.mjs)
+- [Entry point Lambda của dự án](https://github.com/HauTrungThanh/Match-JD-CV/blob/d350ca3a4cb40bd83214fe92adc490ac27f6a663/backend/lambda.mjs)
+- [Lambda — CloudJourney](https://000022.awsfcaj.com/vi/)
+- [Serverless Lambda/S3/DynamoDB — CloudJourney](https://000078.awsfcaj.com/vi/)

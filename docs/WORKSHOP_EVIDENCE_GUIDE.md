@@ -1,16 +1,16 @@
 # Bổ sung ảnh workshop và tự đánh giá
 
-Ngày rà: 30/11/2026, Asia/Ho_Chi_Minh.
+Ngày rà: 01/12/2026, Asia/Ho_Chi_Minh.
 
 ## Nội dung đã dựng
 
-Giữ Hugo extended 0.134.3 và theme/layout/CSS/JS gốc. Mục 5.4 tách thành chín trang con EN/VI, dùng SAM/CloudFormation theo code và template tại revision `2390f6897a3f830c53497370ea0a9df41a280e0e`. Các bước hướng dẫn không được chạy lên AWS trong lần biên soạn này. Không tạo stack, seed, nộp CV, kiểm thử tải hoặc đổi IAM.
+Giữ Hugo extended 0.134.3 và theme/layout/CSS/JS gốc. Mục 5.4 tách thành chín trang con EN/VI, ghi nhận hệ thống tại revision `d350ca3a4cb40bd83214fe92adc490ac27f6a663`. Các bước hướng dẫn không được chạy lên AWS trong lần biên soạn này. Không tạo stack, seed, nộp CV, kiểm thử tải hoặc đổi IAM.
 
-Mỗi trang có thao tác, cấu hình, kết quả cần kiểm tra, khung ảnh và link AWS trực tiếp. Chưa có ảnh và chưa chạy E2E mới nên không gọi khung hướng dẫn là bằng chứng thành công. Biên bản W62 chỉ xác nhận phạm vi công khai/quyền khách trước đó.
+Mỗi trang ghi nhận thao tác, cấu hình và kết quả theo bằng chứng có sẵn. Ảnh dọc cần thay bằng ảnh ngang sắc nét; nếu chưa chụp lại được, giữ nhãn `MISSING EVIDENCE`. E2E 30/11 là minh chứng lịch sử trước source update 01/12, không chứng minh revision mới đã qua E2E.
 
 ## Danh mục 21 ảnh
 
-[Hướng dẫn chi tiết từng menu AWS Console, URL truy cập và khung ảnh cần chụp](AWS_DEPLOY_SCREENSHOT_GUIDE_VI.md) tách tài nguyên hiện có với lab triển khai mới. File này cũng hướng dẫn năm nhóm ảnh chi phí 5.5-A–E và cách gửi ảnh đã che thông tin nhạy cảm.
+[Hướng dẫn chi tiết từng menu AWS Console, URL truy cập và khung ảnh cần chụp](AWS_DEPLOY_SCREENSHOT_GUIDE_VI.md) chỉ mô tả tài nguyên hiện có, không đề xuất tạo lab mới. File này cũng hướng dẫn năm nhóm ảnh chi phí 5.5-A–E và cách gửi ảnh đã che thông tin nhạy cảm.
 
 Thư mục nội dung chung: `content/5-Workshop/5.4-AWS/`. Mỗi thư mục con có `_index.md` và `_index.vi.md`.
 
@@ -38,14 +38,14 @@ Thư mục nội dung chung: `content/5-Workshop/5.4-AWS/`. Mỗi thư mục con
 | 5.4.9-A | 5.4.9-operations | API/worker REPORT và retention |
 | 5.4.9-B | 5.4.9-operations | Ba alarm với Actions và trạng thái thật |
 
-Một ID có thể cần nhiều ảnh để đọc rõ; không ép mọi màn hình vào một ảnh nhỏ. Ghi ngày, region, revision và tài nguyên tương ứng. Giữ kết quả lỗi nếu có, kèm cách xử lý. Không dùng ảnh lab của người khác hoặc ảnh dựng để thay bằng chứng.
+Mọi ảnh chụp mới dùng khung ngang, căn sát nội dung cần đọc ở độ phân giải gốc. Dùng khung viền rỗng và số thứ tự để chỉ phần cần chú ý; không dùng hình chữ nhật tô màu để highlight. Một ID có thể cần nhiều ảnh; không ép màn hình vào một ảnh nhỏ. Ghi ngày, region, revision và tài nguyên. Giữ lỗi thật; không dùng ảnh dựng. Phần 5.6 chỉ minh họa đến hộp thoại Delete rồi dừng, không xác nhận xóa.
 
 ## Cách chèn ảnh sau
 
-1. Che access key, token, cookie, account ID, email đăng nhập AWS, environment secrets và PII. Dùng tài khoản/CV giả; không chụp file truy cập hoặc session item.
+1. Che access key, token, cookie, account ID, email đăng nhập AWS, environment secrets và PII. Chỉ dùng ảnh giả đã có; không tạo application mới để có minh chứng.
 2. Lưu ảnh đã che vào `static/images/jd-match-cv/workshop/`. Ví dụ: `5-4-1-a.png`.
 3. Thay khung ảnh tương ứng bằng ảnh Markdown, giữ ID và mô tả; cập nhật cả EN/VI.
-4. Sau khi chèn, chạy source checker, build Hugo và kiểm tra trang công khai.
+4. Sau khi chèn, kiểm tra thủ công đường dẫn và độ rõ của ảnh trước khi xuất bản.
 
 Ví dụ đường dẫn từ một trang con EN:
 
@@ -63,7 +63,7 @@ Source checker hiện đối chiếu ID của khung ảnh. Khi thay khung bằng
 
 ## Tự đánh giá
 
-Thêm lời mở đầu theo mẫu: đơn vị/chương trình, duration 21/09–21/12/2026, trường/ngành, dự án và kỹ năng. Ghi cutoff 30/11/2026 để không coi phần thời gian tương lai là đã hoàn tất. Bảng giữ mô tả template và lựa chọn người dùng; chỉ đổi ký hiệu được chọn sang ✅. Mục Cần cải thiện gồm học hỏi, chủ động, giao tiếp và giải quyết vấn đề, tương ứng STT 2, 3, 7, 10 đang chọn Khá. Không sao chép hạn chế về kỷ luật của người khác vào bản này.
+Thêm lời mở đầu theo mẫu: đơn vị/chương trình, duration 21/09–21/12/2026, trường/ngành, dự án và kỹ năng. Ghi cutoff 01/12/2026 để không coi phần thời gian tương lai là đã hoàn tất. Bảng giữ mô tả template và lựa chọn người dùng; chỉ đổi ký hiệu được chọn sang ✅. Mục Cần cải thiện gồm học hỏi, chủ động, giao tiếp và giải quyết vấn đề, tương ứng STT 2, 3, 7, 10 đang chọn Khá. Không sao chép hạn chế về kỷ luật của người khác vào bản này.
 
 ## Kiểm tra
 

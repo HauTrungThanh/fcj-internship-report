@@ -1,6 +1,6 @@
 ---
 title: "Xác minh DynamoDB, S3 và IAM"
-date: 2026-11-30T00:00:00+07:00
+date: 2026-12-01T00:00:00+07:00
 weight: 5
 chapter: false
 pre: " <b> 5.4.5. </b> "
@@ -40,7 +40,7 @@ Prefix `cv/` và `logos/` được ứng dụng tạo khi ghi object, không nh�
 
 **Ảnh 5.4.5-B — bucket CV private và object PDF được mã hóa.**
 
-1. Mở bucket `jd-match-cv-demo-cvbucket-msge9gz7gkvk` từ Output `CvBucketName`.
+1. Mở bucket bằng đúng giá trị Output `CvBucketName`; không đoán tên bucket.
 2. Chọn **Permissions**: **Block all public access = On**.
 3. Mở object CV giả → **Properties → Server-side encryption settings**: **SSE-S3**. Đây là mã hóa của object thật; không dùng ảnh này để khẳng định đã thử truy cập trái quyền hoặc đã chụp toàn bộ bucket policy.
 
@@ -79,3 +79,6 @@ Mở **Lambda → API function → Configuration → Permissions → Execution r
 - [DynamoDB Streams](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Streams.html)
 - [S3 encryption](https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingServerSideEncryption.html)
 - [Lambda execution role](https://docs.aws.amazon.com/lambda/latest/dg/lambda-intro-execution-role.html)
+- [DynamoDB — CloudJourney](https://000060.awsfcaj.com/vi/)
+- [Amazon S3 — CloudJourney](https://000057.awsfcaj.com/vi/)
+- [IAM — CloudJourney](https://000002.awsfcaj.com/vi/)

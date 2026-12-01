@@ -21,9 +21,9 @@ Ngày bắt đầu và kết thúc trong bảng là mốc phân bổ công việ
 | Day | Task | Start Date | Completion Date | Reference Material |
 |---|---|---|---|---|
 | Thứ 2 | Thiết kế trạng thái xử lý đơn và event DynamoDB Streams kích hoạt Lambda worker; xác định snapshot rubric/CV cần dùng khi chấm. | 23/11/2026 | 23/11/2026 | [Asynchronous review design](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/docs/AWS-ASYNC-REVIEW.md) |
-| Thứ 3 | Rà worker với role riêng, retry và event trùng; kiểm tra điều kiện cập nhật kết quả để không ghi đè trạng thái mới hơn. | 24/11/2026 | 24/11/2026 | [Lambda and DynamoDB Streams](https://docs.aws.amazon.com/lambda/latest/dg/with-ddb.html) |
-| Thứ 4 | Thiết kế xử lý bản ghi lỗi, SQS failure destination và ba CloudWatch alarm; phân biệt hàng đợi nhận lỗi với queue xử lý chính. | 25/11/2026 | 25/11/2026 | [DynamoDB stream failure handling](https://docs.aws.amazon.com/lambda/latest/dg/services-dynamodb-errors.html) |
-| Thứ 5 | Lập runbook xem log/metric, giữ log 7 ngày và artifact 30 ngày; đối chiếu cấu hình với stack, chuẩn bị kiểm tra nhỏ có giới hạn. | 26/11/2026 | 26/11/2026 | [Amazon CloudWatch](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html) |
+| Thứ 3 | Rà worker với role riêng, retry và event trùng; kiểm tra điều kiện cập nhật kết quả để không ghi đè trạng thái mới hơn. | 24/11/2026 | 24/11/2026 | [Lambda, DynamoDB và xử lý serverless — CloudJourney](https://000078.awsfcaj.com/vi/) |
+| Thứ 4 | Thiết kế xử lý bản ghi lỗi, SQS failure destination và ba CloudWatch alarm; phân biệt hàng đợi nhận lỗi với queue xử lý chính. | 25/11/2026 | 25/11/2026 | [SQS/SNS — CloudJourney](https://000077.awsfcaj.com/vi/) |
+| Thứ 5 | Lập runbook xem log/metric, giữ log 7 ngày và artifact 30 ngày; đối chiếu cấu hình với stack, chuẩn bị kiểm tra nhỏ có giới hạn. | 26/11/2026 | 26/11/2026 | [CloudWatch — CloudJourney](https://000008.awsfcaj.com/vi/) |
 | Thứ 6 | Rà ảnh WebP nhiều kích thước, cache asset theo hash và Brotli/gzip; xác định chỉ số cần đo trước/sau, không suy kết quả từ tốc độ chạy local. | 27/11/2026 | 27/11/2026 | [Asset performance and limits](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/docs/PERFORMANCE-500.md) |
 
 ### Đầu ra và kết quả đối chiếu
@@ -40,9 +40,9 @@ Ngày bắt đầu và kết thúc trong bảng là mốc phân bổ công việ
 ### Tài liệu tham khảo
 
 - [Asynchronous review design](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/docs/AWS-ASYNC-REVIEW.md)
-- [Lambda and DynamoDB Streams](https://docs.aws.amazon.com/lambda/latest/dg/with-ddb.html)
-- [DynamoDB stream failure handling](https://docs.aws.amazon.com/lambda/latest/dg/services-dynamodb-errors.html)
-- [Amazon CloudWatch](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html)
+- [Lambda, DynamoDB và xử lý serverless — CloudJourney](https://000078.awsfcaj.com/vi/)
+- [SQS/SNS — CloudJourney](https://000077.awsfcaj.com/vi/)
+- [CloudWatch — CloudJourney](https://000008.awsfcaj.com/vi/)
 - [Asset performance and limits](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/docs/PERFORMANCE-500.md)
 - [JD Match CV source](https://github.com/HauTrungThanh/JD-Match-Cv)
 - [W62 AWS rollout](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/docs/AWS_ROLLOUT_2026-11-30.md)
