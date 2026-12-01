@@ -84,7 +84,7 @@ Concurrent visitors alone do not determine the bill; request count and frequency
 | 500 users × 1 request | 15,000 | **USD 0.0058 per burst** | **USD 0.51** |
 | 1,000 users × 1 request | 30,000 | **USD 0.0115 per burst** | **USD 0.68** |
 
-The burst cost includes Lambda, one DynamoDB read, Internet response data, and CloudWatch logs. The monthly estimate also includes 1 GB DynamoDB and 2.1 GB S3 storage; logs follow the template's seven-day retention. Per-service amounts and unrounded inputs are in the [reproducible calculation](verification/2026-12-01-concurrent-cost-estimates.json).
+The burst cost includes Lambda, one DynamoDB read, Internet response data, and CloudWatch logs. The monthly estimate also includes 1 GB DynamoDB and 2.1 GB S3 storage; logs follow the template's seven-day retention. Per-service amounts and unrounded inputs are in the [reproducible calculation](https://github.com/HauTrungThanh/fcj-internship-report/blob/main/docs/verification/2026-12-01-concurrent-cost-estimates.json).
 
 | Monthly component | 500 visitors | 1,000 visitors |
 |---|---:|---:|
@@ -99,7 +99,7 @@ These workloads are separate from the USD 2.08/month async-review profile. They 
 
 ![Cost comparison: one read-only request per user per day for 500 and 1,000 users; estimated monthly totals and one-burst cost](../../images/jd-match-cv/cost/concurrent-read-cost-2026-12-01.svg)
 
-**Figure 5.5-C — Cost model for one read-only request per user per day.** The graphic summarizes the assumptions and calculations above; it is not a load-test result. [Detailed inputs and service-level math](../../../docs/verification/2026-12-01-concurrent-cost-estimates.json).
+**Figure 5.5-C — Cost model for one read-only request per user per day.** The graphic summarizes the assumptions and calculations above; it is not a load-test result. [Detailed inputs and service-level math](https://github.com/HauTrungThanh/fcj-internship-report/blob/main/docs/verification/2026-12-01-concurrent-cost-estimates.json).
 
 The visitor count describes a burst of requests; it does not prove the website can handle that load. AWS has no 500/1,000-user load-test result here. Latency, Lambda concurrency limits, DynamoDB partitions, retries, and real request volume can change both user experience and cost.
 
@@ -152,12 +152,12 @@ This calculation covers the sample, not an invoice line item. Do not add it agai
 
 #### Test results
 
-| Item | Results recorded on 30 November 2026 |
-|---|---|
-| Local lint, TypeScript, tests and build | Passed on `feat/auth-profile-docs` at `f606681`; 78 tests succeeded. GitHub CI was not run for this verification. |
-| AWS deployment | jd-match-cv-demo is UPDATE_COMPLETE; both Lambda package hashes match the release. |
-| Public API and guest access checks | 16/16 checks passed: website, assets, job list/detail, publication/deadline dates, public projection and private API protection. |
-| Lambda deployment-check sample | 16 REPORT entries; total billed duration 1,245 ms at 512 MB; highest Max Memory Used 133 MB. |
+| Item | Recorded date | Result |
+|---|---|---|
+| Local lint, TypeScript, tests and build | 1 December 2026 | Passed on `feat/auth-profile-docs` at `f606681`; 78 tests succeeded. GitHub CI was not run for this verification. |
+| AWS deployment | 30 November 2026 | jd-match-cv-demo is UPDATE_COMPLETE; both Lambda package hashes match the release. |
+| Public API and guest access checks | 30 November 2026 | 16/16 checks passed: website, assets, job list/detail, publication/deadline dates, public projection and private API protection. |
+| Lambda deployment-check sample | 30 November 2026 | 16 REPORT entries; total billed duration 1,245 ms at 512 MB; highest Max Memory Used 133 MB. |
 
 Website: [JD Match CV](https://rzknkxhn4fzh7jyinbmeckhtba0mwxmp.lambda-url.ap-southeast-1.on.aws/). These AWS checks used read requests only. Authenticated application and CV-worker flows were not tested end-to-end in this run. There are no cloud load-test results for 500 or 10,000 concurrent users. The latest local profile/theme UI is newer than the AWS release.
 
@@ -177,7 +177,7 @@ The local verification above was run on the new repository's `feat/auth-profile-
 - [CSV exported directly from AWS Pricing Calculator](../../images/jd-match-cv/cost/2026-11-30-calculator-export.csv), preserved as downloaded on 30 November 2026.
 - [Original JSON downloaded through Calculator Export](../../images/jd-match-cv/cost/2026-11-30-calculator-export.json), preserved unchanged. The abbreviated export omits some inputs; use the input ledger as well.
 - [Assumptions and input ledger](https://github.com/HauTrungThanh/fcj-internship-report/blob/main/docs/COST_ESTIMATION_2026-11-30.md).
-- [500/1,000 concurrent-user estimates](https://github.com/HauTrungThanh/fcj-internship-report/blob/main/docs/COST_ESTIMATION_2026-12-01.md) and [calculation JSON](../../docs/verification/2026-12-01-concurrent-cost-estimates.json).
+- [500/1,000 concurrent-user estimates](https://github.com/HauTrungThanh/fcj-internship-report/blob/main/docs/COST_ESTIMATION_2026-12-01.md) and [calculation JSON](https://github.com/HauTrungThanh/fcj-internship-report/blob/main/docs/verification/2026-12-01-concurrent-cost-estimates.json).
 - [Console menus and screenshot instructions, Vietnamese](https://github.com/HauTrungThanh/fcj-internship-report/blob/main/docs/AWS_DEPLOY_SCREENSHOT_GUIDE_VI.md).
 
 **Image 5.5-A — Estimate summary in AWS Pricing Calculator, captured on 30 November 2026.**

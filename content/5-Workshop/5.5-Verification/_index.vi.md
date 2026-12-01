@@ -84,7 +84,7 @@ Số người cùng mở trang chưa đủ để tính hóa đơn; cần biết 
 | 500 người × 1 request | 15.000 | **0,0058 USD/lượt** | **0,51 USD** |
 | 1.000 người × 1 request | 30.000 | **0,0115 USD/lượt** | **0,68 USD** |
 
-Phí tăng thêm của một lượt đồng thời chỉ tính Lambda, một lần đọc DynamoDB, dữ liệu trả ra Internet và CloudWatch log. Ước tính tháng còn gồm 1 GB DynamoDB và 2,1 GB S3; log giữ 7 ngày theo template. Chi tiết chưa làm tròn và từng dịch vụ nằm trong [tệp tính toán có thể chạy lại](verification/2026-12-01-concurrent-cost-estimates.json).
+Phí tăng thêm của một lượt đồng thời chỉ tính Lambda, một lần đọc DynamoDB, dữ liệu trả ra Internet và CloudWatch log. Ước tính tháng còn gồm 1 GB DynamoDB và 2,1 GB S3; log giữ 7 ngày theo template. Chi tiết chưa làm tròn và từng dịch vụ nằm trong [tệp tính toán có thể chạy lại](https://github.com/HauTrungThanh/fcj-internship-report/blob/main/docs/verification/2026-12-01-concurrent-cost-estimates.json).
 
 | Thành phần/tháng | 500 người | 1.000 người |
 |---|---:|---:|
@@ -99,7 +99,7 @@ Phí tăng thêm của một lượt đồng thời chỉ tính Lambda, một l�
 
 ![So sánh chi phí: một request đọc mỗi người mỗi ngày với 500 và 1.000 người; tổng dự toán tháng và phí một lượt](../../../images/jd-match-cv/cost/concurrent-read-cost-2026-12-01.svg)
 
-**Hình 5.5-C — Mô hình một request chỉ đọc/người/ngày.** Hình tóm tắt giả định và phép tính ở trên, không phải kết quả kiểm thử tải. [Input và công thức chi tiết theo dịch vụ](../../../docs/verification/2026-12-01-concurrent-cost-estimates.json).
+**Hình 5.5-C — Mô hình một request chỉ đọc/người/ngày.** Hình tóm tắt giả định và phép tính ở trên, không phải kết quả kiểm thử tải. [Input và công thức chi tiết theo dịch vụ](https://github.com/HauTrungThanh/fcj-internship-report/blob/main/docs/verification/2026-12-01-concurrent-cost-estimates.json).
 
 Con số đồng thời mô tả một đợt request, không chứng minh website chịu được tải đó. Chưa có kiểm thử tải AWS cho 500/1.000 người; độ trễ, giới hạn đồng thời Lambda, partition DynamoDB và số request thực tế có thể làm thay đổi trải nghiệm lẫn chi phí.
 
@@ -152,12 +152,12 @@ Mẫu kiểm tra triển khai có 16 request được ghép với đúng 16 dòn
 
 #### Kết quả kiểm thử
 
-| Hạng mục | Kết quả ghi nhận ngày 30/11/2026 |
-|---|---|
-| Kiểm tra local: lint, TypeScript, test và build | Đạt trên nhánh `feat/auth-profile-docs`, revision `f606681`; 78 tests thành công. Lần kiểm tra này không chạy GitHub CI. |
-| Triển khai AWS | Stack jd-match-cv-demo ở trạng thái UPDATE_COMPLETE; hai gói Lambda khớp hash triển khai. |
-| Kiểm tra API công khai và quyền khách | 16/16 checks đạt: trang web, assets, danh sách/chi tiết việc làm, ngày đăng/hạn nộp, dữ liệu công khai và chặn API riêng tư. |
-| Lambda của mẫu kiểm tra | 16 REPORT; tổng billed duration 1.245 ms, cấu hình 512 MB; Max Memory Used lớn nhất 133 MB. |
+| Hạng mục | Ngày ghi nhận | Kết quả |
+|---|---|---|
+| Kiểm tra local: lint, TypeScript, test và build | 01/12/2026 | Đạt trên nhánh `feat/auth-profile-docs`, revision `f606681`; 78 tests thành công. Lần kiểm tra này không chạy GitHub CI. |
+| Triển khai AWS | 30/11/2026 | Stack jd-match-cv-demo ở trạng thái UPDATE_COMPLETE; hai gói Lambda khớp hash triển khai. |
+| Kiểm tra API công khai và quyền khách | 30/11/2026 | 16/16 checks đạt: trang web, assets, danh sách/chi tiết việc làm, ngày đăng/hạn nộp, dữ liệu công khai và chặn API riêng tư. |
+| Lambda của mẫu kiểm tra | 30/11/2026 | 16 REPORT; tổng billed duration 1.245 ms, cấu hình 512 MB; Max Memory Used lớn nhất 133 MB. |
 
 Website: [JD Match CV](https://rzknkxhn4fzh7jyinbmeckhtba0mwxmp.lambda-url.ap-southeast-1.on.aws/). Đợt kiểm tra AWS trên chỉ dùng request đọc. Luồng có đăng nhập và worker xử lý CV chưa được kiểm thử end-to-end trong đợt này; chưa có kết quả thử tải 500 hoặc 10.000 người đồng thời. Giao diện hồ sơ và sáng/tối ở bản local mới hơn phiên bản AWS.
 
@@ -177,7 +177,7 @@ Các kiểm tra local ở trên chạy trên nhánh `feat/auth-profile-docs` c�
 - [CSV xuất trực tiếp từ AWS Pricing Calculator](../../../images/jd-match-cv/cost/2026-11-30-calculator-export.csv), lưu nguyên file tải về ngày 30/11/2026.
 - [JSON tải thật qua Calculator Export](../../../images/jd-match-cv/cost/2026-11-30-calculator-export.json), giữ nguyên nội dung. JSON rút gọn thiếu một số input, nên cần đối chiếu thêm hồ sơ inputs.
 - [Hồ sơ giả định dự toán MVP](https://github.com/HauTrungThanh/fcj-internship-report/blob/main/docs/COST_ESTIMATION_2026-11-30.md).
-- [Tính toán 500/1.000 người đồng thời](https://github.com/HauTrungThanh/fcj-internship-report/blob/main/docs/COST_ESTIMATION_2026-12-01.md) và [kết quả chi tiết dạng JSON](../../../docs/verification/2026-12-01-concurrent-cost-estimates.json).
+- [Tính toán 500/1.000 người đồng thời](https://github.com/HauTrungThanh/fcj-internship-report/blob/main/docs/COST_ESTIMATION_2026-12-01.md) và [kết quả chi tiết dạng JSON](https://github.com/HauTrungThanh/fcj-internship-report/blob/main/docs/verification/2026-12-01-concurrent-cost-estimates.json).
 - [Hướng dẫn từng menu Console và khung ảnh cần chụp](https://github.com/HauTrungThanh/fcj-internship-report/blob/main/docs/AWS_DEPLOY_SCREENSHOT_GUIDE_VI.md).
 
 **Ảnh 5.5-A — Tổng dự toán trong AWS Pricing Calculator, chụp ngày 30/11/2026.**
