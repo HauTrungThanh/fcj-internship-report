@@ -42,7 +42,7 @@ Open the application list and check the count before submission. This run starte
 
 ### 2. Submit a CV from a candidate account
 
-On the job details page, select **Đăng nhập để ứng tuyển** (Sign in to apply). If signed out, the website opens **Đăng nhập** (Sign in). To create a fictional candidate account, use **Đăng ký** (Register) at the bottom of the form.
+If you are signed out, the job details page displays **Đăng nhập để ứng tuyển** (Sign in to apply). Select it to open the sign-in form. If you do not have a candidate account, select **Đăng ký** (Register) at the bottom of the form.
 
 ![Sign-in form and Register link](../../../images/jd-match-cv/workshop/annotated/5-4-8-sign-in-guide.png)
 

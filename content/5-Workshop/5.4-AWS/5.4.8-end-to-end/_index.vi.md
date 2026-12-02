@@ -42,7 +42,7 @@ Mở danh sách hồ sơ của tin. Kiểm tra số hồ sơ trước khi ứng 
 
 ### 2. Nộp CV bằng tài khoản ứng viên
 
-Từ trang chi tiết tin, bấm **Đăng nhập để ứng tuyển**. Khi chưa đăng nhập, hệ thống mở trang **Đăng nhập**. Nếu chưa có tài khoản ứng viên thử, chọn **Đăng ký** ở cuối form.
+Nếu chưa đăng nhập, trang chi tiết tin tuyển dụng sẽ hiển thị nút **Đăng nhập để ứng tuyển**. Bấm nút này để mở biểu mẫu **Đăng nhập**. Nếu chưa có tài khoản ứng viên, chọn **Đăng ký** ở cuối biểu mẫu.
 
 ![Form đăng nhập và liên kết Đăng ký](../../../../images/jd-match-cv/workshop/annotated/5-4-8-sign-in-guide.png)
 
