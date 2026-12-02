@@ -10,11 +10,9 @@ pre: " <b> 5.6. </b> "
 
 Sign in to the AWS Console with an authorized identity. In the upper right, choose **Asia Pacific (Singapore)** (`ap-southeast-1`). Find **CloudFormation** and choose **Stacks** in the left menu. If the list is empty, check the Region first.
 
-![Singapore Region and Stacks in the CloudFormation sidebar](../../images/jd-match-cv/workshop/annotated/5-4-3-1-cloudformation-stacks.png)
+In **Stacks**, look for the exact name in your lab record. The **Active** filter in the screenshot shows two stacks: **`jd-match-cv-demo`** (website, **UPDATE_COMPLETE**) and **`jd-match-cv-artifacts`** (deployment packages, **CREATE_COMPLETE**). Leave both in place when cleaning up your lab. If the lab stack is absent, check the account and Region. To confirm a stack was deleted, look for **DELETE_COMPLETE** as described in step 4.
 
-In **Stacks**, look for the exact name in your lab record. Leave **`jd-match-cv-demo`** (website) and **`jd-match-cv-artifacts`** (deployment packages) in place. The screenshot shows **`jd-match-cv-workshop-artifacts`** in **REVIEW_IN_PROGRESS**; this artifact entry does not establish that the application lab stack **`jd-match-cv-workshop`** was created. If the application lab stack is absent, check its account and Region against your lab record.
-
-![Stack list showing the website, deployment artifacts, and workshop artifact entry in REVIEW_IN_PROGRESS](../../images/jd-match-cv/workshop/annotated/5-6-stack-list.png)
+![Active stack list: website UPDATE_COMPLETE and artifact stack CREATE_COMPLETE](../../images/jd-match-cv/workshop/annotated/5-6-active-stacks-2026-12-02.png)
 
 ## 2. Check the stack before opening the delete action
 
@@ -22,7 +20,7 @@ The screenshots use **`jd-match-cv-demo`**, the website stack, to show where the
 
 **Stack info.** Select **Stack info** and check the stack name, **Status**, and Region. Open **Tags** if your lab record uses tags to record ownership or environment.
 
-![Stack info showing the website stack name and UPDATE_COMPLETE status](../../images/jd-match-cv/workshop/annotated/5-6-stack-info.png)
+![Stack info showing the website stack name and UPDATE_COMPLETE status](../../images/jd-match-cv/workshop/annotated/5-6-stack-info-2026-12-02.png)
 
 **Resources.** Select **Resources**. Use **Logical ID**, **Physical ID**, and **Type** to identify each resource before deciding what to keep. The screenshot marks the Lambda **ApiFunction** row as an example.
 

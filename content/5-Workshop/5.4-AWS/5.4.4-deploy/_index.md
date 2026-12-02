@@ -24,13 +24,13 @@ In the left **CloudFormation** navigation, open **Stacks** (1). Select the exact
 
 The left menu confirms you are in **CloudFormation → Stacks**. In the selected stack's tab bar, choose **Change sets** (3). The table is empty in this capture. The **Last executed change set** panel below it links to the most recent completed change set.
 
-![Image 5.4.4-3 — Change sets tab and Last executed change set panel](../../../../images/jd-match-cv/workshop/annotated/5-4-4-3-change-sets-tab.png)
+![Image 5.4.4-3 — Change sets tab and Last executed change set panel](../../../../images/jd-match-cv/workshop/annotated/5-4-4-change-sets-tab-2026-12-02.png)
 
 ### 4. Open the recorded change set
 
 Open the link under **Last executed change set** to read its history. The capture records execution time **1 December 2026, 12:33:10 UTC+07**. The ARN is blurred in the image.
 
-![Image 5.4.4-4 — execution time for the last executed change set](../../../../images/jd-match-cv/workshop/annotated/5-4-4-4-last-executed.png)
+![Image 5.4.4-4 — execution time for the last executed change set](../../../../images/jd-match-cv/workshop/annotated/5-4-4-last-executed-2026-12-02.png)
 
 ### 5. Check its status
 

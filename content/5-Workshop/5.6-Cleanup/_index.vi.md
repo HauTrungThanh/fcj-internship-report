@@ -10,11 +10,9 @@ pre: " <b> 5.6. </b> "
 
 Đăng nhập AWS Console bằng danh tính được cấp quyền. Ở góc trên bên phải, chọn **Asia Pacific (Singapore)** (`ap-southeast-1`). Tìm **CloudFormation** và chọn **Stacks** trong menu bên trái. Nếu danh sách trống, kiểm tra lại Region trước.
 
-![Region Singapore và mục Stacks trong menu CloudFormation](../../../images/jd-match-cv/workshop/annotated/5-4-3-1-cloudformation-stacks.png)
+Trong **Stacks**, tìm đúng tên đã ghi trong hồ sơ lab. Ảnh dưới cho thấy bộ lọc **Active** đang hiển thị hai stack: **`jd-match-cv-demo`** (website, **UPDATE_COMPLETE**) và **`jd-match-cv-artifacts`** (gói triển khai, **CREATE_COMPLETE**). Giữ nguyên cả hai khi dọn lab. Nếu không thấy stack lab cần dọn, đối chiếu lại tài khoản và Region. Để xác nhận một stack đã xóa xong, kiểm tra trạng thái **DELETE_COMPLETE** theo bước 4.
 
-Trong **Stacks**, tìm đúng tên đã ghi trong hồ sơ lab. Giữ nguyên **`jd-match-cv-demo`** (website) và **`jd-match-cv-artifacts`** (gói triển khai). Ảnh dưới có **`jd-match-cv-workshop-artifacts`** ở trạng thái **REVIEW_IN_PROGRESS**; đây là mục artifact, không xác nhận stack ứng dụng lab **`jd-match-cv-workshop`** đã được tạo. Nếu không thấy stack ứng dụng lab, đối chiếu lại tài khoản và Region trong hồ sơ lab.
-
-![Danh sách stack phân biệt website, artifact dùng chung và mục workshop artifact đang REVIEW_IN_PROGRESS](../../../images/jd-match-cv/workshop/annotated/5-6-stack-list.png)
+![Danh sách Active: stack website UPDATE_COMPLETE và stack artifact CREATE_COMPLETE](../../../images/jd-match-cv/workshop/annotated/5-6-active-stacks-2026-12-02.png)
 
 ## 2. Kiểm tra trước khi mở thao tác xóa
 
@@ -22,7 +20,7 @@ Các ảnh dưới dùng stack website **`jd-match-cv-demo`** để chỉ vị t
 
 **Stack info.** Chọn tab **Stack info** và đọc tên stack, **Status** và Region. Xem **Tags** nếu hồ sơ lab dùng tag để ghi chủ sở hữu hoặc môi trường.
 
-![Stack info: tên stack website và trạng thái UPDATE_COMPLETE](../../../images/jd-match-cv/workshop/annotated/5-6-stack-info.png)
+![Stack info: tên stack website và trạng thái UPDATE_COMPLETE](../../../images/jd-match-cv/workshop/annotated/5-6-stack-info-2026-12-02.png)
 
 **Resources.** Chọn **Resources**. Dùng cột **Logical ID**, **Physical ID** và **Type** để xác định từng tài nguyên trước khi quyết định giữ lại. Ảnh khoanh dòng Lambda **ApiFunction** làm ví dụ.
 

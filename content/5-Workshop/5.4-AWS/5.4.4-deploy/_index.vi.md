@@ -22,13 +22,13 @@ Trong menu bên trái **CloudFormation**, mở **Stacks** (1). Chọn đúng dò
 
 Menu bên trái cho biết bạn đang ở **CloudFormation → Stacks**. Trong thanh tab của stack đã chọn, chọn **Change sets** (3). Ảnh chụp cho thấy danh sách đang trống; phần **Last executed change set** bên dưới là nơi mở change set đã chạy gần nhất.
 
-![Ảnh 5.4.4-3 — vị trí tab Change sets trong chi tiết stack](../../../../images/jd-match-cv/workshop/annotated/5-4-4-3-change-sets-tab.png)
+![Ảnh 5.4.4-3 — vị trí tab Change sets trong chi tiết stack](../../../../images/jd-match-cv/workshop/annotated/5-4-4-change-sets-tab-2026-12-02.png)
 
 ### 4. Chọn change set cần xem
 
 Nếu vừa tạo change set mới, tìm đúng tên trong bảng **Change sets**, rồi mở tên đó để kiểm tra. Ảnh hiện tại ghi nhận bảng trống tại thời điểm chụp nên chưa có change set mới đang chờ rà. Nếu cần xem lần cập nhật gần nhất, mở liên kết trong **Last executed change set**; mốc ghi trên ảnh là **01/12/2026 12:33:10 UTC+07**.
 
-![Ảnh 5.4.4-4 — mở Last executed change set và đối chiếu thời điểm thực thi](../../../../images/jd-match-cv/workshop/annotated/5-4-4-4-last-executed.png)
+![Ảnh 5.4.4-4 — mở Last executed change set và đối chiếu thời điểm thực thi](../../../../images/jd-match-cv/workshop/annotated/5-4-4-last-executed-2026-12-02.png)
 
 ### 5. Xác nhận trạng thái change set
 

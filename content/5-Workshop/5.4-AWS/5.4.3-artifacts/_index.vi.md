@@ -10,9 +10,9 @@ pre: " <b> 5.4.3. </b> "
 
 Mở **CloudFormation → Stacks** tại **Asia Pacific (Singapore)**. Danh sách có hai stack riêng: `jd-match-cv-demo` chạy ứng dụng và `jd-match-cv-artifacts` giữ gói triển khai. Chọn đúng stack theo nội dung cần kiểm tra.
 
-![Ảnh 5.4.3-1 — hai stack ứng dụng và artifact trong cùng khu vực](../../../../images/jd-match-cv/workshop/annotated/5-4-3-1-cloudformation-stacks.png)
+![Ảnh 5.4.3-1 — danh sách Active của hai stack và trạng thái](../../../../images/jd-match-cv/workshop/annotated/5-6-active-stacks-2026-12-02.png)
 
-**Ảnh 5.4.3-1:** số (1) chỉ mục **Stacks** trên menu CloudFormation; (2) là stack ứng dụng; (3) là stack artifact. Thanh bên trái giúp xác định vị trí trong Console, còn Region **Asia Pacific (Singapore)** nằm ở góc trên bên phải.
+Trong ảnh, bộ lọc **Active** hiển thị `jd-match-cv-demo` ở **UPDATE_COMPLETE** và `jd-match-cv-artifacts` ở **CREATE_COMPLETE**. Mục **Stacks** nằm trên menu bên trái.
 
 ### 2. Xem Resources và Outputs của stack ứng dụng
 

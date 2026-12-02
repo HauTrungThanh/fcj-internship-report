@@ -10,9 +10,9 @@ pre: " <b> 5.4.3. </b> "
 
 Open **CloudFormation → Stacks** in **Asia Pacific (Singapore)**. The list contains two separate stacks: `jd-match-cv-demo` runs the application, while `jd-match-cv-artifacts` holds deployment packages. Select the stack that matches the item you need to inspect.
 
-![Image 5.4.3-1 — application and artifact stacks in the same Region](../../../../images/jd-match-cv/workshop/annotated/5-4-3-1-cloudformation-stacks.png)
+![Image 5.4.3-1 — the two stacks and their statuses in the Active list](../../../../images/jd-match-cv/workshop/annotated/5-6-active-stacks-2026-12-02.png)
 
-**Image 5.4.3-1:** marker (1) points to **Stacks** in the CloudFormation sidebar; (2) identifies the application stack; (3) identifies the artifact stack. The sidebar shows the Console location, and **Asia Pacific (Singapore)** appears at the upper right.
+The **Active** filter shows `jd-match-cv-demo` in **UPDATE_COMPLETE** and `jd-match-cv-artifacts` in **CREATE_COMPLETE**. Use **Stacks** in the left sidebar to find this view.
 
 ### 2. Read Resources and Outputs for the application stack
 
