@@ -28,27 +28,29 @@ Lần chạy lịch sử dùng một ứng viên giả, JD Published còn hạn 
 
 **Ảnh 5.4.8-A — minh chứng JD và rubric lịch sử.**
 
-> **Ảnh 5.4.8-A — `MISSING EVIDENCE`:** Chụp lại JD công khai, công ty, hạn nộp và yêu cầu đăng nhập theo khung ngang; dùng khung viền rỗng đánh số.
+![1 — vị trí, công ty và hạn nộp; 2 — đăng nhập để ứng tuyển](../../../../images/jd-match-cv/workshop/annotated/5-4-8-a-public-job-annotated.png)
 >
-> **Ảnh 5.4.8-A2 — `MISSING EVIDENCE`:** Chụp lại rubric HR theo khung ngang, đủ nét đọc và có khung viền rỗng.
+![1 — rubric HR và trọng số tiêu chí](../../../../images/jd-match-cv/workshop/annotated/5-4-8-a2-hr-rubric-annotated.png)
 >
-> **Ảnh 5.4.8-A3 — `MISSING EVIDENCE`:** Chụp lại trạng thái 0 hồ sơ trước lần gửi theo khung ngang; không phóng ảnh dọc cũ.
+![1 — chưa có hồ sơ; 2 — danh sách trống](../../../../images/jd-match-cv/workshop/annotated/5-4-8-a3-zero-applications-annotated.png)
 
 ### 2. Minh chứng đơn ứng tuyển
 
-Lần chạy lịch sử ghi nhận ứng viên giả mở trang đăng nhập từ JD, chọn `workshop-candidate-e2e.pdf` và gửi một đơn. Ảnh có sẵn ghi tên file trước khi gửi; ảnh đăng nhập/đăng ký dọc cần thay lại. Không lặp lại đăng ký hoặc gửi đơn trên production để tạo ảnh.
+Lần chạy lịch sử ghi nhận ứng viên giả mở trang đăng nhập từ JD, chọn `workshop-candidate-e2e.pdf` và gửi một đơn. Ảnh đăng nhập có sẵn chứa thông tin tài khoản nên không đưa vào report; ảnh form đăng ký bị cắt, cần thay bằng ảnh đọc rõ. Không lặp lại đăng ký hoặc gửi đơn trên production để tạo ảnh.
 
-> **Ảnh 5.4.8-B1 — `MISSING EVIDENCE`:** Chụp lại trang đăng nhập theo khung ngang, có ngữ cảnh JD và không lộ thông tin tài khoản.
+> **Ảnh 5.4.8-B1 — `MISSING EVIDENCE`:** Chụp trang đăng nhập có ngữ cảnh JD. Dùng tài khoản giả, xóa email/mật khẩu đã nhập và căn khung để đọc rõ các nút đăng nhập.
 >
-> **Ảnh 5.4.8-B2 — `MISSING EVIDENCE`:** Chụp lại form đăng ký trống theo khung ngang, không có thông tin xác thực hoặc dữ liệu cá nhân.
+> **Ảnh 5.4.8-B2 — `MISSING EVIDENCE`:** Chụp form đăng ký trống, thấy đủ các trường và nút tạo tài khoản. Không để lộ thông tin xác thực hoặc dữ liệu cá nhân.
 
 **Ảnh 5.4.8-B — tệp đã chọn trước khi gửi, chụp 30/11/2026.**
 
-![Ảnh ngang 5.4.8-B — CV PDF giả đã chọn trước khi gửi; (1) tệp, (2) nút gửi](../../../../images/jd-match-cv/workshop/5-4-8-11-cv-submit-landscape.png)
+![1 — CV giả đã chọn; 2 — nút nộp](../../../../images/jd-match-cv/workshop/annotated/5-4-8-b2-run1-cv-ready-annotated.png)
 
 Trang đơn đã nộp ghi nhận đúng tin, công ty, tệp và trạng thái đầu **Đã nộp**. HTTP status không được thu.
 
-> **Ảnh 5.4.8-B3 — `MISSING EVIDENCE`:** Chụp lại đơn đã nộp theo khung ngang, đủ nét và có khung viền rỗng đánh số. Không gửi đơn mới trên production.
+![1 — đơn ứng tuyển giả đã gửi; 2 — trạng thái ban đầu](../../../../images/jd-match-cv/workshop/annotated/5-4-8-b3-submitted-annotated.png)
+
+Khung đánh dấu chỉ tin đã nộp và trạng thái **Đã nộp**.
 ### 3. Đối chiếu S3, DynamoDB và worker
 
 **Ảnh 5.4.8-C — cùng một đơn trên DynamoDB, S3 và worker, chụp 30/11/2026.**
@@ -94,16 +96,16 @@ Worker `completed` chỉ nghĩa là đã kết thúc xử lý. HR thấy **0/100
 Ảnh HR lịch sử ghi một hồ sơ giả, file `workshop-candidate-e2e.pdf` và đúng tin **Frontend Developer Intern / Mạch số Studio**.
 Rubric **JavaScript** có trích dẫn **Trang 1**, điểm **0/100** và yêu cầu HR xác nhận.
 
-![Ảnh ngang 5.4.8-D — HR xem ứng viên giả; (1) đơn được chọn, (2) phần kết quả](../../../../images/jd-match-cv/workshop/5-4-8-44-hr-review-landscape.png)
+![HR xem ứng viên giả và kết quả review](../../../../images/jd-match-cv/workshop/annotated/5-4-8-d-hr-review-run1-annotated.png)
 
 Sau khi HR chuyển sang **Đang xem xét**, trạng thái vẫn còn khi danh sách được tải lại.
 4. Lịch sử ghi HR cập nhật lúc **13:31 ngày 30/11/2026**. Truy vấn lại đúng khóa DynamoDB: `status="Đang xem xét"`, sự kiện `previousStatus="Đã nộp"`, `newStatus="Đang xem xét"`, `changedAt="2026-11-30T06:31:08.464Z"`. Không thay đổi hồ sơ thật.
 
-![Ảnh ngang 5.4.8-D — trạng thái HR đã chuyển sang Đang xem xét](../../../../images/jd-match-cv/workshop/5-4-8-45-hr-status-landscape.png)
+![Trạng thái HR và lịch sử sau khi cập nhật](../../../../images/jd-match-cv/workshop/annotated/5-4-8-d-hr-status-run1-annotated.png)
 
 Lần thử tải CV trả `{"error":"Vui lòng đăng nhập để tiếp tục."}`; không thu status HTTP và file không tải được. Chưa xác định nguyên nhân.
 
-![Lỗi xác thực khi HR mở link tải CV giả](../../../../images/jd-match-cv/e2e-2026-11-30/46-hr-download-auth-error.jpg)
+![1 — HR tải CV nhưng hệ thống yêu cầu đăng nhập](../../../../images/jd-match-cv/workshop/annotated/5-4-8-d1-download-error-annotated.png)
 
 Ứng viên ca đầu chưa đăng nhập lại để xác minh trạng thái; ca thứ hai được ghi nhận độc lập ở mục 7.
 7. Kiểm tra HR khác công ty/ứng viên thứ hai chỉ trên account và đơn giả được duyệt. Lần này chưa chạy ca truy cập chéo quyền; không suy ra từ S3 private hoặc khách bị chặn.
@@ -120,7 +122,7 @@ Lần thử tải CV trả `{"error":"Vui lòng đăng nhập để tiếp tục
 | HR tải CV gốc | FAIL: yêu cầu đăng nhập; chưa hoàn tất download | 5.4.8-D |
 | Ứng viên thấy trạng thái mới; truy cập ngoài quyền bị chặn | Chưa nghiệm thu toàn ca | 5.4.8-D |
 
-Các ảnh E2E bên dưới là hồ sơ lịch sử chụp **30/11/2026**, trước revision dự án mới `d350ca3a4cb40bd83214fe92adc490ac27f6a663` được cập nhật lên website ngày 01/12/2026. Chúng ghi nhận ca đầu chưa PASS do tải CV lỗi và thiếu quan sát ứng viên; ca thứ hai bổ sung quan sát trạng thái ứng viên, nhưng lỗi tải CV còn. Các ảnh này không chứng minh luồng E2E sau cập nhật 01/12. Chưa có ảnh E2E ngang mới cho revision hiện tại. Không chạy lại luồng ghi dữ liệu trên website đang dùng chỉ để tạo ảnh nếu chưa có người lớn phụ trách account/chi phí giám sát. Khi có lỗi HTTP 5xx, AccessDenied, tệp không khớp hoặc trạng thái không cập nhật, dừng và giao người phụ trách kiểm tra log.
+Các ảnh E2E bên dưới được chụp **30/11/2026**, trước khi revision `d350ca3a4cb40bd83214fe92adc490ac27f6a663` cập nhật lên website ngày 01/12/2026. Đây là minh chứng lịch sử, không chứng minh luồng E2E của revision mới. Ca đầu chưa PASS do tải CV lỗi và chưa xác minh trạng thái phía ứng viên; ca hai bổ sung phần xác minh trạng thái nhưng lỗi tải CV còn. Không gửi đơn hoặc đổi trạng thái production lần nữa chỉ để tạo ảnh. Nếu gặp HTTP 5xx, AccessDenied, tệp không khớp hoặc trạng thái không cập nhật, dừng và nhờ người được chủ tài khoản ủy quyền kiểm tra log.
 
 ### 6. Xử lý tình huống đổi phiên giữa các tab
 
@@ -145,25 +147,29 @@ Ca thứ hai được duyệt riêng: tạo thêm **một ứng viên giả**, n
 
 Ca thứ hai ghi nhận ứng viên giả **Workshop Candidate E2E 2**, đúng JD/company và một application với PDF mẫu. Ảnh lịch sử cho thấy trạng thái **Đã nộp**; lần thu không tạo benchmark tải.
 
-![Ứng viên giả thứ hai đăng nhập đúng vai trò](../../../../images/jd-match-cv/e2e-2026-11-30/56-run2-candidate-signed-in.jpg)
+![Ứng viên giả thứ hai đã đăng nhập](../../../../images/jd-match-cv/e2e-2026-11-30/56-run2-candidate-signed-in.jpg)
 
-> **Ảnh 5.4.8-B4 — `MISSING EVIDENCE`:** Ảnh PDF sẵn trước khi gửi hiện có cần chụp lại ngang, sắc nét; không gửi application mới trên production.
+![Ca hai: 1 — PDF giả đã chọn; 2 — nút nộp](../../../../images/jd-match-cv/workshop/annotated/5-4-8-b4-run2-pdf-submit-annotated.png)
 
-> **Ảnh 5.4.8-C2 — `MISSING EVIDENCE`:** Ảnh DynamoDB ca hai bị cắt ngang, không đọc đủ trường. Chụp lại bằng người phụ trách từ đúng item giả; không suy diễn nội dung ngoài khung.
+![Ca hai: đơn đã gửi và trạng thái ban đầu](../../../../images/jd-match-cv/workshop/annotated/5-4-8-b4-run2-submitted-annotated.png)
+
+> **Ảnh 5.4.8-C2 — `MISSING EVIDENCE`:** Thay ảnh DynamoDB ca hai bị cắt bằng ảnh đọc được của đúng item giả. Giữ các trường cần đối chiếu trong khung; không suy diễn giá trị ngoài ảnh.
 
 Ảnh HR lịch sử ghi rubric JavaScript với trích dẫn trang 1, nhãn **Cần HR xác nhận** và tổng **0/100**. HR chuyển trạng thái sang **Đang xem xét** lúc **14:30:28 giờ Việt Nam**; dữ liệu lịch sử có `changedAt=2026-11-30T07:30:28.527Z` và request ID `08f844fe-e22f-4e3a-9c2b-97c6a83106b4`.
 
-> **Ảnh 5.4.8-D3 — `MISSING EVIDENCE`:** Ảnh HR ca hai quá hẹp khi hiển thị; cần ảnh ngang mới, đủ độ phân giải.
+![HR ca hai: (1) ứng viên được chọn; (2) kết quả review](../../../../images/jd-match-cv/workshop/annotated/5-4-8-d3-hr-review-crop-annotated.png)
 >
-> **Ảnh 5.4.8-D4 — `MISSING EVIDENCE`:** Ảnh trạng thái và lịch sử sau reload cần chụp ngang, có đủ nội dung đọc được.
+![Trạng thái HR ca hai và lịch sử đã lưu](../../../../images/jd-match-cv/workshop/annotated/5-4-8-d4-hr-status-history-crop-annotated.png)
 >
-> **Ảnh 5.4.8-C4 — `MISSING EVIDENCE`:** Ảnh DynamoDB sau HR transition không đọc đủ JSON; chụp lại khung cần thiết, giữ thông tin giả và che định danh nhạy cảm.
+> **Ảnh 5.4.8-C4 — `MISSING EVIDENCE`:** Thay ảnh DynamoDB status history bị cắt bằng ảnh đọc được của bản ghi giả; che định danh không cần cho phần giải thích.
 >
-> **Ảnh 5.4.8-E — `MISSING EVIDENCE`:** Ảnh trạng thái/notification của candidate quá hẹp; chụp lại ngang ở độ phân giải đủ đọc.
+![Ứng viên ca hai: (1) thông báo chưa đọc; (2) trạng thái **Đang xem xét**](../../../../images/jd-match-cv/workshop/annotated/5-4-8-e-candidate-notification-crop-annotated.png)
 
 Ảnh S3 ca hai ghi metadata/checksum cùng PDF mẫu. Log worker ghi START **07:19:36.375Z**, END/REPORT **07:19:37.605Z**, duration **1229.61 ms**, billed **1698 ms**, memory **118 MB**, init **468.27 ms**. Log không có application ID nên đây là tương quan thời gian/item, không phải distributed trace. Không đo tải.
 
-> **Ảnh 5.4.8-C3 — `MISSING EVIDENCE`:** Ảnh metadata object S3 cần chụp lại ngang, giữ key, thời gian, kích thước, mã hóa và checksum đọc được.
+![S3 ca hai: key, Region, thời gian, kích thước; URI và ARN đã che](../../../../images/jd-match-cv/workshop/annotated/5-4-8-c3-s3-object-facts-annotated.png)
+
+![S3 ca hai: mã hóa và checksum](../../../../images/jd-match-cv/workshop/annotated/5-4-8-c3-s3-encryption-checksum-annotated.png)
 
 ![START END REPORT trong cửa sổ ca thứ hai](../../../../images/jd-match-cv/e2e-2026-11-30/65-run2-worker-log.jpg)
 | Phạm vi ca thứ hai | Kết quả |

@@ -21,12 +21,12 @@ Hệ thống đang dùng stack artifact `jd-match-cv-artifacts` tại `ap-southe
 
 **Ảnh 5.4.3-A — danh sách stack đã có, chụp 29/11/2026.**
 
-1. Ảnh ngang đánh dấu (1) region và (2) tên/trạng thái stack artifact.
+1. Ảnh đánh dấu (1) region và (2) tên/trạng thái stack artifact.
 2. Ảnh này xác nhận stack xuất hiện trong danh sách tại thời điểm chụp, không thay thế ảnh **Resources** hoặc **Outputs**.
 
 ![Ảnh ngang region và stack artifact hiện có](../../../../images/jd-match-cv/workshop/5-4-1-b-stacks-landscape-annotated.png)
 
-**Ảnh 5.4.3-A2 — `MISSING EVIDENCE`:** Chụp trang CloudFormation **Resources** và **Outputs** theo hai ảnh ngang riêng. Khoanh `ArtifactBucket`, `ArtifactBucketName` bằng khung viền rỗng; che ID nhạy cảm.
+**Ảnh 5.4.3-A2 — `MISSING EVIDENCE`:** Chụp riêng trang CloudFormation **Resources** và **Outputs**, căn khung để đọc rõ các trường cần xem. Khoanh `ArtifactBucket`, `ArtifactBucketName` bằng khung viền rỗng; che ID nhạy cảm.
 
 ### 3. Kiểm tra thuộc tính S3
 
@@ -41,7 +41,7 @@ Mở **S3 → bucket artifact → Permissions / Properties / Management** và đ
 | Lifecycle | Expire object sau 30 ngày; abort multipart upload chưa hoàn tất sau 1 ngày |
 | CloudFormation policy | `DeletionPolicy: Retain`, `UpdateReplacePolicy: Retain` |
 
-**Ảnh 5.4.3-B — thuộc tính bucket artifact thực tế.** Ảnh cũ còn chờ thay bằng ảnh ngang rõ nét nếu khung không đọc được ở độ phân giải gốc.
+**Ảnh 5.4.3-B — thuộc tính bucket artifact thực tế.** Chụp lại ảnh nào khó đọc; căn gần phần cài đặt cần xem và giữ tên trang hoặc bucket để người đọc biết mình đang ở đâu.
 
 1. Mở bucket từ Output, chọn **Permissions**; **Block all public access** đang **On**.
 2. Chọn **Properties → Default encryption**; ghi nhận **SSE-S3**.

@@ -28,27 +28,29 @@ The recorded run used one fictional candidate, a published job with a valid dead
 
 **Image 5.4.8-A — historical job and rubric evidence.**
 
-> **Image 5.4.8-A — `MISSING EVIDENCE`:** Recapture the public job, company, deadline, and sign-in requirement in landscape with hollow numbered outlines.
+![1 — job and company, deadline; 2 — sign-in to apply](../../../images/jd-match-cv/workshop/annotated/5-4-8-a-public-job-annotated.png)
 >
-> **Image 5.4.8-A2 — `MISSING EVIDENCE`:** Recapture the HR rubric in landscape at readable resolution with hollow outline callouts.
+![1 — HR rubric and criteria weights](../../../images/jd-match-cv/workshop/annotated/5-4-8-a2-hr-rubric-annotated.png)
 >
-> **Image 5.4.8-A3 — `MISSING EVIDENCE`:** Recapture the pre-submission zero-application state in landscape; do not enlarge the old portrait capture.
+![1 — zero applications; 2 — empty results](../../../images/jd-match-cv/workshop/annotated/5-4-8-a3-zero-applications-annotated.png)
 
 ### 2. Candidate submission evidence
 
-The historical run records the candidate reaching the selected job's sign-in page, then choosing `workshop-candidate-e2e.pdf` and submitting one application. The report has one landscape image of the selected file; the portrait sign-in and registration captures need replacement. Do not repeat candidate registration or submission on production to recreate these images.
+The historical run records the candidate reaching the selected job's sign-in page, then choosing `workshop-candidate-e2e.pdf` and submitting one application. Do not repeat candidate registration or submission on production to recreate screenshots. The old sign-in capture contains account details, so it is excluded; the empty registration capture is clipped and needs a readable replacement.
 
-> **Image 5.4.8-B1 — `MISSING EVIDENCE`:** Recapture the sign-in page in landscape, with selected-job context and no account details.
+> **Image 5.4.8-B1 — `MISSING EVIDENCE`:** Capture the sign-in page with the selected-job context visible. Use a fictional account, clear any entered email/password, and frame the page so the sign-in controls can be read.
 >
-> **Image 5.4.8-B2 — `MISSING EVIDENCE`:** Recapture the empty registration form in landscape without credentials or personal data.
+> **Image 5.4.8-B2 — `MISSING EVIDENCE`:** Capture the empty registration form so every field and the create-account button are visible. Do not include credentials or personal data.
 
 **Image 5.4.8-B — file selected before submission, captured 30 November 2026.**
 
-![Landscape evidence: fictional candidate selected the PDF before submission; (1) file, (2) submit control](../../../images/jd-match-cv/workshop/5-4-8-11-cv-submit-landscape.png)
+![1 — selected fictional PDF; 2 — submit control](../../../images/jd-match-cv/workshop/annotated/5-4-8-b2-run1-cv-ready-annotated.png)
 
-The submitted-application screen recorded the intended job, company, file, and initial **Đã nộp** state. The HTTP status was not captured. The old image needs a landscape recapture with numbered hollow callouts.
+The submitted-application screen recorded the intended job, company, file, and initial **Đã nộp** state. The HTTP status was not captured.
 
-> **Image 5.4.8-B3 — `MISSING EVIDENCE`:** Recapture the submitted application in landscape at readable resolution; no new production submission is needed for this report.
+![1 — submitted fictional application; 2 — initial status](../../../images/jd-match-cv/workshop/annotated/5-4-8-b3-submitted-annotated.png)
+
+The numbered outlines point to the submitted job and its **Đã nộp** status.
 ### 3. Correlate storage and worker processing
 
 **Image 5.4.8-C — the same application in DynamoDB, S3 and worker evidence, captured 30 November 2026.**
@@ -89,15 +91,15 @@ The historical worker CloudWatch log in the **04:32:20–04:32:21 UTC** window r
 
 The historical HR capture records one fictional application and `workshop-candidate-e2e.pdf` for **Frontend Developer Intern / Mạch số Studio**. Its JavaScript rubric shows a page 1 quotation, **0/100**, and **Cần HR xác nhận**. HR changed the status to **Đang xem xét** at **13:31 on 30 November 2026**; the status persisted after reload. The matching DynamoDB history records `previousStatus="Đã nộp"`, `newStatus="Đang xem xét"`, and `changedAt="2026-11-30T06:31:08.464Z"`.
 
-![Landscape evidence: HR review of the fictional candidate; (1) selected application, (2) review result](../../../images/jd-match-cv/workshop/5-4-8-44-hr-review-landscape.png)
+![HR review of the fictional candidate and result](../../../images/jd-match-cv/workshop/annotated/5-4-8-d-hr-review-run1-annotated.png)
 
-![Landscape evidence: HR status changed to Under review](../../../images/jd-match-cv/workshop/5-4-8-45-hr-status-landscape.png)
+![HR status and history after the update](../../../images/jd-match-cv/workshop/annotated/5-4-8-d-hr-status-run1-annotated.png)
 
 The original CV download returned `{"error":"Vui lòng đăng nhập để tiếp tục."}`; HTTP status was not captured and download did not complete. Root cause remains undiagnosed.
 
-> **Image 5.4.8-D1 — `MISSING EVIDENCE`:** Recapture the download error in landscape with the address path and error readable; omit tokens and session details.
+![1 — HR download returned a sign-in error](../../../images/jd-match-cv/workshop/annotated/5-4-8-d1-download-error-annotated.png)
 >
-> **Image 5.4.8-D2 — `MISSING EVIDENCE`:** Recapture persisted HR status and history in landscape; the available portrait image is not suitable for enlargement.
+![Run 1 HR status and history after reload](../../../images/jd-match-cv/workshop/annotated/5-4-8-d-hr-status-run1-annotated.png)
 
 Run 1 did not verify candidate-side status. Cross-company HR and other authorization cases were not tested. Private S3 and guest rejection do not prove those cases.
 ### 5. Record actual results
@@ -137,19 +139,23 @@ Run 2 records the second fictional candidate, one application for the published 
 
 ![Second fictional candidate signed in](../../../images/jd-match-cv/e2e-2026-11-30/56-run2-candidate-signed-in.jpg)
 
-> **Image 5.4.8-B4 — `MISSING EVIDENCE`:** Recapture the selected PDF and submitted application in landscape at readable resolution; do not create a new production submission.
+![Run 2: 1 — selected fictional PDF; 2 — submit control](../../../images/jd-match-cv/workshop/annotated/5-4-8-b4-run2-pdf-submit-annotated.png)
+
+![Run 2: submitted application and initial status](../../../images/jd-match-cv/workshop/annotated/5-4-8-b4-run2-submitted-annotated.png)
 >
-> **Image 5.4.8-C2 — `MISSING EVIDENCE`:** The run 2 DynamoDB capture is clipped. Replace it with a readable landscape capture from the responsible operator; do not infer off-screen fields.
+> **Image 5.4.8-C2 — `MISSING EVIDENCE`:** Replace the clipped run 2 DynamoDB capture with a readable screenshot of the same synthetic item. Keep the relevant fields in frame; do not infer off-screen values.
 >
-> **Image 5.4.8-D3 — `MISSING EVIDENCE`:** Recapture the run 2 HR review in landscape at readable native resolution; the source is too narrow for report enlargement.
+![Run 2 HR review: (1) selected candidate; (2) review evidence](../../../images/jd-match-cv/workshop/annotated/5-4-8-d3-hr-review-crop-annotated.png)
 >
-> **Image 5.4.8-D4 — `MISSING EVIDENCE`:** Recapture persisted HR status and history in landscape.
+![Run 2 HR status and persisted history](../../../images/jd-match-cv/workshop/annotated/5-4-8-d4-hr-status-history-crop-annotated.png)
 >
-> **Image 5.4.8-C4 — `MISSING EVIDENCE`:** Recapture the DynamoDB status history in landscape; keep synthetic record readable and redact sensitive identifiers.
+> **Image 5.4.8-C4 — `MISSING EVIDENCE`:** Replace the clipped DynamoDB status-history screenshot with a readable view of the synthetic record; redact identifiers that are not needed in the report.
 >
-> **Image 5.4.8-E — `MISSING EVIDENCE`:** Recapture candidate status and notification in landscape at readable resolution; the source is too narrow for report enlargement.
+![Run 2 candidate view: (1) unread notification; (2) **Đang xem xét** status](../../../images/jd-match-cv/workshop/annotated/5-4-8-e-candidate-notification-crop-annotated.png)
 >
-> **Image 5.4.8-C3 — `MISSING EVIDENCE`:** Recapture S3 object metadata in landscape, keeping key, time, size, encryption and checksum legible.
+![Run 2 S3 object: key, Region, time, and size; URI and ARN redacted](../../../images/jd-match-cv/workshop/annotated/5-4-8-c3-s3-object-facts-annotated.png)
+
+![Run 2 S3 object: encryption and checksum](../../../images/jd-match-cv/workshop/annotated/5-4-8-c3-s3-encryption-checksum-annotated.png)
 
 The historical worker log records START **07:19:36.375Z**, END/REPORT **07:19:37.605Z**, Duration **1229.61 ms**, Billed **1698 ms**, Max Memory **118 MB**, and Init **468.27 ms**. The log has no application ID; timestamps correlate with the item but do not form a distributed trace. The **2,094 ms** interval is one observation, not a load benchmark.
 

@@ -47,7 +47,7 @@ Yêu cầu dự án là Node.js `22.13.0` trở lên; npm đi kèm Node.js. AWS 
 
 ### 3. Xác nhận AWS Console trước thao tác
 
-1. Mở AWS Console cùng người lớn chịu trách nhiệm về tài khoản/chi phí hoặc người hướng dẫn được ủy quyền. Không chia sẻ mật khẩu hoặc mã MFA trong báo cáo.
+1. Mở AWS Console bằng tài khoản được chủ tài khoản ủy quyền. Không chia sẻ mật khẩu hoặc mã MFA trong báo cáo.
 2. Ở bộ chọn khu vực AWS góc trên bên phải, chọn **Asia Pacific (Singapore)**. Xác nhận mã khu vực là `ap-southeast-1`.
 3. Tìm **CloudFormation**, mở **Stacks** và đối chiếu các stack hiện có. Ảnh hiện trạng ngày **29/11/2026** cho thấy `jd-match-cv-demo` ở `UPDATE_COMPLETE` và `jd-match-cv-artifacts` ở `CREATE_COMPLETE`; đây là hai stack đã có, không phải môi trường thực hành mới.
 
@@ -57,7 +57,7 @@ Yêu cầu dự án là Node.js `22.13.0` trở lên; npm đi kèm Node.js. AWS 
 
 ### 4. Điều kiện dừng
 
-Chỉ tiếp tục các trang sau khi đã xác nhận commit, công cụ, tài khoản, khu vực AWS, quyền triển khai và phạm vi thay đổi cùng người lớn chịu trách nhiệm về tài khoản/chi phí hoặc người hướng dẫn. Nếu cần cập nhật stack đang phục vụ website, dừng và đối chiếu change set theo trang 5.4.4; không tạo stack thực hành hoặc thay đổi môi trường đang chạy theo suy đoán. Trang này không đăng nhập, không tạo tài nguyên và không thay đổi AWS.
+Chỉ tiếp tục các trang sau khi đã xác nhận commit, công cụ, tài khoản, khu vực AWS, quyền triển khai và phạm vi thay đổi với người được chủ tài khoản ủy quyền. Nếu cần cập nhật stack đang phục vụ website, dừng và đối chiếu change set theo trang 5.4.4; không tạo stack thực hành hoặc thay đổi môi trường đang chạy theo suy đoán. Trang này không đăng nhập, không tạo tài nguyên và không thay đổi AWS.
 
 ### Tài liệu tham khảo
 

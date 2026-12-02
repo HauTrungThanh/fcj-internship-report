@@ -31,7 +31,7 @@ Open [http://127.0.0.1:4175/](http://127.0.0.1:4175/). `check` runs lint, type c
 
 ### 3. Capture evidence
 
-Capture the app window in landscape at native resolution. Crop to the feature being explained while retaining enough title/context to identify it. Use hollow outline boxes and numbered callouts to mark the role, action, and result in order; do not use filled highlight rectangles. Use fictional accounts and CVs only.
+Capture the screen at native resolution. Frame the feature being explained so it stays readable and the reader can still identify the page. Use fictional accounts and CVs only.
 
 ### References
 

@@ -47,7 +47,7 @@ The project requires Node.js `22.13.0` or later; npm is included with Node.js. U
 
 ### 3. Verify the AWS Console before proceeding
 
-1. Open the AWS Console with the adult responsible for the account/costs or an authorized instructor. Do not include passwords or MFA codes in the report.
+1. Open the AWS Console with an account authorized by its owner. Do not include passwords or MFA codes in the report.
 2. Select **Asia Pacific (Singapore)** in the Region selector at the top right. Confirm the Region is `ap-southeast-1`.
 3. Find **CloudFormation**, open **Stacks**, and identify the existing stacks. The environment capture dated **29 November 2026** shows `jd-match-cv-demo` in `UPDATE_COMPLETE` and `jd-match-cv-artifacts` in `CREATE_COMPLETE`; these are existing stacks, not a new lab.
 
@@ -57,7 +57,7 @@ The project requires Node.js `22.13.0` or later; npm is included with Node.js. U
 
 ### 4. Stop conditions
 
-Continue only after the revision, tools, account, Region, deployment permissions, and change scope have been confirmed with the adult responsible for the account/costs or the instructor. If the task would update the website's active stack, stop and review the change set in 5.4.4; do not guess or create a lab stack. This page does not sign in, create resources, or change AWS.
+Continue only after the revision, tools, account, Region, deployment permissions, and change scope have been confirmed with an operator authorized by the account owner. If the task would update the website's active stack, stop and review the change set in 5.4.4; do not guess or create a lab stack. This page does not sign in, create resources, or change AWS.
 
 ### References
 

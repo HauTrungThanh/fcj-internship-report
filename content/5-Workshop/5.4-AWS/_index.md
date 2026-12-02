@@ -10,7 +10,7 @@ pre: " <b> 5.4. </b> "
 
 This section documents how to review and update the existing AWS website from the separate [Match-JD-CV project repository](https://github.com/HauTrungThanh/Match-JD-CV), revision `d350ca3a4cb40bd83214fe92adc490ac27f6a663`. It uses the existing stack and website; it does not create a second host, a replacement lab stack, or seed the current data.
 
-AWS changes must be handled by the adult responsible for the account/costs or an authorized instructor. Before any change, confirm the account, `ap-southeast-1`, stack, and change set. A screenshot of an observed state does not prove a different deployment run.
+Only an operator authorized by the AWS account owner should make changes to resources. Before continuing, confirm the account, `ap-southeast-1`, stack, and change set. Each screenshot must show the actual screen and result for the step it illustrates.
 
 ### Walkthrough
 
@@ -40,9 +40,9 @@ The existing website runs in Singapore, `ap-southeast-1`, on stack `jd-match-cv-
 
 Do not infer parameter values from a stack name. Compare the repository template at the packaged revision with the existing stack before preparing a change set. The running infrastructure may retain parameter values from an earlier deployment.
 
-### Screenshot standard
+### Capture and add screenshots
 
-Screenshots must be landscape, captured at native resolution, and tightly cropped around the step being explained. Keep enough breadcrumb/menu, Region, stack name, or result in view to orient the reader. Use hollow numbered circles for sequence and hollow rectangle outlines for important fields. Do not use solid highlight fills, enlarge low-resolution images, or combine screens until text is unreadable.
+Frame each screenshot around the step being explained, while keeping enough title, menu, Region, or stack name to orient the reader. Choose portrait or landscape framing to fit the content; keep labels and results readable instead of shrinking them into a full-screen capture. Use hollow numbered circles to show step order and a hollow rectangle outline around the exact control or result to notice. Add each screenshot below its matching step. Do not enlarge low-resolution images or combine screens until text is unreadable.
 
 The existing stack-list capture is dated **29 November 2026**. Commit/version terminal evidence and a current change-set capture are missing and must come from real output. Redact account IDs, ARNs, sign-in email/usernames, tokens, and personal data. Exclude Environment variables, passwords, MFA codes, credential caches, and real CVs.
 

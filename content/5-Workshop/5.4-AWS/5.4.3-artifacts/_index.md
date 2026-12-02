@@ -21,12 +21,12 @@ The existing system uses artifact stack `jd-match-cv-artifacts` in `ap-southeast
 
 **Image 5.4.3-A — existing stack list, captured 29 November 2026.**
 
-1. The landscape capture marks (1) the Region and (2) the artifact stack name/status.
+1. The capture marks (1) the Region and (2) the artifact stack name/status.
 2. It confirms the stack appeared in the list when captured; it does not replace **Resources** or **Outputs** evidence.
 
 ![Landscape capture of the Region and existing artifact stack](../../../images/jd-match-cv/workshop/5-4-1-b-stacks-landscape-annotated.png)
 
-**Image 5.4.3-A2 — `MISSING EVIDENCE`:** Capture the CloudFormation **Resources** and **Outputs** pages as separate landscape images. Outline `ArtifactBucket` and `ArtifactBucketName`; redact sensitive IDs.
+**Image 5.4.3-A2 — `MISSING EVIDENCE`:** Capture the CloudFormation **Resources** and **Outputs** pages separately, framed so the relevant fields stay readable. Outline `ArtifactBucket` and `ArtifactBucketName`; redact sensitive IDs.
 
 ### 3. Verify S3 properties
 
@@ -41,7 +41,7 @@ Open **S3 → artifact bucket → Permissions / Properties / Management**.
 | Lifecycle | Expire objects after 30 days; abort incomplete multipart uploads after one day |
 | CloudFormation policy | `DeletionPolicy: Retain`, `UpdateReplacePolicy: Retain` |
 
-**Image 5.4.3-B — observed artifact bucket settings.** Replace any capture that is unreadable at native resolution with a new landscape screenshot.
+**Image 5.4.3-B — observed artifact bucket settings.** Recapture any image that is hard to read; frame the relevant settings closely while keeping the page or bucket name visible for context.
 
 1. Open the Output bucket and **Permissions**; **Block all public access** is **On**.
 2. Open **Properties → Default encryption**; record **SSE-S3**.

@@ -10,7 +10,7 @@ pre: " <b> 5.4. </b> "
 
 Mục này mô tả cách rà và cập nhật website AWS hiện có bằng mã nguồn từ repo dự án riêng [Match-JD-CV](https://github.com/HauTrungThanh/Match-JD-CV), revision `d350ca3a4cb40bd83214fe92adc490ac27f6a663`. Quy trình dùng stack và website đã có; không tạo host thứ hai, không tạo stack lab thay thế và không chạy seed lên dữ liệu hiện tại.
 
-Các thao tác thay đổi AWS chỉ do người lớn chịu trách nhiệm về tài khoản/chi phí hoặc người hướng dẫn được ủy quyền thực hiện. Trong mỗi trang, cần xác nhận đúng account, `ap-southeast-1`, stack và change set trước khi chọn nút làm thay đổi tài nguyên. Ảnh mô tả trạng thái đã quan sát không thay thế bằng chứng của lần cập nhật khác.
+Chỉ người được chủ tài khoản AWS ủy quyền mới thực hiện thao tác làm thay đổi tài nguyên. Trước khi tiếp tục, kiểm tra đúng account, `ap-southeast-1`, stack và change set. Ảnh cần ghi lại đúng màn hình và kết quả của lần thao tác được mô tả.
 
 ### Trình tự thực hiện
 
@@ -40,9 +40,9 @@ Website hiện chạy tại Singapore, `ap-southeast-1`, trên stack `jd-match-c
 
 Không suy ra giá trị tham số từ tên stack. Đối chiếu template trong repo tại revision được đóng gói với trạng thái stack hiện tại trước khi lập change set. Hạ tầng đang chạy có thể có giá trị được giữ từ lần triển khai trước.
 
-### Quy cách ảnh minh chứng
+### Chụp và thêm ảnh minh họa
 
-Ảnh phải nằm ngang, chụp ở độ phân giải gốc và cắt sát khu vực đang hướng dẫn. Giữ breadcrumb/menu, region, tên stack hoặc kết quả cần đọc. Đánh số thứ tự bằng vòng tròn viền rỗng; đánh dấu vùng cần chú ý bằng khung chữ nhật rỗng. Không dùng mảng màu tô kín, không phóng lớn ảnh nhỏ và không gộp nhiều màn hình đến mức chữ khó đọc.
+Khi chụp, đưa đúng khu vực đang hướng dẫn vào khung hình và giữ lại đủ tiêu đề, menu hoặc tên stack để người xem biết mình đang ở đâu. Chọn khung dọc hay ngang theo nội dung; ưu tiên chữ và kết quả đọc rõ, không lấy cả màn hình nếu phần cần xem quá nhỏ. Với màn hình có nhiều bước, đánh số thứ tự bằng vòng tròn viền rỗng. Dùng khung chữ nhật viền rỗng để khoanh đúng nút hoặc kết quả cần chú ý. Sau đó chèn ảnh ngay dưới bước tương ứng. Không phóng ảnh nhỏ đến mức vỡ nét, không ghép nhiều màn hình khiến chữ khó đọc.
 
 Ảnh hiện trạng stack có sẵn là ảnh ngày **29/11/2026**. Ảnh commit/version terminal và ảnh change set mới còn thiếu; chúng phải được chụp từ kết quả thật. Che account ID, ARN, email đăng nhập, username, token và dữ liệu cá nhân. Không chụp Environment variables, mật khẩu, mã MFA, credential cache hoặc CV thật.
 

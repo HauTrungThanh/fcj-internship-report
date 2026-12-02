@@ -31,7 +31,7 @@ Mở [http://127.0.0.1:4175/](http://127.0.0.1:4175/). Lệnh `check` chạy lin
 
 ### 3. Thu ảnh minh chứng
 
-Chụp cửa sổ ứng dụng ngang tại độ phân giải gốc. Cắt sát vùng chức năng đang giải thích, giữ tiêu đề và ngữ cảnh đủ nhận biết. Dùng khung viền rỗng và số thứ tự để nhấn mạnh lần lượt tên vai trò, thao tác và kết quả; không dùng hình chữ nhật tô kín. Chỉ dùng tài khoản và CV giả.
+Chụp màn hình tại độ phân giải gốc, căn khung để phần chức năng đang giải thích dễ đọc và vẫn nhận ra trang nào. Chỉ dùng tài khoản và CV giả.
 
 ### Tài liệu tham khảo
 

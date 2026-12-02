@@ -8,7 +8,7 @@ pre: " <b> 5.4.4. </b> "
 
 ### 1. Prepare a change set from the new source
 
-The recorded target is the existing website stack, `jd-match-cv-demo`, in `ap-southeast-1`. Do not switch to `jd-match-cv-workshop` or create a second website. This report records the change set and outcome already observed; it does not direct readers to create or execute a new update. Only the adult responsible for the account/costs or an authorized instructor manages deployment operations.
+The recorded target is the existing website stack, `jd-match-cv-demo`, in `ap-southeast-1`. Do not switch to `jd-match-cv-workshop` or create a second website. This page records the change set and outcome already observed; it does not ask readers to create or execute another update. Deployment operations are for an operator authorized by the AWS account owner.
 
 ### 2. Open and review the change set in the Console
 
@@ -16,15 +16,15 @@ The recorded target is the existing website stack, `jd-match-cv-demo`, in `ap-so
 2. Service search → **CloudFormation** → **Stacks** → select exactly **`jd-match-cv-demo`**.
 3. Open **Change sets**. Select the newly prepared change set. To inspect the 1 December 2026 history, the change set name is `match-jd-cv-main-d350ca3-20261201`; do not execute a historical change set that has already completed.
 4. Open **Changes**. Review every **Action**, **Logical ID**, **Resource type**, and **Replacement** value against the template at the packaged revision.
-5. Stop if a change shows **Remove**, **Replacement: True**, IAM/data changes, or a resource outside the approved scope. Capture a landscape screenshot before leaving the page; use hollow outline boxes around the stack name and changes, with numbered callouts.
+5. Stop if a change shows **Remove**, **Replacement: True**, IAM/data changes, or a resource outside the approved scope. Capture the screen while the stack and changes remain readable; add numbered callouts and a hollow rectangle around the relevant rows.
 
-> **Image 5.4.4-A — `MISSING EVIDENCE`:** A landscape image of the current change set before execution is required, captured from stack `jd-match-cv-demo`. Old low-resolution/portrait captures are not replacements. A change-set name does not prove the deployed code hash.
+> **Image 5.4.4-A — `MISSING EVIDENCE`:** A real screenshot of the change set's **Changes** page is needed before execution. It must show the stack, change set, **Action**, **Logical ID**, **Resource type**, and **Replacement**. A historical, already executed change set cannot replace this capture, and its name does not prove the deployed code hash.
 
 ### 3. Record the observed outcome
 
 The responsible operator opens **CloudFormation → Stacks → `jd-match-cv-demo` → Events** and reads the final status of the completed update. Record the actual `UPDATE_COMPLETE` or error and timestamp; do not choose **Execute change set** to recreate evidence. Open **Outputs** to confirm existing URLs/resource names. Do not capture sensitive parameters. No new DNS name or website is needed.
 
-> **Image 5.4.4-B — `MISSING EVIDENCE`:** Two landscape images are needed: (1) Events with stack, final status, and timestamp; (2) Outputs with only report-relevant names/URLs. Redact account IDs, ARNs, email, and secrets.
+> **Image 5.4.4-B — `MISSING EVIDENCE`:** Two real screenshots are needed: (1) **Events** showing the stack, final status, and timestamp; (2) **Outputs** showing report-relevant names or URLs. Existing captures show loading indicators rather than readable results. Redact account IDs, ARNs, email, and secrets.
 
 ### 4. Record the result
 
