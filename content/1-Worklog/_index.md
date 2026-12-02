@@ -8,7 +8,7 @@ pre: " <b> 1. </b> "
 
 This worklog reports the twelve-week progression of AWS study and JD Match CV development, from program orientation and core AWS concepts through application design, implementation, verification, and deployment preparation. Each week records planned activities, intended outputs, and references. CloudJourney lessons are the primary learning source for services covered by the course; AWS documentation supplements details absent from the course. Verified results are identified separately; planned work is not presented as completed work.
 
-The schedule runs from **21 September to 13 December 2026** and is updated through **30 November 2026**. Table dates allocate activities; verified results appear separately in each week, while dates after this update remain upcoming work.
+The schedule runs from **21 September to 13 December 2026** and is updated through **2 December 2026**. Table dates allocate activities; verified results appear separately in each week, while dates after this update remain upcoming work.
 
 | Week | Dates | Focus |
 |---|---|---|
@@ -22,5 +22,5 @@ The schedule runs from **21 September to 13 December 2026** and is updated throu
 | 8 | 09/11/2026–15/11/2026 | [HR workflows, company members, and application messaging]({{< relref "1-Worklog/1.8-Week8" >}}) |
 | 9 | 16/11/2026–22/11/2026 | [Infrastructure design and AWS deployment preparation]({{< relref "1-Worklog/1.9-Week9" >}}) |
 | 10 | 23/11/2026–29/11/2026 | [Asynchronous processing, monitoring, and asset performance]({{< relref "1-Worklog/1.10-Week10" >}}) |
-| 11 | 30/11/2026–06/12/2026 | [System verification and the 30 November report edition]({{< relref "1-Worklog/1.11-Week11" >}}) |
+| 11 | 30/11/2026–06/12/2026 | [System verification and E2E walkthrough update]({{< relref "1-Worklog/1.11-Week11" >}}) |
 | 12 | 07/12/2026–13/12/2026 | [Rehearsal, submission review, and handoff]({{< relref "1-Worklog/1.12-Week12" >}}) |
