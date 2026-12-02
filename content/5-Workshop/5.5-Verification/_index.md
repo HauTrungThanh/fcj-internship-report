@@ -74,17 +74,25 @@ The annual scenario holds traffic and average storage constant, without projecti
 
 **Excluded:** tax, paid Support, third-party domain/email, shared resources, build/redeploy, backup/PITR, retries and usage above the assumptions. The three alarms have no AlarmActions, so SNS/email is not included. Actual cost changes with request volume, data size, Region, rates and account benefits.
 
-#### 500 and 1,000 concurrent visits
+#### Cost by traffic level: 1, 500, and 1,000 users
 
-Concurrent visitors alone do not determine the bill; request count and frequency matter. One read action costs about **USD 0.00001151442** under the assumptions below. One user doing it once daily for 30 days adds USD 0.0003454326 in request costs; including the assumed storage baseline, the modeled month is **USD 0.34**. For the larger cases, each person sends **one read-only API request per day**, at the same time, for 30 days. Each request runs one x86_64 Lambda at 512 MB for 200 ms, reads one strongly consistent 1 KB DynamoDB item, and returns about 50 KB. CloudWatch log volume scales from the Calculator assumption of 0.5 GB per 100,000 requests. These are planning assumptions, not measured production timings.
+Each user sends **one read-only request per day** for 30 days. The 500- and 1,000-user scenarios assume each day's requests arrive together. The estimate uses Singapore On-Demand prices before tax, Free Tier, and credits.
 
-| Users / simultaneous visitors | Requests/month | Added request cost | Monthly estimate including storage and seven-day log retention |
-|---:|---:|---:|---:|
-| 1 user × 1 action/day | 30 | **USD 0.00001151442/request** | **USD 0.34** |
-| 500 users × 1 request | 15,000 | **USD 0.0058 per burst** | **USD 0.51** |
-| 1,000 users × 1 request | 30,000 | **USD 0.0115 per burst** | **USD 0.68** |
+| Component | Assumption |
+|---|---|
+| AWS Lambda | One x86_64 invocation at 512 MB, billed for 200 ms |
+| Amazon DynamoDB | One strongly consistent read of a 1 KB item |
+| Response and logs | 50 KB sent over the Internet; 5 KB of CloudWatch logs with seven-day retention |
 
-The burst cost includes Lambda, one DynamoDB read, Internet response data, and CloudWatch logs. The monthly estimate also includes 1 GB DynamoDB and 2.1 GB S3 storage; logs follow the template's seven-day retention. Per-service amounts and unrounded inputs are in the [reproducible calculation](https://github.com/HauTrungThanh/fcj-internship-report/blob/main/docs/verification/2026-12-01-concurrent-cost-estimates.json).
+**One read request: USD 0.00001151442.** Baseline storage costs **USD 0.3375/month** for 1 GB of DynamoDB storage and 2.1 GB of S3 Standard storage.
+
+| Users per batch | Requests/month | Cost per batch (USD) | Monthly request cost (USD) | Monthly total (USD) |
+|---:|---:|---:|---:|---:|
+| 1 | 30 | 0.00001151442 | 0.0003454326 | **0.34** |
+| 500 | 15,000 | 0.00575721 | 0.1727163 | **0.51** |
+| 1,000 | 30,000 | 0.01151442 | 0.3454326 | **0.68** |
+
+The monthly total adds 30 batches of requests to the storage baseline, rounded to the nearest cent. [Inputs and service-level calculations](https://github.com/HauTrungThanh/fcj-internship-report/blob/main/docs/verification/2026-12-01-concurrent-cost-estimates.json).
 
 | Monthly component | 500 visitors | 1,000 visitors |
 |---|---:|---:|
@@ -96,10 +104,6 @@ The burst cost includes Lambda, one DynamoDB read, Internet response data, and C
 | **Estimated total** | **USD 0.51** | **USD 0.68** |
 
 These workloads are separate from the USD 2.08/month async-review profile. They use different traffic and resources. The default scenario has no CV uploads, S3 requests, worker, SQS, or alarms. More API/assets requests or applications require new inputs.
-
-![Cost comparison: one read-only request per user per day for 500 and 1,000 users; estimated monthly totals and one-burst cost](../../images/jd-match-cv/cost/concurrent-read-cost-2026-12-01.svg)
-
-**Figure 5.5-C — Cost model for one read-only request per user per day.** The graphic summarizes the assumptions and calculations above; it is not a load-test result. [Detailed inputs and service-level math](https://github.com/HauTrungThanh/fcj-internship-report/blob/main/docs/verification/2026-12-01-concurrent-cost-estimates.json).
 
 The visitor count describes a burst of requests; it does not prove the website can handle that load. AWS has no 500/1,000-user load-test result here. Latency, Lambda concurrency limits, DynamoDB partitions, retries, and real request volume can change both user experience and cost.
 

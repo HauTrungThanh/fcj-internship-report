@@ -74,17 +74,25 @@ Dự phóng 12 tháng giữ nguyên tải và dung lượng trung bình, không 
 
 **Chưa gồm:** thuế, Support trả phí, domain/email bên thứ ba, tài nguyên dùng chung, build/redeploy, backup/PITR, retry và lượng dùng vượt giả định. Ba alarm chưa có AlarmActions nên không cộng SNS/email. Chi phí thay đổi theo số request, kích thước dữ liệu, region, biểu giá và ưu đãi tài khoản.
 
-#### Kịch bản 500 và 1.000 lượt truy cập đồng thời
+#### Chi phí theo lượt truy cập: 1, 500 và 1.000 người
 
-Số người cùng mở trang chưa đủ để tính hóa đơn; cần biết mỗi người gửi bao nhiêu request và tần suất lặp. Theo giả định dưới đây, **một thao tác đọc** tốn khoảng **0,00001151442 USD**. Một người thực hiện thao tác này mỗi ngày trong 30 ngày phát sinh 0,0003454326 USD tiền request; cộng phần dung lượng nền giả định, tổng mô hình tháng là **0,34 USD**. Với kịch bản đông người, mỗi người gửi **một request chỉ đọc mỗi ngày**, cùng thời điểm, trong 30 ngày. Mỗi request chạy một Lambda x86_64 512 MB trong 200 ms, đọc một mục DynamoDB 1 KB theo strong consistency và trả khoảng 50 KB dữ liệu. Lượng log CloudWatch được ước tính theo tỷ lệ 0,5 GB/100.000 request trong Calculator. Đây là giả định, chưa phải thời gian đo của request production.
+Mỗi người gửi **một yêu cầu chỉ đọc mỗi ngày** trong 30 ngày. Kịch bản 500 và 1.000 người giả định các yêu cầu trong ngày đến cùng lúc. Dự toán dùng giá On-Demand tại Singapore, trước thuế và chưa áp dụng Free Tier hay credit.
 
-| Người dùng / lượt đồng thời | Request mỗi tháng | Phí request tăng thêm | Ước tính/tháng gồm dung lượng và log lưu 7 ngày |
-|---:|---:|---:|---:|
-| 1 người × 1 thao tác/ngày | 30 | **0,00001151442 USD/request** | **0,34 USD** |
-| 500 người × 1 request | 15.000 | **0,0058 USD/lượt** | **0,51 USD** |
-| 1.000 người × 1 request | 30.000 | **0,0115 USD/lượt** | **0,68 USD** |
+| Thành phần | Giả định |
+|---|---|
+| AWS Lambda | 1 lượt chạy x86_64, 512 MB, tính phí 200 ms |
+| Amazon DynamoDB | 1 lần đọc nhất quán mạnh một mục 1 KB |
+| Phản hồi và nhật ký | 50 KB dữ liệu trả qua Internet; 5 KB log CloudWatch, lưu 7 ngày |
 
-Phí tăng thêm của một lượt đồng thời chỉ tính Lambda, một lần đọc DynamoDB, dữ liệu trả ra Internet và CloudWatch log. Ước tính tháng còn gồm 1 GB DynamoDB và 2,1 GB S3; log giữ 7 ngày theo template. Chi tiết chưa làm tròn và từng dịch vụ nằm trong [tệp tính toán có thể chạy lại](https://github.com/HauTrungThanh/fcj-internship-report/blob/main/docs/verification/2026-12-01-concurrent-cost-estimates.json).
+**Một yêu cầu đọc: 0,00001151442 USD.** Chi phí lưu trữ nền là **0,3375 USD/tháng** cho 1 GB DynamoDB và 2,1 GB S3 Standard.
+
+| Số người mỗi đợt | Yêu cầu/tháng | Phí mỗi đợt (USD) | Phí yêu cầu/tháng (USD) | Tổng/tháng (USD) |
+|---:|---:|---:|---:|---:|
+| 1 | 30 | 0,00001151442 | 0,0003454326 | **0,34** |
+| 500 | 15.000 | 0,00575721 | 0,1727163 | **0,51** |
+| 1.000 | 30.000 | 0,01151442 | 0,3454326 | **0,68** |
+
+Tổng tháng = phí yêu cầu của 30 đợt + phí lưu trữ nền, làm tròn đến cent. [Dữ liệu đầu vào và phép tính theo dịch vụ](https://github.com/HauTrungThanh/fcj-internship-report/blob/main/docs/verification/2026-12-01-concurrent-cost-estimates.json).
 
 | Thành phần/tháng | 500 người | 1.000 người |
 |---|---:|---:|
@@ -96,10 +104,6 @@ Phí tăng thêm của một lượt đồng thời chỉ tính Lambda, một l�
 | **Tổng dự kiến** | **0,51 USD** | **0,68 USD** |
 
 Đây là workload riêng, **không cộng** với profile async-review 2,08 USD/tháng. Hai con số dùng lượng request và tài nguyên khác nhau. Kịch bản mặc định không có upload CV, S3 requests, worker, SQS hay alarms. Nếu một lượt vào trang phát sinh thêm API/asset request hoặc nộp hồ sơ, phải tính lại.
-
-![So sánh chi phí: một request đọc mỗi người mỗi ngày với 500 và 1.000 người; tổng dự toán tháng và phí một lượt](../../../images/jd-match-cv/cost/concurrent-read-cost-2026-12-01.svg)
-
-**Hình 5.5-C — Mô hình một request chỉ đọc/người/ngày.** Hình tóm tắt giả định và phép tính ở trên, không phải kết quả kiểm thử tải. [Input và công thức chi tiết theo dịch vụ](https://github.com/HauTrungThanh/fcj-internship-report/blob/main/docs/verification/2026-12-01-concurrent-cost-estimates.json).
 
 Con số đồng thời mô tả một đợt request, không chứng minh website chịu được tải đó. Chưa có kiểm thử tải AWS cho 500/1.000 người; độ trễ, giới hạn đồng thời Lambda, partition DynamoDB và số request thực tế có thể làm thay đổi trải nghiệm lẫn chi phí.
 
