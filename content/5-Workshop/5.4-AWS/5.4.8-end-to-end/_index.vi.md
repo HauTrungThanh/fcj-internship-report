@@ -50,11 +50,11 @@ Trong môi trường lab, điền **Họ và tên**, **Email** và **Mật khẩ
 
 ![1. Điền thông tin ứng viên; 2. Chọn Tạo tài khoản](../../../../images/jd-match-cv/workshop/annotated/5-4-8-sign-up-guide.png)
 
-Sau khi đăng nhập, quay lại trang chi tiết tin. Ở cuối cột bên phải, tìm mục **Ứng tuyển vị trí này** và chọn tệp **workshop-candidate-e2e.pdf**. Kiểm tra tên tệp rồi bấm **Nộp CV** một lần.
+Sau khi đăng nhập, quay lại trang chi tiết tin. Trong mục **Ứng tuyển vị trí này** ở cuối cột bên phải, bấm ô **Chọn tệp CV PDF hoặc DOCX (1)** và chọn CV mẫu đã chuẩn bị. Khi tên tệp hiện trong ô, bấm **Nộp CV (2)**.
 
 ![1. Kiểm tra PDF đã chọn; 2. Chọn Nộp CV](../../../../images/jd-match-cv/workshop/annotated/5-4-8-run1-cv-submit-full-guide.png)
 
-Mở **Đơn đã nộp**. Đối chiếu tên tin, công ty, tệp CV và trạng thái ban đầu **Đã nộp**.
+Mở **Đơn đã nộp**. Nếu đơn xuất hiện với đúng tên tin, công ty, tệp CV và trạng thái **Đã nộp**, CV đã được gửi thành công.
 
 ![Tên tin và trạng thái ban đầu Đã nộp](../../../../images/jd-match-cv/workshop/annotated/5-4-8-run1-submitted-guide.png)
 
@@ -168,7 +168,7 @@ Sau khi đăng nhập bằng tài khoản thử thứ hai, tìm mục **Đơn đ
 
 ![Trang Việc làm sau khi ứng viên đăng nhập, khoanh mục Đơn đã nộp trên thanh điều hướng](../../../../images/jd-match-cv/workshop/annotated/5-4-8-candidate-signed-in-full-guide.png)
 
-Quay lại tin demo, chọn PDF giả. Kiểm tra tên tệp trước khi bấm nộp.
+Quay lại tin demo. Trong mục **Ứng tuyển vị trí này**, bấm ô **Chọn tệp CV PDF hoặc DOCX (1)** và chọn CV mẫu đã chuẩn bị. Khi tên tệp hiện trong ô, bấm **Nộp CV (2)**.
 
 ![Ca hai: 1 — PDF giả đã chọn; 2 — nút nộp](../../../../images/jd-match-cv/workshop/annotated/5-4-8-run2-cv-submit-guide.png)
 

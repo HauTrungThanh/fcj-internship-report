@@ -50,11 +50,11 @@ In the lab, enter the fictional candidate’s **name**, **email**, and **passwor
 
 ![1. Enter candidate details; 2. Select Create account](../../../images/jd-match-cv/workshop/annotated/5-4-8-sign-up-guide.png)
 
-After signing in, return to the job details. In **Ứng tuyển vị trí này** (Apply for this position) at the bottom of the right column, select **workshop-candidate-e2e.pdf**. Check the file name, then select **Nộp CV** (Submit CV) once.
+After signing in, return to the job details. In **Ứng tuyển vị trí này** (Apply for this position) at the bottom of the right column, select **Chọn tệp CV PDF hoặc DOCX** (Choose a PDF or DOCX file, **1**) and pick the prepared sample CV. When the file name appears, select **Nộp CV** (Submit CV, **2**).
 
 ![1. Check the selected PDF; 2. Select Submit CV](../../../images/jd-match-cv/workshop/annotated/5-4-8-run1-cv-submit-full-guide.png)
 
-Open **Đơn đã nộp** (Submitted applications). Check the listing, company, file, and initial **Đã nộp** (Submitted) status.
+Open **Đơn đã nộp** (Submitted applications). The CV was submitted successfully if the correct listing, company, and file appear with the status **Đã nộp** (Submitted).
 
 ![Listing and initial Submitted status](../../../images/jd-match-cv/workshop/annotated/5-4-8-run1-submitted-guide.png)
 
@@ -158,7 +158,7 @@ After signing in as the second test candidate, look for **Đơn đã nộp** (Su
 
 ![Jobs page after candidate sign-in, with Submitted applications highlighted in the navigation bar](../../../images/jd-match-cv/workshop/annotated/5-4-8-candidate-signed-in-full-guide.png)
 
-Return to the demo listing, choose the synthetic PDF, and check its name before submitting.
+Return to the demo listing. In **Ứng tuyển vị trí này** (Apply for this position), select **Chọn tệp CV PDF hoặc DOCX** (Choose a PDF or DOCX file, **1**) and pick the prepared sample CV. When the file name appears, select **Nộp CV** (Submit CV, **2**).
 
 ![Run 2: 1 — selected fictional PDF; 2 — submit control](../../../images/jd-match-cv/workshop/annotated/5-4-8-run2-cv-submit-guide.png)
 
