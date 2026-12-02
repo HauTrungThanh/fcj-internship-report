@@ -12,7 +12,7 @@ pre: " <b> 5.6. </b> "
 
 ![Region Singapore và mục Stacks trong menu CloudFormation](../../../images/jd-match-cv/workshop/annotated/5-4-3-1-cloudformation-stacks.png)
 
-Trong **Stacks**, tìm đúng tên đã ghi trong hồ sơ lab. Giữ nguyên **`jd-match-cv-demo`** (website) và **`jd-match-cv-artifacts`** (gói triển khai). Ảnh dưới có **`jd-match-cv-workshop-artifacts`** ở trạng thái **REVIEW_IN_PROGRESS**; đây là mục artifact, không xác nhận stack ứng dụng lab **`jd-match-cv-workshop`** đã được tạo. Nếu không tìm thấy stack ứng dụng lab đã xác minh, dừng tại danh sách.
+Trong **Stacks**, tìm đúng tên đã ghi trong hồ sơ lab. Giữ nguyên **`jd-match-cv-demo`** (website) và **`jd-match-cv-artifacts`** (gói triển khai). Ảnh dưới có **`jd-match-cv-workshop-artifacts`** ở trạng thái **REVIEW_IN_PROGRESS**; đây là mục artifact, không xác nhận stack ứng dụng lab **`jd-match-cv-workshop`** đã được tạo. Nếu không thấy stack ứng dụng lab, đối chiếu lại tài khoản và Region trong hồ sơ lab.
 
 ![Danh sách stack phân biệt website, artifact dùng chung và mục workshop artifact đang REVIEW_IN_PROGRESS](../../../images/jd-match-cv/workshop/annotated/5-6-stack-list.png)
 
@@ -40,15 +40,25 @@ Các ảnh dưới dùng stack website **`jd-match-cv-demo`** để chỉ vị t
 
 ![Tab Template và phần đầu SAM template đang hiển thị](../../../images/jd-match-cv/workshop/annotated/5-6-template.png)
 
-Trước khi tiếp tục, xác nhận bucket có dùng chung, có dữ liệu cần giữ, bật versioning hoặc Object Lock không. Với bảng và tệp CV, thống nhất phương án sao lưu và thời gian lưu với chủ dữ liệu. Nếu một trong các điểm này chưa rõ, dừng tại đây.
+Trước khi tiếp tục, xác nhận bucket có dùng chung, có dữ liệu cần giữ, bật versioning hoặc Object Lock không. Với bảng và tệp CV, thống nhất phương án sao lưu và thời gian lưu với chủ dữ liệu. Xác minh các điểm còn chưa rõ trước khi mở hộp thoại xóa.
 
-## 3. Dừng ở hộp thoại xác nhận
+## 3. Mở hộp thoại xóa và xác nhận
 
-Chỉ với **stack lab đã xác minh**, nút **Delete stack** trên trang stack sẽ mở hộp thoại xác nhận. Đọc lại tên stack trong câu cảnh báo, để trống ô xác nhận và chọn **Cancel** để đóng. Nút **Delete stack** trong hộp thoại là nút xóa cuối cùng; không bấm nút này trong workshop.
+> **Cảnh báo:** Xóa stack không thể hoàn tác. Trước khi xác nhận, kiểm tra đúng **tài khoản AWS**, **Region** và **tên stack lab**. **`jd-match-cv-demo`** trong ảnh là stack website dùng để minh họa vị trí nút; khi dọn lab, hãy dùng tên stack lab của bạn.
 
-![Hộp thoại minh họa trên stack website: tên stack trong cảnh báo và nút Cancel](../../../images/jd-match-cv/workshop/annotated/5-6-cancel-delete.png)
+Trong **CloudFormation → Stacks**, chọn stack lab cần dọn. Trên trang chi tiết của stack, bấm **Delete stack** ở góc trên bên phải, ngay bên trái nút **Update stack**.
 
-Ảnh hộp thoại cho thấy ô xác nhận còn trống trên stack website. Mục này không thực hiện xóa tài nguyên.
+![Trang chi tiết stack: tên stack và nút Delete stack trên thanh thao tác](../../../images/jd-match-cv/workshop/annotated/5-6-open-delete-guide.png)
+
+Trong hộp thoại **Delete stack?**, đối chiếu tên trong dòng cảnh báo. **(1)** Nhập chính xác tên stack lab vào ô xác nhận. **(2)** Khi nút **Delete stack** ở góc dưới bên phải bật lên, bấm nút đó để bắt đầu xóa.
+
+![Hộp thoại xác nhận: 1. Nhập tên stack; 2. Bấm Delete stack ở góc dưới bên phải](../../../images/jd-match-cv/workshop/annotated/5-6-confirm-delete-guide.png)
+
+## 4. Kiểm tra sau khi xóa
+
+Vào tab **Events** để theo dõi **DELETE_IN_PROGRESS**. Khi stack biến mất khỏi bộ lọc **Active** ở trang **Stacks**, đổi bộ lọc sang **Deleted** và tìm tên stack để kiểm tra **DELETE_COMPLETE**. Nếu thấy **DELETE_FAILED**, xem cột **Status reason** của tài nguyên lỗi để biết nguyên nhân trước khi thử lại.
+
+Đối chiếu danh sách tài nguyên đã ghi ở bước 2. Kiểm tra riêng các tài nguyên có `DeletionPolicy: Retain` và bucket của lab, vì chúng có thể vẫn tồn tại sau khi stack đã xóa. Chỉ dọn stack artifact hoặc bucket riêng của lab sau khi xác nhận không còn hệ thống nào dùng chúng.
 
 ### Tài liệu tham khảo
 

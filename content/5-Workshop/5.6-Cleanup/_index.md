@@ -12,7 +12,7 @@ Sign in to the AWS Console with an authorized identity. In the upper right, choo
 
 ![Singapore Region and Stacks in the CloudFormation sidebar](../../images/jd-match-cv/workshop/annotated/5-4-3-1-cloudformation-stacks.png)
 
-In **Stacks**, look for the exact name in your lab record. Leave **`jd-match-cv-demo`** (website) and **`jd-match-cv-artifacts`** (deployment packages) in place. The screenshot shows **`jd-match-cv-workshop-artifacts`** in **REVIEW_IN_PROGRESS**; this artifact entry does not establish that the application lab stack **`jd-match-cv-workshop`** was created. If you cannot find the verified application lab stack, stop at the list.
+In **Stacks**, look for the exact name in your lab record. Leave **`jd-match-cv-demo`** (website) and **`jd-match-cv-artifacts`** (deployment packages) in place. The screenshot shows **`jd-match-cv-workshop-artifacts`** in **REVIEW_IN_PROGRESS**; this artifact entry does not establish that the application lab stack **`jd-match-cv-workshop`** was created. If the application lab stack is absent, check its account and Region against your lab record.
 
 ![Stack list showing the website, deployment artifacts, and workshop artifact entry in REVIEW_IN_PROGRESS](../../images/jd-match-cv/workshop/annotated/5-6-stack-list.png)
 
@@ -40,15 +40,25 @@ The screenshots use **`jd-match-cv-demo`**, the website stack, to show where the
 
 ![Template tab and start of the deployed SAM template](../../images/jd-match-cv/workshop/annotated/5-6-template.png)
 
-Before continuing, check for shared buckets, data to retain, versioning, and Object Lock. Confirm backups and retention for the table and CV files with the data owner. If any of these checks is unresolved, stop here.
+Before continuing, check for shared buckets, data to retain, versioning, and Object Lock. Confirm backups and retention for the table and CV files with the data owner. Resolve any open checks before opening the confirmation dialog.
 
-## 3. Stop at the confirmation dialog
+## 3. Open the delete dialog and confirm
 
-Only on the **verified lab stack**, **Delete stack** on the stack page opens the confirmation dialog. Check the stack name in the warning, leave the confirmation field blank, and choose **Cancel** to close it. The **Delete stack** button inside the dialog confirms deletion; do not select it during the workshop.
+> **Warning:** Stack deletion cannot be undone. Before confirming, check the **AWS account**, **Region**, and **lab stack name**. The screenshots use the website stack **`jd-match-cv-demo`** to show the controls. Enter your own lab stack name when you clean up.
 
-![Example dialog on the website stack: stack name in the warning and Cancel button](../../images/jd-match-cv/workshop/annotated/5-6-cancel-delete.png)
+In **CloudFormation → Stacks**, select the lab stack you want to remove. On the stack details page, choose **Delete stack** in the upper right, immediately to the left of **Update stack**.
 
-The confirmation field is blank in the example. No resources are deleted in this walkthrough.
+![Stack details page showing the stack name and Delete stack in the action bar](../../images/jd-match-cv/workshop/annotated/5-6-open-delete-guide.png)
+
+In the **Delete stack?** dialog, check the name in the warning. **(1)** Enter the exact lab stack name in the confirmation field. **(2)** When **Delete stack** in the lower right becomes enabled, select it to start deletion.
+
+![Confirmation dialog: 1. Enter the stack name; 2. Select Delete stack in the lower right](../../images/jd-match-cv/workshop/annotated/5-6-confirm-delete-guide.png)
+
+## 4. Verify the cleanup
+
+Use the **Events** tab to monitor **DELETE_IN_PROGRESS**. When the stack disappears from the **Active** filter on the **Stacks** page, switch the filter to **Deleted** and find the stack to confirm **DELETE_COMPLETE**. If you see **DELETE_FAILED**, read the failed resource's **Status reason** before retrying.
+
+Compare the remaining resources with the list from step 2. Check resources with `DeletionPolicy: Retain` and the lab bucket separately, since they can remain after stack deletion. Clean up the lab's dedicated artifact stack or bucket only after checking that nothing else still uses it.
 
 ### References
 

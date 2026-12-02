@@ -26,37 +26,37 @@ The **30 November 2026** evidence run used the existing production application, 
 
 The recorded run used one fictional candidate, a published job with a valid deadline, and a text-readable synthetic PDF. The values below describe that historical run; they are not instructions to create data or send another production request.
 
-**Image 5.4.8-A — historical job and rubric evidence.**
+**Image 5.4.8-A — Job listing and hiring criteria.**
 
-Open the listing in **Jobs**. Check the position, company, and deadline before selecting **Apply**.
+Open the listing in **Jobs**. Check the position, company, and deadline before selecting **Đăng nhập để ứng tuyển** (Sign in to apply).
 
-![1 — job and company, deadline; 2 — sign-in to apply](../../../images/jd-match-cv/workshop/annotated/5-4-8-a-public-job-annotated.png)
+![Position, company, deadline, and Sign in to apply button](../../../images/jd-match-cv/workshop/annotated/5-4-8-public-job-guide.png)
 
-Open the same listing in the HR view and check the rubric weights.
+In **Quản lý tuyển dụng** (Recruitment management), select the same job in the left sidebar. Open **Tiêu chí JD** (Job criteria) and check the weights. The screenshot was taken after applications were received, so the criteria are locked.
 
-![1 — HR rubric and criteria weights](../../../images/jd-match-cv/workshop/annotated/5-4-8-a2-hr-rubric-annotated.png)
+![Selected listing and weights in the hiring criteria dialog](../../../images/jd-match-cv/workshop/annotated/5-4-8-hr-rubric-guide.png)
 
 Open the application list and check the count before submission. This run started at **0**.
 
-![1 — zero applications; 2 — empty results](../../../images/jd-match-cv/workshop/annotated/5-4-8-a3-zero-applications-annotated.png)
+![Initial application count: 0](../../../images/jd-match-cv/workshop/annotated/5-4-8-zero-applications-guide.png)
 
 ### 2. Submit a CV from a candidate account
 
-On the job details page, select **Ứng tuyển** (Apply). If signed out, the website opens **Đăng nhập** (Sign in). To create a fictional candidate account, use **Đăng ký** (Register) at the bottom of the form.
+On the job details page, select **Đăng nhập để ứng tuyển** (Sign in to apply). If signed out, the website opens **Đăng nhập** (Sign in). To create a fictional candidate account, use **Đăng ký** (Register) at the bottom of the form.
 
-![Sign-in page and Register link](../../../images/jd-match-cv/workshop/annotated/5-4-8-sign-in.png)
+![Sign-in form and Register link](../../../images/jd-match-cv/workshop/annotated/5-4-8-sign-in-guide.png)
 
 In the lab, enter the fictional candidate’s **name**, **email**, and **password**. Select **Tạo tài khoản** (Create account) beneath the form. If you already have a test account, go back to sign in.
 
-![Name, email, and password fields on the registration form](../../../images/jd-match-cv/workshop/annotated/5-4-8-sign-up.png)
+![1. Enter candidate details; 2. Select Create account](../../../images/jd-match-cv/workshop/annotated/5-4-8-sign-up-guide.png)
 
 After signing in, return to the job. Select **workshop-candidate-e2e.pdf**, check the displayed file name, and submit once.
 
-![Select and submit the synthetic PDF](../../../images/jd-match-cv/workshop/annotated/5-4-8-b2-run1-cv-ready-annotated.png)
+![1. Check the selected PDF; 2. Select Submit CV](../../../images/jd-match-cv/workshop/annotated/5-4-8-run1-cv-submit-guide.png)
 
 Open **Đơn đã nộp** (Submitted applications). Check the listing, company, file, and initial **Đã nộp** (Submitted) status.
 
-![Listing and initial Submitted status](../../../images/jd-match-cv/workshop/annotated/5-4-8-b3-submitted-annotated.png)
+![Listing and initial Submitted status](../../../images/jd-match-cv/workshop/annotated/5-4-8-run1-submitted-guide.png)
 
 ### 3. Correlate storage and worker processing
 
@@ -108,13 +108,13 @@ In the worker log, compare the **START** and **END** timestamps.
 
 The historical HR capture records one fictional application and `workshop-candidate-e2e.pdf` for **Frontend Developer Intern / Mạch số Studio**. Its JavaScript rubric shows a page 1 quotation, **0/100**, and **Cần HR xác nhận**. HR changed the status to **Đang xem xét** at **13:31 on 30 November 2026**; the status persisted after reload. The matching DynamoDB history records `previousStatus="Đã nộp"`, `newStatus="Đang xem xét"`, and `changedAt="2026-11-30T06:31:08.464Z"`.
 
-![HR review of the fictional candidate and result](../../../images/jd-match-cv/workshop/annotated/5-4-8-d-hr-review-run1-annotated.png)
+![HR review of the fictional candidate and result](../../../images/jd-match-cv/workshop/annotated/5-4-8-run1-hr-review-guide.png)
 
-![HR status and history after the update](../../../images/jd-match-cv/workshop/annotated/5-4-8-d-hr-status-run1-annotated.png)
+![HR status and history after the update](../../../images/jd-match-cv/workshop/annotated/5-4-8-run1-hr-status-guide.png)
 
 The original CV download returned `{"error":"Vui lòng đăng nhập để tiếp tục."}`; HTTP status was not captured and download did not complete. Root cause remains undiagnosed.
 
-![1 — HR download returned a sign-in error](../../../images/jd-match-cv/workshop/annotated/5-4-8-d1-download-error-annotated.png)
+![Sign-in message returned when downloading the CV](../../../images/jd-match-cv/workshop/annotated/5-4-8-hr-download-error-guide.png)
 
 Run 1 did not verify candidate-side status. Cross-company HR and other authorization cases were not tested. Private S3 and guest rejection do not prove those cases.
 ### 5. Record actual results
@@ -158,31 +158,31 @@ After signing in as the second test candidate, look for **Submitted applications
 
 Return to the demo listing, choose the synthetic PDF, and check its name before submitting.
 
-![Run 2: 1 — selected fictional PDF; 2 — submit control](../../../images/jd-match-cv/workshop/annotated/5-4-8-b4-run2-pdf-submit-annotated.png)
+![Run 2: 1 — selected fictional PDF; 2 — submit control](../../../images/jd-match-cv/workshop/annotated/5-4-8-run2-cv-submit-guide.png)
 
 Open **Submitted applications** and check the initial **Submitted** status.
 
-![Run 2: submitted application and initial status](../../../images/jd-match-cv/workshop/annotated/5-4-8-b4-run2-submitted-annotated.png)
+![Run 2: submitted application and initial status](../../../images/jd-match-cv/workshop/annotated/5-4-8-run2-submitted-guide.png)
 
 In the HR view, open the second sample application and inspect the score and excerpt.
 
-![Run 2 HR review: (1) selected candidate; (2) review evidence](../../../images/jd-match-cv/workshop/annotated/5-4-8-d3-hr-review-crop-annotated.png)
+![Run 2 HR review: selected candidate, score, and evidence](../../../images/jd-match-cv/workshop/annotated/5-4-8-run2-hr-review-guide.png)
 
 In the lab, change the sample application to **Under review**, then reload and check its status history.
 
-![Run 2 HR status and persisted history](../../../images/jd-match-cv/workshop/annotated/5-4-8-d4-hr-status-history-crop-annotated.png)
+![Run 2 HR status and persisted history](../../../images/jd-match-cv/workshop/annotated/5-4-8-run2-hr-status-guide.png)
 
 Return to the candidate account and open **Submitted applications**. Check **Under review** and the unread notification.
 
-![Run 2 candidate view: (1) unread notification; (2) **Đang xem xét** status](../../../images/jd-match-cv/workshop/annotated/5-4-8-e-candidate-notification-crop-annotated.png)
+![Run 2 candidate view: unread notification and Under review status](../../../images/jd-match-cv/workshop/annotated/5-4-8-run2-candidate-notification-guide.png)
 
 Open **Properties** for the run 2 object. Check the Region, write time, and size.
 
-![Run 2 S3 object: key, Region, time, and size; URI and ARN redacted](../../../images/jd-match-cv/workshop/annotated/5-4-8-c3-s3-object-facts-annotated.png)
+![Run 2 S3 object: Region, last modified time, and size](../../../images/jd-match-cv/workshop/annotated/5-4-8-run2-s3-properties-guide.png)
 
 Scroll to the encryption and checksum fields and compare them with those of the sample PDF.
 
-![Run 2 S3 object: encryption and checksum](../../../images/jd-match-cv/workshop/annotated/5-4-8-c3-s3-encryption-checksum-annotated.png)
+![Run 2 S3 object: encryption and checksum](../../../images/jd-match-cv/workshop/annotated/5-4-8-run2-s3-encryption-guide.png)
 
 The historical worker log records START **07:19:36.375Z**, END/REPORT **07:19:37.605Z**, Duration **1229.61 ms**, Billed **1698 ms**, Max Memory **118 MB**, and Init **468.27 ms**. The log has no application ID; timestamps correlate with the item but do not form a distributed trace. The **2,094 ms** interval is one observation, not a load benchmark.
 
