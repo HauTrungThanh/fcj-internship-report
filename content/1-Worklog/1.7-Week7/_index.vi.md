@@ -20,11 +20,11 @@ Ngày bắt đầu và kết thúc trong bảng là mốc phân bổ công việ
 
 | Day | Task | Start Date | Completion Date | Reference Material |
 |---|---|---|---|---|
-| Thứ 2 | Đọc luồng trích xuất văn bản; tạo PDF giả có chữ, PDF scan, PDF lỗi và nội dung ít thông tin để phân loại đầu vào. | 02/11/2026 | 02/11/2026 | [Keyword/rubric scoring](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/backend/matching/score.mjs) |
-| Thứ 3 | Chuẩn hóa văn bản và đối chiếu đoạn trích với tiêu chí JD; ghi các trường hợp từ khóa thiếu ngữ cảnh và tệp cần HR xem thủ công. | 03/11/2026 | 03/11/2026 | [Keyword/rubric scoring](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/backend/matching/score.mjs) |
-| Thứ 4 | Xây form rubric có trọng số, kiểm tra tổng trọng số và cảnh báo khi lưu mà chưa có tiêu chí; tách rubric khỏi API công khai. | 04/11/2026 | 04/11/2026 | [Keyword/rubric scoring](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/backend/matching/score.mjs) |
-| Thứ 5 | Kiểm tra khóa phiên bản tiêu chí sau hồ sơ đầu tiên; giữ snapshot cho từng đơn và xử lý sửa rubric đồng thời với lần nộp đầu. | 05/11/2026 | 05/11/2026 | [Application API](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/backend/api.mjs) |
-| Thứ 6 | Rà điểm và bằng chứng hiển thị cho HR bằng bộ PDF giả; ghi giới hạn keyword/rule-based matching và phần NLP/OCR chưa triển khai. | 06/11/2026 | 06/11/2026 | [R55 regression results](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/docs/verification/2026-11-30-r55-check.txt) |
+| Thứ 2 | Đọc luồng trích xuất văn bản; tạo PDF giả có chữ, PDF scan, PDF lỗi và nội dung ít thông tin để phân loại đầu vào. | 02/11/2026 | 02/11/2026 | [Keyword/rubric scoring](https://github.com/HauTrungThanh/Match-JD-CV/blob/d350ca3a4cb40bd83214fe92adc490ac27f6a663/backend/matching/score.mjs) |
+| Thứ 3 | Chuẩn hóa văn bản và đối chiếu đoạn trích với tiêu chí JD; ghi các trường hợp từ khóa thiếu ngữ cảnh và tệp cần HR xem thủ công. | 03/11/2026 | 03/11/2026 | [Keyword/rubric scoring](https://github.com/HauTrungThanh/Match-JD-CV/blob/d350ca3a4cb40bd83214fe92adc490ac27f6a663/backend/matching/score.mjs) |
+| Thứ 4 | Xây form rubric có trọng số, kiểm tra tổng trọng số và cảnh báo khi lưu mà chưa có tiêu chí; tách rubric khỏi API công khai. | 04/11/2026 | 04/11/2026 | [Keyword/rubric scoring](https://github.com/HauTrungThanh/Match-JD-CV/blob/d350ca3a4cb40bd83214fe92adc490ac27f6a663/backend/matching/score.mjs) |
+| Thứ 5 | Kiểm tra khóa phiên bản tiêu chí sau hồ sơ đầu tiên; giữ snapshot cho từng đơn và xử lý sửa rubric đồng thời với lần nộp đầu. | 05/11/2026 | 05/11/2026 | [Application API](https://github.com/HauTrungThanh/Match-JD-CV/blob/d350ca3a4cb40bd83214fe92adc490ac27f6a663/backend/api.mjs) |
+| Thứ 6 | Rà điểm và bằng chứng hiển thị cho HR bằng bộ PDF giả; ghi giới hạn keyword/rule-based matching và phần NLP/OCR chưa triển khai. | 06/11/2026 | 06/11/2026 | [Project testing strategy](https://github.com/HauTrungThanh/Match-JD-CV/blob/d350ca3a4cb40bd83214fe92adc490ac27f6a663/docs/TESTING_STRATEGY.md) |
 
 ### Đầu ra và kết quả đối chiếu
 
@@ -35,10 +35,10 @@ Ngày bắt đầu và kết thúc trong bảng là mốc phân bổ công việ
 
 **Đối chiếu ngày 30/11/2026:** Mô-đun score và API ở phiên bản đối chiếu dùng từ khóa/quy tắc. Bộ kiểm tra R55 có nguồn lưu trong Git; NLP và OCR không được ghi thành chức năng đã hoàn thành.
 
-[Keyword/rubric scoring](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/backend/matching/score.mjs) · [Application API](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/backend/api.mjs) · [R55 regression results](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/docs/verification/2026-11-30-r55-check.txt)
+[Keyword/rubric scoring](https://github.com/HauTrungThanh/Match-JD-CV/blob/d350ca3a4cb40bd83214fe92adc490ac27f6a663/backend/matching/score.mjs) · [Application API](https://github.com/HauTrungThanh/Match-JD-CV/blob/d350ca3a4cb40bd83214fe92adc490ac27f6a663/backend/api.mjs) · [Project testing strategy](https://github.com/HauTrungThanh/Match-JD-CV/blob/d350ca3a4cb40bd83214fe92adc490ac27f6a663/docs/TESTING_STRATEGY.md)
 
 ### Tài liệu tham khảo
 
-- [Keyword/rubric scoring](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/backend/matching/score.mjs)
-- [Application API](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/backend/api.mjs)
-- [R55 regression results](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/docs/verification/2026-11-30-r55-check.txt)
+- [Keyword/rubric scoring](https://github.com/HauTrungThanh/Match-JD-CV/blob/d350ca3a4cb40bd83214fe92adc490ac27f6a663/backend/matching/score.mjs)
+- [Application API](https://github.com/HauTrungThanh/Match-JD-CV/blob/d350ca3a4cb40bd83214fe92adc490ac27f6a663/backend/api.mjs)
+- [Project testing strategy](https://github.com/HauTrungThanh/Match-JD-CV/blob/d350ca3a4cb40bd83214fe92adc490ac27f6a663/docs/TESTING_STRATEGY.md)

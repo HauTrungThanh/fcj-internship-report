@@ -6,33 +6,45 @@ chapter: false
 pre: " <b> 5.4.4. </b> "
 ---
 
-### 1. Chuẩn bị change set từ mã nguồn mới
+### 1. Tìm CloudFormation
 
-Stack đang được ghi nhận là website hiện có `jd-match-cv-demo` tại `ap-southeast-1`. Không đổi sang `jd-match-cv-workshop` hoặc tạo website mới. Nội dung trang ghi lại change set và kết quả đã quan sát; không yêu cầu tạo hoặc thực thi thay đổi mới. Thao tác triển khai chỉ dành cho người được chủ tài khoản ủy quyền.
+Trong AWS Console, gõ **CloudFormation** vào thanh tìm dịch vụ, rồi chọn kết quả CloudFormation. Ảnh đầu tiên khoanh đúng dịch vụ cần mở.
 
-### 2. Mở và rà change set trong Console
+![Ảnh 5.4.4-1 — chọn dịch vụ CloudFormation trong kết quả tìm kiếm](../../../../images/jd-match-cv/workshop/annotated/5-4-4-1-cloudformation-search.png)
 
-1. Mở AWS Console. Bộ chọn region góc trên bên phải → **Asia Pacific (Singapore)**.
-2. Thanh tìm dịch vụ → **CloudFormation** → **Stacks** → chọn chính xác **`jd-match-cv-demo`**.
-3. Mở tab **Change sets**. Chọn change set mới tạo; nếu xem lịch sử 01/12/2026, change set có tên `match-jd-cv-main-d350ca3-20261201`. Không execute lại change set lịch sử đã hoàn tất.
-4. Mở tab **Changes**. Rà từng dòng **Action**, **Logical ID**, **Resource type** và **Replacement**. So sánh với template tại revision đang đóng gói.
-5. Dừng nếu có **Remove**, **Replacement: True**, đổi IAM/data hoặc thay resource ngoài phạm vi đã duyệt. Chụp màn hình khi tên stack và các dòng thay đổi còn đọc rõ; đánh số thứ tự và khoanh vùng bằng khung chữ nhật viền rỗng.
+### 2. Chọn stack website hiện có
 
-> **Ảnh 5.4.4-A — `MISSING EVIDENCE`:** Cần ảnh thật từ trang **Changes** của change set cần rà, trước khi thực thi. Ảnh phải cho thấy stack, change set, **Action**, **Logical ID**, **Resource type** và **Replacement**. Ảnh change set lịch sử đã thực thi không thay thế được ảnh này; tên change set cũng không chứng minh code hash đã khớp.
+Trong menu bên trái **CloudFormation**, mở **Stacks** (1). Chọn đúng dòng **`jd-match-cv-demo`** (2) ở khu vực **Asia Pacific (Singapore)**. Ảnh chụp cho thấy stack ở trạng thái `UPDATE_COMPLETE`; các dòng còn lại là stack riêng.
 
-### 3. Ghi nhận kết quả đã quan sát
+![Ảnh 5.4.4-2 — mở Stacks trong CloudFormation rồi chọn jd-match-cv-demo](../../../../images/jd-match-cv/workshop/annotated/5-4-4-2-select-stack.png)
 
-Người phụ trách mở **CloudFormation → Stacks → `jd-match-cv-demo` → Events** và đọc trạng thái cuối của lần cập nhật đã thực hiện. Ghi lại `UPDATE_COMPLETE` hoặc lỗi thực tế cùng thời gian; không chọn **Execute change set** để dựng lại bằng chứng. Mở **Outputs** để đối chiếu URL/tên tài nguyên hiện có; không chụp tham số nhạy cảm. Không cần đổi DNS hoặc tạo host mới.
+### 3. Mở Change sets
 
-> **Ảnh 5.4.4-B — `MISSING EVIDENCE`:** Cần hai ảnh thật, chụp riêng: (1) **Events** có stack, trạng thái cuối và thời gian; (2) **Outputs** có tên hoặc URL cần báo cáo. Ảnh hiện có chỉ hiển thị trạng thái tải, chưa đọc được kết quả. Che account ID, ARN, email và mọi giá trị bí mật.
+Menu bên trái cho biết bạn đang ở **CloudFormation → Stacks**. Trong thanh tab của stack đã chọn, chọn **Change sets** (3). Ảnh chụp cho thấy danh sách đang trống; phần **Last executed change set** bên dưới là nơi mở change set đã chạy gần nhất.
 
-### 4. Kết quả cần ghi
+![Ảnh 5.4.4-3 — vị trí tab Change sets trong chi tiết stack](../../../../images/jd-match-cv/workshop/annotated/5-4-4-3-change-sets-tab.png)
 
-Ghi revision source, tên change set, ngày/giờ, trạng thái stack và những resource có thay đổi. Tách rõ trạng thái đã quan sát với kết quả mong đợi. `UPDATE_COMPLETE` chứng minh CloudFormation hoàn tất thao tác, không tự chứng minh luồng đăng nhập, HR hoặc xử lý CV hoạt động; phần đó được đối chiếu riêng ở 5.4.8.
+### 4. Chọn change set cần xem
+
+Nếu vừa tạo change set mới, tìm đúng tên trong bảng **Change sets**, rồi mở tên đó để kiểm tra. Ảnh hiện tại ghi nhận bảng trống tại thời điểm chụp nên chưa có change set mới đang chờ rà. Nếu cần xem lần cập nhật gần nhất, mở liên kết trong **Last executed change set**; mốc ghi trên ảnh là **01/12/2026 12:33:10 UTC+07**.
+
+![Ảnh 5.4.4-4 — mở Last executed change set và đối chiếu thời điểm thực thi](../../../../images/jd-match-cv/workshop/annotated/5-4-4-4-last-executed.png)
+
+### 5. Xác nhận trạng thái change set
+
+Đọc tên change set ở đầu trang, rồi xem **Change set status** và **Execution status** ở cột bên phải. Ví dụ trong ảnh là `CREATE_COMPLETE` và `EXECUTE_COMPLETE`: change set đã chạy xong, vì vậy chỉ xem lịch sử, không chạy lại.
+
+![Ảnh 5.4.4-5 — trạng thái tạo và thực thi của change set lịch sử](../../../../images/jd-match-cv/workshop/annotated/5-4-4-5-execution-status.png)
+
+### 6. Rà từng tài nguyên thay đổi
+
+Mở **Resource changes**. Đọc lần lượt **Logical ID**, **Action**, **Resource type** và **Replacement**. Ảnh này ghi hai dòng `ApiFunction` và `ReviewWorker`, đều là `Modify` loại `AWS::Lambda::Function`, với **Replacement: False**.
+
+![Ảnh 5.4.4-6 — hai tài nguyên Lambda được sửa và cột Replacement](../../../../images/jd-match-cv/workshop/annotated/5-4-4-6-resource-changes.png)
+
+Change set lịch sử có tên `match-jd-cv-main-d350ca3-20261201`; phần mô tả ghi gói mã từ `Match-JD-CV main d350ca3`. Ảnh này chứng minh các trường đang hiển thị trong Console, không thay cho việc đối chiếu toàn bộ mã nguồn hay xác nhận các luồng ứng dụng end-to-end. Phần kiểm tra ứng dụng nằm ở 5.4.8.
 
 ### Tài liệu tham khảo
 
-- [AWS SAM — CloudJourney](https://000080.awsfcaj.com/vi/)
 - [CloudFormation — CloudJourney](https://000037.awsfcaj.com/vi/)
-- [AWS SAM deploy options](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-cli-command-reference-sam-deploy.html)
 - [CloudFormation change sets](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-changesets.html)

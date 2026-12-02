@@ -1,6 +1,6 @@
 ---
 title: "Prepare source, tools, and AWS session"
-date: 2026-12-01T00:00:00+07:00
+date: 2026-12-02T00:00:00+07:00
 weight: 1
 chapter: false
 pre: " <b> 5.4.1. </b> "
@@ -39,11 +39,11 @@ aws --version
 sam --version
 ```
 
-The project requires Node.js `22.13.0` or later; npm is included with Node.js. Use AWS CLI v2 and install SAM CLI separately. Mark a version as valid only after reading actual terminal output; do not substitute an example. If PowerShell does not recognize `aws` or `sam`, check the installation and Windows **Path** variable: Start → **Edit environment variables for your account** → **Environment Variables → User variables → Path → Edit → New**. Add the actual installation folder, save, then open a new PowerShell window. Do not guess the installation path.
+The project requires Node.js `22.13.0` or later; npm is included with Node.js. The screenshot confirms that this PowerShell session resolves both `aws` and `sam`; compare the displayed versions with the project requirements before continuing.
 
-![Image 5.4.1-A — source revision and verified tool version output](../../../../images/jd-match-cv/workshop/5-4-1-a-tool-versions-2026-12-01.svg)
+![Image 5.4.1-A — PowerShell tool version check](../../../../images/jd-match-cv/workshop/annotated/5-4-1-a-tool-versions-2026-12-02.png)
 
-**Image 5.4.1-A — Source revision and tool versions.** The outlined values come from command output recorded on 1 December 2026. AWS CLI and SAM CLI versions were read from their installed executables because this shell did not resolve the `aws` and `sam` command names. The image is a vector summary of the outputs, not a direct PowerShell screenshot. If your PowerShell cannot find either command, update **Path** and open a new window before continuing.
+**Image 5.4.1-A — Tool versions recorded on 2 December 2026.** PowerShell is open at `D:\FCJ\Match-JD-CV`; the captured outputs show Git `2.56.0.windows.4`, Node.js `v26.13.0`, npm `11.20.0`, AWS CLI `2.42.7`, and SAM CLI `1.174.1`. Both `aws` and `sam` resolve in this shell.
 
 ### 3. Verify the AWS Console before proceeding
 

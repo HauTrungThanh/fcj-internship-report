@@ -20,11 +20,11 @@ Ngày bắt đầu và kết thúc trong bảng là mốc phân bổ công việ
 
 | Day | Task | Start Date | Completion Date | Reference Material |
 |---|---|---|---|---|
-| Thứ 2 | Thiết kế trạng thái xử lý đơn và event DynamoDB Streams kích hoạt Lambda worker; xác định snapshot rubric/CV cần dùng khi chấm. | 23/11/2026 | 23/11/2026 | [Asynchronous review design](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/docs/AWS-ASYNC-REVIEW.md) |
+| Thứ 2 | Thiết kế trạng thái xử lý đơn và event DynamoDB Streams kích hoạt Lambda worker; xác định snapshot rubric/CV cần dùng khi chấm. | 23/11/2026 | 23/11/2026 | [Processing pipeline](https://github.com/HauTrungThanh/Match-JD-CV/blob/d350ca3a4cb40bd83214fe92adc490ac27f6a663/docs/PROCESSING_PIPELINE.md) |
 | Thứ 3 | Rà worker với role riêng, retry và event trùng; kiểm tra điều kiện cập nhật kết quả để không ghi đè trạng thái mới hơn. | 24/11/2026 | 24/11/2026 | [Lambda, DynamoDB và xử lý serverless — CloudJourney](https://000078.awsfcaj.com/vi/) |
 | Thứ 4 | Thiết kế xử lý bản ghi lỗi, SQS failure destination và ba CloudWatch alarm; phân biệt hàng đợi nhận lỗi với queue xử lý chính. | 25/11/2026 | 25/11/2026 | [SQS/SNS — CloudJourney](https://000077.awsfcaj.com/vi/) |
 | Thứ 5 | Lập runbook xem log/metric, giữ log 7 ngày và artifact 30 ngày; đối chiếu cấu hình với stack, chuẩn bị kiểm tra nhỏ có giới hạn. | 26/11/2026 | 26/11/2026 | [CloudWatch — CloudJourney](https://000008.awsfcaj.com/vi/) |
-| Thứ 6 | Rà ảnh WebP nhiều kích thước, cache asset theo hash và Brotli/gzip; xác định chỉ số cần đo trước/sau, không suy kết quả từ tốc độ chạy local. | 27/11/2026 | 27/11/2026 | [Asset performance and limits](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/docs/PERFORMANCE-500.md) |
+| Thứ 6 | Rà ảnh WebP nhiều kích thước, cache asset theo hash và Brotli/gzip; xác định chỉ số cần đo trước/sau, không suy kết quả từ tốc độ chạy local. | 27/11/2026 | 27/11/2026 | [Asset performance and limits](https://github.com/HauTrungThanh/Match-JD-CV/blob/d350ca3a4cb40bd83214fe92adc490ac27f6a663/docs/TESTING_STRATEGY.md) |
 
 ### Đầu ra và kết quả đối chiếu
 
@@ -35,14 +35,14 @@ Ngày bắt đầu và kết thúc trong bảng là mốc phân bổ công việ
 
 **Đối chiếu ngày 30/11/2026:** Git có metadata ngày 28–29/11. W62 ghi stack và worker ở đợt cập nhật ngày 30/11; kiểm tra worker xuyên suốt và thử tải lớn chưa có kết quả được xác nhận.
 
-[JD Match CV source](https://github.com/HauTrungThanh/JD-Match-Cv) · [W62 AWS rollout](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/docs/AWS_ROLLOUT_2026-11-30.md) · [Asynchronous review design](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/docs/AWS-ASYNC-REVIEW.md)
+[JD Match CV source](https://github.com/HauTrungThanh/Match-JD-CV) · [Deployment guide](https://github.com/HauTrungThanh/Match-JD-CV/blob/d350ca3a4cb40bd83214fe92adc490ac27f6a663/docs/DEPLOYMENT_GUIDE.md) · [Processing pipeline](https://github.com/HauTrungThanh/Match-JD-CV/blob/d350ca3a4cb40bd83214fe92adc490ac27f6a663/docs/PROCESSING_PIPELINE.md)
 
 ### Tài liệu tham khảo
 
-- [Asynchronous review design](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/docs/AWS-ASYNC-REVIEW.md)
+- [Processing pipeline](https://github.com/HauTrungThanh/Match-JD-CV/blob/d350ca3a4cb40bd83214fe92adc490ac27f6a663/docs/PROCESSING_PIPELINE.md)
 - [Lambda, DynamoDB và xử lý serverless — CloudJourney](https://000078.awsfcaj.com/vi/)
 - [SQS/SNS — CloudJourney](https://000077.awsfcaj.com/vi/)
 - [CloudWatch — CloudJourney](https://000008.awsfcaj.com/vi/)
-- [Asset performance and limits](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/docs/PERFORMANCE-500.md)
-- [JD Match CV source](https://github.com/HauTrungThanh/JD-Match-Cv)
-- [W62 AWS rollout](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/docs/AWS_ROLLOUT_2026-11-30.md)
+- [Asset performance and limits](https://github.com/HauTrungThanh/Match-JD-CV/blob/d350ca3a4cb40bd83214fe92adc490ac27f6a663/docs/TESTING_STRATEGY.md)
+- [JD Match CV source](https://github.com/HauTrungThanh/Match-JD-CV)
+- [Deployment guide](https://github.com/HauTrungThanh/Match-JD-CV/blob/d350ca3a4cb40bd83214fe92adc490ac27f6a663/docs/DEPLOYMENT_GUIDE.md)

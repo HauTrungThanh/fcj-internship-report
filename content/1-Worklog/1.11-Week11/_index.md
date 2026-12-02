@@ -20,9 +20,9 @@ Start and completion dates allocate activities within the twelve-week schedule; 
 
 | Day | Task | Start Date | Completion Date | Reference Material |
 |---|---|---|---|---|
-| Monday | Compile R55 lint/types/77 tests/build and W62 two-Lambda rollout/16 public checks. Reconcile Cost Explorer, finalize EN/VI report content, and publish GitHub Pages. | 30/11/2026 | 30/11/2026 | [R55 regression results](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/docs/verification/2026-11-30-r55-check.txt) |
-| Tuesday | Review evidence against local/cloud versions; capture missing screens with synthetic data and redact sensitive details. | 01/12/2026 | 01/12/2026 | [W62 AWS rollout](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/docs/AWS_ROLLOUT_2026-11-30.md) |
-| Wednesday | Review authenticated CV E2E, worker, and HR authorization scenarios; run on AWS only after scope, request limits, and costs are approved. | 02/12/2026 | 02/12/2026 | [Asynchronous review design](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/docs/AWS-ASYNC-REVIEW.md) |
+| Monday | Compile R55 lint/types/77 tests/build and W62 two-Lambda rollout/16 public checks. Reconcile Cost Explorer, finalize EN/VI report content, and publish GitHub Pages. | 30/11/2026 | 30/11/2026 | [Project testing strategy](https://github.com/HauTrungThanh/Match-JD-CV/blob/d350ca3a4cb40bd83214fe92adc490ac27f6a663/docs/TESTING_STRATEGY.md) |
+| Tuesday | Review evidence against local/cloud versions; capture missing screens with synthetic data and redact sensitive details. | 01/12/2026 | 01/12/2026 | [Deployment guide](https://github.com/HauTrungThanh/Match-JD-CV/blob/d350ca3a4cb40bd83214fe92adc490ac27f6a663/docs/DEPLOYMENT_GUIDE.md) |
+| Wednesday | Review authenticated CV E2E, worker, and HR authorization scenarios; run on AWS only after scope, request limits, and costs are approved. | 02/12/2026 | 02/12/2026 | [Processing pipeline](https://github.com/HauTrungThanh/Match-JD-CV/blob/d350ca3a4cb40bd83214fe92adc490ac27f6a663/docs/PROCESSING_PIPELINE.md) |
 | Thursday | Reconcile Cost Explorer as the reporting period updates; prepare a workload-specific Calculator estimate separating usage, rates, and AWS-recorded cost. | 03/12/2026 | 03/12/2026 | [Cost Explorer usage evidence](https://github.com/HauTrungThanh/fcj-internship-report/blob/main/docs/verification/2026-11-30-singapore-service-usage-daily.json) |
 | Friday | Review references, images, architecture, group blogs, and language switching; correct inconsistencies and retain the handoff checklist. | 04/12/2026 | 04/12/2026 | [FCAJ report source](https://github.com/HauTrungThanh/fcj-internship-report) |
 
@@ -35,12 +35,12 @@ Start and completion dates allocate activities within the twelve-week schedule; 
 
 **Evidence reviewed on 30 November 2026:** R55 records 77 tests, W62 records 16 passing public checks, and Cost Explorer was read on 30 November. CE currently shows USD 0.00/Estimated for the Singapore scope, not a complete project allocation or final invoice. Earlier Hugo/Pages publication succeeded; the revised schedule is verified in this update.
 
-[R55 regression results](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/docs/verification/2026-11-30-r55-check.txt) · [W62 AWS rollout](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/docs/AWS_ROLLOUT_2026-11-30.md) · [Cost Explorer usage evidence](https://github.com/HauTrungThanh/fcj-internship-report/blob/main/docs/verification/2026-11-30-singapore-service-usage-daily.json) · [FCAJ report source](https://github.com/HauTrungThanh/fcj-internship-report)
+[Project testing strategy](https://github.com/HauTrungThanh/Match-JD-CV/blob/d350ca3a4cb40bd83214fe92adc490ac27f6a663/docs/TESTING_STRATEGY.md) · [Deployment guide](https://github.com/HauTrungThanh/Match-JD-CV/blob/d350ca3a4cb40bd83214fe92adc490ac27f6a663/docs/DEPLOYMENT_GUIDE.md) · [Cost Explorer usage evidence](https://github.com/HauTrungThanh/fcj-internship-report/blob/main/docs/verification/2026-11-30-singapore-service-usage-daily.json) · [FCAJ report source](https://github.com/HauTrungThanh/fcj-internship-report)
 
 ### Reference Materials
 
-- [R55 regression results](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/docs/verification/2026-11-30-r55-check.txt)
-- [W62 AWS rollout](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/docs/AWS_ROLLOUT_2026-11-30.md)
-- [Asynchronous review design](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/docs/AWS-ASYNC-REVIEW.md)
+- [Project testing strategy](https://github.com/HauTrungThanh/Match-JD-CV/blob/d350ca3a4cb40bd83214fe92adc490ac27f6a663/docs/TESTING_STRATEGY.md)
+- [Deployment guide](https://github.com/HauTrungThanh/Match-JD-CV/blob/d350ca3a4cb40bd83214fe92adc490ac27f6a663/docs/DEPLOYMENT_GUIDE.md)
+- [Processing pipeline](https://github.com/HauTrungThanh/Match-JD-CV/blob/d350ca3a4cb40bd83214fe92adc490ac27f6a663/docs/PROCESSING_PIPELINE.md)
 - [Cost Explorer usage evidence](https://github.com/HauTrungThanh/fcj-internship-report/blob/main/docs/verification/2026-11-30-singapore-service-usage-daily.json)
 - [FCAJ report source](https://github.com/HauTrungThanh/fcj-internship-report)

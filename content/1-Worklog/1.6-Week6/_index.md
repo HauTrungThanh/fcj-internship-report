@@ -20,11 +20,11 @@ Start and completion dates allocate activities within the twelve-week schedule; 
 
 | Day | Task | Start Date | Completion Date | Reference Material |
 |---|---|---|---|---|
-| Monday | Connect Apply to the signed-in session and selected JD; let candidates review submitted applications and reopen the relevant JD. | 26/10/2026 | 26/10/2026 | [Application API](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/backend/api.mjs) |
-| Tuesday | Handle PDF uploads up to 3 MB: validate type, size, and malformed content; prepare synthetic PDFs for error cases. | 27/10/2026 | 27/10/2026 | [Application API](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/backend/api.mjs) |
+| Monday | Connect Apply to the signed-in session and selected JD; let candidates review submitted applications and reopen the relevant JD. | 26/10/2026 | 26/10/2026 | [Application API](https://github.com/HauTrungThanh/Match-JD-CV/blob/d350ca3a4cb40bd83214fe92adc490ac27f6a663/backend/api.mjs) |
+| Tuesday | Handle PDF uploads up to 3 MB: validate type, size, and malformed content; prepare synthetic PDFs for error cases. | 27/10/2026 | 27/10/2026 | [Application API](https://github.com/HauTrungThanh/Match-JD-CV/blob/d350ca3a4cb40bd83214fe92adc490ac27f6a663/backend/api.mjs) |
 | Wednesday | Separate private S3 CV files from DynamoDB metadata; check ownership, company scope, and application-specific file access. | 28/10/2026 | 28/10/2026 | [Amazon S3 — CloudJourney](https://000057.awsfcaj.com/vi/) |
-| Thursday | Attach JD/CV snapshots to applications and handle repeated submissions and partial failures; verify cross-account CV access is denied. | 29/10/2026 | 29/10/2026 | [Application API](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/backend/api.mjs) |
-| Friday | Organize the profile as a read view with separate editing and a CV library outside the form; keep job-recommendation opt-in disabled by default. | 30/10/2026 | 30/10/2026 | [JD Match CV source](https://github.com/HauTrungThanh/JD-Match-Cv) |
+| Thursday | Attach JD/CV snapshots to applications and handle repeated submissions and partial failures; verify cross-account CV access is denied. | 29/10/2026 | 29/10/2026 | [Application API](https://github.com/HauTrungThanh/Match-JD-CV/blob/d350ca3a4cb40bd83214fe92adc490ac27f6a663/backend/api.mjs) |
+| Friday | Organize the profile as a read view with separate editing and a CV library outside the form; keep job-recommendation opt-in disabled by default. | 30/10/2026 | 30/10/2026 | [JD Match CV source](https://github.com/HauTrungThanh/Match-JD-CV) |
 
 ### Deliverables and Reviewed Results
 
@@ -35,11 +35,11 @@ Start and completion dates allocate activities within the twelve-week schedule; 
 
 **Evidence reviewed on 30 November 2026:** The current API and local version contain profile/CV flows; R55 is a local verification record dated 30 November. Existing evidence does not establish authenticated cloud E2E with the worker.
 
-[Application API](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/backend/api.mjs) · [R55 regression results](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/docs/verification/2026-11-30-r55-check.txt)
+[Application API](https://github.com/HauTrungThanh/Match-JD-CV/blob/d350ca3a4cb40bd83214fe92adc490ac27f6a663/backend/api.mjs) · [Project testing strategy](https://github.com/HauTrungThanh/Match-JD-CV/blob/d350ca3a4cb40bd83214fe92adc490ac27f6a663/docs/TESTING_STRATEGY.md)
 
 ### Reference Materials
 
-- [Application API](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/backend/api.mjs)
+- [Application API](https://github.com/HauTrungThanh/Match-JD-CV/blob/d350ca3a4cb40bd83214fe92adc490ac27f6a663/backend/api.mjs)
 - [Amazon S3 — CloudJourney](https://000057.awsfcaj.com/vi/)
-- [JD Match CV source](https://github.com/HauTrungThanh/JD-Match-Cv)
-- [R55 regression results](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/docs/verification/2026-11-30-r55-check.txt)
+- [JD Match CV source](https://github.com/HauTrungThanh/Match-JD-CV)
+- [Project testing strategy](https://github.com/HauTrungThanh/Match-JD-CV/blob/d350ca3a4cb40bd83214fe92adc490ac27f6a663/docs/TESTING_STRATEGY.md)

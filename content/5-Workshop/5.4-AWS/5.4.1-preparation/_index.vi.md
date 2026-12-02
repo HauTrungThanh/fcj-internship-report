@@ -1,6 +1,6 @@
 ---
 title: "Chuẩn bị mã nguồn, công cụ và phiên AWS"
-date: 2026-12-01T00:00:00+07:00
+date: 2026-12-02T00:00:00+07:00
 weight: 1
 chapter: false
 pre: " <b> 5.4.1. </b> "
@@ -39,11 +39,11 @@ aws --version
 sam --version
 ```
 
-Yêu cầu dự án là Node.js `22.13.0` trở lên; npm đi kèm Node.js. AWS CLI cần phiên bản v2; SAM CLI cần cài riêng. Chỉ đánh dấu phiên bản hợp lệ sau khi đọc kết quả terminal, không thay bằng số mẫu. Nếu PowerShell không nhận lệnh `aws` hoặc `sam`, kiểm tra ứng dụng đã cài và cập nhật **Path** theo các bước: mở **Start** → tìm **Edit environment variables for your account** → chọn **Environment Variables** → trong **User variables** chọn **Path** → **Edit** → **New** → thêm đúng thư mục cài công cụ → xác nhận bằng **OK** trong từng cửa sổ. Mở cửa sổ PowerShell mới để kiểm tra lại. Không đoán đường dẫn cài đặt.
+Yêu cầu dự án là Node.js `22.13.0` trở lên; npm đi kèm Node.js. Ảnh xác nhận PowerShell hiện nhận cả `aws` và `sam`; đối chiếu phiên bản hiển thị với yêu cầu của dự án trước khi tiếp tục.
 
-![Ảnh 5.4.1-A — revision mã nguồn và kết quả phiên bản công cụ](../../../../images/jd-match-cv/workshop/5-4-1-a-tool-versions-2026-12-01.svg)
+![Ảnh 5.4.1-A — kết quả kiểm tra phiên bản công cụ trong PowerShell](../../../../images/jd-match-cv/workshop/annotated/5-4-1-a-tool-versions-2026-12-02.png)
 
-**Ảnh 5.4.1-A — Mốc mã nguồn và phiên bản công cụ.** Các giá trị có khung viền được lấy từ output lệnh ngày 01/12/2026. Shell dùng để kiểm tra chưa nhận tên lệnh `aws` và `sam`, nên phiên bản được đọc trực tiếp từ file cài đặt. Đây là bản trình bày vector từ output thực tế, không phải ảnh chụp cửa sổ PowerShell. Nếu PowerShell của bạn không nhận hai lệnh này, cập nhật **Path** rồi mở cửa sổ mới trước khi tiếp tục.
+**Ảnh 5.4.1-A — phiên bản công cụ ghi nhận ngày 02/12/2026.** PowerShell chạy tại `D:\FCJ\Match-JD-CV`; các kết quả hiển thị là Git `2.56.0.windows.4`, Node.js `v26.13.0`, npm `11.20.0`, AWS CLI `2.42.7` và SAM CLI `1.174.1`. Cả `aws` và `sam` đều được nhận diện trong cửa sổ này.
 
 ### 3. Xác nhận AWS Console trước thao tác
 

@@ -16,11 +16,17 @@ npm.cmd run check
 npm.cmd run check:security
 ```
 
-`check` gồm ESLint, TypeScript, test Node.js và build Vite. `check:security` kiểm tra một số mẫu rủi ro trong source, không thay thế kiểm thử bảo mật toàn diện. Lưu ngày, commit, số test và kết quả thực tế; không lấy 77 tests của lần ghi nhận trước làm kết quả chạy mới.
+`check` gồm ESLint, TypeScript, test Node.js và build Vite. `check:security` tìm một số mẫu rủi ro trong mã nguồn, không thay thế kiểm thử bảo mật toàn diện. Ảnh bên dưới ghi nhận lần chạy ngày 02/12/2026 trên `feat/auth-profile-docs`, revision `f606681`.
 
-![Ảnh 5.4.2-A — kiểm tra local trên nhánh dự án Match-JD-CV](../../../../images/jd-match-cv/workshop/5-4-2-a-local-checks-2026-12-01.svg)
+![Ảnh 5.4.2-A — 77 bài kiểm thử đạt](../../../../images/jd-match-cv/workshop/annotated/5-4-2-a-check-test-summary-2026-12-02.png)
 
-**Ảnh 5.4.2-A — Kết quả kiểm tra local trên `feat/auth-profile-docs`.** Revision `f606681` đạt lint, TypeScript, 78 tests và production build. Bộ quét mẫu bảo mật kiểm tra 174 file, không có finding; đây không phải audit bảo mật toàn diện. Hình được dựng từ output lệnh thực tế, không phải ảnh chụp trực tiếp cửa sổ PowerShell và không chứng minh đã deploy AWS.
+**Ảnh 5.4.2-A — Kết quả `npm.cmd run check`.** Lần chạy trên `feat/auth-profile-docs`, revision `f606681`, có 77/77 bài kiểm thử đạt. Đây là kiểm tra local, không phải xác nhận đã deploy AWS.
+
+Lần lượt chạy bước kiểm tra mẫu bảo mật rồi đọc output ngay bên dưới:
+
+![Ảnh 5.4.2-B — security check trên PowerShell](../../../../images/jd-match-cv/workshop/annotated/5-4-2-b-security-check-2026-12-02.png)
+
+**Ảnh 5.4.2-B — Kết quả `npm.cmd run check:security`.** Bộ quét đã kiểm tra 173 tệp, không có finding. Output cũng nêu rõ phạm vi giới hạn: tìm mẫu có độ tin cậy cao, không in giá trị bí mật và không khẳng định đây là rà soát bảo mật toàn diện.
 
 ### 2. Tạo gói Lambda
 
@@ -41,9 +47,9 @@ Script `scripts/package-aws.mjs` tạo `.aws-build` từ danh sách module runti
 
 Đối chiếu `CodeUri: ../.aws-build/` trong template. Kiểm tra gói không có `.local`, SQLite, CV thật, credential hoặc file truy cập demo. Không mở các file chứa bí mật để chụp ảnh.
 
-![Ảnh 5.4.2-B — các mục trong gói Lambda và kết quả SAM validation](../../../../images/jd-match-cv/workshop/5-4-2-b-package-sam-2026-12-01.svg)
+![Ảnh 5.4.2-C — các mục trong gói Lambda và kết quả SAM validation](../../../../images/jd-match-cv/workshop/5-4-2-b-package-sam-2026-12-01.svg)
 
-**Ảnh 5.4.2-B — Gói Lambda và kiểm tra template.** Gói local được tạo từ revision `f606681`; file `infra/template.yaml` cùng Git blob với `main` tại `d350ca3`. SAM validation đạt. Danh sách gói và kết quả validation không chứng minh stack đã được deploy.
+**Ảnh 5.4.2-C — Gói Lambda và kiểm tra template.** Gói local được tạo từ revision `f606681`; file `infra/template.yaml` cùng Git blob với `main` tại `d350ca3`. SAM validation đạt. Danh sách gói và kết quả validation không chứng minh stack đã được deploy.
 
 ### 3. Ghi nhận trước upload
 

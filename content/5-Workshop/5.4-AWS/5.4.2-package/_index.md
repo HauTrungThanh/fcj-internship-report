@@ -16,11 +16,17 @@ npm.cmd run check
 npm.cmd run check:security
 ```
 
-`check` runs ESLint, TypeScript, Node.js tests, and the Vite build. The security script checks selected source patterns, not complete application security. Record the actual date, commit, test count, and result rather than reusing the historical 77-test result.
+`check` runs ESLint, TypeScript, Node.js tests, and the Vite build. `check:security` looks for selected source patterns, not complete application security. The screenshots below record a run on 2 December 2026, branch `feat/auth-profile-docs`, revision `f606681`.
 
-![Image 5.4.2-A — local checks on the Match-JD-CV feature branch](../../../../images/jd-match-cv/workshop/5-4-2-a-local-checks-2026-12-01.svg)
+![Image 5.4.2-A — 77 passing tests and the Vite build](../../../../images/jd-match-cv/workshop/annotated/5-4-2-a-check-test-summary-2026-12-02.png)
 
-**Image 5.4.2-A — Local checks on `feat/auth-profile-docs`.** Revision `f606681` passed lint, TypeScript, 78 tests, and the production build. The pattern-based security scan checked 174 files and returned no findings; it is not a complete security audit. This vector summary uses actual command output; it is not a direct PowerShell screenshot and does not show a deployment to AWS.
+**Image 5.4.2-A — `npm.cmd run check` result.** The run on `feat/auth-profile-docs`, revision `f606681`, passed 77 of 77 tests. This is a local check, not proof of an AWS deployment.
+
+Next, run the source-pattern security check and read its output:
+
+![Image 5.4.2-B — security check in PowerShell](../../../../images/jd-match-cv/workshop/annotated/5-4-2-b-security-check-2026-12-02.png)
+
+**Image 5.4.2-B — `npm.cmd run check:security` result.** The scan checked 173 files and returned no findings. Its output limits the claim to high-confidence patterns, prints no secret values, and does not describe a full security review.
 
 ### 2. Create the Lambda package
 
@@ -41,9 +47,9 @@ sam validate --lint --template-file infra/template.yaml --region ap-southeast-1
 
 Verify `CodeUri: ../.aws-build/`. Exclude `.local`, SQLite data, personal CVs, credentials, and demo access files. Do not open secret files for screenshots.
 
-![Image 5.4.2-B — Lambda package entries and SAM validation output](../../../../images/jd-match-cv/workshop/5-4-2-b-package-sam-2026-12-01.svg)
+![Image 5.4.2-C — Lambda package entries and SAM validation output](../../../../images/jd-match-cv/workshop/5-4-2-b-package-sam-2026-12-01.svg)
 
-**Image 5.4.2-B — Lambda package and template validation.** The local package was created from revision `f606681`; `infra/template.yaml` is byte-for-byte the same Git blob on `main` at `d350ca3`. SAM validation passed. The package listing and validation output do not show that the stack was deployed.
+**Image 5.4.2-C — Lambda package and template validation.** The local package was created from revision `f606681`; `infra/template.yaml` is byte-for-byte the same Git blob on `main` at `d350ca3`. SAM validation passed. The package listing and validation output do not show that the stack was deployed.
 
 ### 3. Record the build
 

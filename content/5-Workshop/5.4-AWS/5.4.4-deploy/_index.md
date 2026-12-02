@@ -1,38 +1,53 @@
 ---
-title: "Review and update the stack with a change set"
+title: "Review a stack update with a change set"
 date: 2026-12-01T00:00:00+07:00
 weight: 4
 chapter: false
 pre: " <b> 5.4.4. </b> "
 ---
 
-### 1. Prepare a change set from the new source
+This walkthrough reads an existing CloudFormation change set for the website stack. It does not create or execute an update. The screenshots show the existing stack `jd-match-cv-demo` in `ap-southeast-1`; the completed change set is historical evidence.
 
-The recorded target is the existing website stack, `jd-match-cv-demo`, in `ap-southeast-1`. Do not switch to `jd-match-cv-workshop` or create a second website. This page records the change set and outcome already observed; it does not ask readers to create or execute another update. Deployment operations are for an operator authorized by the AWS account owner.
+### 1. Find CloudFormation
 
-### 2. Open and review the change set in the Console
+In the AWS Console, type **CloudFormation** in the service search and choose the CloudFormation result.
 
-1. Open the AWS Console. Region selector at the top right → **Asia Pacific (Singapore)**.
-2. Service search → **CloudFormation** → **Stacks** → select exactly **`jd-match-cv-demo`**.
-3. Open **Change sets**. Select the newly prepared change set. To inspect the 1 December 2026 history, the change set name is `match-jd-cv-main-d350ca3-20261201`; do not execute a historical change set that has already completed.
-4. Open **Changes**. Review every **Action**, **Logical ID**, **Resource type**, and **Replacement** value against the template at the packaged revision.
-5. Stop if a change shows **Remove**, **Replacement: True**, IAM/data changes, or a resource outside the approved scope. Capture the screen while the stack and changes remain readable; add numbered callouts and a hollow rectangle around the relevant rows.
+![Image 5.4.4-1 — choose CloudFormation from service search](../../../../images/jd-match-cv/workshop/annotated/5-4-4-1-cloudformation-search.png)
 
-> **Image 5.4.4-A — `MISSING EVIDENCE`:** A real screenshot of the change set's **Changes** page is needed before execution. It must show the stack, change set, **Action**, **Logical ID**, **Resource type**, and **Replacement**. A historical, already executed change set cannot replace this capture, and its name does not prove the deployed code hash.
+### 2. Select the existing website stack
 
-### 3. Record the observed outcome
+In the left **CloudFormation** navigation, open **Stacks** (1). Select the exact **`jd-match-cv-demo`** row (2) in **Asia Pacific (Singapore)**. The capture shows status `UPDATE_COMPLETE`; the other rows are separate stacks.
 
-The responsible operator opens **CloudFormation → Stacks → `jd-match-cv-demo` → Events** and reads the final status of the completed update. Record the actual `UPDATE_COMPLETE` or error and timestamp; do not choose **Execute change set** to recreate evidence. Open **Outputs** to confirm existing URLs/resource names. Do not capture sensitive parameters. No new DNS name or website is needed.
+![Image 5.4.4-2 — open Stacks in CloudFormation, then select jd-match-cv-demo](../../../../images/jd-match-cv/workshop/annotated/5-4-4-2-select-stack.png)
 
-> **Image 5.4.4-B — `MISSING EVIDENCE`:** Two real screenshots are needed: (1) **Events** showing the stack, final status, and timestamp; (2) **Outputs** showing report-relevant names or URLs. Existing captures show loading indicators rather than readable results. Redact account IDs, ARNs, email, and secrets.
+### 3. Open Change sets
 
-### 4. Record the result
+The left menu confirms you are in **CloudFormation → Stacks**. In the selected stack's tab bar, choose **Change sets** (3). The table is empty in this capture. The **Last executed change set** panel below it links to the most recent completed change set.
 
-Record source revision, change-set name, date/time, stack status, and changed resources. Separate observed status from expected outcome. `UPDATE_COMPLETE` confirms CloudFormation finished the operation; it does not establish that sign-in, HR, or CV processing works. Those workflows are reviewed separately in 5.4.8.
+![Image 5.4.4-3 — Change sets tab and Last executed change set panel](../../../../images/jd-match-cv/workshop/annotated/5-4-4-3-change-sets-tab.png)
+
+### 4. Open the recorded change set
+
+Open the link under **Last executed change set** to read its history. The capture records execution time **1 December 2026, 12:33:10 UTC+07**. The ARN is blurred in the image.
+
+![Image 5.4.4-4 — execution time for the last executed change set](../../../../images/jd-match-cv/workshop/annotated/5-4-4-4-last-executed.png)
+
+### 5. Check its status
+
+Read the change set name and the status fields on the right. This historical record shows `CREATE_COMPLETE` and `EXECUTE_COMPLETE`, so the change set has already run. Do not execute it again.
+
+![Image 5.4.4-5 — completed change set and execution statuses](../../../../images/jd-match-cv/workshop/annotated/5-4-4-5-execution-status.png)
+
+### 6. Review each resource change
+
+Open **Resource changes**. Read **Logical ID**, **Action**, **Resource type**, and **Replacement** for each row. This capture shows `ApiFunction` and `ReviewWorker`, both `Modify` actions on `AWS::Lambda::Function`, with **Replacement: False**.
+
+![Image 5.4.4-6 — Lambda resource changes and Replacement values](../../../../images/jd-match-cv/workshop/annotated/5-4-4-6-resource-changes.png)
+
+The recorded change set is `match-jd-cv-main-d350ca3-20261201`; its description says the package came from `Match-JD-CV main d350ca3`. These visible fields do not verify every source file or prove end-to-end application behavior; section 5.4.8 covers the application flows.
 
 ### References
 
-- [AWS SAM — CloudJourney](https://000080.awsfcaj.com/vi/)
 - [CloudFormation — CloudJourney](https://000037.awsfcaj.com/vi/)
 - [AWS SAM deploy options](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-cli-command-reference-sam-deploy.html)
 - [CloudFormation change sets](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-changesets.html)

@@ -20,11 +20,11 @@ Start and completion dates allocate activities within the twelve-week schedule; 
 
 | Day | Task | Start Date | Completion Date | Reference Material |
 |---|---|---|---|---|
-| Monday | Organize frontend features, shared components, and styles; configure local development, routing, and build commands. | 12/10/2026 | 12/10/2026 | [JD Match CV source](https://github.com/HauTrungThanh/JD-Match-Cv) |
-| Tuesday | Build guest, candidate, and HR layouts; create sign-in/registration forms, error feedback, and a return path to the selected job. | 13/10/2026 | 13/10/2026 | [Application API](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/backend/api.mjs) |
-| Wednesday | Handle password hashing, sessions, and HttpOnly cookies; review remember me, sign-out, and password-recovery behavior supported by the backend. | 14/10/2026 | 14/10/2026 | [Application API](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/backend/api.mjs) |
-| Thursday | Apply the permission matrix at the API; check roles, ownership, and company scope even when clients call endpoints directly. | 15/10/2026 | 15/10/2026 | [Application API](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/backend/api.mjs) |
-| Friday | Review guest/candidate/HR flows, expired sessions, and private routes; fix navigation issues and inspect form responsiveness. | 16/10/2026 | 16/10/2026 | [Application API](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/backend/api.mjs) |
+| Monday | Organize frontend features, shared components, and styles; configure local development, routing, and build commands. | 12/10/2026 | 12/10/2026 | [JD Match CV source](https://github.com/HauTrungThanh/Match-JD-CV) |
+| Tuesday | Build guest, candidate, and HR layouts; create sign-in/registration forms, error feedback, and a return path to the selected job. | 13/10/2026 | 13/10/2026 | [Application API](https://github.com/HauTrungThanh/Match-JD-CV/blob/d350ca3a4cb40bd83214fe92adc490ac27f6a663/backend/api.mjs) |
+| Wednesday | Handle password hashing, sessions, and HttpOnly cookies; review remember me, sign-out, and password-recovery behavior supported by the backend. | 14/10/2026 | 14/10/2026 | [Application API](https://github.com/HauTrungThanh/Match-JD-CV/blob/d350ca3a4cb40bd83214fe92adc490ac27f6a663/backend/api.mjs) |
+| Thursday | Apply the permission matrix at the API; check roles, ownership, and company scope even when clients call endpoints directly. | 15/10/2026 | 15/10/2026 | [Application API](https://github.com/HauTrungThanh/Match-JD-CV/blob/d350ca3a4cb40bd83214fe92adc490ac27f6a663/backend/api.mjs) |
+| Friday | Review guest/candidate/HR flows, expired sessions, and private routes; fix navigation issues and inspect form responsiveness. | 16/10/2026 | 16/10/2026 | [Application API](https://github.com/HauTrungThanh/Match-JD-CV/blob/d350ca3a4cb40bd83214fe92adc490ac27f6a663/backend/api.mjs) |
 
 ### Deliverables and Reviewed Results
 
@@ -35,10 +35,10 @@ Start and completion dates allocate activities within the twelve-week schedule; 
 
 **Evidence reviewed on 30 November 2026:** The backend source contains session and authorization logic. R55 records regression results on 30 November for the current version.
 
-[Application API](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/backend/api.mjs) · [R55 regression results](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/docs/verification/2026-11-30-r55-check.txt)
+[Application API](https://github.com/HauTrungThanh/Match-JD-CV/blob/d350ca3a4cb40bd83214fe92adc490ac27f6a663/backend/api.mjs) · [Project testing strategy](https://github.com/HauTrungThanh/Match-JD-CV/blob/d350ca3a4cb40bd83214fe92adc490ac27f6a663/docs/TESTING_STRATEGY.md)
 
 ### Reference Materials
 
-- [JD Match CV source](https://github.com/HauTrungThanh/JD-Match-Cv)
-- [Application API](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/backend/api.mjs)
-- [R55 regression results](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/docs/verification/2026-11-30-r55-check.txt)
+- [JD Match CV source](https://github.com/HauTrungThanh/Match-JD-CV)
+- [Application API](https://github.com/HauTrungThanh/Match-JD-CV/blob/d350ca3a4cb40bd83214fe92adc490ac27f6a663/backend/api.mjs)
+- [Project testing strategy](https://github.com/HauTrungThanh/Match-JD-CV/blob/d350ca3a4cb40bd83214fe92adc490ac27f6a663/docs/TESTING_STRATEGY.md)

@@ -20,11 +20,11 @@ Ngày bắt đầu và kết thúc trong bảng là mốc phân bổ công việ
 
 | Day | Task | Start Date | Completion Date | Reference Material |
 |---|---|---|---|---|
-| Thứ 2 | Làm form HR nhập vị trí, mô tả, yêu cầu, quyền lợi, địa điểm và giờ làm việc; bổ sung publishedAt và applicationDeadline. | 19/10/2026 | 19/10/2026 | [Public job contract](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/docs/API_DOCUMENTATION.md) |
-| Thứ 3 | Chuẩn bị dữ liệu demo nhiều công ty, nhiều vị trí và nhóm không yêu cầu kinh nghiệm; tách danh sách công ty khỏi trang giới thiệu chi tiết. | 20/10/2026 | 20/10/2026 | [JD Match CV source](https://github.com/HauTrungThanh/JD-Match-Cv) |
-| Thứ 4 | Dựng Job Card gọn và trang chi tiết; giữ danh sách hai cột desktop, năm hàng mỗi trang và liên kết tới trang cuối. | 21/10/2026 | 21/10/2026 | [Public job contract](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/docs/API_DOCUMENTATION.md) |
-| Thứ 5 | Kết hợp tìm kiếm, bộ lọc vị trí/kinh nghiệm và phân trang; xử lý không có kết quả, nội dung dài và múi giờ Asia/Ho_Chi_Minh. | 22/10/2026 | 22/10/2026 | [Public job contract](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/docs/API_DOCUMENTATION.md) |
-| Thứ 6 | Rà public serializer của danh sách và chi tiết; không trả rubric, ownerId hoặc dữ liệu ứng viên; kiểm tra ngày đăng không đổi khi sửa JD. | 23/10/2026 | 23/10/2026 | [Application API](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/backend/api.mjs) |
+| Thứ 2 | Làm form HR nhập vị trí, mô tả, yêu cầu, quyền lợi, địa điểm và giờ làm việc; bổ sung publishedAt và applicationDeadline. | 19/10/2026 | 19/10/2026 | [Public job contract](https://github.com/HauTrungThanh/Match-JD-CV/blob/d350ca3a4cb40bd83214fe92adc490ac27f6a663/docs/API_DOCUMENTATION.md) |
+| Thứ 3 | Chuẩn bị dữ liệu demo nhiều công ty, nhiều vị trí và nhóm không yêu cầu kinh nghiệm; tách danh sách công ty khỏi trang giới thiệu chi tiết. | 20/10/2026 | 20/10/2026 | [JD Match CV source](https://github.com/HauTrungThanh/Match-JD-CV) |
+| Thứ 4 | Dựng Job Card gọn và trang chi tiết; giữ danh sách hai cột desktop, năm hàng mỗi trang và liên kết tới trang cuối. | 21/10/2026 | 21/10/2026 | [Public job contract](https://github.com/HauTrungThanh/Match-JD-CV/blob/d350ca3a4cb40bd83214fe92adc490ac27f6a663/docs/API_DOCUMENTATION.md) |
+| Thứ 5 | Kết hợp tìm kiếm, bộ lọc vị trí/kinh nghiệm và phân trang; xử lý không có kết quả, nội dung dài và múi giờ Asia/Ho_Chi_Minh. | 22/10/2026 | 22/10/2026 | [Public job contract](https://github.com/HauTrungThanh/Match-JD-CV/blob/d350ca3a4cb40bd83214fe92adc490ac27f6a663/docs/API_DOCUMENTATION.md) |
+| Thứ 6 | Rà public serializer của danh sách và chi tiết; không trả rubric, ownerId hoặc dữ liệu ứng viên; kiểm tra ngày đăng không đổi khi sửa JD. | 23/10/2026 | 23/10/2026 | [Application API](https://github.com/HauTrungThanh/Match-JD-CV/blob/d350ca3a4cb40bd83214fe92adc490ac27f6a663/backend/api.mjs) |
 
 ### Đầu ra và kết quả đối chiếu
 
@@ -35,11 +35,11 @@ Ngày bắt đầu và kết thúc trong bảng là mốc phân bổ công việ
 
 **Đối chiếu ngày 30/11/2026:** Hợp đồng API và source hiện tại có các trường ngày và luồng công khai. W62 ghi nhận 16 kiểm tra công khai đạt ngày 30/11.
 
-[Public job contract](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/docs/API_DOCUMENTATION.md) · [W62 AWS rollout](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/docs/AWS_ROLLOUT_2026-11-30.md)
+[Public job contract](https://github.com/HauTrungThanh/Match-JD-CV/blob/d350ca3a4cb40bd83214fe92adc490ac27f6a663/docs/API_DOCUMENTATION.md) · [Deployment guide](https://github.com/HauTrungThanh/Match-JD-CV/blob/d350ca3a4cb40bd83214fe92adc490ac27f6a663/docs/DEPLOYMENT_GUIDE.md)
 
 ### Tài liệu tham khảo
 
-- [Public job contract](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/docs/API_DOCUMENTATION.md)
-- [JD Match CV source](https://github.com/HauTrungThanh/JD-Match-Cv)
-- [Application API](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/backend/api.mjs)
-- [W62 AWS rollout](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/docs/AWS_ROLLOUT_2026-11-30.md)
+- [Public job contract](https://github.com/HauTrungThanh/Match-JD-CV/blob/d350ca3a4cb40bd83214fe92adc490ac27f6a663/docs/API_DOCUMENTATION.md)
+- [JD Match CV source](https://github.com/HauTrungThanh/Match-JD-CV)
+- [Application API](https://github.com/HauTrungThanh/Match-JD-CV/blob/d350ca3a4cb40bd83214fe92adc490ac27f6a663/backend/api.mjs)
+- [Deployment guide](https://github.com/HauTrungThanh/Match-JD-CV/blob/d350ca3a4cb40bd83214fe92adc490ac27f6a663/docs/DEPLOYMENT_GUIDE.md)

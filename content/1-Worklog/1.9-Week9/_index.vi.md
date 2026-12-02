@@ -20,10 +20,10 @@ Ngày bắt đầu và kết thúc trong bảng là mốc phân bổ công việ
 
 | Day | Task | Start Date | Completion Date | Reference Material |
 |---|---|---|---|---|
-| Thứ 2 | Lập access pattern DynamoDB và hai GSI scope/secondary; rà khóa, projection và on-demand theo luồng job/account/company. | 16/11/2026 | 16/11/2026 | [AWS SAM template](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/infra/template.yaml) |
-| Thứ 3 | Đọc SAM cho Lambda API Node.js 22, Function URL, S3 private và log group; phân biệt tài nguyên có trong template với hạ tầng dự kiến. | 17/11/2026 | 17/11/2026 | [AWS SAM template](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/infra/template.yaml) |
+| Thứ 2 | Lập access pattern DynamoDB và hai GSI scope/secondary; rà khóa, projection và on-demand theo luồng job/account/company. | 16/11/2026 | 16/11/2026 | [AWS SAM template](https://github.com/HauTrungThanh/Match-JD-CV/blob/d350ca3a4cb40bd83214fe92adc490ac27f6a663/infra/template.yaml) |
+| Thứ 3 | Đọc SAM cho Lambda API Node.js 22, Function URL, S3 private và log group; phân biệt tài nguyên có trong template với hạ tầng dự kiến. | 17/11/2026 | 17/11/2026 | [AWS SAM template](https://github.com/HauTrungThanh/Match-JD-CV/blob/d350ca3a4cb40bd83214fe92adc490ac27f6a663/infra/template.yaml) |
 | Thứ 4 | Rà execution role theo action/resource, Block Public Access và SSE-S3; kiểm tra phân quyền ứng dụng khi Function URL dùng AuthType NONE. | 18/11/2026 | 18/11/2026 | [IAM — CloudJourney](https://000002.awsfcaj.com/vi/) |
-| Thứ 5 | Chuẩn bị profile phiên tạm thời và gói build; kiểm tra backend/shared, asset hash, biến cấu hình cần thiết và cách giữ secret ngoài Git. | 19/11/2026 | 19/11/2026 | [Deployment guide](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/docs/DEPLOY-AWS.md) |
+| Thứ 5 | Chuẩn bị profile phiên tạm thời và gói build; kiểm tra backend/shared, asset hash, biến cấu hình cần thiết và cách giữ secret ngoài Git. | 19/11/2026 | 19/11/2026 | [Deployment guide](https://github.com/HauTrungThanh/Match-JD-CV/blob/d350ca3a4cb40bd83214fe92adc490ac27f6a663/docs/DEPLOYMENT_GUIDE.md) |
 | Thứ 6 | Rà change set, giả định chi phí, điều kiện dừng và rollback; ghi thủ tục xin duyệt trước khi tạo hoặc cập nhật tài nguyên có phí. | 20/11/2026 | 20/11/2026 | [AWS SAM — CloudJourney](https://000080.awsfcaj.com/vi/) |
 
 ### Đầu ra và kết quả đối chiếu
@@ -35,12 +35,12 @@ Ngày bắt đầu và kết thúc trong bảng là mốc phân bổ công việ
 
 **Đối chiếu ngày 30/11/2026:** SAM và hướng dẫn triển khai được lưu trong source. Metadata stack đã đọc ngày 30/11 ghi UPDATE_COMPLETE; W62 ghi cấu hình và phạm vi kiểm tra sau triển khai.
 
-[AWS SAM template](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/infra/template.yaml) · [Deployment guide](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/docs/DEPLOY-AWS.md) · [W62 AWS rollout](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/docs/AWS_ROLLOUT_2026-11-30.md)
+[AWS SAM template](https://github.com/HauTrungThanh/Match-JD-CV/blob/d350ca3a4cb40bd83214fe92adc490ac27f6a663/infra/template.yaml) · [Deployment guide](https://github.com/HauTrungThanh/Match-JD-CV/blob/d350ca3a4cb40bd83214fe92adc490ac27f6a663/docs/DEPLOYMENT_GUIDE.md) · [Deployment guide](https://github.com/HauTrungThanh/Match-JD-CV/blob/d350ca3a4cb40bd83214fe92adc490ac27f6a663/docs/DEPLOYMENT_GUIDE.md)
 
 ### Tài liệu tham khảo
 
-- [AWS SAM template](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/infra/template.yaml)
+- [AWS SAM template](https://github.com/HauTrungThanh/Match-JD-CV/blob/d350ca3a4cb40bd83214fe92adc490ac27f6a663/infra/template.yaml)
 - [IAM — CloudJourney](https://000002.awsfcaj.com/vi/)
-- [Deployment guide](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/docs/DEPLOY-AWS.md)
+- [Deployment guide](https://github.com/HauTrungThanh/Match-JD-CV/blob/d350ca3a4cb40bd83214fe92adc490ac27f6a663/docs/DEPLOYMENT_GUIDE.md)
 - [AWS SAM — CloudJourney](https://000080.awsfcaj.com/vi/)
-- [W62 AWS rollout](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/docs/AWS_ROLLOUT_2026-11-30.md)
+- [Deployment guide](https://github.com/HauTrungThanh/Match-JD-CV/blob/d350ca3a4cb40bd83214fe92adc490ac27f6a663/docs/DEPLOYMENT_GUIDE.md)
