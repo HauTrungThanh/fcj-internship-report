@@ -24,25 +24,25 @@ Nếu chưa có tài khoản, chọn **Đăng ký** ở cuối form đăng nhậ
 
 ![P02 — Form đăng ký](../../../../images/jd-match-cv/workshop/annotated/5-4-8-p02b-registration.png)
 
-Mở **Hồ sơ cá nhân → Thư viện CV**. Kiểm tra các thao tác **Xem CV**, **Tải xuống**, **Cập nhật phiên bản mới** và **Thêm CV PDF hoặc DOCX**.
+Mở **Hồ sơ cá nhân**. **Thư viện CV** nằm bên phải **Hồ sơ nghề nghiệp**, ngay dưới **Thông báo tuyển dụng**. Kiểm tra các thao tác **Xem CV**, **Tải xuống**, **Cập nhật phiên bản mới** và **Thêm CV PDF hoặc DOCX**.
 
-![P03 — Thư viện CV](../../../../images/jd-match-cv/workshop/annotated/5-4-8-p03-cv-library-detail.png)
+![P03 — Thư viện CV](../../../../images/jd-match-cv/workshop/annotated/5-4-8-p03-cv-library-context.png)
 
 Trong **Thư viện CV**, bấm **Chỉnh sửa** ngay trên dòng `cv-mau.pdf`. Nhập tên hiển thị vào ô **Đổi tên CV** (1), rồi bấm **Lưu tên** (2).
 
-![P04 — Đổi tên CV](../../../../images/jd-match-cv/workshop/annotated/5-4-8-p04-edit-cv-name-detail.png)
+![P04 — Đổi tên CV](../../../../images/jd-match-cv/workshop/annotated/5-4-8-p04-edit-cv-name-context.png)
 
 Chọn **Xem CV** để mở tệp. PDF mở bằng trình xem PDF của trình duyệt; DOCX mở ở tab mới dưới dạng văn bản thuần.
 
 Bật **Gợi ý việc làm theo CV** nếu đang tắt, sau đó mở **Việc làm**. Gợi ý phù hợp nằm dưới banner.
 
-Quay lại tin đã chọn, cuộn tới **Ứng tuyển vị trí này**, chọn `cv-mau.pdf` trong **Chọn CV**, rồi bấm **Nộp CV**.
+Quay lại tin đã chọn, cuộn xuống cuối cột bên phải, dưới **Thông tin chung**, đến **Ứng tuyển vị trí này**; chọn `cv-mau.pdf` trong **Chọn CV**, rồi bấm **Nộp CV**.
 
-![P07 — Chọn CV và nộp](../../../../images/jd-match-cv/workshop/annotated/5-4-8-p07-select-cv-detail.png)
+![P07 — Chọn CV và nộp](../../../../images/jd-match-cv/workshop/annotated/5-4-8-p07-select-cv-context.png)
 
 Kiểm tra thông báo **Hồ sơ đã nộp**, trạng thái **Đã nộp** và tên tệp `cv-mau.pdf`.
 
-![P08 — Kết quả nộp hồ sơ](../../../../images/jd-match-cv/workshop/annotated/5-4-8-p08-application-submitted-detail.png)
+![P08 — Kết quả nộp hồ sơ](../../../../images/jd-match-cv/workshop/annotated/5-4-8-p08-application-submitted-context.png)
 
 Mở **Đơn đã nộp**; kiểm tra dòng **Frontend Developer Intern — Mạch số Studio** và trạng thái.
 

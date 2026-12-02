@@ -24,25 +24,25 @@ If no account exists, select **Đăng ký** (Register) at the bottom of the sign
 
 ![P02 — Registration form](../../../images/jd-match-cv/workshop/annotated/5-4-8-p02b-registration.png)
 
-Open **Hồ sơ cá nhân → Thư viện CV** (Personal profile → CV library). Check **Xem CV** (View CV), **Tải xuống** (Download), **Cập nhật phiên bản mới** (Update to a new version), and **Thêm CV PDF hoặc DOCX** (Add PDF or DOCX).
+Open **Hồ sơ cá nhân** (Personal profile). **Thư viện CV** (CV library) is in the right column, below **Thông báo tuyển dụng** (Recruitment notifications). Check **Xem CV** (View CV), **Tải xuống** (Download), **Cập nhật phiên bản mới** (Update to a new version), and **Thêm CV PDF hoặc DOCX** (Add PDF or DOCX).
 
-![P03 — CV library](../../../images/jd-match-cv/workshop/annotated/5-4-8-p03-cv-library-detail.png)
+![P03 — CV library](../../../images/jd-match-cv/workshop/annotated/5-4-8-p03-cv-library-context.png)
 
 In the CV library, select **Chỉnh sửa** (Edit) on the `cv-mau.pdf` row. Enter the display name in **Đổi tên CV** (Rename CV) (1), then select **Lưu tên** (Save name) (2).
 
-![P04 — Rename CV](../../../images/jd-match-cv/workshop/annotated/5-4-8-p04-edit-cv-name-detail.png)
+![P04 — Rename CV](../../../images/jd-match-cv/workshop/annotated/5-4-8-p04-edit-cv-name-context.png)
 
 Select **Xem CV** to open the file. A PDF opens in the browser PDF viewer; a DOCX opens in a new tab as plain text.
 
 Enable **Gợi ý việc làm theo CV** (CV-based job recommendations) if it is off, then open **Việc làm** (Jobs). Matching recommendations appear below the banner.
 
-Return to the selected listing, scroll to **Ứng tuyển vị trí này** (Apply for this position), choose `cv-mau.pdf` under **Chọn CV** (Choose CV), then select **Nộp CV** (Submit CV).
+Return to the selected listing, scroll to **Ứng tuyển vị trí này** (Apply for this position), below **Thông tin chung** (General information) at the bottom of the right column, choose `cv-mau.pdf` under **Chọn CV** (Choose CV), then select **Nộp CV** (Submit CV).
 
-![P07 — Select CV and submit](../../../images/jd-match-cv/workshop/annotated/5-4-8-p07-select-cv-detail.png)
+![P07 — Select CV and submit](../../../images/jd-match-cv/workshop/annotated/5-4-8-p07-select-cv-context.png)
 
 Check **Hồ sơ đã nộp** (Application submitted) the **Đã nộp** (Submitted) status, and the file name `cv-mau.pdf`.
 
-![P08 — Application submission result](../../../images/jd-match-cv/workshop/annotated/5-4-8-p08-application-submitted-detail.png)
+![P08 — Application submission result](../../../images/jd-match-cv/workshop/annotated/5-4-8-p08-application-submitted-context.png)
 
 Open **Đơn đã nộp** (Submitted applications); check the **Frontend Developer Intern — Mạch số Studio** row and its status.
 
