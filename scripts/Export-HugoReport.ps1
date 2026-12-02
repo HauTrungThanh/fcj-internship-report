@@ -8,7 +8,7 @@ $taskZip = $taskBundle + '.zip'
 if (-not $taskBundle.StartsWith($taskRoot + '\', [System.StringComparison]::OrdinalIgnoreCase)) { throw 'Output escapes report workspace.' }
 if ((Test-Path -LiteralPath $taskBundle) -or (Test-Path -LiteralPath $taskZip)) { throw 'Export exists; use another Name to preserve it.' }
 New-Item -ItemType Directory -Path $taskBundle -Force | Out-Null
-foreach ($taskEntry in @('README.md','FCAJ_COMPLIANCE_REPORT.md','config.toml','.gitignore','.gitmodules','.github','archetypes','content','docs','layouts','scripts','static','themes')) {
+foreach ($taskEntry in @('FCAJ_COMPLIANCE_REPORT.md','config.toml','.gitignore','.gitmodules','.github','archetypes','content','docs','layouts','scripts','static','themes')) {
     Copy-Item -LiteralPath (Join-Path $taskRoot $taskEntry) -Destination $taskBundle -Recurse
 }
 Compress-Archive -LiteralPath $taskBundle -DestinationPath $taskZip

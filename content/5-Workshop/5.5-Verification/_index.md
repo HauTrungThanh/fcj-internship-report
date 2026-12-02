@@ -62,7 +62,7 @@ Lambda formula: requests × request rate + requests × billed seconds × memory 
 
 Calculator rounds at multiple levels, so unrounded formulas may differ slightly from displayed values. The AWS export remains unchanged. [Detailed inputs, formulas and limitations](https://github.com/HauTrungThanh/fcj-internship-report/blob/main/docs/COST_ESTIMATION_2026-11-30.md) record unit conversions and price checks.
 
-### 5.5.4. Total Estimated Cost
+### 5.5.4. Total Estimated Cost and Billing Records
 
 | Item | USD |
 |---|---:|
@@ -227,6 +227,8 @@ Turning off the local computer does not stop AWS resources. The 500/1,000-user e
 - [Project tag allocation response](https://github.com/HauTrungThanh/fcj-internship-report/blob/main/docs/verification/2026-11-30-singapore-project-tag-cost.json)
 - [AWS Cost Explorer data updates](https://docs.aws.amazon.com/cost-management/latest/userguide/ce-what-is.html)
 - [Cost Explorer GetCostAndUsage API](https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_GetCostAndUsage.html)
+- [Local verification record for the `feat/auth-profile-docs` branch](https://github.com/HauTrungThanh/fcj-internship-report/blob/main/docs/verification/2026-12-01-local-check-record.txt)
+- [Historical deployment and Lambda REPORT records](https://github.com/HauTrungThanh/JD-Match-Cv/blob/2390f6897a3f830c53497370ea0a9df41a280e0e/docs/AWS_ROLLOUT_2026-11-30.md)
 - [AWS Lambda pricing](https://aws.amazon.com/lambda/pricing/)
 - [AWS Cost Explorer pricing](https://aws.amazon.com/aws-cost-management/aws-cost-explorer/pricing/)
 - [Viewing Lambda CloudWatch logs](https://docs.aws.amazon.com/lambda/latest/dg/monitoring-cloudwatchlogs-view.html)

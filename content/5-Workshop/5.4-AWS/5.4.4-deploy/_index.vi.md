@@ -1,10 +1,12 @@
 ---
-title: "Rà và cập nhật stack bằng change set"
+title: "Rà thay đổi stack bằng change set"
 date: 2026-12-01T00:00:00+07:00
 weight: 4
 chapter: false
 pre: " <b> 5.4.4. </b> "
 ---
+
+Phần này hướng dẫn xem change set có sẵn của stack website `jd-match-cv-demo` tại `ap-southeast-1`. Ảnh minh họa ghi lại lần cập nhật đã hoàn tất; các bước bên dưới chỉ để xem, không tạo hoặc thực thi bản cập nhật.
 
 ### 1. Tìm CloudFormation
 
@@ -47,4 +49,5 @@ Change set lịch sử có tên `match-jd-cv-main-d350ca3-20261201`; phần mô 
 ### Tài liệu tham khảo
 
 - [CloudFormation — CloudJourney](https://000037.awsfcaj.com/vi/)
+- [Tùy chọn triển khai bằng AWS SAM](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-cli-command-reference-sam-deploy.html)
 - [CloudFormation change sets](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-changesets.html)

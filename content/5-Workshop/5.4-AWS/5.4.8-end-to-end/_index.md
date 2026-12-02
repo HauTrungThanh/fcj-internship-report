@@ -78,13 +78,13 @@ In **DynamoDB → PartiQL editor**, select **JSON view** to inspect the sample r
 
 ![JSON view of the synthetic application](../../../images/jd-match-cv/workshop/annotated/5-4-8-application-json.png)
 
-The historical S3 record shows object key `cv/a8bd87d0-acf5-49a7-beb7-5fc42353248d.pdf`.
+The historical S3 record in Singapore shows object key `cv/a8bd87d0-acf5-49a7-beb7-5fc42353248d.pdf`, matching the sample file of 2,925 bytes.
 
 In **S3 → CV bucket → Objects**, filter by the sample PDF key and inspect the matching row.
 
 ![S3 filtered to the synthetic CV object](../../../images/jd-match-cv/workshop/annotated/5-4-8-s3-search.png)
 
-The historical **Properties** capture records last modified **11:32:20 UTC+07**, Console size **2.9 KB**, **SSE-S3**, ETag `30f3fd7a63279d33cf9ceffaca83daa7`, and CRC32 `zzO+/w==`. Byte-for-byte comparison was not completed; result covers metadata/checksums.
+The historical **Properties** capture records last modified **11:32:20 UTC+07**, Console size **2.9 KB**, **SSE-S3**, ETag `30f3fd7a63279d33cf9ceffaca83daa7`, and CRC32 `zzO+/w==`. The ETag and CRC32 matched the sample PDF. Byte-for-byte comparison was not completed; the result covers metadata and checksums.
 
 Open the PDF and select **Properties**. Check **Last modified**, **Size**, and **ETag**.
 
@@ -106,9 +106,11 @@ In the worker log, compare the **START** and **END** timestamps.
 
 **Image 5.4.8-D — HR review and status transition; CV download still fails.**
 
-The historical HR capture records one fictional application and `workshop-candidate-e2e.pdf` for **Frontend Developer Intern / Mạch số Studio**. Its JavaScript rubric shows a page 1 quotation, **0/100**, and **Cần HR xác nhận**. HR changed the status to **Đang xem xét** at **13:31 on 30 November 2026**; the status persisted after reload. The matching DynamoDB history records `previousStatus="Đã nộp"`, `newStatus="Đang xem xét"`, and `changedAt="2026-11-30T06:31:08.464Z"`.
+The historical HR capture records one fictional application and `workshop-candidate-e2e.pdf` for **Frontend Developer Intern / Mạch số Studio**. Its JavaScript rubric shows a page 1 quotation, **0/100**, and **Cần HR xác nhận** (HR confirmation required).
 
 ![HR review of the fictional candidate and result](../../../images/jd-match-cv/workshop/annotated/5-4-8-run1-hr-review-guide.png)
+
+HR changed the status to **Đang xem xét** (Under review) at **13:31 on 30 November 2026**; the status persisted after reload. The matching DynamoDB history records `previousStatus="Đã nộp"`, `newStatus="Đang xem xét"`, and `changedAt="2026-11-30T06:31:08.464Z"`.
 
 In the **Chi tiết hồ sơ** (Application details) panel on the right, scroll down to **Trạng thái tuyển dụng** (Hiring status) and **Lịch sử trạng thái** (Status history).
 
@@ -137,7 +139,9 @@ These E2E observations were captured on the existing production deployment on 30
 
 An earlier submission was rejected with **“Trang này dành cho ứng viên.”** Reloading revealed a **Nhà tuyển dụng** session. Before the successful attempt, HR verified **0 applications** for the selected job. After signing out of HR and back into the fictional candidate, exactly one application appeared. This observation shows why the role must be checked after account switches; it does not establish why the session changed.
 
-The recorded role mismatch explains why the application attempt was rejected; reloading showed a recruiter session. After switching back to the fictional candidate, one application was submitted. This historical observation does not establish the root cause of session switching.
+1. If you see this message, stop submitting and reload the page to check the current role.
+2. Sign out, sign in with the correct candidate account, and check **Đơn đã nộp** (Submitted applications) before retrying to avoid a duplicate.
+3. When switching to HR for verification, avoid using another role in tabs that share the same session. Keep the error screenshot in the troubleshooting record.
 
 ### 7. Additional run: verify both roles on the same fictional application
 
@@ -166,6 +170,8 @@ Open **Submitted applications** and check the initial **Submitted** status.
 
 ![Run 2: submitted application and initial status](../../../images/jd-match-cv/workshop/annotated/5-4-8-run2-submitted-guide.png)
 
+The HR capture shows a page 1 quotation for JavaScript, **Cần HR xác nhận** (HR confirmation required), and **0/100**. HR changed the status to **Đang xem xét** (Under review) at **14:30:28 Vietnam time**; the history records `changedAt=2026-11-30T07:30:28.527Z` and request ID `08f844fe-e22f-4e3a-9c2b-97c6a83106b4`.
+
 In the HR view, open the second sample application and inspect the score and excerpt.
 
 ![Run 2 HR review: selected candidate, score, and evidence](../../../images/jd-match-cv/workshop/annotated/5-4-8-run2-hr-review-guide.png)
@@ -178,6 +184,8 @@ Return to the candidate account and open **Submitted applications**. Check **Und
 
 ![Run 2 candidate view: unread notification and Under review status](../../../images/jd-match-cv/workshop/annotated/5-4-8-run2-candidate-notification-guide.png)
 
+The run 2 S3 capture records metadata and checksums for the sample PDF. The worker log records START **07:19:36.375Z**, END/REPORT **07:19:37.605Z**, Duration **1229.61 ms**, Billed **1698 ms**, Max Memory **118 MB**, and Init **468.27 ms**. The log has no application ID; timestamps correlate with the item but do not form a distributed trace. The **2,094 ms** between the item timestamps is one observation for this application. No load test was run.
+
 Open **Properties** for the run 2 object. Check the Region, write time, and size.
 
 ![Run 2 S3 object: Region, last modified time, and size](../../../images/jd-match-cv/workshop/annotated/5-4-8-run2-s3-properties-guide.png)
@@ -186,11 +194,10 @@ Scroll to the encryption and checksum fields and compare them with those of the 
 
 ![Run 2 S3 object: encryption and checksum](../../../images/jd-match-cv/workshop/annotated/5-4-8-run2-s3-encryption-guide.png)
 
-The historical worker log records START **07:19:36.375Z**, END/REPORT **07:19:37.605Z**, Duration **1229.61 ms**, Billed **1698 ms**, Max Memory **118 MB**, and Init **468.27 ms**. The log has no application ID; timestamps correlate with the item but do not form a distributed trace. The **2,094 ms** interval is one observation, not a load benchmark.
-
 In **CloudWatch → Log events**, check **START**, **END**, and **REPORT** for run 2.
 
 ![Worker START END REPORT within the second run window](../../../images/jd-match-cv/workshop/annotated/5-4-8-run2-worker-log.png)
+
 | Run 2 scope | Result |
 | --- | --- |
 | PDF submission, visible application, completed review | PASS based on UI and Console item |
@@ -221,4 +228,5 @@ In **CloudWatch → Log events**, check **START**, **END**, and **REPORT** for r
 
 - [Application API and authorization](https://github.com/HauTrungThanh/Match-JD-CV/blob/d350ca3a4cb40bd83214fe92adc490ac27f6a663/backend/api.mjs)
 - [PDF review worker](https://github.com/HauTrungThanh/Match-JD-CV/blob/d350ca3a4cb40bd83214fe92adc490ac27f6a663/backend/review-worker.mjs)
+- [Lambda, DynamoDB, and serverless processing — CloudJourney](https://000078.awsfcaj.com/vi/)
 - [Viewing Lambda CloudWatch logs](https://docs.aws.amazon.com/lambda/latest/dg/monitoring-cloudwatchlogs-view.html)

@@ -10,7 +10,7 @@ This walkthrough reads an existing CloudFormation change set for the website sta
 
 ### 1. Find CloudFormation
 
-In the AWS Console, type **CloudFormation** in the service search and choose the CloudFormation result.
+In the AWS Console, type **CloudFormation** in the service search and choose the CloudFormation result. The first screenshot highlights the service to open.
 
 ![Image 5.4.4-1 — choose CloudFormation from service search](../../../../images/jd-match-cv/workshop/annotated/5-4-4-1-cloudformation-search.png)
 
@@ -26,15 +26,15 @@ The left menu confirms you are in **CloudFormation → Stacks**. In the selected
 
 ![Image 5.4.4-3 — Change sets tab and Last executed change set panel](../../../../images/jd-match-cv/workshop/annotated/5-4-4-change-sets-tab-2026-12-02.png)
 
-### 4. Open the recorded change set
+### 4. Select the change set to review
 
-Open the link under **Last executed change set** to read its history. The capture records execution time **1 December 2026, 12:33:10 UTC+07**. The ARN is blurred in the image.
+If you just created a change set, open its name in the **Change sets** table to review it. The table was empty when the screenshot was taken. To review the most recent update, open the link under **Last executed change set**. The screenshot shows execution time **1 December 2026, 12:33:10 UTC+07**.
 
 ![Image 5.4.4-4 — execution time for the last executed change set](../../../../images/jd-match-cv/workshop/annotated/5-4-4-last-executed-2026-12-02.png)
 
 ### 5. Check its status
 
-Read the change set name and the status fields on the right. This historical record shows `CREATE_COMPLETE` and `EXECUTE_COMPLETE`, so the change set has already run. Do not execute it again.
+Read the change set name at the top, then check **Change set status** and **Execution status** on the right. This historical record shows `CREATE_COMPLETE` and `EXECUTE_COMPLETE`, so the change set has already run. Do not execute it again.
 
 ![Image 5.4.4-5 — completed change set and execution statuses](../../../../images/jd-match-cv/workshop/annotated/5-4-4-5-execution-status.png)
 

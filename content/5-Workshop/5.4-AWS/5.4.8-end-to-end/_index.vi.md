@@ -190,7 +190,7 @@ Quay lại tài khoản ứng viên, mở **Đơn đã nộp**. Kiểm tra trạ
 
 ![Ứng viên ca hai: thông báo chưa đọc và trạng thái Đang xem xét](../../../../images/jd-match-cv/workshop/annotated/5-4-8-run2-candidate-notification-guide.png)
 
-Ảnh S3 ca hai ghi metadata/checksum cùng PDF mẫu. Log worker ghi START **07:19:36.375Z**, END/REPORT **07:19:37.605Z**, duration **1229.61 ms**, billed **1698 ms**, memory **118 MB**, init **468.27 ms**. Log không có application ID nên đây là tương quan thời gian/item, không phải distributed trace. Không đo tải.
+Ảnh S3 ca hai ghi metadata và checksum của PDF mẫu. Log worker ghi START **07:19:36.375Z**, END/REPORT **07:19:37.605Z**, duration **1229.61 ms**, billed **1698 ms**, memory **118 MB**, init **468.27 ms**. Log không có application ID nên chỉ đối chiếu được theo thời gian, chưa có distributed trace. Hai mốc thời gian của mục DynamoDB cách nhau **2.094 ms** trong lần quan sát này. Không đo tải.
 
 Mở **Properties** của object ca hai để xem Region, thời gian ghi và kích thước.
 
@@ -203,6 +203,7 @@ Cuộn đến phần mã hóa và checksum của cùng object để đối chi�
 Trong **CloudWatch → Log events**, đối chiếu **START**, **END** và số liệu ở dòng **REPORT** của ca hai.
 
 ![START END REPORT trong cửa sổ ca thứ hai](../../../../images/jd-match-cv/workshop/annotated/5-4-8-run2-worker-log.png)
+
 | Phạm vi ca thứ hai | Kết quả |
 | --- | --- |
 | Nộp PDF, thấy đơn, review hoàn tất | PASS theo UI và item Console |
