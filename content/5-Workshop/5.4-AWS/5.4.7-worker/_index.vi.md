@@ -14,50 +14,35 @@ Trạng thái review và mốc tuyển dụng là hai trường độc lập. K�
 
 ### 2. Kiểm tra Lambda và trigger
 
-Mở **CloudFormation → Resources → ReviewWorker**, sau đó **Lambda → Configuration → Triggers**. Theo đường dẫn của DynamoDB trigger để kiểm tra event source mapping:
+Trong **CloudFormation → Stacks → jd-match-cv-demo → Resources**, mở **ReviewWorker** qua cột **Physical ID**. Trong Lambda, chọn **Code** rồi cuộn tới **Runtime settings**. Kiểm tra **Node.js 22.x**, handler `backend/review-worker.handler` và **x86_64**.
 
-| Thuộc tính | Giá trị trong template |
-| --- | --- |
-| Handler / Runtime | `backend/review-worker.handler` / Node.js 22 |
-| Memory / Timeout / Architecture | 512 MB / 60 giây / x86_64 |
-| Mapping state | Enabled |
-| Source | Stream của đúng JobTable, `KEYS_ONLY` |
-| Starting position | `TRIM_HORIZON` |
-| Batch size / Parallelization factor | 1 / 1 |
-| Filter | `eventName=INSERT`, khóa `application:` |
-| Retry attempts / Maximum record age | 3 / 3.600 giây |
-| Response types | `ReportBatchItemFailures` |
-| On-failure destination | ReviewFailureQueue |
+![Runtime, handler và kiến trúc của worker](../../../../images/jd-match-cv/workshop/annotated/5-4-7-worker-runtime.png)
 
-**Ảnh 5.4.7-A — worker, trigger và retry thực tế.**
+Chọn **Configuration → General configuration**. Đối chiếu **Memory: 512 MB** và **Timeout: 1 min**.
 
-1. Mở `jd-match-cv-demo-review` → **Code**: Node.js **22.x**, handler `backend/review-worker.handler`, **x86_64**.
-2. Chọn **Configuration → General configuration**: **512 MB / 60 giây**.
-3. Chọn **Triggers**, mở **Details** của DynamoDB. State **Enabled**, Last processing result **OK**; đối chiếu filter INSERT/application, batch 1, retry 3, max age 3600, partial failures và failure destination với bảng trên.
+![Bộ nhớ và timeout của worker](../../../../images/jd-match-cv/workshop/annotated/5-4-7-worker-configuration.png)
 
-![Worker runtime](../../../../images/jd-match-cv/e2e-2026-11-30/26-worker-runtime.jpg)
+Trong menu **Configuration**, chọn **Triggers**. Tìm trigger DynamoDB, kiểm tra **state: Enabled**, rồi bấm **Details**.
 
-![Worker memory và timeout / Worker memory and timeout](../../../../images/jd-match-cv/e2e-2026-11-30/27-worker-general-configuration.jpg)
+![Menu Triggers, trạng thái Enabled và nút Details](../../../../images/jd-match-cv/workshop/annotated/5-4-5-lambda-trigger.png)
 
-![DynamoDB trigger Enabled](../../../../images/jd-match-cv/e2e-2026-11-30/28-worker-trigger.jpg)
+Trong **Details**, đối chiếu **Batch size: 1**, **Last processing result: OK**, **Maximum age of record: 3600**, **Retry attempts: 3**, **Report batch item failures: Yes** và **Starting position: TRIM_HORIZON**.
 
-![Retry và SQS failure destination / Retry and failure destination](../../../../images/jd-match-cv/e2e-2026-11-30/29-worker-retry-destination.jpg)
+![Batch, trạng thái xử lý, retry và tuổi bản ghi trong Details](../../../../images/jd-match-cv/workshop/annotated/5-4-7-trigger-details.png)
+
+Cũng ở **Details**, đối chiếu bộ lọc INSERT trên khóa `application:` và **On-failure destination** với template. Đích thất bại phải là queue của stack.
 
 ### 3. Kiểm tra failure queue
 
-Mở queue từ output `ReviewFailureQueueUrl` tại **SQS → Queues → queue của stack → Configuration / Monitoring**. Kiểm tra retention 14 ngày, SQS-managed encryption và policy TLS-only.
+Trong **Amazon SQS → Queues**, tìm queue từ output `ReviewFailureQueueUrl`. Đọc **Messages available** và **Messages in flight** trên dòng queue; ảnh ghi nhận cả hai là **0** tại lúc chụp.
 
-Queue này nhận thông tin sự kiện thất bại từ mapping sau chính sách retry/tuổi record; nó **không phải hàng đợi đầu vào xử lý CV**. Message có thể chỉ chứa metadata tham chiếu stream, không bảo đảm chứa CV hoặc toàn bộ record để replay. Không purge hoặc tự gửi lại message vào Lambda.
+![Dòng failure queue và số message](../../../../images/jd-match-cv/workshop/annotated/5-4-7-queue-list.png)
 
-**Ảnh 5.4.7-B — failure queue hiện có.**
+Mở queue rồi xem chi tiết cấu hình. Kiểm tra **Message retention period: 14 Days** và mã hóa **Amazon SQS key (SSE-SQS)**. Kiểm tra policy TLS-only ở mục **Access policy**.
 
-1. Mở **SQS → Queues**, chọn queue `jd-match-cv-demo-ReviewFailureQueue-…` của stack.
-2. Danh sách tại thời điểm thu hiển thị **Messages available = 0**, **Messages in flight = 0**. Đây là snapshot, không chứng minh đã thử lỗi/recovery.
-3. Mở **Configuration**: retention **14 ngày**. Không poll nội dung, purge hoặc gửi message thử.
+![Mã hóa SSE-SQS và thời gian giữ message 14 ngày](../../../../images/jd-match-cv/workshop/annotated/5-4-7-queue-configuration.png)
 
-![SQS: số message tại lần thu / SQS message snapshot](../../../../images/jd-match-cv/e2e-2026-11-30/36-sqs-queue-list.jpg)
-
-![SQS retention 14 ngày / SQS 14-day retention](../../../../images/jd-match-cv/e2e-2026-11-30/37-sqs-configuration.jpg)
+Queue nhận metadata của sự kiện thất bại sau khi vượt giới hạn retry hoặc tuổi bản ghi. Đây không phải hàng đợi đầu vào của luồng CV; khi đối chiếu, giữ nguyên các message hiện có.
 
 ### 4. Chuẩn bị đối chiếu E2E
 

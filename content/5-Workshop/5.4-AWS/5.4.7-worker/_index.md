@@ -12,52 +12,37 @@ With `EnableAsyncReview=true`, the API stores the PDF in S3 and creates an appli
 
 Review state is separate from recruitment workflow status. Scoring does not automatically hire or reject candidates. This worker handles PDFs; DOCX needs human review. Matching uses keywords/rubric, not NLP or OCR.
 
-### 2. Verify the worker and trigger
+### 2. Check the Lambda worker and trigger
 
-Follow **CloudFormation → Resources → ReviewWorker**, then **Lambda → Configuration → Triggers** and the DynamoDB event source mapping.
+In **CloudFormation → Stacks → jd-match-cv-demo → Resources**, follow the **Physical ID** for **ReviewWorker**. In Lambda, choose **Code** and scroll to **Runtime settings**. Check **Node.js 22.x**, handler `backend/review-worker.handler`, and **x86_64**.
 
-| Property | Template value |
-| --- | --- |
-| Handler / Runtime | `backend/review-worker.handler` / Node.js 22 |
-| Memory / Timeout / Architecture | 512 MB / 60 seconds / x86_64 |
-| Mapping state | Enabled |
-| Source | Correct JobTable stream, `KEYS_ONLY` |
-| Starting position | `TRIM_HORIZON` |
-| Batch size / Parallelization factor | 1 / 1 |
-| Filter | `eventName=INSERT`, `application:` key prefix |
-| Retry attempts / Maximum record age | 3 / 3,600 seconds |
-| Response types | `ReportBatchItemFailures` |
-| On-failure destination | ReviewFailureQueue |
+![Worker runtime, handler, and architecture](../../../images/jd-match-cv/workshop/annotated/5-4-7-worker-runtime.png)
 
-**Image 5.4.7-A — observed worker, trigger and retry settings.**
+Choose **Configuration → General configuration**. Check **Memory: 512 MB** and **Timeout: 1 min**.
 
-1. Open `jd-match-cv-demo-review` → **Code**: Node.js **22.x**, `backend/review-worker.handler`, **x86_64**.
-2. **Configuration → General configuration** shows **512 MB / 60 seconds**.
-3. Under **Triggers**, expand DynamoDB **Details**. State is **Enabled**, last processing result **OK**. Compare INSERT/application filtering, batch 1, retry 3, max age 3600, partial failures and the failure destination with the table above.
+![Worker memory and timeout](../../../images/jd-match-cv/workshop/annotated/5-4-7-worker-configuration.png)
 
-![Worker runtime](../../../images/jd-match-cv/e2e-2026-11-30/26-worker-runtime.jpg)
+In the **Configuration** menu, select **Triggers**. Find the DynamoDB trigger, check **state: Enabled**, and expand **Details**.
 
-![Worker memory và timeout / Worker memory and timeout](../../../images/jd-match-cv/e2e-2026-11-30/27-worker-general-configuration.jpg)
+![Triggers menu, Enabled state, and Details control](../../../images/jd-match-cv/workshop/annotated/5-4-5-lambda-trigger.png)
 
-![DynamoDB trigger Enabled](../../../images/jd-match-cv/e2e-2026-11-30/28-worker-trigger.jpg)
+Under **Details**, check **Batch size: 1**, **Last processing result: OK**, **Maximum age of record: 3600**, **Retry attempts: 3**, **Report batch item failures: Yes**, and **Starting position: TRIM_HORIZON**.
 
-![Retry và SQS failure destination / Retry and failure destination](../../../images/jd-match-cv/e2e-2026-11-30/29-worker-retry-destination.jpg)
+![Batch, processing result, retry attempts, and record age](../../../images/jd-match-cv/workshop/annotated/5-4-7-trigger-details.png)
 
-### 3. Verify the failure destination
+Still in **Details**, compare the INSERT filter on the `application:` key and the **On-failure destination** with the template. The failure destination should be the stack’s queue.
 
-Open `ReviewFailureQueueUrl` under **SQS → Queues → stack queue → Configuration / Monitoring**. Verify 14-day retention, SQS-managed encryption, and TLS-only policy.
+### 3. Check the failure queue
 
-This queue receives mapping failure information after the retry/record-age policy; it is **not the CV processing input queue**. Messages can contain stream reference metadata rather than CV content or a complete replayable record. Do not purge or replay them blindly.
+In **Amazon SQS → Queues**, find the queue from `ReviewFailureQueueUrl`. Read **Messages available** and **Messages in flight** on its row. Both were **0** when the screenshot was taken.
 
-**Image 5.4.7-B — existing failure queue.**
+![Failure queue row and message counts](../../../images/jd-match-cv/workshop/annotated/5-4-7-queue-list.png)
 
-1. In **SQS → Queues**, select `jd-match-cv-demo-ReviewFailureQueue-…` for the stack.
-2. The captured list shows **Messages available = 0**, **Messages in flight = 0**. This is a snapshot, not a failure/recovery drill.
-3. **Configuration** shows **14-day** retention. No messages were polled, purged or sent.
+Open the queue and inspect its configuration. Check **Message retention period: 14 Days** and **Amazon SQS key (SSE-SQS)** encryption. Check the TLS-only rule under **Access policy**.
 
-![SQS: số message tại lần thu / SQS message snapshot](../../../images/jd-match-cv/e2e-2026-11-30/36-sqs-queue-list.jpg)
+![SSE-SQS encryption and 14-day message retention](../../../images/jd-match-cv/workshop/annotated/5-4-7-queue-configuration.png)
 
-![SQS retention 14 ngày / SQS 14-day retention](../../../images/jd-match-cv/e2e-2026-11-30/37-sqs-configuration.jpg)
+This queue receives failed event metadata after retry or record age limits are reached. It does not accept incoming CVs. Leave existing messages in place during verification.
 
 ### 4. Prepare E2E correlation
 

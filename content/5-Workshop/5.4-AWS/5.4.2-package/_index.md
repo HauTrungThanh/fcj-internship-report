@@ -6,54 +6,45 @@ chapter: false
 pre: " <b> 5.4.2. </b> "
 ---
 
-### 1. Run local checks
+### 1. Run the local checks
 
-From the application checkout root, run each command in order and stop on failure:
+Open **PowerShell** in the **Match-JD-CV** root. Run `npm.cmd ci` to install dependencies from the lockfile. Resolve any error before continuing.
 
-```powershell
-npm.cmd ci
-npm.cmd run check
-npm.cmd run check:security
-```
+Run `npm.cmd run check` to run ESLint, TypeScript, Node.js tests, and the Vite build. The test summary captured on 2 December 2026 shows **77 pass, 0 fail**.
 
-`check` runs ESLint, TypeScript, Node.js tests, and the Vite build. `check:security` looks for selected source patterns, not complete application security. The screenshots below record a run on 2 December 2026, branch `feat/auth-profile-docs`, revision `f606681`.
+![PowerShell: 77 tests passed and zero failed](../../../images/jd-match-cv/workshop/annotated/5-4-2-a-check-test-summary-2026-12-02.png)
 
-![Image 5.4.2-A — 77 passing tests and the Vite build](../../../../images/jd-match-cv/workshop/annotated/5-4-2-a-check-test-summary-2026-12-02.png)
+Run `npm.cmd run check:security`. Look for **checked** and **findings**. The screenshot shows **173 files checked** and **findings: []**.
 
-**Image 5.4.2-A — `npm.cmd run check` result.** The run on `feat/auth-profile-docs`, revision `f606681`, passed 77 of 77 tests. This is a local check, not proof of an AWS deployment.
+![PowerShell: 173 files checked and no findings](../../../images/jd-match-cv/workshop/annotated/5-4-2-b-security-check-2026-12-02.png)
 
-Next, run the source-pattern security check and read its output:
+The script scans source files for risk patterns. These screenshots record local checks on `feat/auth-profile-docs`, revision `f606681`.
 
-![Image 5.4.2-B — security check in PowerShell](../../../../images/jd-match-cv/workshop/annotated/5-4-2-b-security-check-2026-12-02.png)
+### 2. Build the Lambda package
 
-**Image 5.4.2-B — `npm.cmd run check:security` result.** The scan checked 173 files and returned no findings. Its output limits the claim to high-confidence patterns, prints no secret values, and does not describe a full security review.
-
-### 2. Create the Lambda package
+Open **PowerShell** in the **Match-JD-CV** root. Run the packaging command and wait for **AWS artifact ready: .aws-build**.
 
 ```powershell
 npm.cmd run package:aws
+```
+
+List the top-level package entries. Check for **dist**, **backend**, **shared**, **node_modules**, **package.json**, and **package-lock.json**.
+
+```powershell
+Get-ChildItem -Name -LiteralPath .aws-build
+```
+
+Under **dist**, check for **index.html** and **assets**. Under **backend**, check for **lambda.mjs** and **review-worker.mjs**. Compare `CodeUri: ../.aws-build/` in **infra → template.yaml**. Keep real CVs, SQLite files, and credentials out of the package.
+
+Still in the root directory, validate the SAM template. Look for **infra/template.yaml is a valid SAM Template**.
+
+```powershell
 sam validate --lint --template-file infra/template.yaml --region ap-southeast-1
 ```
 
-`scripts/package-aws.mjs` assembles `.aws-build` from an explicit runtime module list, `dist`, and production dependencies. Follow this existing packaging flow rather than substituting a different `sam build` workflow without checking its output.
-
-| Package component | Purpose |
-| --- | --- |
-| `dist/index.html`, `dist/assets` | Built React frontend |
-| `backend/lambda.mjs` | API Lambda entry point |
-| `backend/review-worker.mjs` | Worker entry point |
-| Backend/shared runtime modules | API, authorization, storage, parsers, and business logic |
-| Runtime dependencies | AWS SDK and document processing libraries |
-
-Verify `CodeUri: ../.aws-build/`. Exclude `.local`, SQLite data, personal CVs, credentials, and demo access files. Do not open secret files for screenshots.
-
-![Image 5.4.2-C — Lambda package entries and SAM validation output](../../../../images/jd-match-cv/workshop/5-4-2-b-package-sam-2026-12-01.svg)
-
-**Image 5.4.2-C — Lambda package and template validation.** The local package was created from revision `f606681`; `infra/template.yaml` is byte-for-byte the same Git blob on `main` at `d350ca3`. SAM validation passed. The package listing and validation output do not show that the stack was deployed.
-
 ### 3. Record the build
 
-Keep revision, build time, and the deployment package manifest/hash when available. Both functions use the same CodeUri with different handlers. Compare the new package hash with AWS only after an authorized deployment; this report made no AWS changes. The captured package comes from feature revision `f606681`, so do not treat it as a `main` release package.
+Keep revision, build time, and the deployment package manifest/hash when available. Both functions use the same CodeUri with different handlers. Compare the new package hash with AWS only after an authorized deployment; this report made no AWS changes.
 
 **Acceptance:** passing commands, existing frontend output, correct entry points, and valid template. Local checks do not establish cloud IAM, trigger, or CV-flow correctness.
 

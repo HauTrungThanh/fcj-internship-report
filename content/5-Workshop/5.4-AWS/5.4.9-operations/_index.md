@@ -6,44 +6,37 @@ chapter: false
 pre: " <b> 5.4.9. </b> "
 ---
 
-### 1. Collect logs and metrics for the recorded test window
+### 1. Open the log for the test window
 
-Open **Lambda → Functions → API/worker → Monitor → View CloudWatch logs**. Select the test time window and relevant stream. Record request ID, safe error information, Duration, Billed Duration, Memory Size, Max Memory Used, and Init Duration when present. Missing Init Duration alone does not prove every invocation was warm.
+In **Lambda → Functions**, open the worker. Choose **Monitor → View CloudWatch logs**. In **Log streams**, pick the row whose **Last event time** matches the test window. The screenshot marks **04:32:21 UTC** and **1 week** retention.
 
-The template creates `/aws/lambda/<stack>-api` and `/aws/lambda/<stack>-review` with seven-day retention. Use redacted evidence; do not log entire CVs, cookies, or request bodies for screenshots.
+![Retention and last event time of the log stream](../../../images/jd-match-cv/workshop/annotated/5-4-9-log-streams.png)
 
-**Image 5.4.9-A — worker logs in the synthetic submission window.**
+Under **Log events**, read **START** and **END** around the synthetic CV submission. The screenshot shows **04:32:20.856Z** and **04:32:21.951Z**. Open **REPORT** in the Console to read Duration, Billed Duration, and Max Memory Used. Record Init Duration when present.
 
-1. Open `/aws/lambda/jd-match-cv-demo-review`; retention shows **1 week**.
-2. Open stream `2026/11/30/[$LATEST]c24c9eb5f28c43c3ad81ee53cca0e2c9`.
-3. Read START **04:32:20.856Z**, END/REPORT **04:32:21.951Z**, RequestId `de1ee79c-5491-4f67-8bbd-0f2e616e7751`. Duration **1094.68 ms**, Billed **1583 ms**, Max Memory **122 MB**, Init **487.85 ms**.
-4. Correlate the item in 5.4.8: `reviewedAt=04:32:21.891Z`, `reviewState=completed`. Successful logs contain no application ID; this is data/time correlation, not a distributed trace. An API REPORT for the same window was not captured in this image set.
+![START and END in CloudWatch Log events](../../../images/jd-match-cv/workshop/annotated/5-4-9-log-events.png)
 
-![Retention và log stream / Retention and log stream](../../../images/jd-match-cv/e2e-2026-11-30/30-worker-log-streams.jpg)
+Compare `reviewedAt=04:32:21.891Z` and `reviewState=completed` in section 5.4.8. The success log has no application ID, so correlate using timestamps.
 
-![Worker START END REPORT](../../../images/jd-match-cv/e2e-2026-11-30/31-worker-invocation-log.jpg)
+### 2. Check the three alarms
 
-### 2. Inspect the alarms
+In **CloudWatch → Alarms → All alarms**, filter by stack name. Open **review-errors**, **review-backlog**, and **review-dead-letters**. The screenshot marks the **OK** states at capture time.
 
-Open **CloudWatch → Alarms → All alarms** and filter by stack name.
+![Alarm list on the left with OK states](../../../images/jd-match-cv/workshop/annotated/5-4-9-alarms.png)
 
-| Alarm name suffix | Template threshold |
+Choose **review-errors → Details**. Check **Threshold: Errors > 0** within five minutes and **Actions: No actions**. State changes will not send notifications until an action is configured.
+
+![Errors threshold and Actions: No actions](../../../images/jd-match-cv/workshop/annotated/5-4-9-alarm-details.png)
+
+Compare the remaining thresholds in each alarm’s **Details** tab:
+
+| Alarm | Template threshold |
 | --- | --- |
-| `review-errors` | Lambda Errors Sum > 0, one 300-second period |
-| `review-backlog` | IteratorAge Maximum > 120,000 ms, three 60-second periods |
-| `review-dead-letters` | SQS ApproximateNumberOfMessagesVisible Maximum > 0, one 60-second period |
+| `review-errors` | Lambda Errors Sum > 0 in one 300-second period |
+| `review-backlog` | IteratorAge Maximum > 120,000 ms over three 60-second periods |
+| `review-dead-letters` | SQS ApproximateNumberOfMessagesVisible Maximum > 0 within 60 seconds |
 
-`TreatMissingData=notBreaching` does not prove successful traffic. Partial batch failures also require backlog, queue, and application-state checks, not only Errors. These alarms have no AlarmActions, so they do not automatically send email. Budget alerts are separate.
-
-**Image 5.4.9-B — observed alarms and notification limit.**
-
-1. Filter `jd-match-cv-demo` under **CloudWatch → Alarms**.
-2. Inspect `review-errors`, `review-backlog` and `review-dead-letters`; all were **OK** during capture.
-3. **Details → Actions** shows **No actions**. Automated incident notification is incomplete until a recipient/action and delivery check are configured.
-
-![CloudWatch alarm và ngưỡng / Alarm and threshold](../../../images/jd-match-cv/e2e-2026-11-30/38-cloudwatch-error-alarm.jpg)
-
-![Ba alarm OK, No actions / Three OK alarms, no actions](../../../images/jd-match-cv/e2e-2026-11-30/annotated/39-cloudwatch-three-alarms-annotated.jpg)
+With `TreatMissingData=notBreaching`, **OK** can appear without traffic. Check backlog, queue depth, and application status when investigating the worker.
 
 ### 3. Troubleshoot by layer
 

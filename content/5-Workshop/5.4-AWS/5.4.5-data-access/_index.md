@@ -8,70 +8,64 @@ pre: " <b> 5.4.5. </b> "
 
 ### 1. Verify DynamoDB
 
-Follow **CloudFormation → Resources → JobTable**, then inspect the table in DynamoDB.
+In **CloudFormation → Stacks → jd-match-cv-demo → Resources**, find `JobTable` and open the table using its **Physical ID** link.
 
-| Location | Expected value |
-| --- | --- |
-| Overview / General information | Active table, String partition key `key` |
-| Capacity | On-demand (`PAY_PER_REQUEST`) |
-| Indexes | Active `scope` and `secondary` GSIs, same-named String keys, `ALL` projection |
-| Additional settings / TTL | `expires` attribute; status transitions can take time |
-| Exports and streams | `KEYS_ONLY` stream when async is enabled |
+In **DynamoDB → Tables → jd-match-cv-demo**, select **Settings**. Under **General information**, check the partition key **key (String)** and **On-demand** capacity. The screenshot also marks **PITR: Off** so you can find the point-in-time recovery setting.
 
-Do not manually rename keys or create extra indexes to match a screenshot. Record differences and review the stack configuration.
+![DynamoDB Settings: partition key, capacity mode, and PITR](../../../images/jd-match-cv/workshop/annotated/5-4-5-dynamodb-settings.png)
 
-**Image 5.4.5-A — stack DynamoDB configuration, captured 30 November 2026.**
+Stay in **Settings**, scroll to **Time to Live (TTL)**, and check the `expires` attribute. TTL may take time to change state after you enable it.
 
-1. Open `jd-match-cv-demo` and **Settings**: String key `key`, **On-demand** capacity. Console shows **PITR Off**; backup/restore remains unverified.
-2. **Indexes** lists Active `scope` and `secondary` GSIs.
-3. **Exports and streams** shows **Key attributes only** (`KEYS_ONLY`), with the worker trigger **Enabled / OK**. TTL on `expires` was observed On. Do not inspect users or sessions.
+Select **Indexes** and scroll to **Global secondary indexes (2)**. Open the `scope` and `secondary` rows to check **Active** status, same-named String keys, and **ALL** projection. The screenshot marks the section to scroll to.
 
-![DynamoDB Settings và PITR Off / DynamoDB Settings and PITR Off](../../../images/jd-match-cv/e2e-2026-11-30/18-dynamodb-settings.jpg)
+![Indexes tab and location of the Global secondary indexes section](../../../images/jd-match-cv/workshop/annotated/5-4-5-dynamodb-indexes.png)
 
-![Hai GSI Active / Both GSIs Active](../../../images/jd-match-cv/e2e-2026-11-30/19-dynamodb-indexes.jpg)
+Select **Exports and streams** and scroll to **DynamoDB stream details**. When async processing is enabled, check **Stream status: On** and **View type: Key attributes only** (`KEYS_ONLY`).
 
-![Stream KEYS_ONLY và trigger / KEYS_ONLY stream and trigger](../../../images/jd-match-cv/e2e-2026-11-30/20-dynamodb-stream.jpg)
+![DynamoDB stream is On and uses Key attributes only](../../../images/jd-match-cv/workshop/annotated/5-4-5-dynamodb-stream.png)
 
-### 2. Verify private CV/logo storage
+To verify the trigger, open **Lambda → jd-match-cv-demo-review → Configuration → Triggers**. Choose **Triggers** in the left menu and find the DynamoDB row. The expected state is **Enabled**.
 
-Open the `CvBucketName` output bucket. Check all four Block Public Access settings, Bucket owner enforced ownership, and the TLS-only policy under **Permissions**. Check SSE-S3/AES256 under **Properties**.
+![Triggers menu and Enabled state for the DynamoDB trigger](../../../images/jd-match-cv/workshop/annotated/5-4-5-lambda-trigger.png)
 
-The application creates `cv/` and `logos/` prefixes when writing objects; an empty bucket need not show them. CV downloads go through application authorization. Do not make the bucket public to enable HR downloads. No objects before seeding/uploading is not a deployment failure.
+If a setting differs from the template, record it for change set review. This section checks table configuration only.
 
-**Image 5.4.5-B — private CV bucket and encrypted sample object.**
+### 2. Verify the CV and logo bucket
 
-1. Open the bucket using the exact `CvBucketName` output; do not guess its name.
-2. Under **Permissions**, **Block all public access = On**.
-3. Open the synthetic CV object → **Properties → Server-side encryption settings**: **SSE-S3**. This verifies encryption of the actual object; it does not prove an unauthorized-access test or a full bucket-policy capture.
+In **CloudFormation → jd-match-cv-demo → Outputs**, copy the value of `CvBucketName`. In **Amazon S3 → Buckets**, find that exact bucket and select **Permissions**. Under **Block public access (bucket settings)**, check **Block all public access: On**.
 
-![Bucket CV chặn public / CV bucket blocks public access](../../../images/jd-match-cv/e2e-2026-11-30/25-s3-block-public-access.jpg)
+![S3 Permissions tab with Block all public access set to On](../../../images/jd-match-cv/workshop/annotated/5-4-5-s3-public-access.png)
 
-![CV giả: SSE-S3 và CRC32 / Synthetic CV encryption and CRC32](../../../images/jd-match-cv/e2e-2026-11-30/24-s3-object-encryption.jpg)
+In **Permissions**, expand **Individual Block Public Access settings** to see all four settings. Scroll to **Object Ownership** and **Bucket policy** to check **Bucket owner enforced** and the rule that denies requests without TLS. Under the bucket’s **Properties**, check default encryption **SSE-S3 (AES256)**.
+
+Choose **Objects → cv/**, open a sample PDF, and scroll to **Server-side encryption settings**. Check for **SSE-S3** and look for **Checksum function: CRC32** in the sample.
+
+![Sample PDF object: SSE-S3 encryption and CRC32 checksum function](../../../images/jd-match-cv/workshop/annotated/5-4-5-s3-object-encryption.png)
+
+The application creates the `cv/` and `logos/` prefixes when it writes objects. If the bucket is empty, return after uploading a synthetic CV. Keep the bucket private; the application checks permissions before serving CV downloads.
 
 ### 3. Verify execution roles
 
-Open **Lambda → API function → Configuration → Permissions → Execution role** and inspect its IAM policy. Repeat for the worker.
+In **Lambda**, open the API function and choose **Configuration → Permissions → Execution role**. Follow the role link into **IAM → Roles → Permissions**, expand **ApiDataAccess**, and look for `dynamodb:ConditionCheckItem` in **Action**.
+
+![API ApiDataAccess policy showing ConditionCheckItem](../../../images/jd-match-cv/workshop/annotated/5-4-5-iam-api-policy.png)
+
+Return to **Lambda**, open the worker function, and follow **Configuration → Permissions → Execution role** again. In **IAM → Roles → Permissions**, expand **ReviewOnly** and check `dynamodb:GetItem` and `dynamodb:UpdateItem`.
+
+![Roles menu and GetItem and UpdateItem actions in ReviewOnly](../../../images/jd-match-cv/workshop/annotated/5-4-5-iam-worker-policy.png)
+
+Still in **ReviewOnly**, scroll to the stream statement and look for `dynamodb:DescribeStream`, `dynamodb:GetRecords`, and `dynamodb:GetShardIterator`.
+
+![DynamoDB Streams read actions in the ReviewOnly policy](../../../images/jd-match-cv/workshop/annotated/5-4-5-iam-worker-stream.png)
+
+Compare the rest of each policy with the template:
 
 | Role | Expected scope |
 | --- | --- |
-| API | Table Get/Put/Update/Delete/ConditionCheckItem; Query both known GSIs; Get/Put/Delete under `cv/*` and `logos/*`; own logs |
-| Worker | Table Get/Update; stream reads; Get under `cv/*`; SendMessage to its failure queue; own logs |
+| API | Get/Put/Update/Delete/ConditionCheckItem on the application table; Query on both GSIs; Get/Put/Delete under `cv/*` and `logos/*`; API logging |
+| Worker | Get/Update on the table; stream reads; Get under `cv/*`; SendMessage to the failure queue; worker logging |
 
-The worker's `dynamodb:ListStreams` uses Resource `*` with a region condition in the template; it does not justify wildcard access for other actions. Runtime roles and HR login permissions serve different purposes. Company, application, and CV access also require backend authorization.
-
-**Image 5.4.5-C — separate runtime roles.**
-
-1. Follow the API **Lambda → Configuration → Permissions** execution role into IAM. Expand `ApiDataAccess`; it includes `dynamodb:ConditionCheckItem`.
-2. Repeat for `ReviewWorkerRole` and expand `ReviewOnly`.
-3. The worker policy read grants Get/Update on the table, reads on its stream, `s3:GetObject` under `cv/*`, SendMessage to its failure queue and its own logs. `ListStreams` uses `Resource="*"` with `aws:RequestedRegion=ap-southeast-1`. Screenshots show the visible preview portions; this is not a full security audit.
-
-![API: policy ApiDataAccess / API policy](../../../images/jd-match-cv/e2e-2026-11-30/35-api-iam-policy.jpg)
-
-![Worker: role riêng / Separate worker role](../../../images/jd-match-cv/e2e-2026-11-30/53-worker-iam-policy.jpg)
-
-![Worker: statement DynamoDB / Worker DynamoDB statements](../../../images/jd-match-cv/e2e-2026-11-30/55-worker-policy-statements.jpg)
-
-**Acceptance:** correct table/index/stream, private S3, and separate scoped roles. Console checks verify configuration; E2E checks verify actual access.
+The worker template uses resource `*` for `dynamodb:ListStreams` with the condition `aws:RequestedRegion=ap-southeast-1`. The IAM screenshots show the relevant part of the policy for each step. Use [section 5.4.8](../5.4.8-end-to-end/) to check application access.
 
 ### References
 

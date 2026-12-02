@@ -8,52 +8,43 @@ pre: " <b> 5.4.2. </b> "
 
 ### 1. Chạy kiểm tra local
 
-Tại gốc checkout ứng dụng, chạy lần lượt; dừng nếu một lệnh lỗi:
+Mở **PowerShell** ở thư mục gốc **Match-JD-CV**, rồi chạy `npm.cmd ci` để cài dependency theo lockfile. Nếu lệnh lỗi, xử lý lỗi trước khi tiếp tục.
 
-```powershell
-npm.cmd ci
-npm.cmd run check
-npm.cmd run check:security
-```
+Chạy `npm.cmd run check` để kiểm tra ESLint, TypeScript, test Node.js và build Vite. Trong ảnh chụp ngày 02/12/2026, phần test hiện **77 pass, 0 fail**.
 
-`check` gồm ESLint, TypeScript, test Node.js và build Vite. `check:security` tìm một số mẫu rủi ro trong mã nguồn, không thay thế kiểm thử bảo mật toàn diện. Ảnh bên dưới ghi nhận lần chạy ngày 02/12/2026 trên `feat/auth-profile-docs`, revision `f606681`.
+![PowerShell: 77 bài kiểm thử đạt và 0 bài thất bại](../../../../images/jd-match-cv/workshop/annotated/5-4-2-a-check-test-summary-2026-12-02.png)
 
-![Ảnh 5.4.2-A — 77 bài kiểm thử đạt](../../../../images/jd-match-cv/workshop/annotated/5-4-2-a-check-test-summary-2026-12-02.png)
+Chạy `npm.cmd run check:security`. Tìm hai trường **checked** và **findings**. Trong ảnh, bộ quét kiểm tra **173 tệp** và **findings: []**.
 
-**Ảnh 5.4.2-A — Kết quả `npm.cmd run check`.** Lần chạy trên `feat/auth-profile-docs`, revision `f606681`, có 77/77 bài kiểm thử đạt. Đây là kiểm tra local, không phải xác nhận đã deploy AWS.
+![PowerShell: 173 tệp đã kiểm tra, không có finding](../../../../images/jd-match-cv/workshop/annotated/5-4-2-b-security-check-2026-12-02.png)
 
-Lần lượt chạy bước kiểm tra mẫu bảo mật rồi đọc output ngay bên dưới:
-
-![Ảnh 5.4.2-B — security check trên PowerShell](../../../../images/jd-match-cv/workshop/annotated/5-4-2-b-security-check-2026-12-02.png)
-
-**Ảnh 5.4.2-B — Kết quả `npm.cmd run check:security`.** Bộ quét đã kiểm tra 173 tệp, không có finding. Output cũng nêu rõ phạm vi giới hạn: tìm mẫu có độ tin cậy cao, không in giá trị bí mật và không khẳng định đây là rà soát bảo mật toàn diện.
+Bộ quét tìm mẫu rủi ro trong mã nguồn. Các ảnh ghi nhận kiểm tra local trên `feat/auth-profile-docs`, revision `f606681`.
 
 ### 2. Tạo gói Lambda
 
+Mở **PowerShell** ở thư mục gốc **Match-JD-CV**. Chạy lệnh đóng gói và đợi dòng **AWS artifact ready: .aws-build**.
+
 ```powershell
 npm.cmd run package:aws
+```
+
+Xem danh sách ở cấp đầu của gói. Tìm **dist**, **backend**, **shared**, **node_modules**, **package.json** và **package-lock.json**.
+
+```powershell
+Get-ChildItem -Name -LiteralPath .aws-build
+```
+
+Trong **dist**, kiểm tra **index.html** và **assets**. Trong **backend**, kiểm tra **lambda.mjs** và **review-worker.mjs**. Đối chiếu `CodeUri: ../.aws-build/` trong **infra → template.yaml**; gói không nên chứa dữ liệu CV thật, SQLite hoặc tệp xác thực.
+
+Vẫn tại thư mục gốc, kiểm tra SAM template. Kết quả cần thấy là **infra/template.yaml is a valid SAM Template**.
+
+```powershell
 sam validate --lint --template-file infra/template.yaml --region ap-southeast-1
 ```
 
-Script `scripts/package-aws.mjs` tạo `.aws-build` từ danh sách module runtime, thư mục `dist` và dependency cần chạy. Đây là cách đóng gói hiện có; không tự chuyển sang quy trình `sam build` khác khi chưa đối chiếu cấu trúc.
-
-| Thành phần trong gói | Mục đích |
-| --- | --- |
-| `dist/index.html`, `dist/assets` | Frontend React đã build |
-| `backend/lambda.mjs` | Entry point của API Lambda |
-| `backend/review-worker.mjs` | Entry point của worker |
-| Backend/shared runtime modules | API, quyền, lưu trữ, parser và business logic |
-| Runtime dependencies | Thư viện AWS SDK và xử lý tài liệu |
-
-Đối chiếu `CodeUri: ../.aws-build/` trong template. Kiểm tra gói không có `.local`, SQLite, CV thật, credential hoặc file truy cập demo. Không mở các file chứa bí mật để chụp ảnh.
-
-![Ảnh 5.4.2-C — các mục trong gói Lambda và kết quả SAM validation](../../../../images/jd-match-cv/workshop/5-4-2-b-package-sam-2026-12-01.svg)
-
-**Ảnh 5.4.2-C — Gói Lambda và kiểm tra template.** Gói local được tạo từ revision `f606681`; file `infra/template.yaml` cùng Git blob với `main` tại `d350ca3`. SAM validation đạt. Danh sách gói và kết quả validation không chứng minh stack đã được deploy.
-
 ### 3. Ghi nhận trước upload
 
-Lưu revision, thời gian build và manifest/hash của gói nếu có trong quy trình triển khai. Hai Lambda dùng chung CodeUri nhưng handler khác nhau. Chỉ đối chiếu hash với AWS sau khi được phép deploy; lần cập nhật report này không thay đổi AWS. Gói trong ảnh thuộc feature revision `f606681`, không xem là gói của `main`.
+Lưu revision, thời gian build và manifest/hash của gói nếu có trong quy trình triển khai. Hai Lambda dùng chung CodeUri nhưng handler khác nhau. Chỉ đối chiếu hash với AWS sau khi được phép deploy; lần cập nhật report này không thay đổi AWS.
 
 **Kết quả cần kiểm tra:** các lệnh đạt, frontend tồn tại, entry point đúng và template hợp lệ. Kiểm tra local chưa chứng minh quyền IAM, trigger hoặc luồng CV trên AWS hoạt động.
 

@@ -28,36 +28,41 @@ Lần chạy lịch sử dùng một ứng viên giả, JD Published còn hạn 
 
 **Ảnh 5.4.8-A — minh chứng JD và rubric lịch sử.**
 
+Trong **Việc làm**, mở tin cần thử. Đối chiếu vị trí, công ty và hạn nộp trước khi bấm **Ứng tuyển**.
+
 ![1 — vị trí, công ty và hạn nộp; 2 — đăng nhập để ứng tuyển](../../../../images/jd-match-cv/workshop/annotated/5-4-8-a-public-job-annotated.png)
->
+
+Ở giao diện HR, mở tin đó và xem trọng số ở mục tiêu chí.
+
 ![1 — rubric HR và trọng số tiêu chí](../../../../images/jd-match-cv/workshop/annotated/5-4-8-a2-hr-rubric-annotated.png)
->
+
+Mở danh sách hồ sơ của tin. Kiểm tra số hồ sơ trước khi ứng viên gửi; ca này bắt đầu ở **0**.
+
 ![1 — chưa có hồ sơ; 2 — danh sách trống](../../../../images/jd-match-cv/workshop/annotated/5-4-8-a3-zero-applications-annotated.png)
 
-### 2. Minh chứng đơn ứng tuyển
+### 2. Nộp CV bằng tài khoản ứng viên
 
-Lần chạy lịch sử ghi nhận ứng viên giả mở trang đăng nhập từ JD, chọn `workshop-candidate-e2e.pdf` và gửi một đơn. Ảnh đăng nhập có sẵn chứa thông tin tài khoản nên không đưa vào report; ảnh form đăng ký bị cắt, cần thay bằng ảnh đọc rõ. Không lặp lại đăng ký hoặc gửi đơn trên production để tạo ảnh.
+Từ trang chi tiết tin, bấm **Ứng tuyển**. Khi chưa đăng nhập, hệ thống mở trang **Đăng nhập**. Nếu chưa có tài khoản ứng viên thử, chọn **Đăng ký** ở cuối form.
 
-> **Ảnh 5.4.8-B1 — `MISSING EVIDENCE`:** Chụp trang đăng nhập có ngữ cảnh JD. Dùng tài khoản giả, xóa email/mật khẩu đã nhập và căn khung để đọc rõ các nút đăng nhập.
->
-> **Ảnh 5.4.8-B2 — `MISSING EVIDENCE`:** Chụp form đăng ký trống, thấy đủ các trường và nút tạo tài khoản. Không để lộ thông tin xác thực hoặc dữ liệu cá nhân.
+![Trang Đăng nhập và liên kết Đăng ký](../../../../images/jd-match-cv/workshop/annotated/5-4-8-sign-in.png)
 
-**Ảnh 5.4.8-B — tệp đã chọn trước khi gửi, chụp 30/11/2026.**
+Trong môi trường lab, điền **Họ và tên**, **Email** và **Mật khẩu** của tài khoản giả. Chọn **Tạo tài khoản** ở dưới form. Nếu đã có tài khoản thử, quay lại trang đăng nhập.
 
-![1 — CV giả đã chọn; 2 — nút nộp](../../../../images/jd-match-cv/workshop/annotated/5-4-8-b2-run1-cv-ready-annotated.png)
+![Các trường Họ và tên, Email và Mật khẩu của form đăng ký](../../../../images/jd-match-cv/workshop/annotated/5-4-8-sign-up.png)
 
-Trang đơn đã nộp ghi nhận đúng tin, công ty, tệp và trạng thái đầu **Đã nộp**. HTTP status không được thu.
+Sau khi đăng nhập, quay lại tin. Chọn tệp **workshop-candidate-e2e.pdf** ở phần nộp CV. Kiểm tra tên tệp rồi bấm nút nộp một lần.
 
-![1 — đơn ứng tuyển giả đã gửi; 2 — trạng thái ban đầu](../../../../images/jd-match-cv/workshop/annotated/5-4-8-b3-submitted-annotated.png)
+![Chọn PDF giả rồi nộp](../../../../images/jd-match-cv/workshop/annotated/5-4-8-b2-run1-cv-ready-annotated.png)
 
-Khung đánh dấu chỉ tin đã nộp và trạng thái **Đã nộp**.
+Mở **Đơn đã nộp**. Đối chiếu tên tin, công ty, tệp CV và trạng thái ban đầu **Đã nộp**.
+
+![Tên tin và trạng thái ban đầu Đã nộp](../../../../images/jd-match-cv/workshop/annotated/5-4-8-b3-submitted-annotated.png)
+
 ### 3. Đối chiếu S3, DynamoDB và worker
 
 **Ảnh 5.4.8-C — cùng một đơn trên DynamoDB, S3 và worker, chụp 30/11/2026.**
 
 Người phụ trách đã đối chiếu một application giả trong DynamoDB. Báo cáo chỉ ghi các trường của đơn này; không đọc user, session hoặc đơn khác.
-
-
 
 Các trường đã ghi nhận trong item lịch sử:
 
@@ -71,21 +76,31 @@ Các trường đã ghi nhận trong item lịch sử:
 | reviewedAt / reviewState | `2026-11-30T04:32:21.891Z` / `completed` |
 | criteriaVersion | `1`, snapshot 5 tiêu chí |
 
-![JSON của đúng application giả](../../../../images/jd-match-cv/e2e-2026-11-30/43-synthetic-application-json.jpg)
+Trong **DynamoDB → PartiQL editor**, chọn **JSON view** để xem tiền tố khóa của bản ghi thử.
+
+![JSON của đúng application giả](../../../../images/jd-match-cv/workshop/annotated/5-4-8-application-json.png)
 
 Ảnh S3 lịch sử ghi nhận object key `cv/a8bd87d0-acf5-49a7-beb7-5fc42353248d.pdf`.
 
-![S3 lọc đúng object của CV giả](../../../../images/jd-match-cv/e2e-2026-11-30/22-s3-filtered-object.jpg)
+Trong **S3 → bucket CV → Objects**, lọc theo key của PDF mẫu và xem dòng kết quả.
 
-4. Trong **Properties**, đối chiếu Last modified **11:32:20 UTC+07**, size **2.9 KB** trên Console / **2.925 bytes** file mẫu. Object ở Singapore, mã hóa **SSE-S3**. ETag `30f3fd7a63279d33cf9ceffaca83daa7` khớp MD5 file mẫu; CRC32 `zzO+/w==` cũng khớp. Chưa tải về để so từng byte, nên chỉ kết luận khớp metadata/checksum.
+![S3 lọc đúng object của CV giả](../../../../images/jd-match-cv/workshop/annotated/5-4-8-s3-search.png)
 
-![Object CV giả: key, thời gian và kích thước; owner đã che](../../../../images/jd-match-cv/e2e-2026-11-30/23-s3-object-overview.jpg)
+Trong **Properties**, đối chiếu Last modified **11:32:20 UTC+07**, size **2.9 KB** trên Console / **2.925 bytes** file mẫu. Object ở Singapore, mã hóa **SSE-S3**. ETag `30f3fd7a63279d33cf9ceffaca83daa7` khớp MD5 file mẫu; CRC32 `zzO+/w==` cũng khớp. Chưa tải về để so từng byte, nên chỉ kết luận khớp metadata/checksum.
 
-![SSE-S3 và CRC32 của object thật](../../../../images/jd-match-cv/e2e-2026-11-30/24-s3-object-encryption.jpg)
+Mở PDF rồi chọn **Properties**. Xem **Last modified**, **Size** và **ETag**.
+
+![Object CV giả: key, thời gian và kích thước; owner đã che](../../../../images/jd-match-cv/workshop/annotated/5-4-8-s3-properties.png)
+
+Cuộn tới **Server-side encryption settings** và **Checksums**. Đối chiếu **SSE-S3** và **CRC32**.
+
+![SSE-S3 và CRC32 của object thật](../../../../images/jd-match-cv/workshop/annotated/5-4-5-s3-object-encryption.png)
 
 Log CloudWatch lịch sử của worker trong khoảng **04:32:20–04:32:21 UTC** ghi: START `04:32:20.856Z`, END/REPORT `04:32:21.951Z`; `reviewedAt` của đơn nằm trong khoảng này. Duration **1094.68 ms**, Billed **1583 ms**, Max Memory **122 MB**, Init **487.85 ms**. Log không chứa application ID khi thành công; không gọi đây là trace xuyên dịch vụ. Hai timestamp item chênh **2,296 giây (2296 ms)** trong mẫu này, không phải benchmark tải.
 
-![Invocation worker trong cửa sổ xử lý đơn giả](../../../../images/jd-match-cv/e2e-2026-11-30/31-worker-invocation-log.jpg)
+Trong **CloudWatch → Log events** của worker, đối chiếu các mốc **START** và **END**.
+
+![Invocation worker trong cửa sổ xử lý đơn giả](../../../../images/jd-match-cv/workshop/annotated/5-4-9-log-events.png)
 
 Worker `completed` chỉ nghĩa là đã kết thúc xử lý. HR thấy **0/100**, JavaScript/CSS/React/Git có đoạn trích nhưng ở **Cần HR xác nhận**; Dự án cá nhân **Chưa tìm thấy bằng chứng**. Không coi completed là đạt tiêu chí tuyển dụng hoặc tự đổi điểm để ảnh đẹp.
 
@@ -99,7 +114,7 @@ Rubric **JavaScript** có trích dẫn **Trang 1**, điểm **0/100** và yêu c
 ![HR xem ứng viên giả và kết quả review](../../../../images/jd-match-cv/workshop/annotated/5-4-8-d-hr-review-run1-annotated.png)
 
 Sau khi HR chuyển sang **Đang xem xét**, trạng thái vẫn còn khi danh sách được tải lại.
-4. Lịch sử ghi HR cập nhật lúc **13:31 ngày 30/11/2026**. Truy vấn lại đúng khóa DynamoDB: `status="Đang xem xét"`, sự kiện `previousStatus="Đã nộp"`, `newStatus="Đang xem xét"`, `changedAt="2026-11-30T06:31:08.464Z"`. Không thay đổi hồ sơ thật.
+Lịch sử ghi HR cập nhật lúc **13:31 ngày 30/11/2026**. Truy vấn lại đúng khóa DynamoDB: `status="Đang xem xét"`, sự kiện `previousStatus="Đã nộp"`, `newStatus="Đang xem xét"`, `changedAt="2026-11-30T06:31:08.464Z"`. Không thay đổi hồ sơ thật.
 
 ![Trạng thái HR và lịch sử sau khi cập nhật](../../../../images/jd-match-cv/workshop/annotated/5-4-8-d-hr-status-run1-annotated.png)
 
@@ -108,7 +123,7 @@ Lần thử tải CV trả `{"error":"Vui lòng đăng nhập để tiếp tục
 ![1 — HR tải CV nhưng hệ thống yêu cầu đăng nhập](../../../../images/jd-match-cv/workshop/annotated/5-4-8-d1-download-error-annotated.png)
 
 Ứng viên ca đầu chưa đăng nhập lại để xác minh trạng thái; ca thứ hai được ghi nhận độc lập ở mục 7.
-7. Kiểm tra HR khác công ty/ứng viên thứ hai chỉ trên account và đơn giả được duyệt. Lần này chưa chạy ca truy cập chéo quyền; không suy ra từ S3 private hoặc khách bị chặn.
+Kiểm tra HR khác công ty/ứng viên thứ hai chỉ trên account và đơn giả được duyệt. Lần này chưa chạy ca truy cập chéo quyền; không suy ra từ S3 private hoặc khách bị chặn.
 
 ### 5. Ghi kết quả thật
 
@@ -147,31 +162,45 @@ Ca thứ hai được duyệt riêng: tạo thêm **một ứng viên giả**, n
 
 Ca thứ hai ghi nhận ứng viên giả **Workshop Candidate E2E 2**, đúng JD/company và một application với PDF mẫu. Ảnh lịch sử cho thấy trạng thái **Đã nộp**; lần thu không tạo benchmark tải.
 
-![Ứng viên giả thứ hai đã đăng nhập](../../../../images/jd-match-cv/e2e-2026-11-30/56-run2-candidate-signed-in.jpg)
+Sau khi đăng nhập bằng tài khoản thử thứ hai, kiểm tra mục **Đơn đã nộp** trên thanh điều hướng.
+
+![Ứng viên giả thứ hai đã đăng nhập](../../../../images/jd-match-cv/workshop/annotated/5-4-8-candidate-signed-in.png)
+
+Quay lại tin demo, chọn PDF giả. Kiểm tra tên tệp trước khi bấm nộp.
 
 ![Ca hai: 1 — PDF giả đã chọn; 2 — nút nộp](../../../../images/jd-match-cv/workshop/annotated/5-4-8-b4-run2-pdf-submit-annotated.png)
 
-![Ca hai: đơn đã gửi và trạng thái ban đầu](../../../../images/jd-match-cv/workshop/annotated/5-4-8-b4-run2-submitted-annotated.png)
+Mở **Đơn đã nộp** và đọc trạng thái **Đã nộp** của đơn vừa gửi.
 
-> **Ảnh 5.4.8-C2 — `MISSING EVIDENCE`:** Thay ảnh DynamoDB ca hai bị cắt bằng ảnh đọc được của đúng item giả. Giữ các trường cần đối chiếu trong khung; không suy diễn giá trị ngoài ảnh.
+![Ca hai: đơn đã gửi và trạng thái ban đầu](../../../../images/jd-match-cv/workshop/annotated/5-4-8-b4-run2-submitted-annotated.png)
 
 Ảnh HR lịch sử ghi rubric JavaScript với trích dẫn trang 1, nhãn **Cần HR xác nhận** và tổng **0/100**. HR chuyển trạng thái sang **Đang xem xét** lúc **14:30:28 giờ Việt Nam**; dữ liệu lịch sử có `changedAt=2026-11-30T07:30:28.527Z` và request ID `08f844fe-e22f-4e3a-9c2b-97c6a83106b4`.
 
+Trong màn hình HR, mở hồ sơ ứng viên thứ hai. Xem điểm và trích dẫn trong phần review.
+
 ![HR ca hai: (1) ứng viên được chọn; (2) kết quả review](../../../../images/jd-match-cv/workshop/annotated/5-4-8-d3-hr-review-crop-annotated.png)
->
+
+Chọn **Đang xem xét** cho đơn thử trong lab rồi tải lại. Kiểm tra trạng thái và dòng cập nhật trong lịch sử.
+
 ![Trạng thái HR ca hai và lịch sử đã lưu](../../../../images/jd-match-cv/workshop/annotated/5-4-8-d4-hr-status-history-crop-annotated.png)
->
-> **Ảnh 5.4.8-C4 — `MISSING EVIDENCE`:** Thay ảnh DynamoDB status history bị cắt bằng ảnh đọc được của bản ghi giả; che định danh không cần cho phần giải thích.
->
+
+Quay lại tài khoản ứng viên, mở **Đơn đã nộp**. Kiểm tra trạng thái **Đang xem xét** và thông báo chưa đọc.
+
 ![Ứng viên ca hai: (1) thông báo chưa đọc; (2) trạng thái **Đang xem xét**](../../../../images/jd-match-cv/workshop/annotated/5-4-8-e-candidate-notification-crop-annotated.png)
 
 Ảnh S3 ca hai ghi metadata/checksum cùng PDF mẫu. Log worker ghi START **07:19:36.375Z**, END/REPORT **07:19:37.605Z**, duration **1229.61 ms**, billed **1698 ms**, memory **118 MB**, init **468.27 ms**. Log không có application ID nên đây là tương quan thời gian/item, không phải distributed trace. Không đo tải.
 
+Mở **Properties** của object ca hai để xem Region, thời gian ghi và kích thước.
+
 ![S3 ca hai: key, Region, thời gian, kích thước; URI và ARN đã che](../../../../images/jd-match-cv/workshop/annotated/5-4-8-c3-s3-object-facts-annotated.png)
+
+Cuộn đến phần mã hóa và checksum của cùng object để đối chiếu với PDF mẫu.
 
 ![S3 ca hai: mã hóa và checksum](../../../../images/jd-match-cv/workshop/annotated/5-4-8-c3-s3-encryption-checksum-annotated.png)
 
-![START END REPORT trong cửa sổ ca thứ hai](../../../../images/jd-match-cv/e2e-2026-11-30/65-run2-worker-log.jpg)
+Trong **CloudWatch → Log events**, đối chiếu **START**, **END** và số liệu ở dòng **REPORT** của ca hai.
+
+![START END REPORT trong cửa sổ ca thứ hai](../../../../images/jd-match-cv/workshop/annotated/5-4-8-run2-worker-log.png)
 | Phạm vi ca thứ hai | Kết quả |
 | --- | --- |
 | Nộp PDF, thấy đơn, review hoàn tất | PASS theo UI và item Console |

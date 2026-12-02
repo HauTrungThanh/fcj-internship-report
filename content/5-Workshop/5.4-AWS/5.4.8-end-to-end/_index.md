@@ -28,29 +28,36 @@ The recorded run used one fictional candidate, a published job with a valid dead
 
 **Image 5.4.8-A — historical job and rubric evidence.**
 
+Open the listing in **Jobs**. Check the position, company, and deadline before selecting **Apply**.
+
 ![1 — job and company, deadline; 2 — sign-in to apply](../../../images/jd-match-cv/workshop/annotated/5-4-8-a-public-job-annotated.png)
->
+
+Open the same listing in the HR view and check the rubric weights.
+
 ![1 — HR rubric and criteria weights](../../../images/jd-match-cv/workshop/annotated/5-4-8-a2-hr-rubric-annotated.png)
->
+
+Open the application list and check the count before submission. This run started at **0**.
+
 ![1 — zero applications; 2 — empty results](../../../images/jd-match-cv/workshop/annotated/5-4-8-a3-zero-applications-annotated.png)
 
-### 2. Candidate submission evidence
+### 2. Submit a CV from a candidate account
 
-The historical run records the candidate reaching the selected job's sign-in page, then choosing `workshop-candidate-e2e.pdf` and submitting one application. Do not repeat candidate registration or submission on production to recreate screenshots. The old sign-in capture contains account details, so it is excluded; the empty registration capture is clipped and needs a readable replacement.
+On the job details page, select **Ứng tuyển** (Apply). If signed out, the website opens **Đăng nhập** (Sign in). To create a fictional candidate account, use **Đăng ký** (Register) at the bottom of the form.
 
-> **Image 5.4.8-B1 — `MISSING EVIDENCE`:** Capture the sign-in page with the selected-job context visible. Use a fictional account, clear any entered email/password, and frame the page so the sign-in controls can be read.
->
-> **Image 5.4.8-B2 — `MISSING EVIDENCE`:** Capture the empty registration form so every field and the create-account button are visible. Do not include credentials or personal data.
+![Sign-in page and Register link](../../../images/jd-match-cv/workshop/annotated/5-4-8-sign-in.png)
 
-**Image 5.4.8-B — file selected before submission, captured 30 November 2026.**
+In the lab, enter the fictional candidate’s **name**, **email**, and **password**. Select **Tạo tài khoản** (Create account) beneath the form. If you already have a test account, go back to sign in.
 
-![1 — selected fictional PDF; 2 — submit control](../../../images/jd-match-cv/workshop/annotated/5-4-8-b2-run1-cv-ready-annotated.png)
+![Name, email, and password fields on the registration form](../../../images/jd-match-cv/workshop/annotated/5-4-8-sign-up.png)
 
-The submitted-application screen recorded the intended job, company, file, and initial **Đã nộp** state. The HTTP status was not captured.
+After signing in, return to the job. Select **workshop-candidate-e2e.pdf**, check the displayed file name, and submit once.
 
-![1 — submitted fictional application; 2 — initial status](../../../images/jd-match-cv/workshop/annotated/5-4-8-b3-submitted-annotated.png)
+![Select and submit the synthetic PDF](../../../images/jd-match-cv/workshop/annotated/5-4-8-b2-run1-cv-ready-annotated.png)
 
-The numbered outlines point to the submitted job and its **Đã nộp** status.
+Open **Đơn đã nộp** (Submitted applications). Check the listing, company, file, and initial **Đã nộp** (Submitted) status.
+
+![Listing and initial Submitted status](../../../images/jd-match-cv/workshop/annotated/5-4-8-b3-submitted-annotated.png)
+
 ### 3. Correlate storage and worker processing
 
 **Image 5.4.8-C — the same application in DynamoDB, S3 and worker evidence, captured 30 November 2026.**
@@ -67,21 +74,31 @@ The responsible operator correlated one synthetic application key in DynamoDB. O
 | reviewedAt / reviewState | `2026-11-30T04:32:21.891Z` / `completed` |
 | criteriaVersion | `1`, five criteria in the snapshot |
 
-![JSON view of the synthetic application](../../../images/jd-match-cv/e2e-2026-11-30/43-synthetic-application-json.jpg)
+In **DynamoDB → PartiQL editor**, select **JSON view** to inspect the sample record key prefix.
+
+![JSON view of the synthetic application](../../../images/jd-match-cv/workshop/annotated/5-4-8-application-json.png)
 
 The historical S3 record shows object key `cv/a8bd87d0-acf5-49a7-beb7-5fc42353248d.pdf`.
 
-![S3 filtered to the synthetic CV object](../../../images/jd-match-cv/e2e-2026-11-30/22-s3-filtered-object.jpg)
+In **S3 → CV bucket → Objects**, filter by the sample PDF key and inspect the matching row.
+
+![S3 filtered to the synthetic CV object](../../../images/jd-match-cv/workshop/annotated/5-4-8-s3-search.png)
 
 The historical **Properties** capture records last modified **11:32:20 UTC+07**, Console size **2.9 KB**, **SSE-S3**, ETag `30f3fd7a63279d33cf9ceffaca83daa7`, and CRC32 `zzO+/w==`. Byte-for-byte comparison was not completed; result covers metadata/checksums.
 
-![Synthetic object key, time and size, with owner redacted](../../../images/jd-match-cv/e2e-2026-11-30/23-s3-object-overview.jpg)
+Open the PDF and select **Properties**. Check **Last modified**, **Size**, and **ETag**.
 
-![Actual object SSE-S3 and CRC32](../../../images/jd-match-cv/e2e-2026-11-30/24-s3-object-encryption.jpg)
+![Synthetic object key, time and size, with owner redacted](../../../images/jd-match-cv/workshop/annotated/5-4-8-s3-properties.png)
+
+Scroll to **Server-side encryption settings** and **Checksums**. Check **SSE-S3** and **CRC32**.
+
+![Actual object SSE-S3 and CRC32](../../../images/jd-match-cv/workshop/annotated/5-4-5-s3-object-encryption.png)
 
 The historical worker CloudWatch log in the **04:32:20–04:32:21 UTC** window records: START `04:32:20.856Z`, END/REPORT `04:32:21.951Z`; the item's `reviewedAt` falls within this window. Duration **1094.68 ms**, Billed **1583 ms**, Max Memory **122 MB**, Init **487.85 ms**. Success logs contain no application ID; this is not a distributed trace. Item timestamps differ by **2,296 ms (2.296 seconds)** for this one observation, not a load benchmark.
 
-![Worker invocation in the synthetic application window](../../../images/jd-match-cv/e2e-2026-11-30/31-worker-invocation-log.jpg)
+In the worker log, compare the **START** and **END** timestamps.
+
+![Worker invocation in the synthetic application window](../../../images/jd-match-cv/workshop/annotated/5-4-9-log-events.png)
 
 `completed` means processing ended. HR observed **0/100**: JavaScript/CSS/React/Git had quotes requiring **Cần HR xác nhận**, while personal projects had **Chưa tìm thấy bằng chứng**. Processing completion is not a hiring outcome. The score was not changed for evidence.
 
@@ -98,8 +115,6 @@ The historical HR capture records one fictional application and `workshop-candid
 The original CV download returned `{"error":"Vui lòng đăng nhập để tiếp tục."}`; HTTP status was not captured and download did not complete. Root cause remains undiagnosed.
 
 ![1 — HR download returned a sign-in error](../../../images/jd-match-cv/workshop/annotated/5-4-8-d1-download-error-annotated.png)
->
-![Run 1 HR status and history after reload](../../../images/jd-match-cv/workshop/annotated/5-4-8-d-hr-status-run1-annotated.png)
 
 Run 1 did not verify candidate-side status. Cross-company HR and other authorization cases were not tested. Private S3 and guest rejection do not prove those cases.
 ### 5. Record actual results
@@ -137,29 +152,43 @@ Run 2 received separate approval for **one additional fictional candidate**, **o
 
 Run 2 records the second fictional candidate, one application for the published job, and the subsequent HR status transition. The candidate-side capture reports **Đang xem xét** and one unread in-app notification. No new production application or status change is needed to update this report.
 
-![Second fictional candidate signed in](../../../images/jd-match-cv/e2e-2026-11-30/56-run2-candidate-signed-in.jpg)
+After signing in as the second test candidate, look for **Submitted applications** in the navigation bar.
+
+![Second fictional candidate signed in](../../../images/jd-match-cv/workshop/annotated/5-4-8-candidate-signed-in.png)
+
+Return to the demo listing, choose the synthetic PDF, and check its name before submitting.
 
 ![Run 2: 1 — selected fictional PDF; 2 — submit control](../../../images/jd-match-cv/workshop/annotated/5-4-8-b4-run2-pdf-submit-annotated.png)
 
+Open **Submitted applications** and check the initial **Submitted** status.
+
 ![Run 2: submitted application and initial status](../../../images/jd-match-cv/workshop/annotated/5-4-8-b4-run2-submitted-annotated.png)
->
-> **Image 5.4.8-C2 — `MISSING EVIDENCE`:** Replace the clipped run 2 DynamoDB capture with a readable screenshot of the same synthetic item. Keep the relevant fields in frame; do not infer off-screen values.
->
+
+In the HR view, open the second sample application and inspect the score and excerpt.
+
 ![Run 2 HR review: (1) selected candidate; (2) review evidence](../../../images/jd-match-cv/workshop/annotated/5-4-8-d3-hr-review-crop-annotated.png)
->
+
+In the lab, change the sample application to **Under review**, then reload and check its status history.
+
 ![Run 2 HR status and persisted history](../../../images/jd-match-cv/workshop/annotated/5-4-8-d4-hr-status-history-crop-annotated.png)
->
-> **Image 5.4.8-C4 — `MISSING EVIDENCE`:** Replace the clipped DynamoDB status-history screenshot with a readable view of the synthetic record; redact identifiers that are not needed in the report.
->
+
+Return to the candidate account and open **Submitted applications**. Check **Under review** and the unread notification.
+
 ![Run 2 candidate view: (1) unread notification; (2) **Đang xem xét** status](../../../images/jd-match-cv/workshop/annotated/5-4-8-e-candidate-notification-crop-annotated.png)
->
+
+Open **Properties** for the run 2 object. Check the Region, write time, and size.
+
 ![Run 2 S3 object: key, Region, time, and size; URI and ARN redacted](../../../images/jd-match-cv/workshop/annotated/5-4-8-c3-s3-object-facts-annotated.png)
+
+Scroll to the encryption and checksum fields and compare them with those of the sample PDF.
 
 ![Run 2 S3 object: encryption and checksum](../../../images/jd-match-cv/workshop/annotated/5-4-8-c3-s3-encryption-checksum-annotated.png)
 
 The historical worker log records START **07:19:36.375Z**, END/REPORT **07:19:37.605Z**, Duration **1229.61 ms**, Billed **1698 ms**, Max Memory **118 MB**, and Init **468.27 ms**. The log has no application ID; timestamps correlate with the item but do not form a distributed trace. The **2,094 ms** interval is one observation, not a load benchmark.
 
-![Worker START END REPORT within the second run window](../../../images/jd-match-cv/e2e-2026-11-30/65-run2-worker-log.jpg)
+In **CloudWatch → Log events**, check **START**, **END**, and **REPORT** for run 2.
+
+![Worker START END REPORT within the second run window](../../../images/jd-match-cv/workshop/annotated/5-4-8-run2-worker-log.png)
 | Run 2 scope | Result |
 | --- | --- |
 | PDF submission, visible application, completed review | PASS based on UI and Console item |

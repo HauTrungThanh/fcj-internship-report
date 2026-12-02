@@ -6,44 +6,37 @@ chapter: false
 pre: " <b> 5.4.9. </b> "
 ---
 
-### 1. Thu log và metrics đúng khoảng kiểm tra
+### 1. Mở log của lần kiểm tra
 
-Mở **Lambda → Functions → API/worker → Monitor → View CloudWatch logs**. Chọn khoảng thời gian của lần thử và đúng log stream. Ghi request ID, lỗi an toàn, Duration, Billed Duration, Memory Size, Max Memory Used; ghi Init Duration khi REPORT có trường này. Không suy tất cả request không có Init Duration đều warm.
+Trong **Lambda → Functions**, mở hàm worker. Chọn **Monitor → View CloudWatch logs**. Trong **Log streams**, chọn dòng có **Last event time** khớp thời gian thử. Ảnh khoanh dòng **04:32:21 UTC** và thời gian lưu **1 week**.
 
-Hai log group theo template là `/aws/lambda/<stack>-api` và `/aws/lambda/<stack>-review`, retention 7 ngày. Dùng log đã che dữ liệu để đối chiếu; không bật log toàn bộ CV, cookie hoặc body request chỉ để có minh chứng.
+![Retention và thời điểm sự kiện cuối của log stream](../../../../images/jd-match-cv/workshop/annotated/5-4-9-log-streams.png)
 
-**Ảnh 5.4.9-A — log worker gắn với cửa sổ nộp CV giả.**
+Trong **Log events**, đọc **START** và **END** quanh thời điểm nộp CV giả. Ảnh cho thấy **04:32:20.856Z** và **04:32:21.951Z**. Mở **REPORT** trên Console để đọc Duration, Billed Duration và Max Memory Used; ghi Init Duration nếu có.
 
-1. Mở log group `/aws/lambda/jd-match-cv-demo-review`; retention hiển thị **1 week**.
-2. Chọn stream `2026/11/30/[$LATEST]c24c9eb5f28c43c3ad81ee53cca0e2c9`.
-3. Đọc START **04:32:20.856Z**, END/REPORT **04:32:21.951Z**, RequestId `de1ee79c-5491-4f67-8bbd-0f2e616e7751`. Duration **1094.68 ms**, Billed **1583 ms**, Max Memory **122 MB**, Init **487.85 ms**.
-4. Đối chiếu item ở 5.4.8: `reviewedAt=04:32:21.891Z`, `reviewState=completed`. Log thành công không chứa application ID; đây là tương quan thời gian và dữ liệu, không phải distributed trace. REPORT API cùng cửa sổ chưa thu trong bộ ảnh này.
+![START và END trong CloudWatch Log events](../../../../images/jd-match-cv/workshop/annotated/5-4-9-log-events.png)
 
-![Retention và log stream / Retention and log stream](../../../../images/jd-match-cv/e2e-2026-11-30/30-worker-log-streams.jpg)
-
-![Worker START END REPORT](../../../../images/jd-match-cv/e2e-2026-11-30/31-worker-invocation-log.jpg)
+Đối chiếu `reviewedAt=04:32:21.891Z` và `reviewState=completed` ở mục 5.4.8. Log thành công không chứa application ID; dùng các mốc thời gian để đối chiếu.
 
 ### 2. Kiểm tra ba alarm
 
-Vào **CloudWatch → Alarms → All alarms**, lọc theo tên stack:
+Trong **CloudWatch → Alarms → All alarms**, lọc theo tên stack. Mở lần lượt **review-errors**, **review-backlog** và **review-dead-letters**. Ảnh đánh dấu trạng thái **OK** tại lúc chụp.
 
-| Hậu tố tên alarm | Metric và ngưỡng template |
+![Danh sách alarm bên trái và trạng thái OK](../../../../images/jd-match-cv/workshop/annotated/5-4-9-alarms.png)
+
+Chọn **review-errors → Details**. Đọc **Threshold: Errors > 0** trong 5 phút và **Actions: No actions**. Trạng thái đổi sẽ không gửi thông báo từ alarm khi chưa có action.
+
+![Ngưỡng Errors và Actions: No actions](../../../../images/jd-match-cv/workshop/annotated/5-4-9-alarm-details.png)
+
+Đối chiếu tiếp các ngưỡng trong tab **Details** của từng alarm:
+
+| Alarm | Ngưỡng template |
 | --- | --- |
 | `review-errors` | Lambda Errors Sum > 0 trong 300 giây, 1 kỳ |
 | `review-backlog` | IteratorAge Maximum > 120.000 ms trong 3 kỳ, mỗi kỳ 60 giây |
 | `review-dead-letters` | SQS ApproximateNumberOfMessagesVisible Maximum > 0 trong 60 giây |
 
-`TreatMissingData=notBreaching` không chứng minh đã có traffic thành công. Worker dùng partial batch failures nên vẫn cần đọc backlog, queue và trạng thái đơn; không chỉ nhìn metric Errors. Ba alarm hiện không có AlarmActions, vì vậy trạng thái đổi không tự gửi email. Cảnh báo AWS Budget là cấu hình độc lập.
-
-**Ảnh 5.4.9-B — alarm hiện tại và giới hạn thông báo.**
-
-1. Lọc `jd-match-cv-demo` trong **CloudWatch → Alarms**.
-2. Mở từng alarm `review-errors`, `review-backlog`, `review-dead-letters`; cả ba ở **OK** tại lần thu.
-3. Kiểm tra **Details → Actions**: **No actions**. Vì chưa có notification action, không đánh dấu hoàn tất cảnh báo tự động. Cần cấu hình kênh nhận và kiểm tra thông báo riêng trước nghiệm thu vận hành.
-
-![CloudWatch alarm và ngưỡng / Alarm and threshold](../../../../images/jd-match-cv/e2e-2026-11-30/38-cloudwatch-error-alarm.jpg)
-
-![Ba alarm OK, No actions / Three OK alarms, no actions](../../../../images/jd-match-cv/e2e-2026-11-30/annotated/39-cloudwatch-three-alarms-annotated.jpg)
+Vì `TreatMissingData=notBreaching`, trạng thái **OK** có thể xuất hiện khi không có dữ liệu. Xem thêm backlog, queue và trạng thái đơn khi điều tra worker.
 
 ### 3. Xử lý lỗi theo lớp
 
