@@ -50,9 +50,9 @@ Trong môi trường lab, điền **Họ và tên**, **Email** và **Mật khẩ
 
 ![1. Điền thông tin ứng viên; 2. Chọn Tạo tài khoản](../../../../images/jd-match-cv/workshop/annotated/5-4-8-sign-up-guide.png)
 
-Sau khi đăng nhập, quay lại tin. Chọn tệp **workshop-candidate-e2e.pdf** ở phần nộp CV. Kiểm tra tên tệp rồi bấm nút nộp một lần.
+Sau khi đăng nhập, quay lại trang chi tiết tin. Ở cuối cột bên phải, tìm mục **Ứng tuyển vị trí này** và chọn tệp **workshop-candidate-e2e.pdf**. Kiểm tra tên tệp rồi bấm **Nộp CV** một lần.
 
-![1. Kiểm tra PDF đã chọn; 2. Chọn Nộp CV](../../../../images/jd-match-cv/workshop/annotated/5-4-8-run1-cv-submit-guide.png)
+![1. Kiểm tra PDF đã chọn; 2. Chọn Nộp CV](../../../../images/jd-match-cv/workshop/annotated/5-4-8-run1-cv-submit-full-guide.png)
 
 Mở **Đơn đã nộp**. Đối chiếu tên tin, công ty, tệp CV và trạng thái ban đầu **Đã nộp**.
 
@@ -116,7 +116,9 @@ Rubric **JavaScript** có trích dẫn **Trang 1**, điểm **0/100** và yêu c
 Sau khi HR chuyển sang **Đang xem xét**, trạng thái vẫn còn khi danh sách được tải lại.
 Lịch sử ghi HR cập nhật lúc **13:31 ngày 30/11/2026**. Truy vấn lại đúng khóa DynamoDB: `status="Đang xem xét"`, sự kiện `previousStatus="Đã nộp"`, `newStatus="Đang xem xét"`, `changedAt="2026-11-30T06:31:08.464Z"`. Không thay đổi hồ sơ thật.
 
-![Trạng thái HR và lịch sử sau khi cập nhật](../../../../images/jd-match-cv/workshop/annotated/5-4-8-run1-hr-status-guide.png)
+Trong bảng **Chi tiết hồ sơ** bên phải, cuộn xuống để xem **Trạng thái tuyển dụng** và **Lịch sử trạng thái**.
+
+![Toàn cảnh giao diện tuyển dụng với trạng thái HR và lịch sử ở cột phải](../../../../images/jd-match-cv/workshop/annotated/5-4-8-run1-hr-status-full-guide.png)
 
 Lần thử tải CV trả `{"error":"Vui lòng đăng nhập để tiếp tục."}`; không thu status HTTP và file không tải được. Chưa xác định nguyên nhân.
 
@@ -162,9 +164,9 @@ Ca thứ hai được duyệt riêng: tạo thêm **một ứng viên giả**, n
 
 Ca thứ hai ghi nhận ứng viên giả **Workshop Candidate E2E 2**, đúng JD/company và một application với PDF mẫu. Ảnh lịch sử cho thấy trạng thái **Đã nộp**; lần thu không tạo benchmark tải.
 
-Sau khi đăng nhập bằng tài khoản thử thứ hai, kiểm tra mục **Đơn đã nộp** trên thanh điều hướng.
+Sau khi đăng nhập bằng tài khoản thử thứ hai, tìm mục **Đơn đã nộp** trên thanh điều hướng phía trên. Ảnh dưới chỉ vị trí của mục này.
 
-![Ứng viên giả thứ hai đã đăng nhập](../../../../images/jd-match-cv/workshop/annotated/5-4-8-candidate-signed-in.png)
+![Trang Việc làm sau khi ứng viên đăng nhập, khoanh mục Đơn đã nộp trên thanh điều hướng](../../../../images/jd-match-cv/workshop/annotated/5-4-8-candidate-signed-in-full-guide.png)
 
 Quay lại tin demo, chọn PDF giả. Kiểm tra tên tệp trước khi bấm nộp.
 

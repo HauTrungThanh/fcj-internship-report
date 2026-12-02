@@ -50,9 +50,9 @@ In the lab, enter the fictional candidate’s **name**, **email**, and **passwor
 
 ![1. Enter candidate details; 2. Select Create account](../../../images/jd-match-cv/workshop/annotated/5-4-8-sign-up-guide.png)
 
-After signing in, return to the job. Select **workshop-candidate-e2e.pdf**, check the displayed file name, and submit once.
+After signing in, return to the job details. In **Ứng tuyển vị trí này** (Apply for this position) at the bottom of the right column, select **workshop-candidate-e2e.pdf**. Check the file name, then select **Nộp CV** (Submit CV) once.
 
-![1. Check the selected PDF; 2. Select Submit CV](../../../images/jd-match-cv/workshop/annotated/5-4-8-run1-cv-submit-guide.png)
+![1. Check the selected PDF; 2. Select Submit CV](../../../images/jd-match-cv/workshop/annotated/5-4-8-run1-cv-submit-full-guide.png)
 
 Open **Đơn đã nộp** (Submitted applications). Check the listing, company, file, and initial **Đã nộp** (Submitted) status.
 
@@ -110,7 +110,9 @@ The historical HR capture records one fictional application and `workshop-candid
 
 ![HR review of the fictional candidate and result](../../../images/jd-match-cv/workshop/annotated/5-4-8-run1-hr-review-guide.png)
 
-![HR status and history after the update](../../../images/jd-match-cv/workshop/annotated/5-4-8-run1-hr-status-guide.png)
+In the **Chi tiết hồ sơ** (Application details) panel on the right, scroll down to **Trạng thái tuyển dụng** (Hiring status) and **Lịch sử trạng thái** (Status history).
+
+![Full recruitment view with the HR status and history on the right](../../../images/jd-match-cv/workshop/annotated/5-4-8-run1-hr-status-full-guide.png)
 
 The original CV download returned `{"error":"Vui lòng đăng nhập để tiếp tục."}`; HTTP status was not captured and download did not complete. Root cause remains undiagnosed.
 
@@ -152,9 +154,9 @@ Run 2 received separate approval for **one additional fictional candidate**, **o
 
 Run 2 records the second fictional candidate, one application for the published job, and the subsequent HR status transition. The candidate-side capture reports **Đang xem xét** and one unread in-app notification. No new production application or status change is needed to update this report.
 
-After signing in as the second test candidate, look for **Submitted applications** in the navigation bar.
+After signing in as the second test candidate, look for **Đơn đã nộp** (Submitted applications) in the top navigation bar. The screenshot shows where to find it.
 
-![Second fictional candidate signed in](../../../images/jd-match-cv/workshop/annotated/5-4-8-candidate-signed-in.png)
+![Jobs page after candidate sign-in, with Submitted applications highlighted in the navigation bar](../../../images/jd-match-cv/workshop/annotated/5-4-8-candidate-signed-in-full-guide.png)
 
 Return to the demo listing, choose the synthetic PDF, and check its name before submitting.
 
