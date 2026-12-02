@@ -26,11 +26,11 @@ If no account exists, select **Đăng ký** (Register) at the bottom of the sign
 
 Open **Hồ sơ cá nhân → Thư viện CV** (Personal profile → CV library). Check **Xem CV** (View CV), **Tải xuống** (Download), **Cập nhật phiên bản mới** (Update to a new version), and **Thêm CV PDF hoặc DOCX** (Add PDF or DOCX).
 
-![P03 — CV library](../../../images/jd-match-cv/workshop/annotated/5-4-8-p03-cv-library.png)
+![P03 — CV library](../../../images/jd-match-cv/workshop/annotated/5-4-8-p03-cv-library-detail.png)
 
-Select **Chỉnh sửa** (Edit) on the CV row, change its display name, then select **Lưu** (Save).
+In the CV library, select **Chỉnh sửa** (Edit) on the `cv-mau.pdf` row. Enter the display name in **Đổi tên CV** (Rename CV) (1), then select **Lưu tên** (Save name) (2).
 
-![P04 — Rename CV](../../../images/jd-match-cv/workshop/annotated/5-4-8-p04-edit-cv-name.png)
+![P04 — Rename CV](../../../images/jd-match-cv/workshop/annotated/5-4-8-p04-edit-cv-name-detail.png)
 
 Select **Xem CV** to open the file. A PDF opens in the browser PDF viewer; a DOCX opens in a new tab as plain text.
 
@@ -38,11 +38,11 @@ Enable **Gợi ý việc làm theo CV** (CV-based job recommendations) if it is 
 
 Return to the selected listing, scroll to **Ứng tuyển vị trí này** (Apply for this position), choose `cv-mau.pdf` under **Chọn CV** (Choose CV), then select **Nộp CV** (Submit CV).
 
-![P07 — Select CV and submit](../../../images/jd-match-cv/workshop/annotated/5-4-8-p07-select-cv.png)
+![P07 — Select CV and submit](../../../images/jd-match-cv/workshop/annotated/5-4-8-p07-select-cv-detail.png)
 
-Check **Hồ sơ đã nộp** (Application submitted) and the **Đã nộp** (Submitted) status.
+Check **Hồ sơ đã nộp** (Application submitted) the **Đã nộp** (Submitted) status, and the file name `cv-mau.pdf`.
 
-![P08 — Application submission result](../../../images/jd-match-cv/workshop/annotated/5-4-8-p08-application-submitted.png)
+![P08 — Application submission result](../../../images/jd-match-cv/workshop/annotated/5-4-8-p08-application-submitted-detail.png)
 
 Open **Đơn đã nộp** (Submitted applications); check the **Frontend Developer Intern — Mạch số Studio** row and its status.
 

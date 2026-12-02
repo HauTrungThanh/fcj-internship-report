@@ -26,11 +26,11 @@ Nếu chưa có tài khoản, chọn **Đăng ký** ở cuối form đăng nhậ
 
 Mở **Hồ sơ cá nhân → Thư viện CV**. Kiểm tra các thao tác **Xem CV**, **Tải xuống**, **Cập nhật phiên bản mới** và **Thêm CV PDF hoặc DOCX**.
 
-![P03 — Thư viện CV](../../../../images/jd-match-cv/workshop/annotated/5-4-8-p03-cv-library.png)
+![P03 — Thư viện CV](../../../../images/jd-match-cv/workshop/annotated/5-4-8-p03-cv-library-detail.png)
 
-Chọn **Chỉnh sửa** trên dòng CV, đổi tên hiển thị rồi **Lưu**.
+Trong **Thư viện CV**, bấm **Chỉnh sửa** ngay trên dòng `cv-mau.pdf`. Nhập tên hiển thị vào ô **Đổi tên CV** (1), rồi bấm **Lưu tên** (2).
 
-![P04 — Đổi tên CV](../../../../images/jd-match-cv/workshop/annotated/5-4-8-p04-edit-cv-name.png)
+![P04 — Đổi tên CV](../../../../images/jd-match-cv/workshop/annotated/5-4-8-p04-edit-cv-name-detail.png)
 
 Chọn **Xem CV** để mở tệp. PDF mở bằng trình xem PDF của trình duyệt; DOCX mở ở tab mới dưới dạng văn bản thuần.
 
@@ -38,11 +38,11 @@ Bật **Gợi ý việc làm theo CV** nếu đang tắt, sau đó mở **Việc
 
 Quay lại tin đã chọn, cuộn tới **Ứng tuyển vị trí này**, chọn `cv-mau.pdf` trong **Chọn CV**, rồi bấm **Nộp CV**.
 
-![P07 — Chọn CV và nộp](../../../../images/jd-match-cv/workshop/annotated/5-4-8-p07-select-cv.png)
+![P07 — Chọn CV và nộp](../../../../images/jd-match-cv/workshop/annotated/5-4-8-p07-select-cv-detail.png)
 
-Kiểm tra thông báo **Hồ sơ đã nộp** và trạng thái **Đã nộp**.
+Kiểm tra thông báo **Hồ sơ đã nộp**, trạng thái **Đã nộp** và tên tệp `cv-mau.pdf`.
 
-![P08 — Kết quả nộp hồ sơ](../../../../images/jd-match-cv/workshop/annotated/5-4-8-p08-application-submitted.png)
+![P08 — Kết quả nộp hồ sơ](../../../../images/jd-match-cv/workshop/annotated/5-4-8-p08-application-submitted-detail.png)
 
 Mở **Đơn đã nộp**; kiểm tra dòng **Frontend Developer Intern — Mạch số Studio** và trạng thái.
 
