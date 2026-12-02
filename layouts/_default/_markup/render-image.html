@@ -1,0 +1,5 @@
+{{- $src := .Destination -}}
+{{- if and (eq (lower .Page.Section) "5-workshop") (findRE `^(\.\./)+images/` $src) -}}
+  {{- $src = (replaceRE `^(\.\./)+` "" $src) | relURL -}}
+{{- end -}}
+<img src="{{ $src }}" alt="{{ .PlainText }}"{{ with .Title }} title="{{ . }}"{{ end }}>
