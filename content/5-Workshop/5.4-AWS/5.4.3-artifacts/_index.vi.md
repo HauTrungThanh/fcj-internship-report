@@ -1,65 +1,23 @@
 ---
-title: "Kiểm tra stack và bucket artifact"
+title: "Tạo stack và bucket artifact"
 date: 2026-12-02T00:00:00+07:00
 weight: 3
 chapter: false
 pre: " <b> 5.4.3. </b> "
 ---
 
-### 1. Phân biệt hai stack trong CloudFormation
+### 1. Tạo bucket triển khai
 
-Mở **CloudFormation → Stacks** tại **Asia Pacific (Singapore)**. Danh sách có hai stack riêng: `jd-match-cv-demo` chạy ứng dụng và `jd-match-cv-artifacts` giữ gói triển khai. Chọn đúng stack theo nội dung cần kiểm tra.
+Đứng trong **Match-JD-CV**, dùng template **infra → artifacts.yaml**. Lệnh này tạo và thực thi change set của stack artifact. Chỉ chạy với tên lab còn trống đã chọn ở 5.4.1.
 
-![Ảnh 5.4.3-1 — danh sách Active của hai stack và trạng thái](../../../../images/jd-match-cv/workshop/annotated/5-6-active-stacks-2026-12-02.png)
+```powershell
+aws cloudformation deploy --template-file infra/artifacts.yaml --stack-name $ArtifactStack --region $env:AWS_REGION
+if ($LASTEXITCODE -ne 0) { throw 'Artifact stack deployment failed.' }
+$ArtifactBucket = aws cloudformation describe-stacks --stack-name $ArtifactStack --query "Stacks[0].Outputs[?OutputKey=='ArtifactBucketName'].OutputValue | [0]" --output text --no-cli-pager
+if ($LASTEXITCODE -ne 0 -or -not $ArtifactBucket -or $ArtifactBucket -eq 'None') { throw 'ArtifactBucketName is missing.' }
+$ArtifactBucket
+```
 
-Trong ảnh, bộ lọc **Active** hiển thị `jd-match-cv-demo` ở **UPDATE_COMPLETE** và `jd-match-cv-artifacts` ở **CREATE_COMPLETE**. Mục **Stacks** nằm trên menu bên trái.
+### 2. Tìm tên bucket trên Console
 
-### 2. Xem Resources và Outputs của stack ứng dụng
-
-Ảnh dưới đây chụp stack **`jd-match-cv-demo`**, tức stack ứng dụng. Chúng giúp nhận ra hai tab **Resources** và **Outputs**; các trường `ApiFunction`, `FunctionUrl`, `ReviewWorkerName` và `TableName` thuộc stack ứng dụng, không phải stack artifact. Ảnh 5.4.3-1 cho biết vị trí **CloudFormation → Stacks**; ở hai ảnh chi tiết này, menu bên trái đang thu gọn.
-
-1. Trong `jd-match-cv-demo`, chọn **Resources**. Đọc logical ID, physical ID, loại resource và trạng thái của `ApiFunction`.
-
-![Ảnh 5.4.3-A — tab Resources và resource ApiFunction của stack ứng dụng](../../../../images/jd-match-cv/workshop/annotated/5-4-3-a-app-stack-resources.png)
-
-2. Chọn **Outputs**. Các output trong ảnh gồm URL của Lambda, tên worker và tên bảng DynamoDB; chúng mô tả stack ứng dụng.
-
-![Ảnh 5.4.3-B — Outputs của stack ứng dụng](../../../../images/jd-match-cv/workshop/annotated/5-4-3-b-app-stack-outputs.png)
-
-### 3. Kiểm tra stack artifact và bucket triển khai
-
-Quay lại **Stacks** và mở đúng **`jd-match-cv-artifacts`**. Chọn **Resources**, tìm logical ID `ArtifactBucket`; sau đó mở **Outputs** và đọc `ArtifactBucketName`. Không lấy `CvBucketName` hoặc `FunctionUrl` từ `jd-match-cv-demo` để thay cho tên bucket artifact.
-
-Bucket trong các ảnh dưới đây có tên vật lý bắt đầu bằng `jd-match-cv-artifacts-artifactbucket`; đây là bucket artifact, khác bucket CV/logo của ứng dụng.
-
-1. Mở bucket artifact và chọn **Permissions**. Xác nhận **Block all public access** đang **On**.
-
-![Ảnh 5.4.3-C — Block all public access đang On](../../../../images/jd-match-cv/workshop/annotated/5-4-3-c-artifact-public-access.png)
-
-2. Chọn **Properties → Default encryption**. Đối chiếu mã hóa mặc định với template `infra/artifacts.yaml`.
-
-![Ảnh 5.4.3-D — mã hóa mặc định SSE-S3](../../../../images/jd-match-cv/workshop/annotated/5-4-3-d-artifact-encryption.png)
-
-3. Chọn **Management → Lifecycle rules** rồi mở rule đang bật. Kiểm tra **Enabled** (số 3), sau đó đọc mốc **Day 30 — Objects expire** (số 4). Rule cũng hủy multipart upload chưa hoàn tất sau 1 ngày theo template.
-
-![Ảnh 5.4.3-E — trạng thái bật và mốc hết hạn của lifecycle rule](../../../../images/jd-match-cv/workshop/annotated/5-4-3-e-artifact-lifecycle.png)
-
-### 4. Đối chiếu trước khi dùng bucket
-
-Template artifact đặt **Block Public Access**, mã hóa SSE-S3 và lifecycle như bảng dưới. Không sửa bucket hoặc lifecycle khi chỉ làm theo hướng dẫn. `DeletionPolicy: Retain` có thể giữ bucket và phát sinh phí lưu trữ sau khi stack bị xóa; lifecycle có thể xóa gói cũ cần cho rollback.
-
-| Thuộc tính | Cấu hình trong `infra/artifacts.yaml` |
-| --- | --- |
-| Block Public Access | Bật cả bốn thiết lập |
-| Object Ownership | Bucket owner enforced |
-| Default encryption | SSE-S3, AES256 |
-| Bucket policy | Từ chối request không dùng TLS |
-| Lifecycle | Hết hạn object sau 30 ngày; hủy multipart upload chưa hoàn tất sau 1 ngày |
-| CloudFormation policy | `DeletionPolicy: Retain`, `UpdateReplacePolicy: Retain` |
-
-### Tài liệu tham khảo
-
-- [Template artifact của dự án](https://github.com/HauTrungThanh/Match-JD-CV/blob/d350ca3a4cb40bd83214fe92adc490ac27f6a663/infra/artifacts.yaml)
-- [Amazon S3 — CloudJourney](https://000057.awsfcaj.com/vi/)
-- [S3 Block Public Access](https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html)
-- [S3 Lifecycle](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lifecycle-mgmt.html)
+Mở **CloudFormation → Stacks**, chọn stack artifact vừa tạo. Đợi **CREATE_COMPLETE**. Vào **Outputs**, dòng **ArtifactBucketName** phải khớp giá trị **$ArtifactBucket**. CloudFormation đặt tên bucket và cấu hình quyền riêng tư, mã hóa cùng vòng đời gói. Bạn sẽ dùng bucket này ngay ở [5.4.4 — Tạo stack website]({{< relref "5-Workshop/5.4-AWS/5.4.4-deploy" >}}).

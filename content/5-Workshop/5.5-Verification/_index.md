@@ -1,10 +1,26 @@
 ---
-title: "Validation, monitoring and cost"
+title: "Acceptance checks and cost estimates"
 date: 2026-11-30T00:00:00+07:00
 weight: 5
 chapter: false
 pre: " <b> 5.5. </b> "
 ---
+
+### Accept your own deployment
+
+| Check | Expected result |
+| --- | --- |
+| Local | **http://127.0.0.1:4175/** and the sample job listings open. |
+| AWS | Both new stacks reach **CREATE_COMPLETE**; the application stack's **FunctionUrl** opens the homepage and seeded job listings. |
+| Application | The candidate sees the submission; the recruiter opens it and sets **Đang xem xét** (Under review); the candidate sees the new status. |
+| Worker | Confirm **completed** or record a **manual** result for the exact PDF submission. For a persistent **pending** result, see [5.4.9]({{< relref "5-Workshop/5.4-AWS/5.4.9-operations" >}}). |
+
+Record the checked-out commit, region, stack names and the result of each step. The figures below are the team's cost examples. The workshop uses **EnableAsyncReview=true**, matching the estimate profile; your lab bill depends on actual usage and how long the lab remains running.
+
+A clean copy of commit **0dd11ef** passed dependency installation, build, Lambda packaging and SAM validation. The local homepage returned HTTP 200 and included **Frontend Developer Intern — Mạch số Studio** in the job catalog. This confirms local behavior and packaging; it does not record a new AWS stack deployment.
+
+### Reference estimates and historical measurements
+
 
 ### 5.5.1. Cost Estimation Overview
 
@@ -14,10 +30,10 @@ The **USD 2.08/month** figure is an optional async-review profile entered in **A
 |---|---|
 | Calculator async-review profile | Two Lambda functions; DynamoDB On-Demand with two GSIs and Streams; CV and artifact S3 buckets; SQS failure destination; logs and three alarms |
 | New repository default | `EnableAsyncReview=false`: one API Lambda, DynamoDB On-Demand, CV bucket and seven-day logs; no review worker, SQS, or review alarms |
-| New repository status | Template is the estimate basis; repository deployment guide says it has not been deployed to AWS |
+| Lab in section 5.4 | Enables asynchronous review at creation, using the same set of resources as the estimate |
 | Future improvements | CloudFront, OCR/NLP, semantic matching and generalized document worker; excluded |
 
-The template has no EC2, API Gateway, VPC, NAT Gateway, load balancer, separately allocated public IPv4 or Route 53. Matching uses keywords and rubrics, without AI/ML charges. [Project source and template](https://github.com/HauTrungThanh/Match-JD-CV/tree/f606681038f11bb664a09c220502237c5a6f8c50) are the basis for the new-repository scenario. Existing AWS records are described separately and do not establish that this repository has been deployed.
+The template has no EC2, API Gateway, VPC, NAT Gateway, load balancer, separately allocated public IPv4 or Route 53. Matching uses keywords and rubrics, without AI/ML charges. [Project source and template](https://github.com/HauTrungThanh/Match-JD-CV/tree/0dd11ef787d884475cca59b8dee3d38e0ce78331) define the lab configuration. The past AWS measurements below are separate reference data.
 
 ### 5.5.2. Usage Assumptions
 
@@ -165,13 +181,9 @@ This calculation covers the sample, not an invoice line item. Do not add it agai
 
 Website: [JD Match CV](https://rzknkxhn4fzh7jyinbmeckhtba0mwxmp.lambda-url.ap-southeast-1.on.aws/). These AWS checks used read requests only. Authenticated application and CV-worker flows were not tested end-to-end in this run. There are no cloud load-test results for 500 or 10,000 concurrent users. The latest local profile/theme UI is newer than the AWS release.
 
-The local verification above was run on the new repository's `feat/auth-profile-docs` branch at revision `f606681`; it does not establish that `main` contains these changes or that this revision was deployed to AWS. The graphics below summarize the recorded local command results and packaged template checks; they are report illustrations, not terminal screenshots. See the [dated local verification record](https://github.com/HauTrungThanh/fcj-internship-report/blob/main/docs/verification/2026-12-01-local-check-record.txt) for commands and scope.
-
-**Image 5.5-D — Local source checks on the new repository feature branch.**
+The historic results apply to revision **f606681**. See the [1 December 2026 verification record](https://github.com/HauTrungThanh/fcj-internship-report/blob/main/docs/verification/2026-12-01-local-check-record.txt) for commands and scope.
 
 ![Summary of lint, TypeScript, 78 passing tests, build, and limited source-pattern security check on feat/auth-profile-docs at f606681](../../images/jd-match-cv/workshop/5-4-2-a-local-checks-2026-12-01.svg)
-
-**Image 5.5-E — SAM package contents and template validation.**
 
 ![Summary of Lambda package contents and successful SAM template validation; package checks do not indicate deployment](../../images/jd-match-cv/workshop/5-4-2-b-package-sam-2026-12-01.svg)
 
@@ -203,7 +215,6 @@ The CSV keeps Calculator's original precision, such as `0.42000000000000004` for
 | In recorded release | Image compression, Brotli, hashed-asset caching | No measured savings percentage for this scenario |
 | Recorded | USD 5/month Budget, actual alerts at 80%/100% | Account-wide, not a hard cap |
 | Proposed after measurement | Bounded cloud E2E, memory/architecture comparison, index/access/retention review | Compare correctness, billed duration and usage before claiming savings |
-| Production retirement after owner approval | Follow section 5.6: preserve and verify retained data, stop ingress, review DeletionPolicy, handle application/artifact stacks separately, inspect retained resources | The report documents the sequence only; production service and resources have not been stopped or deleted |
 
 Turning off the local computer does not stop AWS resources. The 500/1,000-user estimate assumes one request per user per day; it is not measured savings or a load-capacity claim. No same-workload comparison with EC2 or provisioned capacity is available.
 

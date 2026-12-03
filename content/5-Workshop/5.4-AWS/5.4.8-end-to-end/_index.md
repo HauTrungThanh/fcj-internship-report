@@ -1,115 +1,43 @@
 ---
-title: "Run end-to-end checks"
+title: "Test your new deployment"
 date: 2026-11-30T00:00:00+07:00
 weight: 8
 chapter: false
 pre: " <b> 5.4.8. </b> "
 ---
 
-## Production run on 2 December 2026: candidate, HR, and AWS
+Open **your lab's FunctionUrl** and have **cv-mau.pdf** ready. Screenshots show the team's site; some buttons or placements may differ slightly from the workshop revision.
 
-This run used the **Frontend Developer Intern — Mạch số Studio** listing and `cv-mau.pdf`. The screenshots focus on the controls and statuses used in the walkthrough.
+### 1. Upload a CV and apply as a candidate
 
-#### A. Production website
+Open **Việc làm** (Jobs) and find **Frontend Developer Intern — Mạch số Studio**. When signed out, choose **Đăng nhập để ứng tuyển** (Sign in to apply). Use the **candidate** account from 5.4.6, or choose **Đăng ký** (Register) at the bottom of the form to create another test candidate.
 
-Open the listing while signed out. Check the job title and company, then select **Đăng nhập để ứng tuyển** (Sign in to apply).
+![Location of the sign-in-to-apply button](../../../images/jd-match-cv/workshop/annotated/5-4-8-p01-job-listing.png)
 
-![P01 — Job listing and apply button](../../../images/jd-match-cv/workshop/annotated/5-4-8-p01-job-listing.png)
+Open the top bar avatar to enter **Hồ sơ cá nhân** (Personal profile). In **Thư viện CV** (CV library), choose **Thêm CV PDF hoặc DOCX** (Add PDF or DOCX CV) and select **cv-mau.pdf**. When the file appears in the list, **Xem CV** (View CV), if present, opens a PDF in the browser viewer.
 
-In the sign-in form, enter the candidate email and password (1), then select **Đăng nhập** (Sign in) (2).
+![The CV library within the personal profile](../../../images/jd-match-cv/workshop/annotated/5-4-8-p03-cv-library-context.png)
 
-![P02 — Sign-in form](../../../images/jd-match-cv/workshop/annotated/5-4-8-p02-sign-in.png)
+Go back to the listing. Scroll to **Ứng tuyển vị trí này** (Apply for this position), select the CV and click **Nộp CV** (Submit CV). Check **Hồ sơ đã nộp** (Application submitted), then open **Đơn đã nộp** (Submitted applications) and find the same job. Record the submission time if you need to match records later.
 
-If no account exists, select **Đăng ký** (Register) at the bottom of the sign-in form. Fill in the fields (1), then select **Tạo tài khoản** (Create account) (2).
+![Select a CV and submit](../../../images/jd-match-cv/workshop/annotated/5-4-8-p07-select-cv-context.png)
+![Application submission result](../../../images/jd-match-cv/workshop/annotated/5-4-8-p08-application-submitted-context.png)
 
-![P02 — Registration form](../../../images/jd-match-cv/workshop/annotated/5-4-8-p02b-registration.png)
+### 2. Open the same application as a recruiter and update it
 
-Open **Hồ sơ cá nhân** (Personal profile). **Thư viện CV** (CV library) is in the right column, below **Thông báo tuyển dụng** (Recruitment notifications). Check **Xem CV** (View CV), **Tải xuống** (Download), **Cập nhật phiên bản mới** (Update to a new version), and **Thêm CV PDF hoặc DOCX** (Add PDF or DOCX).
+Open a private browser window, use the same **FunctionUrl**, and sign in using **recruiter** from 5.4.6. Select **Quản lý tuyển dụng** (Recruiting management) in the top bar. Select the listing on the left and open the new applicant in **Bảng xếp hạng** (Ranking). To try a company-specific recruiter, open **Quản lý HR** (Manage recruiters), enter a test email, select **Mời HR** (Invite recruiter), and open the invitation link in a separate session.
 
-![P03 — CV library](../../../images/jd-match-cv/workshop/annotated/5-4-8-p03-cv-library-context.png)
+![Recruiting toolbar, listing sidebar and ranking](../../../images/jd-match-cv/workshop/annotated/5-4-8-p10-hr-company-queue-context.png)
 
-In the CV library, select **Chỉnh sửa** (Edit) on the `cv-mau.pdf` row. Enter the display name in **Đổi tên CV** (Rename CV) (1), then select **Lưu tên** (Save name) (2).
+**Tiêu chí JD** (JD criteria) is in the recruiting toolbar. If the application shows **Đang phân tích CV** (Analysing CV), wait briefly and choose **Tải lại hồ sơ** (Reload applications). Look for a review result or a manual review message. You can use **Tải CV gốc** (Download original CV) in the details column to check the file.
 
-![P04 — Rename CV](../../../images/jd-match-cv/workshop/annotated/5-4-8-p04-edit-cv-name-context.png)
+![Location of the JD criteria button](../../../images/jd-match-cv/workshop/annotated/5-4-8-p11-hr-rubric-context.png)
 
-Select **Xem CV** to open the file. A PDF opens in the browser PDF viewer; a DOCX opens in a new tab as plain text.
+In **Chi tiết hồ sơ** (Application details), scroll past the original CV download to **Trạng thái tuyển dụng** (Recruitment status) and choose **Đang xem xét** (Under review). Check the new milestone and its entry in **Lịch sử trạng thái** (Status history) below the notes.
 
-Enable **Gợi ý việc làm theo CV** (CV-based job recommendations) if it is off, then open **Việc làm** (Jobs). Matching recommendations appear below the banner.
+![Location of the status control within the recruiter workspace](../../../images/jd-match-cv/workshop/annotated/5-4-8-p12-hr-status-context.png)
+![Location of the status history on a separate sample application](../../../images/jd-match-cv/workshop/annotated/5-4-8-p12-hr-status-history-example.png)
 
-Return to the selected listing, scroll to **Ứng tuyển vị trí này** (Apply for this position), below **Thông tin chung** (General information) at the bottom of the right column, choose `cv-mau.pdf` under **Chọn CV** (Choose CV), then select **Nộp CV** (Submit CV).
+### 3. Verify the candidate sees the update
 
-![P07 — Select CV and submit](../../../images/jd-match-cv/workshop/annotated/5-4-8-p07-select-cv-context.png)
-
-Check **Hồ sơ đã nộp** (Application submitted) the **Đã nộp** (Submitted) status, and the file name `cv-mau.pdf`.
-
-![P08 — Application submission result](../../../images/jd-match-cv/workshop/annotated/5-4-8-p08-application-submitted-context.png)
-
-Open **Đơn đã nộp** (Submitted applications); check the **Frontend Developer Intern — Mạch số Studio** row and its status.
-
-Sign in with the dedicated **Mạch số Studio** HR account. Select **Quản lý tuyển dụng** (Recruitment management) in the top navigation (1). Select **Frontend Developer Intern** in the left sidebar (2); the application queue is in **Bảng xếp hạng** (Ranking) in the center.
-
-![P10 — HR application queue](../../../images/jd-match-cv/workshop/annotated/5-4-8-p10-hr-company-queue-context.png)
-
-To the right of the job title, select **Tiêu chí JD** (Job criteria) to open the criteria dialog. In the screenshot it sits between **Quản lý HR** (Manage HR) and **Đăng tin** (Publish job).
-
-![P11 — Job criteria button](../../../images/jd-match-cv/workshop/annotated/5-4-8-p11-hr-rubric-context.png)
-
-Close the criteria dialog, select the application, and find the review section in **Chi tiết hồ sơ** (Application details).
-
-Select **Tải CV gốc** (Download original CV), then check for the file in the browser’s **Downloads** panel.
-
-In the right-hand **Chi tiết hồ sơ** (Application details) column, scroll past **Tải CV gốc** (Download original CV) to **Trạng thái tuyển dụng** (Recruitment status). Select **Đang xem xét** (Under review) and check that it becomes the active stage.
-
-![P12 — HR updates status](../../../images/jd-match-cv/workshop/annotated/5-4-8-p12-hr-status-context.png)
-
-Scroll below **Ghi chú nội bộ** (Internal notes) to find **Lịch sử trạng thái** (Status history). The screenshot below shows where to find these two stages on a separate application.
-
-![P12 — Location of the status history in application details](../../../images/jd-match-cv/workshop/annotated/5-4-8-p12-hr-status-history-example.png)
-
-Return to the candidate account, open **Đơn đã nộp** (Submitted applications), and check the status and notification for the same listing.
-
-**UI result:** HR history shows **Submitted at 15:19 on 2 December 2026** (Vietnam time); the candidate received the **Under review** notification at **15:24**. Cross-company access was not tested.
-
-#### B. AWS Management Console
-
-Select **Asia Pacific (Singapore)**. Open **CloudFormation → Stacks**, then select `jd-match-cv-demo`.
-
-Open **Change sets**.
-
-![A01 — Stack Change sets](../../../images/jd-match-cv/workshop/annotated/5-4-8-a01-stack-details.png)
-
-Find **Last executed change set** and its execution time.
-
-Open the change set to inspect resource changes. This captures the Console view; it does not independently verify all source code or application behavior.
-
-**A02 — DynamoDB.** In **DynamoDB**, open **Explore items** from the left menu, then select **jd-match-cv-demo**.
-
-The screenshot shows where to find **JSON view**. The item inspected was a `cv-version` record showing that the CV had been processed. Open the separate `application:` record to verify the application.
-
-![A02 — JSON view in the Edit item screen](../../../images/jd-match-cv/workshop/annotated/5-4-8-a02-dynamodb-cv-version.png)
-
-To capture A02, choose **Scan** in **Explore items**, set **key (String) → Begins with → application:**, then choose **Run**. Open the application for the correct listing in **JSON view** and check **jobId**, **submittedAt** (around **08:19 UTC**), **reviewState**, and **fileKey**. Select **Cancel** to leave **Edit item** after viewing.
-
-Open **S3 → Buckets**, then select the stack’s CV bucket.
-
-In **Objects**, open the **cv/** folder.
-
-![A03 — Open the cv/ folder](../../../images/jd-match-cv/workshop/annotated/5-4-8-a03-s3-cv-prefix.png)
-
-Check **Last modified** and **Size**. The selected row is close to the submission time. Match it against **fileKey** from the A02 application record to confirm it is the correct object.
-
-Open **CloudWatch → Logs → Log groups**, then select the log group for the CV processing Lambda.
-
-Under **Log streams**, look around the submission time. This run recorded the latest event time, without `START`, `END`, and `REPORT` for the matching invocation.
-
-**AWS correlation result:** A01 confirms stack/change-set state; A03 shows an object in the bucket; A04 shows a log group and stream. There is no matching A02 application record, no confirmed link between A03 and this application, and no A04 invocation log proving successful worker processing. Nearby timestamps alone are not proof.
-
-## Comparison with the 30 November 2026 runs
-
-Two runs using sample CVs and candidates on 30 November recorded submission, worker processing, and an HR status update. HR could not download the CV in the first run. On 2 December, the browser’s **Downloads** panel showed the browser had received the PDF, and **Submitted applications** showed the new status.
-
-### References
-
-- [Match-JD-CV source](https://github.com/HauTrungThanh/Match-JD-CV)
-- [Lambda and DynamoDB — CloudJourney](https://000078.awsfcaj.com/vi/)
-- [View Lambda logs in CloudWatch](https://docs.aws.amazon.com/lambda/latest/dg/monitoring-cloudwatchlogs-view.html)
+Return to the candidate's window and reload **Đơn đã nộp** (Submitted applications). Confirm the same job now shows **Đang xem xét** (Under review). This confirms both roles acted on the same lab data. If review remains pending, see [5.4.9 — Troubleshoot]({{< relref "5-Workshop/5.4-AWS/5.4.9-operations" >}}).

@@ -1,66 +1,29 @@
 ---
-title: "Lab resource cleanup"
+title: "Clean up the resources you created"
 date: 2026-12-02T00:00:00+07:00
 weight: 6
 chapter: false
 pre: " <b> 5.6. </b> "
 ---
 
-## 1. Identify the correct lab stack
+⚠️ **Confirm the account, region and names of the two stacks you created in 5.4.** Cross-check their **Outputs** before deleting. In a shared account, do not select resources created by other people.
 
-Sign in to the AWS Console with an authorized identity. In the upper right, choose **Asia Pacific (Singapore)** (`ap-southeast-1`). Find **CloudFormation** and choose **Stacks** in the left menu. If the list is empty, check the Region first.
+### 1. Empty the lab CV bucket
 
-In **Stacks**, look for the exact name in your lab record. The **Active** filter in the screenshot shows two stacks: **`jd-match-cv-demo`** (website, **UPDATE_COMPLETE**) and **`jd-match-cv-artifacts`** (deployment packages, **CREATE_COMPLETE**). Leave both in place when cleaning up your lab. If the lab stack is absent, check the account and Region. To confirm a stack was deleted, look for **DELETE_COMPLETE** as described in step 4.
+Under **CloudFormation → application stack → Outputs**, note **CvBucketName**. Open **S3 → Buckets**, select that bucket and choose **Empty**. Back up any sample files you want to keep. Enter the confirmation phrase AWS displays, then choose **Empty**.
 
-![Active stack list: website UPDATE_COMPLETE and artifact stack CREATE_COMPLETE](../../images/jd-match-cv/workshop/annotated/5-6-active-stacks-2026-12-02.png)
+### 2. Delete the application stack
 
-## 2. Check the stack before opening the delete action
+In **CloudFormation → Stacks**, select your application stack. In the top action bar choose **Delete** or **Delete stack**.
 
-The screenshots use **`jd-match-cv-demo`**, the website stack, to show where the tabs are. For lab cleanup, open only the verified lab stack and compare it with its lab record.
+![Location of the delete button in the stack header](../../images/jd-match-cv/workshop/annotated/5-6-open-delete-guide.png)
 
-**Stack info.** Select **Stack info** and check the stack name, **Status**, and Region. Open **Tags** if your lab record uses tags to record ownership or environment.
+In the confirmation box, verify the name again, type the stack name if AWS asks, then select **Delete stack** at the bottom right. Monitor **Events** until **DELETE_COMPLETE**, or confirm the stack has disappeared from the Active list.
 
-![Stack info showing the website stack name and UPDATE_COMPLETE status](../../images/jd-match-cv/workshop/annotated/5-6-stack-info-2026-12-02.png)
+![Location of the name field and Delete stack button](../../images/jd-match-cv/workshop/annotated/5-6-confirm-delete-guide.png)
 
-**Resources.** Select **Resources**. Use **Logical ID**, **Physical ID**, and **Type** to identify each resource before deciding what to keep. The screenshot marks the Lambda **ApiFunction** row as an example.
+### 3. Delete the artifact stack and retained bucket
 
-![Resources tab and ApiFunction row](../../images/jd-match-cv/workshop/annotated/5-6-resources.png)
+Before deleting the artifact stack, copy **Outputs → ArtifactBucketName**. Return to **Stacks → your artifact stack → Delete** and confirm. The template sets **DeletionPolicy: Retain**, so the S3 bucket survives stack deletion. In **S3 → Buckets**, select that exact bucket, choose **Empty** and confirm. Return to the list and choose **Delete** if you no longer need the packages.
 
-**Outputs.** Select **Outputs** and use the **Key** column to identify what each value represents. For the artifact stack, use its own **`ArtifactBucketName`** output. The `CvBucketName` in this screenshot belongs to the application.
-
-![Outputs tab and output keys for the application stack](../../images/jd-match-cv/workshop/annotated/5-6-outputs.png)
-
-**Events.** Select **Events** and read the latest operation's **Status**. The example shows **UPDATE_COMPLETE** for a successful update.
-
-![Events tab and UPDATE_COMPLETE status for the website update](../../images/jd-match-cv/workshop/annotated/5-6-events.png)
-
-**Template.** Select **Template**, then look for `DeletionPolicy` and `UpdateReplacePolicy` in each resource declaration. The screenshot shows where to find the tab and the start of the template. A resource with `DeletionPolicy: Retain` can remain and incur charges after the stack is deleted.
-
-![Template tab and start of the deployed SAM template](../../images/jd-match-cv/workshop/annotated/5-6-template.png)
-
-Before continuing, check for shared buckets, data to retain, versioning, and Object Lock. Confirm backups and retention for the table and CV files with the data owner. Resolve any open checks before opening the confirmation dialog.
-
-## 3. Open the delete dialog and confirm
-
-> **Warning:** Stack deletion cannot be undone. Before confirming, check the **AWS account**, **Region**, and **lab stack name**. The screenshots use the website stack **`jd-match-cv-demo`** to show the controls. Enter your own lab stack name when you clean up.
-
-In **CloudFormation → Stacks**, select the lab stack you want to remove. On the stack details page, choose **Delete stack** in the upper right, immediately to the left of **Update stack**.
-
-![Stack details page showing the stack name and Delete stack in the action bar](../../images/jd-match-cv/workshop/annotated/5-6-open-delete-guide.png)
-
-In the **Delete stack?** dialog, check the name in the warning. **(1)** Enter the exact lab stack name in the confirmation field. **(2)** When **Delete stack** in the lower right becomes enabled, select it to start deletion.
-
-![Confirmation dialog: 1. Enter the stack name; 2. Select Delete stack in the lower right](../../images/jd-match-cv/workshop/annotated/5-6-confirm-delete-guide.png)
-
-## 4. Verify the cleanup
-
-Use the **Events** tab to monitor **DELETE_IN_PROGRESS**. When the stack disappears from the **Active** filter on the **Stacks** page, switch the filter to **Deleted** and find the stack to confirm **DELETE_COMPLETE**. If you see **DELETE_FAILED**, read the failed resource's **Status reason** before retrying.
-
-Compare the remaining resources with the list from step 2. Check resources with `DeletionPolicy: Retain` and the lab bucket separately, since they can remain after stack deletion. Clean up the lab's dedicated artifact stack or bucket only after checking that nothing else still uses it.
-
-### References
-
-- [AWS deployment workshop](../5.4-aws/)
-- [CloudFormation — CloudJourney](https://000037.awsfcaj.com/vi/)
-- [DeletionPolicy — AWS documentation](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-attribute-deletionpolicy.html)
-- [S3 Versioning — AWS documentation](https://docs.aws.amazon.com/AmazonS3/latest/userguide/Versioning.html)
+Confirm both stacks are gone from the Active list and both lab buckets have been cleaned up. Cloud cleanup does not affect your local **.local** files.

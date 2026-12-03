@@ -1,10 +1,26 @@
 ---
-title: "Kiểm thử, giám sát và chi phí"
+title: "Nghiệm thu và dự toán chi phí"
 date: 2026-11-30T00:00:00+07:00
 weight: 5
 chapter: false
 pre: " <b> 5.5. </b> "
 ---
+
+### Nghiệm thu bản triển khai của bạn
+
+| Kiểm tra | Kết quả cần thấy |
+| --- | --- |
+| Local | Trang **http://127.0.0.1:4175/** và danh sách việc làm mẫu mở được. |
+| AWS | Hai stack mới đạt **CREATE_COMPLETE**; **FunctionUrl** của stack ứng dụng mở trang chủ và danh sách tin đã nạp. |
+| Đơn ứng tuyển | Ứng viên thấy đơn mới; HR mở được đúng hồ sơ và đổi sang **Đang xem xét**; ứng viên thấy mốc mới. |
+| Worker | Với PDF thử, xác nhận **completed** hoặc ghi nhận kết quả **manual** trên đúng đơn. Nếu còn **pending**, xem [5.4.9]({{< relref "5-Workshop/5.4-AWS/5.4.9-operations" >}}). |
+
+Ghi lại commit đã clone, region, tên stack lab và kết quả từng bước. Chi phí bên dưới là ví dụ dự toán của nhóm. Workshop bật **EnableAsyncReview=true** như profile dự toán; hóa đơn của lượt thực hành phụ thuộc mức sử dụng thực tế và thời gian giữ lab.
+
+Kiểm tra lại từ bản sao sạch của commit **0dd11ef**: cài dependency, build, đóng gói Lambda và xác thực SAM thành công; trang local trả HTTP 200 và có tin **Frontend Developer Intern — Mạch số Studio**. Đây là kết quả chạy local, chưa phải biên bản tạo stack mới trên AWS.
+
+### Dự toán tham khảo từ các lần đo của nhóm
+
 
 ### 5.5.1. Tổng quan dự toán chi phí
 
@@ -14,10 +30,10 @@ pre: " <b> 5.5. </b> "
 |---|---|
 | Profile async-review trong Calculator | Hai Lambda; DynamoDB On-Demand, hai GSI và Streams; hai bucket S3; SQS nhận lỗi; CloudWatch logs và ba alarm |
 | Mặc định trong repo `Match-JD-CV` | `EnableAsyncReview=false`: một API Lambda, DynamoDB On-Demand, bucket CV và log retention 7 ngày; không có worker, SQS hoặc alarm review |
-| Trạng thái repo mới | Template là căn cứ lập dự toán; repo chưa deploy AWS theo biên bản triển khai trong repo |
+| Lab ở mục 5.4 | Bật review bất đồng bộ khi tạo stack, cùng nhóm tài nguyên với profile dự toán |
 | Cải tiến chưa tính | CloudFront, OCR/NLP, đối sánh ngữ nghĩa và worker tài liệu tổng quát |
 
-Template hiện tại không có EC2, API Gateway, VPC, NAT Gateway, load balancer, public IPv4 riêng hoặc Route 53. Đối chiếu bằng từ khóa và rubric, chưa dùng AI/ML. [Mã nguồn và template trong repo dự án](https://github.com/HauTrungThanh/Match-JD-CV/tree/f606681038f11bb664a09c220502237c5a6f8c50) là căn cứ cho kịch bản mới; dữ liệu triển khai hiện có được ghi riêng với trạng thái repo.
+Template hiện tại không có EC2, API Gateway, VPC, NAT Gateway, load balancer, public IPv4 riêng hoặc Route 53. Đối chiếu bằng từ khóa và rubric, chưa dùng AI/ML. [Mã nguồn và template trong repo dự án](https://github.com/HauTrungThanh/Match-JD-CV/tree/0dd11ef787d884475cca59b8dee3d38e0ce78331) là căn cứ cho cấu hình lab; các phép đo của nhóm bên dưới là dữ liệu tham khảo riêng.
 
 ### 5.5.2. Giả định về lượng sử dụng
 
@@ -165,13 +181,9 @@ Mẫu kiểm tra triển khai có 16 request được ghép với đúng 16 dòn
 
 Website: [JD Match CV](https://rzknkxhn4fzh7jyinbmeckhtba0mwxmp.lambda-url.ap-southeast-1.on.aws/). Đợt kiểm tra AWS trên chỉ dùng request đọc. Luồng có đăng nhập và worker xử lý CV chưa được kiểm thử end-to-end trong đợt này; chưa có kết quả thử tải 500 hoặc 10.000 người đồng thời. Giao diện hồ sơ và sáng/tối ở bản local mới hơn phiên bản AWS.
 
-Các kiểm tra local ở trên chạy trên nhánh `feat/auth-profile-docs` của repo mới, tại revision `f606681`. Kết quả này không xác nhận `main` đã có các thay đổi đó hoặc revision này đã được deploy lên AWS. Hình bên dưới tóm tắt kết quả lệnh và kiểm tra gói; đây là hình minh hoạ nội dung biên bản, không phải ảnh chụp terminal. Xem [biên bản kiểm tra local ngày 01/12/2026](https://github.com/HauTrungThanh/fcj-internship-report/blob/main/docs/verification/2026-12-01-local-check-record.txt) để biết lệnh và phạm vi.
-
-**Ảnh 5.5-D — Kết quả kiểm tra mã nguồn trên nhánh riêng của repo mới.**
+Kết quả cũ thuộc riêng revision **f606681**. Xem [biên bản ngày 01/12/2026](https://github.com/HauTrungThanh/fcj-internship-report/blob/main/docs/verification/2026-12-01-local-check-record.txt) để biết lệnh và phạm vi.
 
 ![Tóm tắt lint, TypeScript, 78 tests đạt, build và kiểm tra một số mẫu rủi ro trên feat/auth-profile-docs tại f606681](../../images/jd-match-cv/workshop/5-4-2-a-local-checks-2026-12-01.svg)
-
-**Ảnh 5.5-E — Nội dung gói SAM và kết quả kiểm tra template.**
 
 ![Tóm tắt nội dung gói Lambda và SAM template validation thành công; kiểm tra gói không có nghĩa là đã deploy](../../images/jd-match-cv/workshop/5-4-2-b-package-sam-2026-12-01.svg)
 
@@ -203,7 +215,6 @@ CSV giữ nguyên độ chính xác do Calculator xuất, ví dụ DynamoDB là 
 | Có trong bản triển khai ghi nhận | Nén ảnh, Brotli, cache assets theo hash | Chưa có phần trăm tiết kiệm được đo cho kịch bản này |
 | Đã ghi nhận | Budget 5 USD/tháng, cảnh báo actual 80%/100% | Account-wide, không hard cap |
 | Đề xuất sau đo | Cloud E2E giới hạn; so memory/architecture; rà index, access pattern và retention CV | Cần so correctness, billed duration và usage trước/sau |
-| Dừng production sau khi chủ dự án duyệt | Theo kế hoạch 5.6: giữ và xác minh dữ liệu cần lưu, ngừng request vào API, rà DeletionPolicy, xử lý riêng stack ứng dụng/artifact, kiểm tra tài nguyên Retain | Report hiện chỉ ghi chú trình tự; chưa dừng dịch vụ hoặc xóa tài nguyên production |
 
 Tắt máy local không dừng tài nguyên AWS. Kịch bản 500/1.000 người là phép tính một request/người/ngày; chưa có số đo tiết kiệm so với EC2/provisioned capacity hoặc kiểm thử tải để cam kết năng lực phục vụ.
 
