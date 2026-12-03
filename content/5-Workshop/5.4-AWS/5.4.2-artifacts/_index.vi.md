@@ -3,7 +3,7 @@ title: "Tạo stack và bucket artifact"
 date: 2026-12-02T00:00:00+07:00
 weight: 2
 chapter: false
-aliases: ["../5.4.3-artifacts/"]
+aliases: ["/vi/5-workshop/5.4-aws/5.4.3-artifacts/"]
 pre: " <b> 5.4.2. </b> "
 ---
 
@@ -11,7 +11,7 @@ pre: " <b> 5.4.2. </b> "
 
 Stack artifact tạo bucket S3 chứa tệp ZIP triển khai. CloudFormation tự tạo bucket từ template **artifacts.yaml** và cấp tên cho bucket.
 
-Tìm **CloudFormation** bằng ô tìm kiếm trên thanh công cụ AWS.
+Mở [AWS Management Console](https://console.aws.amazon.com/), chọn Region **Asia Pacific (Singapore)**, rồi tìm **CloudFormation** bằng ô tìm kiếm trên thanh công cụ.
 
 ![Chọn dịch vụ CloudFormation](../../../../images/jd-match-cv/workshop/annotated/5-4-4-1-cloudformation-search.png)
 

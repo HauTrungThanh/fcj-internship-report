@@ -3,7 +3,7 @@ title: "Lấy tên tài nguyên và URL của lab"
 date: 2026-12-01T00:00:00+07:00
 weight: 4
 chapter: false
-aliases: ["../5.4.5-data-access/"]
+aliases: ["/vi/5-workshop/5.4-aws/5.4.5-data-access/"]
 pre: " <b> 5.4.4. </b> "
 ---
 

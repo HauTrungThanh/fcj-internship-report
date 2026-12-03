@@ -3,7 +3,7 @@ title: "Deploy the website to AWS"
 date: 2026-12-01T00:00:00+07:00
 weight: 4
 chapter: false
-aliases: ["5.4.1-preparation/"]
+aliases: ["/5-workshop/5.4-aws/5.4.1-preparation/"]
 pre: " <b> 5.4. </b> "
 ---
 

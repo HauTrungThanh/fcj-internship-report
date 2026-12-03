@@ -3,7 +3,7 @@ title: "Build and package the application"
 date: 2026-11-30T00:00:00+07:00
 weight: 1
 chapter: false
-aliases: ["../5.4.2-package/"]
+aliases: ["/5-workshop/5.4-aws/5.4.2-package/"]
 pre: " <b> 5.4.1. </b> "
 ---
 
@@ -35,4 +35,4 @@ When you see **AWS artifact ready**, open **Match-JD-CV → .aws-build** in File
 2. Right-click and choose **Compress to ZIP file** in Windows 11. If absent, choose **Show more options → Send to → Compressed (zipped) folder**.
 3. Name it **jd-match-cv-lambda.zip**. Open the ZIP in File Explorer: **backend** and **dist** must be at the root. If the ZIP contains an outer **.aws-build** directory, recreate it from the **contents** of that folder.
 
-Keep the ZIP for the S3 upload in 5.4.3. First, [create its bucket in 5.4.2]({{< relref "5-Workshop/5.4-AWS/5.4.2-artifacts" >}}).
+Keep the ZIP for the S3 upload in [5.4.3]({{< relref "5-Workshop/5.4-AWS/5.4.3-deploy" >}}). First, [create its bucket in [5.4.2]({{< relref "5-Workshop/5.4-AWS/5.4.2-artifacts" >}})]({{< relref "5-Workshop/5.4-AWS/5.4.2-artifacts" >}}).

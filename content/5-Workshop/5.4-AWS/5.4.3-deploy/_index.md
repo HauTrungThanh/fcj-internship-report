@@ -3,13 +3,13 @@ title: "Create the website stack from the SAM template"
 date: 2026-12-01T00:00:00+07:00
 weight: 3
 chapter: false
-aliases: ["../5.4.4-deploy/"]
+aliases: ["/5-workshop/5.4-aws/5.4.4-deploy/"]
 pre: " <b> 5.4.3. </b> "
 ---
 
 ### 1. Upload the ZIP to the artifact bucket
 
-In the AWS Console, open **S3 → Buckets**. Select the bucket named by **ArtifactBucketName** in 5.4.2.
+In the AWS Console, open **S3 → Buckets**. Select the bucket named by **ArtifactBucketName** in [5.4.2]({{< relref "5-Workshop/5.4-AWS/5.4.2-artifacts" >}}).
 
 ![The bucket name comes from the Value for ArtifactBucketName](../../../images/jd-match-cv/workshop/annotated/5-4-3-artifact-output-key.png)
 

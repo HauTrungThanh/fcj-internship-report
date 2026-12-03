@@ -3,7 +3,7 @@ title: "Test your new deployment"
 date: 2026-11-30T00:00:00+07:00
 weight: 7
 chapter: false
-aliases: ["../5.4.8-end-to-end/"]
+aliases: ["/5-workshop/5.4-aws/5.4.8-end-to-end/"]
 pre: " <b> 5.4.7. </b> "
 ---
 
@@ -15,7 +15,7 @@ Open **Việc làm** (Jobs) and find **Frontend Developer Intern — Mạch số
 
 ![Location of the sign-in-to-apply button](../../../images/jd-match-cv/workshop/annotated/5-4-8-p01-job-listing.png)
 
-In the form, enter the **candidate** email and password from 5.4.5 (1), then choose **Đăng nhập** (Sign in) (2).
+In the form, enter the **candidate** email and password from [5.4.5]({{< relref "5-Workshop/5.4-AWS/5.4.5-application" >}}) (1), then choose **Đăng nhập** (Sign in) (2).
 
 ![Enter credentials, then select Sign in](../../../images/jd-match-cv/workshop/annotated/5-4-8-sign-in-flow.png)
 
@@ -37,7 +37,7 @@ Check **Hồ sơ đã nộp** (Application submitted), then open **Đơn đã n�
 
 ### 2. Open the same application as a recruiter and update it
 
-Open a private browser window, use the same **FunctionUrl**, and sign in using **recruiter** from 5.4.5. Select **Quản lý tuyển dụng** (Recruiting management) in the top bar. Select the listing on the left and open the new applicant in **Bảng xếp hạng** (Ranking). To try a company-specific recruiter, open **Quản lý HR** (Manage recruiters), enter a test email, select **Mời HR** (Invite recruiter), and open the invitation link in a separate session.
+Open a private browser window, use the same **FunctionUrl**, and sign in using **recruiter** from [5.4.5]({{< relref "5-Workshop/5.4-AWS/5.4.5-application" >}}). Select **Quản lý tuyển dụng** (Recruiting management) in the top bar. Select the listing on the left and open the new applicant in **Bảng xếp hạng** (Ranking). To try a company-specific recruiter, open **Quản lý HR** (Manage recruiters), enter a test email, select **Mời HR** (Invite recruiter), and open the invitation link in a separate session.
 
 ![Recruiting toolbar, listing sidebar and ranking](../../../images/jd-match-cv/workshop/annotated/5-4-8-p10-hr-company-queue-context.png)
 

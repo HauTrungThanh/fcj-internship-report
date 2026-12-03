@@ -3,7 +3,7 @@ title: "Kiểm thử website vừa triển khai"
 date: 2026-11-30T00:00:00+07:00
 weight: 7
 chapter: false
-aliases: ["../5.4.8-end-to-end/"]
+aliases: ["/vi/5-workshop/5.4-aws/5.4.8-end-to-end/"]
 pre: " <b> 5.4.7. </b> "
 ---
 
@@ -15,7 +15,7 @@ Mở **Việc làm**, tìm **Frontend Developer Intern — Mạch số Studio**.
 
 ![Vị trí nút đăng nhập để ứng tuyển](../../../../images/jd-match-cv/workshop/annotated/5-4-8-p01-job-listing.png)
 
-Trong form, điền email và mật khẩu **candidate** ở 5.4.5 (1), rồi bấm **Đăng nhập** (2).
+Trong form, điền email và mật khẩu **candidate** ở [5.4.5]({{< relref "5-Workshop/5.4-AWS/5.4.5-application" >}}) (1), rồi bấm **Đăng nhập** (2).
 
 ![Điền thông tin đăng nhập rồi bấm Đăng nhập](../../../../images/jd-match-cv/workshop/annotated/5-4-8-sign-in-flow.png)
 
@@ -37,7 +37,7 @@ Kiểm tra thông báo **Hồ sơ đã nộp**, sau đó mở **Đơn đã nộp
 
 ### 2. HR mở đúng đơn và cập nhật trạng thái
 
-Mở cửa sổ riêng tư, vào cùng **FunctionUrl** và đăng nhập bằng **recruiter** ở 5.4.5. Chọn **Quản lý tuyển dụng** trên thanh trên cùng. Chọn đúng tin bên trái, rồi mở hồ sơ mới trong **Bảng xếp hạng**. Nếu cần thử HR riêng của công ty, từ **Quản lý HR** của tin, nhập email thử, bấm **Mời HR** rồi mở liên kết mời ở phiên riêng để tạo tài khoản.
+Mở cửa sổ riêng tư, vào cùng **FunctionUrl** và đăng nhập bằng **recruiter** ở [5.4.5]({{< relref "5-Workshop/5.4-AWS/5.4.5-application" >}}). Chọn **Quản lý tuyển dụng** trên thanh trên cùng. Chọn đúng tin bên trái, rồi mở hồ sơ mới trong **Bảng xếp hạng**. Nếu cần thử HR riêng của công ty, từ **Quản lý HR** của tin, nhập email thử, bấm **Mời HR** rồi mở liên kết mời ở phiên riêng để tạo tài khoản.
 
 ![Thanh công cụ, danh sách tin và bảng xếp hạng](../../../../images/jd-match-cv/workshop/annotated/5-4-8-p10-hr-company-queue-context.png)
 

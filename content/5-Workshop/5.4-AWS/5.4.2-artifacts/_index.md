@@ -3,7 +3,7 @@ title: "Create the artifact stack and bucket"
 date: 2026-12-02T00:00:00+07:00
 weight: 2
 chapter: false
-aliases: ["../5.4.3-artifacts/"]
+aliases: ["/5-workshop/5.4-aws/5.4.3-artifacts/"]
 pre: " <b> 5.4.2. </b> "
 ---
 
@@ -11,7 +11,7 @@ pre: " <b> 5.4.2. </b> "
 
 The artifact stack creates the S3 bucket that holds the deployment ZIP. CloudFormation creates and names the bucket from **artifacts.yaml**.
 
-Find **CloudFormation** using the search box in the AWS toolbar.
+Open the [AWS Management Console](https://console.aws.amazon.com/), choose **Asia Pacific (Singapore)** in the Region menu, then search for **CloudFormation** using the search box in the AWS toolbar.
 
 ![Select the CloudFormation service](../../../images/jd-match-cv/workshop/annotated/5-4-4-1-cloudformation-search.png)
 

@@ -3,7 +3,7 @@ title: "Nạp dữ liệu mẫu và mở website AWS"
 date: 2026-11-30T00:00:00+07:00
 weight: 5
 chapter: false
-aliases: ["../5.4.6-application/"]
+aliases: ["/vi/5-workshop/5.4-aws/5.4.6-application/"]
 pre: " <b> 5.4.5. </b> "
 ---
 
@@ -41,7 +41,7 @@ mkdir -p .local
 printf '[profile jdmatch-cloudshell]\ncredential_process = env -u AWS_PROFILE -u AWS_DEFAULT_PROFILE -u AWS_CONFIG_FILE aws configure export-credentials --format process\n' > .local/cloudshell-aws-config
 ```
 
-Trong lệnh dưới, thay **YOUR_TABLE_NAME**, **YOUR_CV_BUCKET_NAME** bằng giá trị trong **CloudFormation → Outputs**. Email phải khớp **AdminEmail** ở 5.4.3. Chỉ chạy vào tài nguyên thuộc lab của bạn.
+Trong lệnh dưới, thay **YOUR_TABLE_NAME**, **YOUR_CV_BUCKET_NAME** bằng giá trị trong **CloudFormation → Outputs**. Email phải khớp **AdminEmail** ở [5.4.3]({{< relref "5-Workshop/5.4-AWS/5.4.3-deploy" >}}). Chỉ chạy vào tài nguyên thuộc lab của bạn.
 
 ```bash
 AWS_CONFIG_FILE="$PWD/.local/cloudshell-aws-config" AWS_PROFILE=jdmatch-cloudshell AWS_REGION=ap-southeast-1 node scripts/seed-aws.mjs --table 'YOUR_TABLE_NAME' --bucket 'YOUR_CV_BUCKET_NAME' --admin-email 'hr.admin@jdmatch.example' --seed-demo

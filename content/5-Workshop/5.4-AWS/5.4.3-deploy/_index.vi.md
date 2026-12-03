@@ -3,13 +3,13 @@ title: "Tạo stack website từ SAM template"
 date: 2026-12-01T00:00:00+07:00
 weight: 3
 chapter: false
-aliases: ["../5.4.4-deploy/"]
+aliases: ["/vi/5-workshop/5.4-aws/5.4.4-deploy/"]
 pre: " <b> 5.4.3. </b> "
 ---
 
 ### 1. Tải ZIP lên bucket artifact
 
-Trong AWS Console, mở **S3 → Buckets**. Chọn bucket **ArtifactBucketName** lấy ở 5.4.2.
+Trong AWS Console, mở **S3 → Buckets**. Chọn bucket **ArtifactBucketName** lấy ở [5.4.2]({{< relref "5-Workshop/5.4-AWS/5.4.2-artifacts" >}}).
 
 ![Tên bucket nằm trong Value của khóa ArtifactBucketName](../../../../images/jd-match-cv/workshop/annotated/5-4-3-artifact-output-key.png)
 
@@ -45,7 +45,7 @@ Mở **CloudFormation → Stacks → Create stack → With new resources (standa
 | Tham số | Giá trị cần nhập |
 | --- | --- |
 | **TableName** | Cùng tên stack ứng dụng, ví dụ **jd-match-cv-demo**. |
-| **AdminEmail** | **hr.admin@jdmatch.example**, hoặc email HR mẫu bạn chọn. Ghi lại để dùng ở 5.4.5. |
+| **AdminEmail** | **hr.admin@jdmatch.example**, hoặc email HR mẫu bạn chọn. Ghi lại để dùng ở [5.4.5]({{< relref "5-Workshop/5.4-AWS/5.4.5-application" >}}). |
 | **EnableAsyncReview** | Chọn **true** để tạo worker, stream, hàng đợi lỗi và alarm. |
 | **CvBucketName** | Để trống để CloudFormation tự đặt tên bucket CV. |
 | Tham số khác | Giữ mặc định. |
