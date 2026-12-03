@@ -22,6 +22,6 @@ In [5.4.3]({{< relref "5-Workshop/5.4-AWS/5.4.3-deploy" >}}), **EnableAsyncRevie
 
 In **CloudFormation → application stack → Outputs → ReviewWorkerName**, find the worker name. Open **Lambda → Functions → worker → Configuration → Triggers**. The **DynamoDB** trigger should be **Enabled**.
 
-![Location of the Triggers tab and status](../../../images/jd-match-cv/workshop/annotated/5-4-5-lambda-trigger.png)
+![Configuration tab, Triggers in the left menu, and the DynamoDB trigger's Enabled state](../../../images/jd-match-cv/workshop/annotated/5-4-6-lambda-trigger-enabled.png)
 
 Next: [5.4.7 — Submit a PDF and try the recruiter workflow]({{< relref "5-Workshop/5.4-AWS/5.4.7-end-to-end" >}}).

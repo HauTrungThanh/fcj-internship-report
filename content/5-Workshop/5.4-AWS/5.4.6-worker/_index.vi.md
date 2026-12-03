@@ -22,6 +22,6 @@ pre: " <b> 5.4.6. </b> "
 
 Mở **CloudFormation → stack ứng dụng → Outputs → ReviewWorkerName**. Dùng tên này để mở **Lambda → Functions → worker → Configuration → Triggers**. Trigger **DynamoDB** cần ở trạng thái **Enabled**.
 
-![Vị trí tab Triggers và cột trạng thái](../../../../images/jd-match-cv/workshop/annotated/5-4-5-lambda-trigger.png)
+![Tab Configuration, mục Triggers bên trái và trạng thái Enabled của trigger DynamoDB](../../../../images/jd-match-cv/workshop/annotated/5-4-6-lambda-trigger-enabled.png)
 
 Tiếp theo: [5.4.7 — Nộp PDF và thử luồng HR]({{< relref "5-Workshop/5.4-AWS/5.4.7-end-to-end" >}}).
