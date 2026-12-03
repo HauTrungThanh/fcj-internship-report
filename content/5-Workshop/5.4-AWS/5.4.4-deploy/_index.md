@@ -6,35 +6,45 @@ chapter: false
 pre: " <b> 5.4.4. </b> "
 ---
 
-### 1. Upload the package and create a change set
+### 1. Upload the ZIP to the artifact bucket
 
-Stay in **Match-JD-CV** in the same PowerShell session. Use **infra → template.yaml** and **.aws-build**. SAM uploads your code to the deployment bucket, then sends a change set to CloudFormation.
+In the AWS Console, open **S3 → Buckets**. Select the bucket named by **ArtifactBucketName** in 5.4.3.
 
-```powershell
-sam deploy --template-file infra/template.yaml --stack-name $AppStack --s3-bucket $ArtifactBucket --s3-prefix "$AppStack/releases" --region $env:AWS_REGION --capabilities CAPABILITY_IAM --parameter-overrides "TableName=$AppStack" "AdminEmail=$AdminEmail" "EnableAsyncReview=true" --no-execute-changeset
+![The bucket name comes from the Value for ArtifactBucketName](../../../images/jd-match-cv/workshop/annotated/5-4-3-artifact-output-key.png)
+
+Open **Objects**, choose **Upload → Add files**, and select **jd-match-cv-lambda.zip**. Keep the defaults and choose **Upload** at the bottom. After upload succeeds, return to **Objects**, open the ZIP and find **S3 URI** in **Object overview**. At the bucket root, the URI ends in **/jd-match-cv-lambda.zip**.
+
+### 2. Point the template at the uploaded ZIP
+
+In File Explorer, open **Match-JD-CV → infra**. Open **template.yaml** in Notepad or VS Code and **Save As** **template.console.yaml** in the same folder. In Notepad, choose **Save as type: All files** to avoid a **.txt** extension.
+
+In the copy, search for **CodeUri: ../.aws-build/**. There are **two lines**, one for **ApiFunction** and one for **ReviewWorker**. Keep the indentation and replace both values with the URI you just copied. For example:
+
+```yaml
+CodeUri: s3://YOUR_ARTIFACT_BUCKET/jd-match-cv-lambda.zip
 ```
 
-| Value | Effect |
+Replace **YOUR_ARTIFACT_BUCKET** with the actual bucket name. If you uploaded into a folder, use the exact S3 URI from the console. Save **template.console.yaml**.
+
+### 3. Create the website stack
+
+Open **CloudFormation → Stacks → Create stack → With new resources (standard)**.
+
+![Create stack in the top action bar](../../../images/jd-match-cv/workshop/annotated/5-4-3-create-stack-menu.png)
+
+1. In **Specify template**, choose **Choose an existing template → Upload a template file → Choose file**. Select **infra → template.console.yaml** and click **Next**.
+2. In **Specify stack details**, enter the **Stack name** chosen in 5.4.1. Fill in the parameters below and click **Next**.
+
+| Parameter | Value |
 | --- | --- |
-| **TableName=$AppStack** | Names the new table after the lab stack |
-| **AdminEmail=$AdminEmail** | Bootstrap recruiter email, used again in 5.4.6 |
-| **EnableAsyncReview=true** | Creates the worker, stream, SQS queue and alarms |
-| **CAPABILITY_IAM** | Acknowledges that the template creates execution roles |
+| **TableName** | Same as the application stack name, for example **jd-match-cv-demo**. |
+| **AdminEmail** | **hr.admin@jdmatch.example** or your chosen sample recruiter email. Keep it for 5.4.6. |
+| **EnableAsyncReview** | Select **true** to create the worker, stream, failure queue and alarms. |
+| **CvBucketName** | Leave blank so CloudFormation assigns the CV bucket name. |
+| Other parameters | Keep the defaults. |
 
-Leave **CvBucketName** at its empty default so AWS assigns a unique bucket name. PowerShell prints the change set name or ARN. The new stack may show **REVIEW_IN_PROGRESS** before execution.
+3. On **Configure stack options**, keep the defaults and choose **Next**. Select **I acknowledge that AWS CloudFormation might create IAM resources** wherever the console displays **Capabilities**.
+4. On **Review and create**, check the name, template and parameters. Select **Submit** to create the resources.
+5. Open **Events** for your new stack. Wait for **CREATE_COMPLETE** on the **application stack** itself. If creation fails, read **Status reason** for the first failing resource; see [5.4.9 — Troubleshoot]({{< relref "5-Workshop/5.4-AWS/5.4.9-operations" >}}).
 
-### 2. Open the change set and create the resources
-
-Use the console search bar to find **CloudFormation**.
-
-![Select the CloudFormation service](../../../images/jd-match-cv/workshop/annotated/5-4-4-1-cloudformation-search.png)
-
-Go to **Stacks → your application stack → Change sets**.
-
-![Location of the Change sets tab on an example stack](../../../images/jd-match-cv/workshop/annotated/5-4-4-change-sets-tab-2026-12-02.png)
-
-Select the change set that matches SAM's name or ARN. Under **Changes**, a fresh deployment should show **Add** actions for the app resources. If there are unexpected **Modify** or **Remove** actions, recheck the account and stack name.
-
-When the change set reaches **CREATE_COMPLETE** and is available, select **Execute change set** on its details page and confirm. Open **Events** and wait for the **application stack** to reach **CREATE_COMPLETE**. On failure, open the status reason of the first failed resource; see [5.4.9 — Troubleshoot]({{< relref "5-Workshop/5.4-AWS/5.4.9-operations" >}}) if needed.
-
-Next: [5.4.5 — Read resource names and URL]({{< relref "5-Workshop/5.4-AWS/5.4.5-data-access" >}}).
+Next: [5.4.5 — Read stack outputs]({{< relref "5-Workshop/5.4-AWS/5.4.5-data-access" >}}).

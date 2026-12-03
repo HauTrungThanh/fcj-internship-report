@@ -6,40 +6,32 @@ chapter: false
 pre: " <b> 5.4.2. </b> "
 ---
 
-### 1. Build từ repo vừa clone
+### 1. Build giao diện và chuẩn bị mã Lambda
 
-Trong **Match-JD-CV**, chạy từng dòng. Nếu chưa cài dependency ở [5.3]({{< relref "5-Workshop/5.3-Local" >}}), chạy **npm.cmd ci --ignore-scripts** trước.
+Mở **PowerShell** tại thư mục **Match-JD-CV** đã clone ở [5.3]({{< relref "5-Workshop/5.3-Local" >}}). Nếu chưa cài dependency, chạy:
+
+```powershell
+npm.cmd ci --ignore-scripts
+```
+
+Build giao diện:
 
 ```powershell
 npm.cmd run build
 ```
 
+Sau khi build thành công, đóng gói mã chạy trên Lambda:
+
 ```powershell
 npm.cmd run package:aws
 ```
 
-```powershell
-sam validate --lint --template-file infra/template.yaml --region $env:AWS_REGION
-```
+Khi thấy **AWS artifact ready**, mở **Match-JD-CV → .aws-build** trong File Explorer.
 
-Bước build tạo **dist**. **package:aws** đóng gói giao diện, backend và dependency chạy thật vào **.aws-build**. Thấy **AWS artifact ready** và kết quả xác thực SAM thành công thì sang bước tiếp theo. Chạy lại build và package nếu đổi source.
+### 2. Tạo tệp ZIP bằng File Explorer
 
-### 2. Kiểm tra thêm khi muốn sửa mã
+1. **Mở bên trong** thư mục **.aws-build**. Chọn toàn bộ nội dung, gồm **backend**, **dist**, **node_modules**, **shared** và các tệp JSON.
+2. Nhấp phải và chọn **Compress to ZIP file** trên Windows 11. Nếu không thấy, chọn **Show more options → Send to → Compressed (zipped) folder**.
+3. Đặt tên **jd-match-cv-lambda.zip**. Mở thử tệp ZIP trong File Explorer: **backend** và **dist** phải nằm ngay ở cấp đầu. Nếu mở ZIP thấy một thư mục **.aws-build** bọc ngoài, quay lại nén **nội dung** bên trong.
 
-Chạy `npm.cmd run check` để kiểm tra lint, TypeScript, test và build.
-
-```powershell
-npm.cmd run check
-```
-
-![Đọc số bài kiểm thử đạt và thất bại](../../../../images/jd-match-cv/workshop/annotated/5-4-2-a-check-test-summary-2026-12-02.png)
-
-Chạy `npm.cmd run check:security` để rà các mẫu rủi ro trong source. Xem **findings**; kết quả ảnh thuộc lần chạy của nhóm.
-
-```powershell
-npm.cmd run check:security
-```
-
-![Vị trí xem findings](../../../../images/jd-match-cv/workshop/annotated/5-4-2-b-security-check-2026-12-02.png)
-
-Tiếp theo: [5.4.3 — Tạo stack artifact]({{< relref "5-Workshop/5.4-AWS/5.4.3-artifacts" >}}).
+Giữ tệp ZIP để tải qua giao diện S3 ở mục 5.4.4. Trước hết, [tạo bucket nhận gói ở 5.4.3]({{< relref "5-Workshop/5.4-AWS/5.4.3-artifacts" >}}).

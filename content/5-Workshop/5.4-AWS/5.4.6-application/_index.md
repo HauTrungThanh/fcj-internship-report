@@ -6,29 +6,53 @@ chapter: false
 pre: " <b> 5.4.6. </b> "
 ---
 
-### 1. Create the sample accounts and listings
+### 1. Open CloudShell in the browser
 
-From **Match-JD-CV** in PowerShell, use **$Table** and **$CvBucket** from your new stack. Seed before opening the site because the API expects the bootstrap recruiter account.
+The AWS Console does not have an application-specific seed form. Use the project script in **AWS CloudShell** to create sample jobs, companies and two test accounts before opening the website.
 
-```powershell
-node scripts/seed-aws.mjs --table $Table --bucket $CvBucket --admin-email $AdminEmail --seed-demo
+In the same account and **Asia Pacific (Singapore)**, select **CloudShell (>_)** in the console toolbar. In CloudShell, run one block at a time. If **Match-JD-CV-lab** belongs to another stack, choose another directory name in both clone and cd.
+
+```bash
+git clone https://github.com/HauTrungThanh/Match-JD-CV.git Match-JD-CV-lab
 ```
 
-Once you see **seeded: true** and a positive **jobs** count, open **.local → aws-deploy → private → app-access.json** on your machine. Use **candidate** credentials for the candidate and **recruiter** credentials for HR. The script generates separate passwords from the local accounts in 5.3. Use a separate clone for an additional lab so its access file belongs to that lab.
-
-### 2. Open your lab URL
-
-In PowerShell, open the URL you saved:
-
-```powershell
-Start-Process $Website
+```bash
+cd Match-JD-CV-lab
 ```
 
-Alternatively, open **CloudFormation → application stack → Outputs → FunctionUrl**. The homepage opens over HTTPS.
+```bash
+git switch --detach 0dd11ef787d884475cca59b8dee3d38e0ce78331
+```
 
-![Location of the Jobs link on the homepage](../../../images/jd-match-cv/workshop/annotated/5-4-6-home.png)
+```bash
+npm ci --omit=dev --ignore-scripts
+```
 
-Choose **Việc làm** (Jobs) and look for **Frontend Developer Intern** at **Mạch số Studio**. If the list is empty or the API returns an error, review the seed output and see [5.4.9]({{< relref "5-Workshop/5.4-AWS/5.4.9-operations" >}}).
+### 2. Load the sample data
+
+The script expects a named profile. These two commands create a temporary configuration that uses the permissions of the active console session. They require no access keys to be copied, pasted or created:
+
+```bash
+mkdir -p .local
+```
+
+```bash
+printf '[profile jdmatch-cloudshell]\ncredential_process = env -u AWS_PROFILE -u AWS_DEFAULT_PROFILE -u AWS_CONFIG_FILE aws configure export-credentials --format process\n' > .local/cloudshell-aws-config
+```
+
+Replace **YOUR_TABLE_NAME** and **YOUR_CV_BUCKET_NAME** with the values from **CloudFormation → Outputs**. The email must match **AdminEmail** from 5.4.4. Run this only against your own lab resources.
+
+```bash
+AWS_CONFIG_FILE="$PWD/.local/cloudshell-aws-config" AWS_PROFILE=jdmatch-cloudshell AWS_REGION=ap-southeast-1 node scripts/seed-aws.mjs --table 'YOUR_TABLE_NAME' --bucket 'YOUR_CV_BUCKET_NAME' --admin-email 'hr.admin@jdmatch.example' --seed-demo
+```
+
+Wait for **seeded: true** and a positive **jobs** count. For DynamoDB permission errors, ask the administrator to grant read and write access to the lab table for your console session.
+
+### 3. Get the sample accounts and open the website
+
+In CloudShell, choose **Actions → Download file**. Enter the path to **app-access.json** shown as **accessFile** in the seed output. Open the downloaded file locally and use **candidate** for the candidate or **recruiter** for HR.
+
+Return to **CloudFormation → application stack → Outputs** and open **FunctionUrl**. Choose **Việc làm** (Jobs) and search for **Frontend Developer Intern** at **Mạch số Studio**.
 
 ![Location of the search box and job listings](../../../images/jd-match-cv/workshop/annotated/5-4-6-jobs.png)
 

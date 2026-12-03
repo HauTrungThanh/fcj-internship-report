@@ -8,12 +8,12 @@ pre: " <b> 5.4.7. </b> "
 
 ### 1. Enable the flow when creating the stack
 
-In [5.4.4]({{< relref "5-Workshop/5.4-AWS/5.4.4-deploy" >}}), **EnableAsyncReview=true** tells CloudFormation to create and connect the flow. If you skipped it and the **ReviewWorkerName** and **ReviewFailureQueueUrl** outputs are absent, rerun the SAM command in 5.4.4 against *your own new lab stack*. Review and execute the update change set before submitting the PDF.
+In [5.4.4]({{< relref "5-Workshop/5.4-AWS/5.4.4-deploy" >}}), **EnableAsyncReview=true** tells CloudFormation to create and connect the flow. If you skipped it and the **ReviewWorkerName** and **ReviewFailureQueueUrl** outputs are absent, open **CloudFormation → lab stack → Update stack**. Choose a direct update and **Use existing template**, set **EnableAsyncReview** to **true**, review the changes, choose **Submit**, and wait for **UPDATE_COMPLETE** before submitting the PDF.
 
 | Step | What the template connects |
 | --- | --- |
 | 1 | A candidate submits a PDF. The API creates an application with review state **pending** when asynchronous review is needed. |
-| 2 | DynamoDB Streams sends **INSERT** events with an **application:** key to the **$AppStack-review** Lambda. |
+| 2 | DynamoDB Streams sends **INSERT** events with an **application:** key to the **stack name + -review** Lambda. |
 | 3 | The worker reads the PDF from S3, applies the rubric and updates the application to **completed** or **manual**. |
 | 4 | Records that exhaust retries go to SQS. Use CloudWatch when debugging failures. |
 

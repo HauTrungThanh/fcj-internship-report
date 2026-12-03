@@ -8,12 +8,12 @@ pre: " <b> 5.4.7. </b> "
 
 ### 1. Bật luồng ngay khi tạo stack
 
-Ở [5.4.4]({{< relref "5-Workshop/5.4-AWS/5.4.4-deploy" >}}), tham số **EnableAsyncReview=true** yêu cầu CloudFormation tạo sẵn toàn bộ kết nối. Nếu quên bật và hai output **ReviewWorkerName**, **ReviewFailureQueueUrl** không xuất hiện, chạy lại lệnh SAM ở 5.4.4 *với đúng stack lab vừa tạo*, rồi duyệt và thực thi change set cập nhật trước khi nộp PDF.
+Ở [5.4.4]({{< relref "5-Workshop/5.4-AWS/5.4.4-deploy" >}}), tham số **EnableAsyncReview=true** yêu cầu CloudFormation tạo sẵn toàn bộ kết nối. Nếu quên bật và hai output **ReviewWorkerName**, **ReviewFailureQueueUrl** không xuất hiện, mở **CloudFormation → stack lab → Update stack**. Chọn cập nhật trực tiếp và **Use existing template**, đổi **EnableAsyncReview** thành **true**, kiểm tra phần thay đổi, bấm **Submit** và chờ **UPDATE_COMPLETE** trước khi nộp PDF.
 
 | Bước | Thành phần được nối tự động |
 | --- | --- |
 | 1 | Ứng viên nộp PDF. API tạo bản ghi đơn với trạng thái xử lý **pending** nếu cần review bất đồng bộ. |
-| 2 | DynamoDB Streams chuyển sự kiện **INSERT** có khóa bắt đầu **application:** tới Lambda **$AppStack-review**. |
+| 2 | DynamoDB Streams chuyển sự kiện **INSERT** có khóa bắt đầu **application:** tới Lambda **tên stack + -review**. |
 | 3 | Worker đọc PDF trong S3, chấm theo rubric và cập nhật đơn thành **completed** hoặc **manual**. |
 | 4 | Bản ghi hết lượt thử lại chuyển qua SQS. Dùng CloudWatch khi cần tìm lỗi. |
 

@@ -6,30 +6,54 @@ chapter: false
 pre: " <b> 5.4.6. </b> "
 ---
 
-### 1. Khởi tạo tài khoản và tin mẫu
+### 1. Mở CloudShell trên trình duyệt
 
-Ở PowerShell trong **Match-JD-CV**, dùng **$Table** và **$CvBucket** vừa lấy từ stack mới. Chạy bước này trước khi mở website vì API cần tài khoản HR khởi tạo.
+AWS Console không có form nạp dữ liệu riêng cho ứng dụng. Dùng script dự án trong **AWS CloudShell** để tạo tin, công ty và hai tài khoản mẫu trước khi mở website.
 
-```powershell
-node scripts/seed-aws.mjs --table $Table --bucket $CvBucket --admin-email $AdminEmail --seed-demo
+Trong cùng tài khoản **Asia Pacific (Singapore)**, bấm biểu tượng **CloudShell (>_)** trên thanh công cụ Console. Mở tab CloudShell và chạy từng khung riêng. Nếu thư mục **Match-JD-CV-lab** đã dùng cho stack khác, đổi tên thư mục ở cả lệnh clone và lệnh cd.
+
+```bash
+git clone https://github.com/HauTrungThanh/Match-JD-CV.git Match-JD-CV-lab
 ```
 
-Khi thấy **seeded: true** và số **jobs** lớn hơn 0, mở tệp **.local → aws-deploy → private → app-access.json** tại máy bạn. Dùng thông tin trong **candidate** để đăng nhập ứng viên, **recruiter** để đăng nhập HR. Script tự tạo mật khẩu riêng; tài khoản local ở 5.3 có mật khẩu khác. Nếu làm thêm một lab từ cùng repo, dùng một bản clone riêng để tệp này thuộc đúng lab.
-
-### 2. Mở URL của lab
-
-Trong PowerShell, mở URL đã lưu:
-
-```powershell
-Start-Process $Website
+```bash
+cd Match-JD-CV-lab
 ```
 
-Hoặc mở **CloudFormation → stack ứng dụng → Outputs** rồi bấm **FunctionUrl**. Trang chủ mở trên HTTPS.
+```bash
+git switch --detach 0dd11ef787d884475cca59b8dee3d38e0ce78331
+```
 
-![Vị trí mục Việc làm trên trang chủ](../../../../images/jd-match-cv/workshop/annotated/5-4-6-home.png)
+```bash
+npm ci --omit=dev --ignore-scripts
+```
 
-Bấm **Việc làm** và tìm **Frontend Developer Intern** của **Mạch số Studio**. Nếu danh sách rỗng hoặc API lỗi, kiểm tra kết quả nạp mẫu và tài nguyên ở [5.4.9]({{< relref "5-Workshop/5.4-AWS/5.4.9-operations" >}}).
+### 2. Nạp dữ liệu mẫu
 
-![Vị trí ô tìm kiếm và danh sách tin tuyển dụng](../../../../images/jd-match-cv/workshop/annotated/5-4-6-jobs.png)
+Script cần profile có tên. Hai lệnh sau tạo cấu hình tạm để script dùng quyền của phiên Console hiện tại. Không cần gửi, dán hoặc tạo access key:
 
-Tiếp theo: [5.4.7 — Luồng review]({{< relref "5-Workshop/5.4-AWS/5.4.7-worker" >}}) và [5.4.8 — Thử nộp CV]({{< relref "5-Workshop/5.4-AWS/5.4.8-end-to-end" >}}).
+```bash
+mkdir -p .local
+```
+
+```bash
+printf '[profile jdmatch-cloudshell]\ncredential_process = env -u AWS_PROFILE -u AWS_DEFAULT_PROFILE -u AWS_CONFIG_FILE aws configure export-credentials --format process\n' > .local/cloudshell-aws-config
+```
+
+Trong lệnh dưới, thay **YOUR_TABLE_NAME**, **YOUR_CV_BUCKET_NAME** bằng giá trị trong **CloudFormation → Outputs**. Email phải khớp **AdminEmail** ở 5.4.4. Chỉ chạy vào tài nguyên thuộc lab của bạn.
+
+```bash
+AWS_CONFIG_FILE="$PWD/.local/cloudshell-aws-config" AWS_PROFILE=jdmatch-cloudshell AWS_REGION=ap-southeast-1 node scripts/seed-aws.mjs --table 'YOUR_TABLE_NAME' --bucket 'YOUR_CV_BUCKET_NAME' --admin-email 'hr.admin@jdmatch.example' --seed-demo
+```
+
+Đợi kết quả **seeded: true** và **jobs** lớn hơn 0. Nếu báo lỗi quyền DynamoDB, nhờ quản trị viên cấp quyền đọc và ghi bảng lab cho phiên Console.
+
+### 3. Lấy tài khoản thử và mở website
+
+Trong CloudShell, chọn **Actions → Download file**. Nhập đường dẫn tệp **app-access.json** ở trường **accessFile** trong kết quả. Mở tệp trên máy, dùng mục **candidate** cho ứng viên và **recruiter** cho HR.
+
+Quay lại **CloudFormation → stack ứng dụng → Outputs**, bấm **FunctionUrl**. Chọn **Việc làm** và tìm **Frontend Developer Intern** của **Mạch số Studio**.
+
+![Vị trí ô tìm kiếm và danh sách việc làm](../../../../images/jd-match-cv/workshop/annotated/5-4-6-jobs.png)
+
+Tiếp theo: [5.4.7 — Xem luồng review]({{< relref "5-Workshop/5.4-AWS/5.4.7-worker" >}}) và [5.4.8 — Thử nộp CV]({{< relref "5-Workshop/5.4-AWS/5.4.8-end-to-end" >}}).

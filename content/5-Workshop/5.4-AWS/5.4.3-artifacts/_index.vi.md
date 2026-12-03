@@ -6,48 +6,20 @@ chapter: false
 pre: " <b> 5.4.3. </b> "
 ---
 
-### 1. Tạo bucket triển khai
+### 1. Tạo stack artifact bằng CloudFormation Console
 
-Ở thư mục **Match-JD-CV**, dùng cửa sổ PowerShell đã chuẩn bị ở [5.4.1]({{< relref "5-Workshop/5.4-AWS/5.4.1-preparation" >}}). Bấm sao chép **từng khung**, dán vào PowerShell, nhấn **Enter** và đợi dấu nhắc trở lại trước khi sang khung kế tiếp. Nếu đang thấy dấu **`>>`**, nhấn **Ctrl+C** để hủy dòng nhập dở.
+Trong **AWS Console → CloudFormation → Stacks**, ở góc phải phía trên, chọn **Create stack → With new resources (standard)**.
 
-**Kiểm tra profile, region và tên stack trước:**
+![Nút Create stack trên thanh thao tác phía trên](../../../../images/jd-match-cv/workshop/annotated/5-4-3-create-stack-menu.png)
 
-```powershell
-Get-Item Env:AWS_PROFILE, Env:AWS_REGION, Variable:ArtifactStack
-```
+Ở **Specify template**, chọn **Choose an existing template → Upload a template file → Choose file**. Chọn **Match-JD-CV → infra → artifacts.yaml** rồi bấm **Next**.
 
-Kết quả cần có profile lab, region **ap-southeast-1** và đúng tên **ArtifactStack** bạn đã chọn. Nếu thiếu biến hoặc thấy **expected one argument** sau **--region** hay **--stack-name**, quay lại 5.4.1 để đặt lại biến trong chính cửa sổ này. Chỉ chạy lệnh tạo với tên stack lab còn trống.
+Ở **Specify stack details**, nhập tên stack artifact đã chọn ở 5.4.1. Giữ mặc định trên **Configure stack options** và chọn **Next**. Tới **Review and create**, kiểm tra tên stack rồi bấm **Submit**.
 
-**Tạo stack artifact từ template `infra/artifacts.yaml`:**
+### 2. Lấy tên bucket do stack tạo
 
-```powershell
-aws cloudformation deploy --template-file infra/artifacts.yaml --stack-name $ArtifactStack --region $env:AWS_REGION
-```
-
-Đợi lệnh báo tạo stack thành công. Nếu báo lỗi, xử lý lỗi trước khi lấy kết quả.
-
-**Lấy tên bucket từ Outputs:**
-
-```powershell
-$ArtifactBucket = aws cloudformation describe-stacks --stack-name $ArtifactStack --region $env:AWS_REGION --query "Stacks[0].Outputs[?OutputKey=='ArtifactBucketName'].OutputValue | [0]" --output text --no-cli-pager
-```
-
-**In tên bucket vừa lưu:**
-
-```powershell
-$ArtifactBucket
-```
-
-Nếu không thấy tên hoặc thấy **None**, kiểm tra **Outputs → ArtifactBucketName** ở bước 2. Giữ cửa sổ PowerShell này để SAM ở 5.4.4 dùng lại **$ArtifactBucket**.
-
-### 2. Tìm tên bucket trên Console
-
-Trong AWS Console, mở **CloudFormation → Stacks**. Tìm đúng tên **$ArtifactStack** và đợi dòng này hiện **CREATE_COMPLETE**, rồi bấm vào tên stack.
-
-![Ví dụ dòng stack artifact và trạng thái CREATE_COMPLETE trong CloudFormation](../../../../images/jd-match-cv/workshop/annotated/5-4-3-artifact-stack-row.png)
-
-Trong trang chi tiết stack, mở **Outputs**. Ở dòng **ArtifactBucketName**, đọc cột **Value** và đối chiếu với **$ArtifactBucket** trong PowerShell. Nếu cột bị khuất, kéo thanh cuộn ngang sang phải.
+Mở stack vừa tạo, chờ **CREATE_COMPLETE** trong **Events** hoặc **Stack info**. Chọn tab **Outputs**. Sao chép cột **Value** của dòng **ArtifactBucketName**. Đây là tên bucket nhận tệp ZIP ở bước sau.
 
 ![Tab Outputs và khóa ArtifactBucketName](../../../../images/jd-match-cv/workshop/annotated/5-4-3-artifact-output-key.png)
 
-Giữ lại giá trị bucket cho [5.4.4 — Tạo stack website]({{< relref "5-Workshop/5.4-AWS/5.4.4-deploy" >}}).
+Tiếp theo: [5.4.4 — Tải gói và tạo stack website]({{< relref "5-Workshop/5.4-AWS/5.4.4-deploy" >}}).

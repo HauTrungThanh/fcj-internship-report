@@ -204,7 +204,7 @@ Kết quả cũ thuộc riêng revision **f606681**. Xem [biên bản ngày 01/1
 
 ![AWS Pricing Calculator: (3) chi phí từng dịch vụ mỗi tháng](../../../images/jd-match-cv/cost/calculator-services-cropped-annotated-2026-11-30.png)
 
-CSV giữ nguyên độ chính xác do Calculator xuất, ví dụ DynamoDB là `0.42000000000000004`; báo cáo trình bày **0,42 USD** như trên giao diện. Các input và công thức đầy đủ nằm trong hồ sơ dự toán và JSON kịch bản, để người đọc có thể kiểm tra lại. Ảnh bảng dịch vụ chỉ làm rõ cột tổng theo tháng; nó không thay thế bằng chứng ứng dụng đang chạy. Mục 5.4 đã có phiên bản công cụ, kết quả kiểm tra local và SAM package. Ảnh change set trước Execute vẫn cần bổ sung. Ca thứ hai xác minh ứng viên thấy trạng thái và thông báo trong ứng dụng; tải CV gốc của HR gặp lỗi xác thực nên toàn E2E vẫn PARTIAL.
+CSV giữ nguyên độ chính xác do Calculator xuất, ví dụ DynamoDB là `0.42000000000000004`; báo cáo trình bày **0,42 USD** như trên giao diện. Các input và công thức đầy đủ nằm trong hồ sơ dự toán và JSON kịch bản, để người đọc có thể kiểm tra lại. Ảnh bảng dịch vụ chỉ làm rõ cột tổng theo tháng; nó không thay thế bằng chứng ứng dụng đang chạy. Ca thứ hai xác minh ứng viên thấy trạng thái và thông báo trong ứng dụng; tải CV gốc của HR gặp lỗi xác thực nên toàn E2E vẫn PARTIAL.
 
 ### 5.5.6. Lựa chọn công nghệ và kiểm soát chi phí
 
