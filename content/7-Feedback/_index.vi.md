@@ -18,7 +18,7 @@ Em xin gửi lời cảm ơn chân thành đến anh Lữ Hoàn Thiện, anh Ngu
 
 Em trân trọng sự hướng dẫn và hỗ trợ của các anh chị trong suốt quá trình học tập và làm việc tại chương trình thực tập FCAJ. Sự đồng hành của các anh chị đã giúp em hiểu rõ hơn cách vận dụng kiến thức AWS vào dự án thực tế và tự tin hơn khi gặp vấn đề mới.
 
-Điều em muốn giữ lại sau kỳ thực tập là thói quen hỏi có ngữ cảnh. Khi nhờ anh chị hỗ trợ, em sẽ nói rõ đang ở màn hình nào, mong thấy kết quả gì và đã thử những bước nào. Một câu hỏi cụ thể giúp anh chị dễ góp ý và cũng giúp em nhìn lại phần mình còn chưa hiểu.
+Điều em muốn giữ lại sau kỳ thực tập là thói quen hỏi có ngữ cảnh. Khi nhờ anh chị hỗ trợ, em sẽ nói rõ đang ở màn hình nào, mong thấy kết quả gì và đã thử những bước nào. Một câu hỏi cụ thể giúp anh chị dễ góp ý và cũng giúp em nhìn lại phần em còn chưa hiểu.
 
 **3. Sự phù hợp giữa công việc và chuyên ngành học**
 

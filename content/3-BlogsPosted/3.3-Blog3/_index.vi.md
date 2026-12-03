@@ -6,13 +6,13 @@ chapter: false
 pre: " <b> 3.3. </b> "
 ---
 
-# HARNESS TRÊN BEDROCK CHO DOANH NGHIỆP: MỖI PHÒNG BAN TỰ “ĐÓNG KHUNG” AI AGENT CỦA RIÊNG MÌNH
+# HARNESS TRÊN BEDROCK CHO DOANH NGHIỆP: MỖI PHÒNG BAN TỰ “ĐÓNG KHUNG” AI AGENT THEO NGHIỆP VỤ
 
 > **Tác giả:** Cao Thái Khang  
 > **Ngày đăng:** 29/11/2026  
 > **Bài viết gốc trên AWS Study Group:** [Xem bài đăng trên Facebook](https://www.facebook.com/groups/awsstudygroupfcj/permalink/2353321138766178/)
 
-Hôm trước mình có chia sẻ về việc trải nghiệm **AgentCore Harness** trên **Amazon Bedrock** ở góc độ cá nhân: một người, một agent, một bài lab nhỏ. Hôm nay, mình muốn nâng góc nhìn lên tầm doanh nghiệp: nếu cả một công ty muốn đưa AI agent vào từng phòng ban thì sao? Liệu Harness có đủ “chín” để mỗi team tự xây agent của mình mà không phá vỡ governance chung? Câu trả lời là **có** — và đó chính là lý do Harness được thiết kế.
+Trước đó, tác giả đã chia sẻ về việc trải nghiệm **AgentCore Harness** trên **Amazon Bedrock** ở góc độ cá nhân: một người, một agent, một bài lab nhỏ. Bài viết này mở rộng góc nhìn lên tầm doanh nghiệp: nếu cả một công ty muốn đưa AI agent vào từng phòng ban thì sao? Liệu Harness có đủ “chín” để mỗi team tự xây agent riêng mà không phá vỡ governance chung? Câu trả lời là **có** — và đó chính là lý do Harness được thiết kế.
 
 ---
 
@@ -39,7 +39,7 @@ Nếu để mỗi team tự dựng agent bằng framework riêng, tự quản l�
 * **Skills:** Nơi mỗi phòng ban tự do thể hiện nghiệp vụ (markdown + script chứa từ điển thuật ngữ nội bộ, quy trình, cách dùng API đặc thù). Skills hỗ trợ 4 nguồn: **AWS Skills dựng sẵn, Git (HTTPS), Amazon S3**, hoặc **filesystem path**.
 * **System Prompt:** Định hình vai trò và ngữ cảnh hoạt động của agent trong phòng ban.
 
-Nhờ vậy, HR quản lý skill chính sách nghỉ phép, Finance quản lý skill đối soát, CSKH quản lý skill đổi trả trên các thư mục S3 riêng của mình; còn tầng runtime, memory, identity và gateway do đội Platform / CCoE vận hành tập trung — đúng tinh thần **“self-service có kiểm soát”**.
+Nhờ vậy, HR quản lý skill chính sách nghỉ phép, Finance quản lý skill đối soát, CSKH quản lý skill đổi trả trên các thư mục S3 riêng của từng phòng ban; còn tầng runtime, memory, identity và gateway do đội Platform / CCoE vận hành tập trung — đúng tinh thần **“self-service có kiểm soát”**.
 
 ---
 
@@ -92,7 +92,7 @@ Cả ba harness đều được khởi tạo qua cùng một cơ chế `CreateHa
 
 ### 6. Kết luận
 
-**AgentCore Harness trên Amazon Bedrock** là một mô hình vận hành AI agent chuẩn doanh nghiệp: mỗi phòng ban tự định nghĩa “khung xương” agent cho nghiệp vụ của mình, đồng thời vẫn giữ vững cách ly phiên, kiểm soát quyền hai chiều (inbound & outbound), gateway và khả năng quan sát tập trung ở tầng nền tảng.
+**AgentCore Harness trên Amazon Bedrock** là một mô hình vận hành AI agent chuẩn doanh nghiệp: mỗi phòng ban tự định nghĩa “khung xương” agent theo nghiệp vụ phụ trách, đồng thời vẫn giữ vững cách ly phiên, kiểm soát quyền hai chiều (inbound & outbound), gateway và khả năng quan sát tập trung ở tầng nền tảng.
 
 ---
 

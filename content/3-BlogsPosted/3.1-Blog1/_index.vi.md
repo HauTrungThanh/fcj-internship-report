@@ -12,15 +12,15 @@ pre: " <b> 3.1. </b> "
 > **Ngày đăng:** 28/11/2026  
 > **Bài viết gốc trên AWS Study Group:** [Xem bài đăng trên Facebook](https://www.facebook.com/groups/awsstudygroupfcj/permalink/2352575125507446/)
 
-Chào mọi người, gần đây mình có làm một dự án nhỏ mô phỏng hệ thống đặt vé sự kiện / săn voucher giờ cao điểm trên AWS. Lúc test một mình hay chạy thử với vài chục người thì hệ thống mượt như mơ. Nhưng vừa giả lập vài trăm người bấm **"Đặt vé"** cùng một lúc, một chuyện khá ngược đời xảy ra: **AWS Lambda vẫn chạy phà phà, còn con Database phía sau (Amazon RDS PostgreSQL) thì lăn ra "ngất xỉu" với lỗi `Too many connections`.**
+Tác giả thực hiện một dự án nhỏ mô phỏng hệ thống đặt vé sự kiện / săn voucher giờ cao điểm trên AWS. Khi thử với một người dùng hoặc vài chục người thì hệ thống mượt như mơ. Nhưng vừa giả lập vài trăm người bấm **"Đặt vé"** cùng một lúc, một chuyện khá ngược đời xảy ra: **AWS Lambda vẫn chạy phà phà, còn con Database phía sau (Amazon RDS PostgreSQL) thì lăn ra "ngất xỉu" với lỗi `Too many connections`.**
 
-Ngồi tìm hiểu lại cách hoạt động của các dịch vụ AWS, mình mới ngộ ra lý do và thiết kế lại toàn bộ luồng xử lý. Nay viết lại thật dễ hiểu để chia sẻ cho anh em nào đang làm đồ án hoặc mới tiếp cận Serverless đỡ vấp phải vết xe đổ giống mình.
+Sau khi tìm hiểu cách các dịch vụ AWS hoạt động, tác giả xác định nguyên nhân và thiết kế lại luồng xử lý. Bài viết chia sẻ kinh nghiệm này với người đang làm đồ án hoặc mới tiếp cận Serverless.
 
 ---
 
 ### 1. Tại sao hệ thống ban đầu lại sập?
 
-Ban đầu mình làm theo cách cơ bản nhất ai cũng hay dùng:
+Ban đầu tác giả làm theo cách cơ bản nhất ai cũng hay dùng:
 
 `Người dùng -> API Gateway -> AWS Lambda -> RDS PostgreSQL`
 
@@ -36,9 +36,9 @@ Khi 500 khách cùng ùa vào lúc 12h trưa, **3 thảm họa** lập tức x�
 
 ---
 
-### 2. Cách mình thiết kế lại trên AWS: Cho khách xếp hàng trật tự
+### 2. Cách tác giả thiết kế lại trên AWS: Cho khách xếp hàng trật tự
 
-Thay vì để cả nghìn người ùa thẳng vào quầy, mình chuyển sang cơ chế xếp hàng xử lý lần lượt:
+Thay vì để cả nghìn người ùa thẳng vào quầy, tác giả chuyển sang cơ chế xếp hàng xử lý lần lượt:
 
 `Người dùng -> API Gateway (đẩy thẳng vào hàng đợi) -> SQS FIFO -> Lambda Worker (tối đa 10 luồng) -> Step Functions (DynamoDB -> RDS -> Thanh toán)`
 
@@ -48,17 +48,17 @@ Mỗi thành phần trong sơ đồ giải quyết đúng 1 nỗi đau ở trên
 
 #### Bước 1: Mở quầy phát số thứ tự bằng SQS + giới hạn 10 nhân viên Lambda (Tiết kiệm tiền hơn RDS Proxy)
 * Bình thường, AWS có dịch vụ **Amazon RDS Proxy** đứng giữa để gom kết nối cho đỡ quá tải Database. Nhưng RDS Proxy tính phí cố định theo giờ chạy, với đồ án sinh viên chạy 24/7 thì hơi "xót ví".
-* Cách rẻ hơn rất nhiều: đặt một hàng đợi **Amazon SQS** làm nơi xếp hàng. Mình nối thẳng **API Gateway vào SQS** (Direct Integration, không cần qua Lambda trung gian). Khi khách bấm "Đặt vé", hệ thống nhận yêu cầu bỏ vào hàng đợi rồi báo ngay cho khách *"Đã tiếp nhận yêu cầu, bạn chờ chút nhé"* (mã `202 Accepted`).
-* Ở đầu ra của hàng đợi, mình cài thông số `MaximumConcurrency = 10` cho **Lambda Worker**. Nghĩa là dù ngoài kia có 10.000 người bấm mua cùng lúc, cùng một thời điểm cũng chỉ có tối đa 10 nhân viên Lambda bước vào làm việc với RDS. Anh pha chế RDS từ đó sống khỏe, không bao giờ còn lỗi quá tải kết nối.
+* Cách rẻ hơn rất nhiều: đặt một hàng đợi **Amazon SQS** làm nơi xếp hàng. Tác giả nối thẳng **API Gateway vào SQS** (Direct Integration, không cần qua Lambda trung gian). Khi khách bấm "Đặt vé", hệ thống nhận yêu cầu bỏ vào hàng đợi rồi báo ngay cho khách *"Đã tiếp nhận yêu cầu, bạn chờ chút nhé"* (mã `202 Accepted`).
+* Ở đầu ra của hàng đợi, tác giả cài thông số `MaximumConcurrency = 10` cho **Lambda Worker**. Nghĩa là dù ngoài kia có 10.000 người bấm mua cùng lúc, cùng một thời điểm cũng chỉ có tối đa 10 nhân viên Lambda bước vào làm việc với RDS. Anh pha chế RDS từ đó sống khỏe, không bao giờ còn lỗi quá tải kết nối.
 
 #### Bước 2: Chặn khách "bấm điên cuồng" bằng SQS FIFO và trừ vé an toàn trên DynamoDB
-* Khi web hơi lag, người dùng hay có thói quen bấm nút "Mua ngay" 5 lần liên tiếp. Để không bị tạo 5 đơn trùng nhau, mình dùng **SQS FIFO** và gắn mã chống trùng lặp (`MessageDeduplicationId = user_id + "_" + event_id`). Trong vòng 5 phút, nếu cùng một người bấm nhiều lần, hàng đợi tự động gạt bỏ các lần bấm dư ngay từ cửa.
+* Khi web hơi lag, người dùng hay có thói quen bấm nút "Mua ngay" 5 lần liên tiếp. Để không bị tạo 5 đơn trùng nhau, tác giả dùng **SQS FIFO** và gắn mã chống trùng lặp (`MessageDeduplicationId = user_id + "_" + event_id`). Trong vòng 5 phút, nếu cùng một người bấm nhiều lần, hàng đợi tự động gạt bỏ các lần bấm dư ngay từ cửa.
 * **Mẹo nhỏ tránh tự bóp băng thông:** Khi cấu hình SQS FIFO có một mục tên là `MessageGroupId` (gom nhóm xếp hàng). **Đừng đặt `MessageGroupId = event_id`**, vì làm vậy cả 1.000 người mua vé của cùng 1 sự kiện sẽ bị ép xếp chung 1 hàng dọc, mỗi lần chỉ xử lý được đúng 1 người (làm phí mất 10 luồng Lambda). Hãy đặt **`MessageGroupId = user_id`** — như vậy các thao tác của cùng 1 người vẫn giữ đúng thứ tự, còn 10 người khác nhau vẫn được 10 Lambda xử lý song song cực nhanh.
-* Còn để không bao giờ bị bán lố vé, mình không đếm vé trên RDS mà đưa con số tồn kho (`remaining_tickets`) sang **Amazon DynamoDB**. Thay vì đọc rồi mới trừ, mình dùng 1 lệnh duy nhất vừa kiểm tra vừa trừ (`UpdateItem` kèm `ConditionExpression: "remaining_tickets >= :qty"`). DynamoDB tự khóa ở tầng lưu trữ: nếu vé đã về 0, người đến sau bị từ chối ngay lập tức, không bao giờ có chuyện âm kho.
+* Còn để không bao giờ bị bán lố vé, tác giả không đếm vé trên RDS mà đưa con số tồn kho (`remaining_tickets`) sang **Amazon DynamoDB**. Thay vì đọc rồi mới trừ, tác giả dùng 1 lệnh duy nhất vừa kiểm tra vừa trừ (`UpdateItem` kèm `ConditionExpression: "remaining_tickets >= :qty"`). DynamoDB tự khóa ở tầng lưu trữ: nếu vé đã về 0, người đến sau bị từ chối ngay lập tức, không bao giờ có chuyện âm kho.
 
 #### Bước 3: Thuê "người quản lý quy trình" AWS Step Functions để tự động hoàn tác khi lỗi
-* Với luồng 3 bước có liên quan đến tiền bạc: **(1) Trừ vé trên DynamoDB -> (2) Lưu đơn vào RDS -> (3) Thanh toán**, mình dùng **AWS Step Functions (Standard Workflow)**. Mình chọn loại **Standard** (chứ không chọn Express) vì Standard đảm bảo mỗi đơn hàng chạy đúng 1 lần duy nhất (*Exactly-once*), không lo khách bị trừ tiền 2 lần, lại có giao diện xem lại lịch sử cực dễ.
-* Cái hay nhất của Step Functions là tính năng tự động hoàn tác (**Saga Pattern**): ở mỗi bước mình chỉ cần cài nhánh `Catch` (bắt lỗi). Nếu bước Thanh toán bị lỗi, Step Functions tự động chạy ngược lại quy trình: **Hủy đơn trong RDS -> Cộng trả lại 1 vé vào DynamoDB -> Nhắn báo lỗi cho khách (qua SNS)**. Mọi đường đi nước bước đều hiện thành sơ đồ màu xanh/đỏ rõ ràng trên màn hình AWS, tìm lỗi nhanh hơn rất nhiều so với ngồi mò từng dòng log.
+* Với luồng 3 bước có liên quan đến tiền bạc: **(1) Trừ vé trên DynamoDB -> (2) Lưu đơn vào RDS -> (3) Thanh toán**, tác giả dùng **AWS Step Functions (Standard Workflow)**. Tác giả chọn loại **Standard** (chứ không chọn Express) vì Standard đảm bảo mỗi đơn hàng chạy đúng 1 lần duy nhất (*Exactly-once*), không lo khách bị trừ tiền 2 lần, lại có giao diện xem lại lịch sử cực dễ.
+* Cái hay nhất của Step Functions là tính năng tự động hoàn tác (**Saga Pattern**): ở mỗi bước tác giả cài nhánh `Catch` (bắt lỗi). Nếu bước Thanh toán bị lỗi, Step Functions tự động chạy ngược lại quy trình: **Hủy đơn trong RDS -> Cộng trả lại 1 vé vào DynamoDB -> Nhắn báo lỗi cho khách (qua SNS)**. Mọi đường đi nước bước đều hiện thành sơ đồ màu xanh/đỏ rõ ràng trên màn hình AWS, tìm lỗi nhanh hơn rất nhiều so với ngồi mò từng dòng log.
 
 ---
 

@@ -12,7 +12,7 @@ pre: " <b> 3.2. </b> "
 > **Ngày đăng:** 29/11/2026  
 > **Bài viết gốc trên AWS Study Group:** [Xem bài đăng trên Facebook](https://www.facebook.com/groups/awsstudygroupfcj/permalink/2353352982096327/)
 
-Khi tìm hiểu IAM, mình thấy việc tạo User, Role rồi gắn Policy mới giải quyết phần đầu của bài toán. Với doanh nghiệp có nhiều phòng ban và AWS Account, câu hỏi khó hơn là: làm sao để **Development** triển khai ứng dụng mà không chạm nhầm Production, **Finance** xem chi phí mà không đọc dữ liệu khách hàng, còn **Security** kiểm tra hệ thống mà không cần giữ quyền quản trị mọi thứ?
+Khi tìm hiểu IAM, em thấy việc tạo User, Role rồi gắn Policy mới giải quyết phần đầu của bài toán. Với doanh nghiệp có nhiều phòng ban và AWS Account, câu hỏi khó hơn là: làm sao để **Development** triển khai ứng dụng mà không chạm nhầm Production, **Finance** xem chi phí mà không đọc dữ liệu khách hàng, còn **Security** kiểm tra hệ thống mà không cần giữ quyền quản trị mọi thứ?
 
 Nếu mọi yêu cầu đều chờ đội quản trị cấp quyền, công việc dễ bị chậm. Nhưng cấp `AdministratorAccess` cho tất cả lại tạo khoảng trống bảo mật. Qua việc nghiên cứu tài liệu AWS, hướng thiết kế phù hợp là **quản trị tập trung những giới hạn chung, đồng thời phân quyền thực thi cho từng team** (*Centralized Governance, Decentralized Execution*).
 

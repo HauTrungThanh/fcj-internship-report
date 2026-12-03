@@ -8,7 +8,7 @@ pre: " <b> 5. </b> "
 
 # Tự triển khai Match JD-CV
 
-Từ repo công khai **Match-JD-CV**, bạn sẽ chạy website trên máy, tự tạo hạ tầng AWS và mở website bằng URL của chính mình. Sau đó, nộp một CV mẫu và thử xử lý đơn với vai trò HR.
+Từ repo công khai **Match-JD-CV**, bạn sẽ chạy website trên máy, tự tạo hạ tầng AWS và mở website bằng URL do bạn tạo. Sau đó, nộp một CV mẫu và thử xử lý đơn với vai trò HR.
 
 1. [Tổng quan và tiêu chí hoàn thành]({{< relref "5-Workshop/5.1-Overview" >}})
 2. [Cài công cụ và chuẩn bị tài khoản]({{< relref "5-Workshop/5.2-Prerequisites" >}})

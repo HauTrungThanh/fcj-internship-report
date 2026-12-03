@@ -24,7 +24,7 @@ Kiểm tra lại từ bản sao sạch của commit **0dd11ef**: cài dependency
 
 ### 5.5.1. Tổng quan dự toán chi phí
 
-Để người xem dễ hình dung chi phí, mình tách số AWS đã ghi nhận khỏi phần dự toán. Mức **2,08 USD/tháng** được nhập vào **AWS Pricing Calculator ngày 30/11/2026**, tại **Asia Pacific (Singapore), `ap-southeast-1`**, theo giá **On-Demand**, đơn vị **USD**; chưa trừ Free Tier, credit hay thuế. Đây là profile có bật review bất đồng bộ, không phải mặc định của template repo mới và cũng không phải hóa đơn.
+Để người xem dễ hình dung chi phí, em tách số AWS đã ghi nhận khỏi phần dự toán. Mức **2,08 USD/tháng** được nhập vào **AWS Pricing Calculator ngày 30/11/2026**, tại **Asia Pacific (Singapore), `ap-southeast-1`**, theo giá **On-Demand**, đơn vị **USD**; chưa trừ Free Tier, credit hay thuế. Đây là profile có bật review bất đồng bộ, không phải mặc định của template repo mới và cũng không phải hóa đơn.
 
 | Phạm vi | Thành phần |
 |---|---|
