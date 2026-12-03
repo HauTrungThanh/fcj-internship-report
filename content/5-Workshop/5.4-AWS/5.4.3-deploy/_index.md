@@ -17,27 +17,37 @@ Open that bucket, select the **Objects** tab, then click **Upload** in the top r
 
 ![2. Open the upload page from the Objects tab](../../../images/jd-match-cv/workshop/annotated/5-4-3-2-open-upload.png)
 
-On the **Upload** page, click **Add files**. In the file picker, open **Match-JD-CV → .aws-build** and select **jd-match-cv-lambda.zip**. Check that **Destination** shows the artifact bucket you selected, then click **Upload** in the bottom right.
+On the **Upload** page, click **Add files** to open the file picker.
 
-![3. Check the ZIP file and destination before uploading](../../../images/jd-match-cv/workshop/annotated/5-4-3-3-confirm-and-upload-zip.png)
+![3. Choose Add files on the Upload page](../../../images/jd-match-cv/workshop/annotated/5-4-3-3-add-files.png)
+
+In the file picker, open **Match-JD-CV → .aws-build** and select **jd-match-cv-lambda.zip**. Return to the **Upload** page, confirm that **Destination** is the artifact bucket you selected, then click **Upload** in the bottom right.
+
+![4. Check the ZIP file and destination before uploading](../../../images/jd-match-cv/workshop/annotated/5-4-3-4-confirm-and-upload-zip.png)
 
 Wait for **Upload succeeded**. Confirm **1 file, 23.1 MB (100.00%)** and **0 files failed**, then click **Close** to return to the bucket.
 
-![4. Confirm the upload succeeded and close the status page](../../../images/jd-match-cv/workshop/annotated/5-4-3-4-upload-succeeded.png)
+![5. Confirm the upload succeeded and close the status page](../../../images/jd-match-cv/workshop/annotated/5-4-3-5-upload-succeeded.png)
 
 In the **Objects** tab, confirm that **jd-match-cv-lambda.zip** appears in the list. Click the file name to open its details.
 
-![5. Open the ZIP in the Objects list](../../../images/jd-match-cv/workshop/annotated/5-4-3-5-open-uploaded-zip.png)
+![6. Open the ZIP in the Objects list](../../../images/jd-match-cv/workshop/annotated/5-4-3-6-open-uploaded-zip.png)
 
 On the ZIP details page, click **Copy S3 URI**. Use this URI for both **CodeUri** entries in step 2; do not use **Object URL**.
 
-![6. Copy S3 URI button and URI value on the object details page](../../../images/jd-match-cv/workshop/annotated/5-4-3-6-copy-s3-uri.png)
+![7. Copy S3 URI button and URI value on the object details page](../../../images/jd-match-cv/workshop/annotated/5-4-3-7-copy-s3-uri.png)
 
 ### 2. Paste the S3 URI into the template
 
 In File Explorer, open **Match-JD-CV → infra**. Open **template.yaml** in Notepad or VS Code, then save a copy in the same folder as **template.console.yaml**. In Notepad, choose **Save as type: All files** so the file does not get a **.txt** extension.
 
-Use the S3 URI copied in step 1. In **template.console.yaml**, find **ApiFunction → Properties → CodeUri** and paste the URI after **CodeUri:**, replacing the existing value. Repeat for **ReviewWorker → Properties → CodeUri**, using the same copied URI. Keep **CodeUri:** and the indentation unchanged, then save the file.
+Use the S3 URI copied in step 1. In **template.console.yaml**, find **ApiFunction → Properties → CodeUri** and replace its current value with the copied URI. Keep **CodeUri:** and the indentation unchanged.
+
+![1. Paste the S3 URI into ApiFunction CodeUri](../../../images/jd-match-cv/workshop/annotated/5-4-3-2a-api-function-codeuri.png)
+
+Repeat for **ReviewWorker → Properties → CodeUri**, using the same S3 URI copied in step 1. Keep **CodeUri:** and the indentation unchanged, then save **template.console.yaml**.
+
+![2. Paste the same S3 URI into ReviewWorker CodeUri](../../../images/jd-match-cv/workshop/annotated/5-4-3-2b-review-worker-codeuri.png)
 
 ### 3. Create the website stack
 

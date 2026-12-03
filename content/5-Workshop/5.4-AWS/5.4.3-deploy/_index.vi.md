@@ -17,27 +17,37 @@ Mở bucket đó, chọn tab **Objects**, rồi bấm **Upload** ở góc trên 
 
 ![2. Mở trang tải tệp từ tab Objects](../../../../images/jd-match-cv/workshop/annotated/5-4-3-2-open-upload.png)
 
-Tại trang **Upload**, bấm **Add files**. Trong cửa sổ chọn tệp, mở **Match-JD-CV → .aws-build**, chọn **jd-match-cv-lambda.zip**. Kiểm tra **Destination** là bucket artifact vừa chọn, rồi bấm **Upload** ở góc dưới bên phải.
+Tại trang **Upload**, bấm **Add files** để mở cửa sổ chọn tệp.
 
-![3. Kiểm tra tệp ZIP và nơi nhận trước khi tải lên](../../../../images/jd-match-cv/workshop/annotated/5-4-3-3-confirm-and-upload-zip.png)
+![3. Chọn Add files trên trang Upload](../../../../images/jd-match-cv/workshop/annotated/5-4-3-3-add-files.png)
+
+Trong cửa sổ chọn tệp, mở **Match-JD-CV → .aws-build** và chọn **jd-match-cv-lambda.zip**. Trở lại trang **Upload**, kiểm tra **Destination** là bucket artifact vừa chọn, rồi bấm **Upload** ở góc dưới bên phải.
+
+![4. Kiểm tra tệp ZIP và nơi nhận trước khi tải lên](../../../../images/jd-match-cv/workshop/annotated/5-4-3-4-confirm-and-upload-zip.png)
 
 Chờ thông báo **Upload succeeded**. Xác nhận có **1 file, 23.1 MB (100.00%)** và **0 files failed**, rồi bấm **Close** để quay lại bucket.
 
-![4. Xác nhận tải lên thành công rồi đóng trang trạng thái](../../../../images/jd-match-cv/workshop/annotated/5-4-3-4-upload-succeeded.png)
+![5. Xác nhận tải lên thành công rồi đóng trang trạng thái](../../../../images/jd-match-cv/workshop/annotated/5-4-3-5-upload-succeeded.png)
 
 Trong tab **Objects**, xác nhận danh sách có **jd-match-cv-lambda.zip**. Bấm tên tệp để mở chi tiết.
 
-![5. Mở tệp ZIP trong danh sách Objects](../../../../images/jd-match-cv/workshop/annotated/5-4-3-5-open-uploaded-zip.png)
+![6. Mở tệp ZIP trong danh sách Objects](../../../../images/jd-match-cv/workshop/annotated/5-4-3-6-open-uploaded-zip.png)
 
 Trên trang chi tiết tệp ZIP, bấm **Copy S3 URI** để sao chép URI. Dùng URI này cho cả hai dòng **CodeUri** ở bước 2; không dùng **Object URL**.
 
-![6. Nút Copy S3 URI và giá trị S3 URI trên trang chi tiết tệp](../../../../images/jd-match-cv/workshop/annotated/5-4-3-6-copy-s3-uri.png)
+![7. Nút Copy S3 URI và giá trị S3 URI trên trang chi tiết tệp](../../../../images/jd-match-cv/workshop/annotated/5-4-3-7-copy-s3-uri.png)
 
 ### 2. Dán S3 URI vào template
 
 Trong File Explorer, mở **Match-JD-CV → infra**. Mở **template.yaml** bằng Notepad hoặc VS Code, rồi lưu bản sao cùng thư mục với tên **template.console.yaml**. Nếu dùng Notepad, chọn **Save as type: All files** để tệp không bị thêm đuôi **.txt**.
 
-Dùng S3 URI đã sao chép ở bước 1. Trong **template.console.yaml**, tìm **ApiFunction → Properties → CodeUri** và dán URI vào sau **CodeUri:**, thay giá trị hiện có. Làm tương tự với **ReviewWorker → Properties → CodeUri**, dùng cùng URI đã sao chép. Giữ nguyên **CodeUri:** và khoảng trắng đầu dòng, rồi lưu tệp.
+Dùng S3 URI đã sao chép ở bước 1. Trong **template.console.yaml**, tìm **ApiFunction → Properties → CodeUri** và thay giá trị hiện có bằng URI đã sao chép. Giữ nguyên **CodeUri:** và khoảng trắng đầu dòng.
+
+![1. Dán S3 URI vào CodeUri của ApiFunction](../../../../images/jd-match-cv/workshop/annotated/5-4-3-2a-api-function-codeuri.png)
+
+Làm tương tự với **ReviewWorker → Properties → CodeUri**, dùng cùng S3 URI đã sao chép ở bước 1. Giữ nguyên **CodeUri:** và khoảng trắng đầu dòng, rồi lưu **template.console.yaml**.
+
+![2. Dán cùng S3 URI vào CodeUri của ReviewWorker](../../../../images/jd-match-cv/workshop/annotated/5-4-3-2b-review-worker-codeuri.png)
 
 ### 3. Tạo stack website
 
