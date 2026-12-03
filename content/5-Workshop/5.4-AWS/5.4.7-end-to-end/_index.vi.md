@@ -23,7 +23,11 @@ Nếu cần tài khoản khác, bấm **Đăng ký** ở cuối form. Nhập h�
 
 ![Điền form rồi tạo tài khoản ứng viên](../../../../images/jd-match-cv/workshop/annotated/5-4-8-register-flow.png)
 
-Mở ảnh đại diện trên thanh trên cùng để vào **Hồ sơ cá nhân**. Trong **Thư viện CV**, chọn **Thêm CV PDF hoặc DOCX**, rồi chọn **cv-mau.pdf** trên máy. Khi thấy tên tệp trong danh sách, có thể mở PDF bằng trình xem PDF của trình duyệt qua **Xem CV** nếu giao diện có nút này.
+Bấm ảnh đại diện trên thanh trên cùng để mở **Hồ sơ cá nhân**.
+
+![Vị trí ảnh đại diện trên thanh trên cùng để mở hồ sơ cá nhân](../../../../images/jd-match-cv/workshop/annotated/5-4-7-open-candidate-profile.png)
+
+Trong **Thư viện CV**, chọn **Thêm CV PDF hoặc DOCX**, rồi chọn **cv-mau.pdf** trên máy. Khi thấy tên tệp trong danh sách, có thể mở PDF bằng trình xem PDF của trình duyệt qua **Xem CV** nếu giao diện có nút này.
 
 ![Vị trí Thư viện CV trong hồ sơ cá nhân](../../../../images/jd-match-cv/workshop/annotated/5-4-8-p03-cv-library-context.png)
 

@@ -23,7 +23,11 @@ If you need another account, choose **Đăng ký** (Register) at the bottom of t
 
 ![Fill out the form, then create a candidate account](../../../images/jd-match-cv/workshop/annotated/5-4-8-register-flow.png)
 
-Open the top bar avatar to enter **Hồ sơ cá nhân** (Personal profile). In **Thư viện CV** (CV library), choose **Thêm CV PDF hoặc DOCX** (Add PDF or DOCX CV) and select **cv-mau.pdf**. When the file appears in the list, **Xem CV** (View CV), if present, opens a PDF in the browser viewer.
+Click your avatar in the top bar to open **Hồ sơ cá nhân** (Personal profile).
+
+![Avatar in the top bar that opens the personal profile](../../../images/jd-match-cv/workshop/annotated/5-4-7-open-candidate-profile.png)
+
+In **Thư viện CV** (CV library), choose **Thêm CV PDF hoặc DOCX** (Add PDF or DOCX CV) and select **cv-mau.pdf**. When the file appears in the list, **Xem CV** (View CV), if present, opens a PDF in the browser viewer.
 
 ![The CV library within the personal profile](../../../images/jd-match-cv/workshop/annotated/5-4-8-p03-cv-library-context.png)
 
