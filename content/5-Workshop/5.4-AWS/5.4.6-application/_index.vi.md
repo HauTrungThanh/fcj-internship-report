@@ -18,7 +18,13 @@ Khi thấy **seeded: true** và số **jobs** lớn hơn 0, mở tệp **.local 
 
 ### 2. Mở URL của lab
 
-Trong PowerShell, chạy **Start-Process $Website**, hoặc mở **CloudFormation → stack ứng dụng → Outputs** rồi bấm **FunctionUrl**. Trang chủ mở trên HTTPS.
+Trong PowerShell, mở URL đã lưu:
+
+```powershell
+Start-Process $Website
+```
+
+Hoặc mở **CloudFormation → stack ứng dụng → Outputs** rồi bấm **FunctionUrl**. Trang chủ mở trên HTTPS.
 
 ![Vị trí mục Việc làm trên trang chủ](../../../../images/jd-match-cv/workshop/annotated/5-4-6-home.png)
 

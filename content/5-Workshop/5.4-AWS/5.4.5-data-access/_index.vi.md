@@ -14,17 +14,30 @@ Trong **CloudFormation → Stacks**, chọn **stack ứng dụng** vừa tạo, 
 
 ### 2. Lưu các đầu ra vào PowerShell
 
-Ở cùng cửa sổ PowerShell, chạy:
+Đứng trong cùng cửa sổ PowerShell, đọc **Outputs** của stack ứng dụng. Nếu AWS báo lỗi, kiểm tra lại tên stack, profile và region trước khi chạy tiếp.
 
 ```powershell
-function Get-LabOutput($Key) {
-    $value = aws cloudformation describe-stacks --stack-name $AppStack --query "Stacks[0].Outputs[?OutputKey=='$Key'].OutputValue | [0]" --output text --no-cli-pager
-    if ($LASTEXITCODE -ne 0 -or -not $value -or $value -eq 'None') { throw "Missing stack output: $Key" }
-    $value
-}
-$Table = Get-LabOutput 'TableName'
-$CvBucket = Get-LabOutput 'CvBucketName'
-$Website = Get-LabOutput 'FunctionUrl'
+$LabOutputs = (aws cloudformation describe-stacks --stack-name $AppStack --region $env:AWS_REGION --query 'Stacks[0].Outputs' --output json --no-cli-pager | Out-String) | ConvertFrom-Json
+```
+
+Gán từng đầu ra vào một biến riêng:
+
+```powershell
+$Table = ($LabOutputs | Where-Object OutputKey -eq 'TableName').OutputValue
+```
+
+```powershell
+$CvBucket = ($LabOutputs | Where-Object OutputKey -eq 'CvBucketName').OutputValue
+```
+
+```powershell
+$Website = ($LabOutputs | Where-Object OutputKey -eq 'FunctionUrl').OutputValue
+```
+
+Kiểm tra cả ba biến đều có giá trị trước khi sang 5.4.6:
+
+```powershell
+Get-Variable -Name Table,CvBucket,Website | Format-Table Name,Value -AutoSize
 ```
 
 Giữ lại ba biến cho [5.4.6 — Nạp dữ liệu và mở website]({{< relref "5-Workshop/5.4-AWS/5.4.6-application" >}}).

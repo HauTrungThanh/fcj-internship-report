@@ -12,7 +12,13 @@ Trong **Match-JD-CV**, chạy từng dòng. Nếu chưa cài dependency ở [5.3
 
 ```powershell
 npm.cmd run build
+```
+
+```powershell
 npm.cmd run package:aws
+```
+
+```powershell
 sam validate --lint --template-file infra/template.yaml --region $env:AWS_REGION
 ```
 
@@ -20,11 +26,19 @@ Bước build tạo **dist**. **package:aws** đóng gói giao diện, backend v
 
 ### 2. Kiểm tra thêm khi muốn sửa mã
 
-Chạy **npm.cmd run check** để kiểm tra lint, TypeScript, test và build.
+Chạy `npm.cmd run check` để kiểm tra lint, TypeScript, test và build.
+
+```powershell
+npm.cmd run check
+```
 
 ![Đọc số bài kiểm thử đạt và thất bại](../../../../images/jd-match-cv/workshop/annotated/5-4-2-a-check-test-summary-2026-12-02.png)
 
-Chạy **npm.cmd run check:security** để rà các mẫu rủi ro trong source. Xem **findings**; kết quả ảnh thuộc lần chạy của nhóm.
+Chạy `npm.cmd run check:security` để rà các mẫu rủi ro trong source. Xem **findings**; kết quả ảnh thuộc lần chạy của nhóm.
+
+```powershell
+npm.cmd run check:security
+```
 
 ![Vị trí xem findings](../../../../images/jd-match-cv/workshop/annotated/5-4-2-b-security-check-2026-12-02.png)
 

@@ -10,9 +10,21 @@ pre: " <b> 5.4.1. </b> "
 
 ```powershell
 git --version
+```
+
+```powershell
 node --version
+```
+
+```powershell
 npm.cmd --version
+```
+
+```powershell
 aws --version
+```
+
+```powershell
 sam --version
 ```
 
@@ -22,12 +34,33 @@ sam --version
 
 ### 2. Chọn thông tin đăng nhập AWS
 
-Nếu tổ chức dùng IAM Identity Center, chạy **aws configure sso --profile jdmatch-lab**, nhập URL/region SSO do quản trị viên cấp và chọn account/role lab; sau đó chạy **aws sso login --profile jdmatch-lab**. Nếu đã có profile triển khai được cấp sẵn, dùng tên profile đó thay cho **jdmatch-lab**. Dùng phiên PowerShell sạch, không nạp khóa từ một tài khoản khác.
+Nếu tổ chức dùng IAM Identity Center và chưa có profile lab, cấu hình **jdmatch-lab** rồi nhập URL và region SSO do quản trị viên cấp. Chọn account và role của lab khi được hỏi.
+
+```powershell
+aws configure sso --profile jdmatch-lab
+```
+
+Đăng nhập với profile SSO vừa cấu hình. Nếu đã có profile SSO, dùng tên profile của bạn trong lệnh sau.
+
+```powershell
+aws sso login --profile jdmatch-lab
+```
+
+Nếu đã được cấp profile dùng phương thức khác, chuyển thẳng tới bước đặt biến. Thay **jdmatch-lab** bằng đúng tên profile bạn dùng. Sao chép từng khung vào **cùng cửa sổ PowerShell**; mở cửa sổ mới sẽ phải đặt lại các biến.
 
 ```powershell
 $env:AWS_PROFILE = 'jdmatch-lab'
+```
+
+```powershell
 $env:AWS_REGION = 'ap-southeast-1'
+```
+
+```powershell
 $env:AWS_DEFAULT_REGION = $env:AWS_REGION
+```
+
+```powershell
 aws sts get-caller-identity --no-cli-pager
 ```
 
@@ -37,7 +70,13 @@ aws sts get-caller-identity --no-cli-pager
 
 ```powershell
 $ArtifactStack = 'jd-match-cv-artifacts'
+```
+
+```powershell
 $AppStack = 'jd-match-cv-demo'
+```
+
+```powershell
 $AdminEmail = 'hr.admin@jdmatch.example'
 ```
 

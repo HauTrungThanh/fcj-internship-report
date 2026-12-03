@@ -18,7 +18,13 @@ Once you see **seeded: true** and a positive **jobs** count, open **.local → a
 
 ### 2. Open your lab URL
 
-In PowerShell, run **Start-Process $Website**, or in **CloudFormation → application stack → Outputs**, open **FunctionUrl**. The homepage opens over HTTPS.
+In PowerShell, open the URL you saved:
+
+```powershell
+Start-Process $Website
+```
+
+Alternatively, open **CloudFormation → application stack → Outputs → FunctionUrl**. The homepage opens over HTTPS.
 
 ![Location of the Jobs link on the homepage](../../../images/jd-match-cv/workshop/annotated/5-4-6-home.png)
 

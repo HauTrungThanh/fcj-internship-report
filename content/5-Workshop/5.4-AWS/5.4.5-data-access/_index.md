@@ -14,17 +14,30 @@ Go to **CloudFormation → Stacks**, select the **application stack** you create
 
 ### 2. Capture the outputs in PowerShell
 
-In the same PowerShell session, run:
+In the same PowerShell window, read the application stack's **Outputs**. If AWS reports an error, verify the stack name, profile and region before continuing.
 
 ```powershell
-function Get-LabOutput($Key) {
-    $value = aws cloudformation describe-stacks --stack-name $AppStack --query "Stacks[0].Outputs[?OutputKey=='$Key'].OutputValue | [0]" --output text --no-cli-pager
-    if ($LASTEXITCODE -ne 0 -or -not $value -or $value -eq 'None') { throw "Missing stack output: $Key" }
-    $value
-}
-$Table = Get-LabOutput 'TableName'
-$CvBucket = Get-LabOutput 'CvBucketName'
-$Website = Get-LabOutput 'FunctionUrl'
+$LabOutputs = (aws cloudformation describe-stacks --stack-name $AppStack --region $env:AWS_REGION --query 'Stacks[0].Outputs' --output json --no-cli-pager | Out-String) | ConvertFrom-Json
+```
+
+Assign each output to its own variable:
+
+```powershell
+$Table = ($LabOutputs | Where-Object OutputKey -eq 'TableName').OutputValue
+```
+
+```powershell
+$CvBucket = ($LabOutputs | Where-Object OutputKey -eq 'CvBucketName').OutputValue
+```
+
+```powershell
+$Website = ($LabOutputs | Where-Object OutputKey -eq 'FunctionUrl').OutputValue
+```
+
+Check that all three variables have values before moving to 5.4.6:
+
+```powershell
+Get-Variable -Name Table,CvBucket,Website | Format-Table Name,Value -AutoSize
 ```
 
 Keep the three variables for [5.4.6 — Load data and open the site]({{< relref "5-Workshop/5.4-AWS/5.4.6-application" >}}).

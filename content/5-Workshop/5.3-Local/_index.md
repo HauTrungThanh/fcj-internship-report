@@ -12,10 +12,25 @@ In **PowerShell**, run each line separately. Replace **$HOME\workshops** with a 
 
 ```powershell
 New-Item -ItemType Directory -Path "$HOME\workshops" -Force
+```
+
+```powershell
 Set-Location "$HOME\workshops"
+```
+
+```powershell
 git clone https://github.com/HauTrungThanh/Match-JD-CV.git
+```
+
+```powershell
 Set-Location Match-JD-CV
+```
+
+```powershell
 git switch --detach 0dd11ef787d884475cca59b8dee3d38e0ce78331
+```
+
+```powershell
 git rev-parse HEAD
 ```
 
@@ -25,6 +40,9 @@ From **Match-JD-CV**, next to **package.json**:
 
 ```powershell
 npm.cmd ci --ignore-scripts
+```
+
+```powershell
 npm.cmd run demo
 ```
 

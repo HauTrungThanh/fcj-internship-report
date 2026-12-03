@@ -10,9 +10,21 @@ pre: " <b> 5.4.1. </b> "
 
 ```powershell
 git --version
+```
+
+```powershell
 node --version
+```
+
+```powershell
 npm.cmd --version
+```
+
+```powershell
 aws --version
+```
+
+```powershell
 sam --version
 ```
 
@@ -22,12 +34,33 @@ The screenshot shows where to read the results. Use **Node.js 22 LTS**, version 
 
 ### 2. Choose your AWS credentials
 
-If your organization uses IAM Identity Center, run **aws configure sso --profile jdmatch-lab**, enter the SSO URL/region from your administrator and select the lab account/role. Then run **aws sso login --profile jdmatch-lab**. If you have a provisioned deployment profile, substitute its name for **jdmatch-lab**. Use a fresh PowerShell session without keys loaded from another account.
+If your organization uses IAM Identity Center and you do not yet have a lab profile, configure **jdmatch-lab**, enter the SSO URL and region provided by your administrator, and select the lab account and role.
+
+```powershell
+aws configure sso --profile jdmatch-lab
+```
+
+Sign in with your SSO profile. If it already exists under another name, substitute that name in the command below.
+
+```powershell
+aws sso login --profile jdmatch-lab
+```
+
+If you already have a profile that uses another sign-in method, go straight to setting the variables. Substitute your actual profile name for **jdmatch-lab**. Copy each block into the **same PowerShell window**; a new window requires setting the variables again.
 
 ```powershell
 $env:AWS_PROFILE = 'jdmatch-lab'
+```
+
+```powershell
 $env:AWS_REGION = 'ap-southeast-1'
+```
+
+```powershell
 $env:AWS_DEFAULT_REGION = $env:AWS_REGION
+```
+
+```powershell
 aws sts get-caller-identity --no-cli-pager
 ```
 
@@ -37,7 +70,13 @@ Match **Account** and **Arn** to your assigned lab account. In **AWS Management 
 
 ```powershell
 $ArtifactStack = 'jd-match-cv-artifacts'
+```
+
+```powershell
 $AppStack = 'jd-match-cv-demo'
+```
+
+```powershell
 $AdminEmail = 'hr.admin@jdmatch.example'
 ```
 
