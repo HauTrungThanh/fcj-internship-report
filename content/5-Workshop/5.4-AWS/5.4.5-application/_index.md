@@ -57,7 +57,9 @@ Wait for **seeded: true** and a positive **jobs** count. For DynamoDB permission
 
 ### 3. Get the sample accounts and open the website
 
-In CloudShell, choose **Actions → Download file**. Enter the path to **app-access.json** shown as **accessFile** in the seed output. Open the downloaded file locally and use **candidate** for the candidate or **recruiter** for HR.
+In the CloudShell seed output, find **`accessFile`** and copy the full path shown there, in the form `.../app-access.json`. Then choose **Actions → Download file**, paste the copied path into the **file path field**, and click **Download**. Use the actual path from the output, including the folders before `app-access.json`.
+
+Open the downloaded file. Use **candidate** for the candidate or **recruiter** for HR.
 
 Return to **CloudFormation → application stack → Outputs** and open **FunctionUrl**. Choose **Việc làm** (Jobs) and search for **Frontend Developer Intern** at **Mạch số Studio**.
 
