@@ -11,9 +11,9 @@ pre: " <b> 5.4.5. </b> "
 
 AWS Console không có form nạp dữ liệu riêng cho ứng dụng. Dùng script dự án trong **AWS CloudShell** để tạo tin, công ty và hai tài khoản mẫu trước khi mở website.
 
-Trong **AWS Console**, dùng cùng tài khoản đã tạo stack và chọn vùng **Asia Pacific (Singapore)**. Bấm biểu tượng **CloudShell (>_)** ở góc trên bên phải thanh công cụ.
+Trong **AWS Console**, dùng cùng tài khoản đã tạo stack và chọn vùng **Asia Pacific (Singapore)**. Trên thanh công cụ, bấm biểu tượng **CloudShell (>_)** ngay bên trái chuông thông báo.
 
-![Vị trí biểu tượng CloudShell trên thanh công cụ AWS Console](../../../../images/jd-match-cv/workshop/annotated/5-4-5-open-cloudshell.png)
+![Biểu tượng CloudShell nằm bên trái chuông thông báo trên thanh công cụ AWS Console](../../../../images/jd-match-cv/workshop/annotated/5-4-5-cloudshell-toolbar.png)
 
 CloudShell chạy trên AWS và không truy cập được thư mục trên máy Windows, ví dụ `D:\FCJ\Match-JD-CV`. Giữ nguyên bản clone trên ổ D:. `~/Match-JD-CV-lab` là thư mục riêng trong CloudShell, dùng để chạy script nạp dữ liệu.
 
