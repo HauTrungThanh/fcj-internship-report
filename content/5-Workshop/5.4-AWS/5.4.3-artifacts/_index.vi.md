@@ -8,7 +8,7 @@ pre: " <b> 5.4.3. </b> "
 
 ### 1. Tạo stack artifact bằng CloudFormation Console
 
-Nếu đã đến **Specify stack details** từ [5.4.1]({{< relref "5-Workshop/5.4-AWS/5.4.1-preparation" >}}), chuyển xuống đoạn **Stack name** bên dưới. Nếu chưa mở form, vào **CloudFormation → Stacks**, bấm **Create stack → With new resources (standard)**.
+Nếu đã đến **Review and create** từ [5.4.1]({{< relref "5-Workshop/5.4-AWS/5.4.1-preparation" >}}), chuyển xuống bước **Review and create** bên dưới. Nếu chưa mở form, vào **CloudFormation → Stacks**, bấm **Create stack → With new resources (standard)**.
 
 ![Nút Create stack ở góc trên bên phải trang Stacks](../../../../images/jd-match-cv/workshop/annotated/5-4-1-open-create-stack.png)
 
@@ -34,7 +34,15 @@ Tại **Specify stack details → Stack name**, nhập tên stack artifact đã 
 jd-match-cv-artifacts
 ```
 
-Bấm **Next**, giữ mặc định ở **Configure stack options** và bấm **Next**. Đến **Review and create**, kiểm tra tên stack và tệp template rồi bấm **Submit**.
+Sau khi nhập **Stack name** ở **Specify stack details**, bấm **Next**. Tại **Configure stack options**, giữ nguyên các tùy chọn mặc định cho stack artifact.
+
+![Mục Configure stack options đang mở trong thanh bên trái](../../../../images/jd-match-cv/workshop/annotated/5-4-1-configure-stack-options.png)
+
+Kéo xuống cuối trang **Configure stack options** rồi bấm **Next** ở góc dưới bên phải để sang **Review and create**.
+
+![Nút Next ở góc dưới bên phải của Configure stack options](../../../../images/jd-match-cv/workshop/annotated/5-4-1-configure-stack-options-next.png)
+
+Đến **Review and create**, kiểm tra tên stack và tệp template rồi bấm **Submit**.
 
 ### 2. Lấy tên bucket do stack tạo
 

@@ -50,4 +50,14 @@ Ghi lại tên mẫu dành cho **stack ứng dụng**. Tên này dùng cho cả 
 jd-match-cv-demo
 ```
 
-Nếu một trong hai tên stack đã tồn tại hoặc tên bảng đã có trong **DynamoDB → Tables**, thêm hậu tố riêng cho cả hai tên, ví dụ **-thuchanh01**, rồi dùng cùng bộ tên ở các mục sau. Bạn có thể giữ tab CloudFormation ở màn **Specify stack details**, làm [5.4.2 — Build và đóng gói trên máy]({{< relref "5-Workshop/5.4-AWS/5.4.2-package" >}}), rồi quay lại [5.4.3 — Tạo stack artifact]({{< relref "5-Workshop/5.4-AWS/5.4.3-artifacts" >}}) để bấm **Submit**.
+Nếu một trong hai tên stack đã tồn tại hoặc tên bảng đã có trong **DynamoDB → Tables**, thêm hậu tố riêng cho cả hai tên, ví dụ **-thuchanh01**, rồi dùng cùng bộ tên ở các mục sau.
+
+Sau khi nhập **Stack name** ở **Specify stack details**, bấm **Next**. Tại **Configure stack options**, giữ nguyên các tùy chọn mặc định cho stack artifact.
+
+![Mục Configure stack options đang mở trong thanh bên trái](../../../../images/jd-match-cv/workshop/annotated/5-4-1-configure-stack-options.png)
+
+Kéo xuống cuối trang **Configure stack options** rồi bấm **Next** ở góc dưới bên phải để sang **Review and create**.
+
+![Nút Next ở góc dưới bên phải của Configure stack options](../../../../images/jd-match-cv/workshop/annotated/5-4-1-configure-stack-options-next.png)
+
+Bạn có thể giữ tab CloudFormation ở màn **Review and create**, làm [5.4.2 — Build và đóng gói trên máy]({{< relref "5-Workshop/5.4-AWS/5.4.2-package" >}}), rồi quay lại [5.4.3 — Tạo stack artifact]({{< relref "5-Workshop/5.4-AWS/5.4.3-artifacts" >}}) để bấm **Submit**.

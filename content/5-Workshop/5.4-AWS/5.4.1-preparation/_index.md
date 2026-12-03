@@ -50,4 +50,14 @@ Keep this example name for the **application stack**. It is used for both **Stac
 jd-match-cv-demo
 ```
 
-If either stack name or the table under **DynamoDB → Tables** already exists, give both stack names a unique suffix such as **-practice01** and reuse those names throughout. You can leave the CloudFormation tab on **Specify stack details**, complete [5.4.2 — Build and package locally]({{< relref "5-Workshop/5.4-AWS/5.4.2-package" >}}), then return to [5.4.3 — Create the artifact stack]({{< relref "5-Workshop/5.4-AWS/5.4.3-artifacts" >}}) to choose **Submit**.
+If either stack name or the table under **DynamoDB → Tables** already exists, give both stack names a unique suffix such as **-practice01** and reuse those names throughout.
+
+After entering **Stack name** on **Specify stack details**, click **Next**. On **Configure stack options**, keep the default settings for the artifact stack.
+
+![Configure stack options is active in the left sidebar](../../../images/jd-match-cv/workshop/annotated/5-4-1-configure-stack-options.png)
+
+Scroll to the bottom of **Configure stack options** and click **Next** in the bottom right to open **Review and create**.
+
+![Next in the bottom right of Configure stack options](../../../images/jd-match-cv/workshop/annotated/5-4-1-configure-stack-options-next.png)
+
+You can leave the CloudFormation tab on **Review and create**, complete [5.4.2 — Build and package locally]({{< relref "5-Workshop/5.4-AWS/5.4.2-package" >}}), then return to [5.4.3 — Create the artifact stack]({{< relref "5-Workshop/5.4-AWS/5.4.3-artifacts" >}}) to choose **Submit**.

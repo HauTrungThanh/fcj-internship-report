@@ -8,7 +8,7 @@ pre: " <b> 5.4.3. </b> "
 
 ### 1. Create the artifact stack in the CloudFormation console
 
-If you reached **Specify stack details** in [5.4.1]({{< relref "5-Workshop/5.4-AWS/5.4.1-preparation" >}}), skip to **Stack name** below. Otherwise, open **CloudFormation → Stacks** and click **Create stack → With new resources (standard)**.
+If you reached **Review and create** in [5.4.1]({{< relref "5-Workshop/5.4-AWS/5.4.1-preparation" >}}), skip to **Review and create** below. Otherwise, open **CloudFormation → Stacks** and click **Create stack → With new resources (standard)**.
 
 ![Create stack in the top right of the Stacks page](../../../images/jd-match-cv/workshop/annotated/5-4-1-open-create-stack.png)
 
@@ -34,7 +34,15 @@ Under **Specify stack details → Stack name**, enter your artifact stack name f
 jd-match-cv-artifacts
 ```
 
-Click **Next**, keep the defaults on **Configure stack options**, then click **Next**. On **Review and create**, check the stack name and template file, then click **Submit**.
+After entering **Stack name** on **Specify stack details**, click **Next**. On **Configure stack options**, keep the default settings for the artifact stack.
+
+![Configure stack options is active in the left sidebar](../../../images/jd-match-cv/workshop/annotated/5-4-1-configure-stack-options.png)
+
+Scroll to the bottom of **Configure stack options** and click **Next** in the bottom right to open **Review and create**.
+
+![Next in the bottom right of Configure stack options](../../../images/jd-match-cv/workshop/annotated/5-4-1-configure-stack-options-next.png)
+
+On **Review and create**, check the stack name and template file, then click **Submit**.
 
 ### 2. Read the bucket name from the stack
 
