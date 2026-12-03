@@ -1,9 +1,10 @@
 ---
 title: "Load sample data and open the AWS site"
 date: 2026-11-30T00:00:00+07:00
-weight: 6
+weight: 5
 chapter: false
-pre: " <b> 5.4.6. </b> "
+aliases: ["../5.4.6-application/"]
+pre: " <b> 5.4.5. </b> "
 ---
 
 ### 1. Open CloudShell in the browser
@@ -40,7 +41,7 @@ mkdir -p .local
 printf '[profile jdmatch-cloudshell]\ncredential_process = env -u AWS_PROFILE -u AWS_DEFAULT_PROFILE -u AWS_CONFIG_FILE aws configure export-credentials --format process\n' > .local/cloudshell-aws-config
 ```
 
-Replace **YOUR_TABLE_NAME** and **YOUR_CV_BUCKET_NAME** with the values from **CloudFormation → Outputs**. The email must match **AdminEmail** from 5.4.4. Run this only against your own lab resources.
+Replace **YOUR_TABLE_NAME** and **YOUR_CV_BUCKET_NAME** with the values from **CloudFormation → Outputs**. The email must match **AdminEmail** from 5.4.3. Run this only against your own lab resources.
 
 ```bash
 AWS_CONFIG_FILE="$PWD/.local/cloudshell-aws-config" AWS_PROFILE=jdmatch-cloudshell AWS_REGION=ap-southeast-1 node scripts/seed-aws.mjs --table 'YOUR_TABLE_NAME' --bucket 'YOUR_CV_BUCKET_NAME' --admin-email 'hr.admin@jdmatch.example' --seed-demo
@@ -56,4 +57,4 @@ Return to **CloudFormation → application stack → Outputs** and open **Functi
 
 ![Location of the search box and job listings](../../../images/jd-match-cv/workshop/annotated/5-4-6-jobs.png)
 
-Next: [5.4.7 — Review flow]({{< relref "5-Workshop/5.4-AWS/5.4.7-worker" >}}) and [5.4.8 — Submit a sample CV]({{< relref "5-Workshop/5.4-AWS/5.4.8-end-to-end" >}}).
+Next: [5.4.6 — Review flow]({{< relref "5-Workshop/5.4-AWS/5.4.6-worker" >}}) and [5.4.7 — Submit a sample CV]({{< relref "5-Workshop/5.4-AWS/5.4.7-end-to-end" >}}).

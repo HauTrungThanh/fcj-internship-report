@@ -1,14 +1,15 @@
 ---
 title: "Tạo stack website từ SAM template"
 date: 2026-12-01T00:00:00+07:00
-weight: 4
+weight: 3
 chapter: false
-pre: " <b> 5.4.4. </b> "
+aliases: ["../5.4.4-deploy/"]
+pre: " <b> 5.4.3. </b> "
 ---
 
 ### 1. Tải ZIP lên bucket artifact
 
-Trong AWS Console, mở **S3 → Buckets**. Chọn bucket **ArtifactBucketName** lấy ở 5.4.3.
+Trong AWS Console, mở **S3 → Buckets**. Chọn bucket **ArtifactBucketName** lấy ở 5.4.2.
 
 ![Tên bucket nằm trong Value của khóa ArtifactBucketName](../../../../images/jd-match-cv/workshop/annotated/5-4-3-artifact-output-key.png)
 
@@ -44,13 +45,13 @@ Mở **CloudFormation → Stacks → Create stack → With new resources (standa
 | Tham số | Giá trị cần nhập |
 | --- | --- |
 | **TableName** | Cùng tên stack ứng dụng, ví dụ **jd-match-cv-demo**. |
-| **AdminEmail** | **hr.admin@jdmatch.example**, hoặc email HR mẫu bạn chọn. Ghi lại để dùng ở 5.4.6. |
+| **AdminEmail** | **hr.admin@jdmatch.example**, hoặc email HR mẫu bạn chọn. Ghi lại để dùng ở 5.4.5. |
 | **EnableAsyncReview** | Chọn **true** để tạo worker, stream, hàng đợi lỗi và alarm. |
 | **CvBucketName** | Để trống để CloudFormation tự đặt tên bucket CV. |
 | Tham số khác | Giữ mặc định. |
 
 3. Trên **Configure stack options**, giữ cấu hình mặc định và bấm **Next**. Đánh dấu ô **I acknowledge that AWS CloudFormation might create IAM resources** khi Console hiển thị ở phần **Capabilities**.
 4. Ở **Review and create**, kiểm tra tên stack, template và tham số. Bấm **Submit** để tạo tài nguyên.
-5. Mở tab **Events** của stack mới. Đợi **CREATE_COMPLETE** trên sự kiện của **stack ứng dụng**. Nếu thấy **CREATE_FAILED**, mở dòng tài nguyên lỗi đầu tiên và xem **Status reason**; xem thêm [5.4.9 — Xử lý sự cố]({{< relref "5-Workshop/5.4-AWS/5.4.9-operations" >}}).
+5. Mở tab **Events** của stack mới. Đợi **CREATE_COMPLETE** trên sự kiện của **stack ứng dụng**. Nếu thấy **CREATE_FAILED**, mở dòng tài nguyên lỗi đầu tiên và xem **Status reason**; xem thêm [5.4.8 — Xử lý sự cố]({{< relref "5-Workshop/5.4-AWS/5.4.8-operations" >}}).
 
-Tiếp theo: [5.4.5 — Lấy thông tin trong Outputs]({{< relref "5-Workshop/5.4-AWS/5.4.5-data-access" >}}).
+Tiếp theo: [5.4.4 — Lấy thông tin trong Outputs]({{< relref "5-Workshop/5.4-AWS/5.4.4-data-access" >}}).

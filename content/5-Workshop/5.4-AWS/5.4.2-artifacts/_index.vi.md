@@ -1,18 +1,15 @@
 ---
-title: "Chuẩn bị AWS Management Console"
+title: "Tạo stack và bucket artifact"
 date: 2026-12-02T00:00:00+07:00
-weight: 1
+weight: 2
 chapter: false
-pre: " <b> 5.4.1. </b> "
+aliases: ["../5.4.3-artifacts/"]
+pre: " <b> 5.4.2. </b> "
 ---
 
-### 1. Đăng nhập và chọn khu vực
+### 1. Tạo stack artifact bằng CloudFormation Console
 
-Mở [AWS Management Console](https://console.aws.amazon.com/), đăng nhập vào tài khoản lab được cấp. Kiểm tra tên tài khoản ở góc phải trên cùng. Mở menu Region ngay cạnh đó và chọn **Asia Pacific (Singapore)**, mã **ap-southeast-1**. Console và CloudShell ở các bước sau phải dùng cùng tài khoản và region.
-
-![Menu khu vực trên thanh công cụ AWS Console đang chọn Asia Pacific (Singapore)](../../../../images/jd-match-cv/workshop/annotated/5-4-1-console-singapore-region.png)
-
-### 2. Mở màn tạo stack và chọn template
+Stack artifact tạo bucket S3 chứa tệp ZIP triển khai. CloudFormation tự tạo bucket từ template **artifacts.yaml** và cấp tên cho bucket.
 
 Tìm **CloudFormation** bằng ô tìm kiếm trên thanh công cụ AWS.
 
@@ -22,7 +19,7 @@ Trong **CloudFormation**, chọn **Stacks** ở menu trái. Bấm **Create stack
 
 ![Nút Create stack ở góc trên bên phải trang Stacks](../../../../images/jd-match-cv/workshop/annotated/5-4-1-open-create-stack.png)
 
-Ở màn **Create stack**, tại **Prepare template** chọn **Choose an existing template (1)**. Kéo xuống **Template source**, chọn **Upload a template file (2)**.
+Chọn **Choose an existing template (1) → Upload a template file (2)**.
 
 ![(1) Chọn template có sẵn; (2) chọn tải tệp template](../../../../images/jd-match-cv/workshop/annotated/5-4-1-choose-stack-template.png)
 
@@ -58,4 +55,14 @@ Kéo xuống cuối trang **Configure stack options** rồi bấm **Next** ở g
 
 ![Nút Next ở góc dưới bên phải của Configure stack options](../../../../images/jd-match-cv/workshop/annotated/5-4-1-configure-stack-options-next.png)
 
-Bạn có thể giữ tab CloudFormation ở màn **Review and create**, làm [5.4.2 — Build và đóng gói trên máy]({{< relref "5-Workshop/5.4-AWS/5.4.2-package" >}}), rồi quay lại [5.4.3 — Tạo stack artifact]({{< relref "5-Workshop/5.4-AWS/5.4.3-artifacts" >}}) để bấm **Submit**.
+Tại **Review and create**, kiểm tra **Stack name** là **jd-match-cv-artifacts** hoặc tên có hậu tố đã nhập, và template đã tải là **artifacts.yaml**. Bấm **Submit** ở cuối trang để tạo stack và bucket.
+
+### 2. Lấy tên bucket do stack tạo
+
+Trong **CloudFormation → Stacks**, mở stack vừa tạo. Ở **Events**, chờ dòng mang tên stack hiện **CREATE_COMPLETE**. Nếu stack không tạo được, mở sự kiện lỗi đầu tiên và xem **Status reason**.
+
+Chọn tab **Outputs** của stack đó. Tìm dòng có khóa **ArtifactBucketName** và sao chép cột **Value** để dùng khi tải tệp ZIP lên S3 ở bước sau.
+
+![Tab Outputs và khóa ArtifactBucketName](../../../../images/jd-match-cv/workshop/annotated/5-4-3-artifact-output-key.png)
+
+Tiếp theo: [5.4.3 — Tải gói và tạo stack website]({{< relref "5-Workshop/5.4-AWS/5.4.3-deploy" >}}).

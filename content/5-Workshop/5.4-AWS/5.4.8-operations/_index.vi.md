@@ -1,9 +1,10 @@
 ---
 title: "Xử lý sự cố khi dựng lab"
 date: 2026-11-30T00:00:00+07:00
-weight: 9
+weight: 8
 chapter: false
-pre: " <b> 5.4.9. </b> "
+aliases: ["../5.4.9-operations/"]
+pre: " <b> 5.4.8. </b> "
 ---
 
 ### 1. Tìm nơi bắt đầu theo lỗi
@@ -23,6 +24,6 @@ Trong **CloudWatch → Logs → Log groups**, tìm **/aws/lambda/** kèm tên h�
 
 ### 3. Xác nhận đúng bản ghi nếu cần phân biệt lỗi
 
-Mở **DynamoDB → Explore items**, chọn bảng **TableName**, chọn **Scan** rồi thêm bộ lọc thuộc tính **key** kiểu **String**, điều kiện **Begins with**, giá trị **application:**. Chọn **Run**. Mở bản ghi khớp tin và giờ nộp đã ghi ở 5.4.8. Trong chuỗi JSON của thuộc tính **value**, đối chiếu **jobId**, **submittedAt**, **reviewState** và **reviewedAt**. Dùng **Cancel** để thoát khi xem xong.
+Mở **DynamoDB → Explore items**, chọn bảng **TableName**, chọn **Scan** rồi thêm bộ lọc thuộc tính **key** kiểu **String**, điều kiện **Begins with**, giá trị **application:**. Chọn **Run**. Mở bản ghi khớp tin và giờ nộp đã ghi ở 5.4.7. Trong chuỗi JSON của thuộc tính **value**, đối chiếu **jobId**, **submittedAt**, **reviewState** và **reviewedAt**. Dùng **Cancel** để thoát khi xem xong.
 
 Khi kết quả đã rõ, ghi lại ở [5.5 — Nghiệm thu]({{< relref "5-Workshop/5.5-Verification" >}}) rồi [dọn lab]({{< relref "5-Workshop/5.6-Cleanup" >}}).

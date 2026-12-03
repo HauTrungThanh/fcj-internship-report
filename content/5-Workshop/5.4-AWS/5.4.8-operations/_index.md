@@ -1,9 +1,10 @@
 ---
 title: "Troubleshoot the lab deployment"
 date: 2026-11-30T00:00:00+07:00
-weight: 9
+weight: 8
 chapter: false
-pre: " <b> 5.4.9. </b> "
+aliases: ["../5.4.9-operations/"]
+pre: " <b> 5.4.8. </b> "
 ---
 
 ### 1. Start with the symptom
@@ -23,6 +24,6 @@ In **CloudWatch → Logs → Log groups**, look for **/aws/lambda/** followed by
 
 ### 3. Confirm the exact record if needed
 
-Open **DynamoDB → Explore items**, select **TableName**, then select **Scan**. Add a **String** filter on **key** with **Begins with** and the value **application:**. Select **Run**. Open the item that matches the listing and time recorded in 5.4.8. In the JSON string stored in **value**, match **jobId**, **submittedAt**, **reviewState** and **reviewedAt**. Use **Cancel** to leave the viewer.
+Open **DynamoDB → Explore items**, select **TableName**, then select **Scan**. Add a **String** filter on **key** with **Begins with** and the value **application:**. Select **Run**. Open the item that matches the listing and time recorded in 5.4.7. In the JSON string stored in **value**, match **jobId**, **submittedAt**, **reviewState** and **reviewedAt**. Use **Cancel** to leave the viewer.
 
 Record the results in [5.5 — Acceptance checks]({{< relref "5-Workshop/5.5-Verification" >}}), then [clean up the lab]({{< relref "5-Workshop/5.6-Cleanup" >}}).

@@ -63,4 +63,4 @@ The first line of either file is the email and the second is the password. **npm
 
 ### 4. Move on to AWS
 
-Press **Ctrl+C** to stop the demo. Stay in **Match-JD-CV**, then go to [5.4.1 — Prepare AWS]({{< relref "5-Workshop/5.4-AWS/5.4.1-preparation" >}}). You will rebuild the same source and create separate sample data on AWS.
+Press **Ctrl+C** to stop the demo. Stay in **Match-JD-CV**, then go to [5.4 — Deploy the website to AWS]({{< relref "5-Workshop/5.4-AWS" >}}). You will rebuild the same source and create separate sample data on AWS.

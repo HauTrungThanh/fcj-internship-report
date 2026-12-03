@@ -13,7 +13,7 @@ pre: " <b> 5.5. </b> "
 | Local | **http://127.0.0.1:4175/** and the sample job listings open. |
 | AWS | Both new stacks reach **CREATE_COMPLETE**; the application stack's **FunctionUrl** opens the homepage and seeded job listings. |
 | Application | The candidate sees the submission; the recruiter opens it and sets **Đang xem xét** (Under review); the candidate sees the new status. |
-| Worker | Confirm **completed** or record a **manual** result for the exact PDF submission. For a persistent **pending** result, see [5.4.9]({{< relref "5-Workshop/5.4-AWS/5.4.9-operations" >}}). |
+| Worker | Confirm **completed** or record a **manual** result for the exact PDF submission. For a persistent **pending** result, see [5.4.8]({{< relref "5-Workshop/5.4-AWS/5.4.8-operations" >}}). |
 
 Record the checked-out commit, region, stack names and the result of each step. The figures below are the team's cost examples. The workshop uses **EnableAsyncReview=true**, matching the estimate profile; your lab bill depends on actual usage and how long the lab remains running.
 
@@ -204,7 +204,7 @@ The historic results apply to revision **f606681**. See the [1 December 2026 ver
 
 ![AWS Pricing Calculator: (3) monthly cost by service](../../images/jd-match-cv/cost/calculator-services-cropped-annotated-2026-11-30.png)
 
-The CSV keeps Calculator's original precision, such as `0.42000000000000004` for DynamoDB; the report displays **USD 0.42** as shown in the UI. Full inputs and formulas are available in the estimate ledger and scenario JSON. The service image focuses on monthly totals; it does not replace evidence that the application is running. Run 2 in 5.4.8 verifies the candidate status and in-app notification. HR CV download encountered an authentication error, so full E2E remains PARTIAL.
+The CSV keeps Calculator's original precision, such as `0.42000000000000004` for DynamoDB; the report displays **USD 0.42** as shown in the UI. Full inputs and formulas are available in the estimate ledger and scenario JSON. The service image focuses on monthly totals; it does not replace evidence that the application is running. Run 2 in 5.4.7 verifies the candidate status and in-app notification. HR CV download encountered an authentication error, so full E2E remains PARTIAL.
 
 ### 5.5.6. Technology choices and cost control
 

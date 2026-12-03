@@ -1,14 +1,15 @@
 ---
 title: "Create the website stack from the SAM template"
 date: 2026-12-01T00:00:00+07:00
-weight: 4
+weight: 3
 chapter: false
-pre: " <b> 5.4.4. </b> "
+aliases: ["../5.4.4-deploy/"]
+pre: " <b> 5.4.3. </b> "
 ---
 
 ### 1. Upload the ZIP to the artifact bucket
 
-In the AWS Console, open **S3 → Buckets**. Select the bucket named by **ArtifactBucketName** in 5.4.3.
+In the AWS Console, open **S3 → Buckets**. Select the bucket named by **ArtifactBucketName** in 5.4.2.
 
 ![The bucket name comes from the Value for ArtifactBucketName](../../../images/jd-match-cv/workshop/annotated/5-4-3-artifact-output-key.png)
 
@@ -44,13 +45,13 @@ Open **CloudFormation → Stacks → Create stack → With new resources (standa
 | Parameter | Value |
 | --- | --- |
 | **TableName** | Same as the application stack name, for example **jd-match-cv-demo**. |
-| **AdminEmail** | **hr.admin@jdmatch.example** or your chosen sample recruiter email. Keep it for 5.4.6. |
+| **AdminEmail** | **hr.admin@jdmatch.example** or your chosen sample recruiter email. Keep it for 5.4.5. |
 | **EnableAsyncReview** | Select **true** to create the worker, stream, failure queue and alarms. |
 | **CvBucketName** | Leave blank so CloudFormation assigns the CV bucket name. |
 | Other parameters | Keep the defaults. |
 
 3. On **Configure stack options**, keep the defaults and choose **Next**. Select **I acknowledge that AWS CloudFormation might create IAM resources** wherever the console displays **Capabilities**.
 4. On **Review and create**, check the name, template and parameters. Select **Submit** to create the resources.
-5. Open **Events** for your new stack. Wait for **CREATE_COMPLETE** on the **application stack** itself. If creation fails, read **Status reason** for the first failing resource; see [5.4.9 — Troubleshoot]({{< relref "5-Workshop/5.4-AWS/5.4.9-operations" >}}).
+5. Open **Events** for your new stack. Wait for **CREATE_COMPLETE** on the **application stack** itself. If creation fails, read **Status reason** for the first failing resource; see [5.4.8 — Troubleshoot]({{< relref "5-Workshop/5.4-AWS/5.4.8-operations" >}}).
 
-Next: [5.4.5 — Read stack outputs]({{< relref "5-Workshop/5.4-AWS/5.4.5-data-access" >}}).
+Next: [5.4.4 — Read stack outputs]({{< relref "5-Workshop/5.4-AWS/5.4.4-data-access" >}}).

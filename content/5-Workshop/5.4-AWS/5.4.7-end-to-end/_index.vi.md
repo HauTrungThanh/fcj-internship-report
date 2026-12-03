@@ -1,9 +1,10 @@
 ---
 title: "Kiểm thử website vừa triển khai"
 date: 2026-11-30T00:00:00+07:00
-weight: 8
+weight: 7
 chapter: false
-pre: " <b> 5.4.8. </b> "
+aliases: ["../5.4.8-end-to-end/"]
+pre: " <b> 5.4.7. </b> "
 ---
 
 Mở **FunctionUrl của lab** và chuẩn bị **cv-mau.pdf**. Các ảnh minh họa lấy từ website của nhóm; tên nút hoặc vị trí có thể hơi khác với commit bài thực hành.
@@ -14,7 +15,7 @@ Mở **Việc làm**, tìm **Frontend Developer Intern — Mạch số Studio**.
 
 ![Vị trí nút đăng nhập để ứng tuyển](../../../../images/jd-match-cv/workshop/annotated/5-4-8-p01-job-listing.png)
 
-Trong form, điền email và mật khẩu **candidate** ở 5.4.6 (1), rồi bấm **Đăng nhập** (2).
+Trong form, điền email và mật khẩu **candidate** ở 5.4.5 (1), rồi bấm **Đăng nhập** (2).
 
 ![Điền thông tin đăng nhập rồi bấm Đăng nhập](../../../../images/jd-match-cv/workshop/annotated/5-4-8-sign-in-flow.png)
 
@@ -36,7 +37,7 @@ Kiểm tra thông báo **Hồ sơ đã nộp**, sau đó mở **Đơn đã nộp
 
 ### 2. HR mở đúng đơn và cập nhật trạng thái
 
-Mở cửa sổ riêng tư, vào cùng **FunctionUrl** và đăng nhập bằng **recruiter** ở 5.4.6. Chọn **Quản lý tuyển dụng** trên thanh trên cùng. Chọn đúng tin bên trái, rồi mở hồ sơ mới trong **Bảng xếp hạng**. Nếu cần thử HR riêng của công ty, từ **Quản lý HR** của tin, nhập email thử, bấm **Mời HR** rồi mở liên kết mời ở phiên riêng để tạo tài khoản.
+Mở cửa sổ riêng tư, vào cùng **FunctionUrl** và đăng nhập bằng **recruiter** ở 5.4.5. Chọn **Quản lý tuyển dụng** trên thanh trên cùng. Chọn đúng tin bên trái, rồi mở hồ sơ mới trong **Bảng xếp hạng**. Nếu cần thử HR riêng của công ty, từ **Quản lý HR** của tin, nhập email thử, bấm **Mời HR** rồi mở liên kết mời ở phiên riêng để tạo tài khoản.
 
 ![Thanh công cụ, danh sách tin và bảng xếp hạng](../../../../images/jd-match-cv/workshop/annotated/5-4-8-p10-hr-company-queue-context.png)
 
@@ -54,6 +55,6 @@ Cuộn qua phần ghi chú, mở **Lịch sử trạng thái** và tìm dòng t�
 
 ### 3. Kiểm tra ứng viên nhận được cập nhật
 
-Quay lại cửa sổ ứng viên, tải lại **Đơn đã nộp**, rồi kiểm tra tin vừa ứng tuyển mang trạng thái **Đang xem xét**. Bước này xác nhận hai vai trò đang thao tác trên cùng dữ liệu lab. Nếu review vẫn chờ, xem [5.4.9 — Xử lý sự cố]({{< relref "5-Workshop/5.4-AWS/5.4.9-operations" >}}).
+Quay lại cửa sổ ứng viên, tải lại **Đơn đã nộp**, rồi kiểm tra tin vừa ứng tuyển mang trạng thái **Đang xem xét**. Bước này xác nhận hai vai trò đang thao tác trên cùng dữ liệu lab. Nếu review vẫn chờ, xem [5.4.8 — Xử lý sự cố]({{< relref "5-Workshop/5.4-AWS/5.4.8-operations" >}}).
 
 ![Kết quả Đang xem xét ở thông báo và thanh trạng thái ứng viên](../../../../images/jd-match-cv/workshop/annotated/5-4-8-candidate-status-result.png)

@@ -1,28 +1,25 @@
 ---
-title: "Prepare the AWS Management Console"
+title: "Create the artifact stack and bucket"
 date: 2026-12-02T00:00:00+07:00
-weight: 1
+weight: 2
 chapter: false
-pre: " <b> 5.4.1. </b> "
+aliases: ["../5.4.3-artifacts/"]
+pre: " <b> 5.4.2. </b> "
 ---
 
-### 1. Sign in and select the region
+### 1. Create the artifact stack in the CloudFormation console
 
-Open the [AWS Management Console](https://console.aws.amazon.com/) and sign in to your assigned lab account. Check the account name in the top right. Open the Region menu next to it and choose **Asia Pacific (Singapore)**, **ap-southeast-1**. Use the same account and region in the console and CloudShell throughout the lab.
-
-![AWS Console region menu showing Asia Pacific (Singapore)](../../../images/jd-match-cv/workshop/annotated/5-4-1-console-singapore-region.png)
-
-### 2. Open the stack wizard and select a template
+The artifact stack creates the S3 bucket that holds the deployment ZIP. CloudFormation creates and names the bucket from **artifacts.yaml**.
 
 Find **CloudFormation** using the search box in the AWS toolbar.
 
 ![Select the CloudFormation service](../../../images/jd-match-cv/workshop/annotated/5-4-4-1-cloudformation-search.png)
 
-In **CloudFormation**, select **Stacks** in the left menu. Click **Create stack** in the top right, then select **With new resources (standard)**.
+In **CloudFormation**, choose **Stacks** in the left sidebar. Click **Create stack** in the top right and select **With new resources (standard)**.
 
 ![Create stack in the top right of the Stacks page](../../../images/jd-match-cv/workshop/annotated/5-4-1-open-create-stack.png)
 
-On **Create stack**, select **Choose an existing template (1)** under **Prepare template**. Scroll to **Template source** and select **Upload a template file (2)**.
+Select **Choose an existing template (1) → Upload a template file (2)**.
 
 ![(1) Choose an existing template; (2) select Upload a template file](../../../images/jd-match-cv/workshop/annotated/5-4-1-choose-stack-template.png)
 
@@ -58,4 +55,14 @@ Scroll to the bottom of **Configure stack options** and click **Next** in the bo
 
 ![Next in the bottom right of Configure stack options](../../../images/jd-match-cv/workshop/annotated/5-4-1-configure-stack-options-next.png)
 
-You can leave the CloudFormation tab on **Review and create**, complete [5.4.2 — Build and package locally]({{< relref "5-Workshop/5.4-AWS/5.4.2-package" >}}), then return to [5.4.3 — Create the artifact stack]({{< relref "5-Workshop/5.4-AWS/5.4.3-artifacts" >}}) to choose **Submit**.
+On **Review and create**, confirm that **Stack name** is **jd-match-cv-artifacts** or the suffixed name you entered, and that the uploaded template is **artifacts.yaml**. Click **Submit** at the bottom to create the stack and bucket.
+
+### 2. Read the bucket name from the stack
+
+In **CloudFormation → Stacks**, open the stack you created. In **Events**, wait for the row with the stack name to show **CREATE_COMPLETE**. If creation fails, open the first failed event and read **Status reason**.
+
+Open **Outputs** for that stack. Find the row with the **ArtifactBucketName** key and copy its **Value** for the S3 upload in the next step.
+
+![Outputs tab and ArtifactBucketName key](../../../images/jd-match-cv/workshop/annotated/5-4-3-artifact-output-key.png)
+
+Next: [5.4.3 — Upload the package and create the website stack]({{< relref "5-Workshop/5.4-AWS/5.4.3-deploy" >}}).

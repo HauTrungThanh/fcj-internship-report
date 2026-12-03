@@ -63,4 +63,4 @@ Trong mỗi tệp, dòng đầu là email, dòng thứ hai là mật khẩu. L�
 
 ### 4. Chuyển sang AWS
 
-Ấn **Ctrl+C** để dừng demo. Giữ nguyên thư mục **Match-JD-CV** và sang [5.4.1 — Chuẩn bị AWS]({{< relref "5-Workshop/5.4-AWS/5.4.1-preparation" >}}). Bạn sẽ build lại từ cùng source và tạo dữ liệu mẫu riêng trên AWS.
+Ấn **Ctrl+C** để dừng demo. Giữ nguyên thư mục **Match-JD-CV** và sang [5.4 — Triển khai website lên AWS]({{< relref "5-Workshop/5.4-AWS" >}}). Bạn sẽ build lại từ cùng source và tạo dữ liệu mẫu riêng trên AWS.

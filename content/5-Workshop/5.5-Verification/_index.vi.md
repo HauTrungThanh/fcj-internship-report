@@ -13,7 +13,7 @@ pre: " <b> 5.5. </b> "
 | Local | Trang **http://127.0.0.1:4175/** và danh sách việc làm mẫu mở được. |
 | AWS | Hai stack mới đạt **CREATE_COMPLETE**; **FunctionUrl** của stack ứng dụng mở trang chủ và danh sách tin đã nạp. |
 | Đơn ứng tuyển | Ứng viên thấy đơn mới; HR mở được đúng hồ sơ và đổi sang **Đang xem xét**; ứng viên thấy mốc mới. |
-| Worker | Với PDF thử, xác nhận **completed** hoặc ghi nhận kết quả **manual** trên đúng đơn. Nếu còn **pending**, xem [5.4.9]({{< relref "5-Workshop/5.4-AWS/5.4.9-operations" >}}). |
+| Worker | Với PDF thử, xác nhận **completed** hoặc ghi nhận kết quả **manual** trên đúng đơn. Nếu còn **pending**, xem [5.4.8]({{< relref "5-Workshop/5.4-AWS/5.4.8-operations" >}}). |
 
 Ghi lại commit đã clone, region, tên stack lab và kết quả từng bước. Chi phí bên dưới là ví dụ dự toán của nhóm. Workshop bật **EnableAsyncReview=true** như profile dự toán; hóa đơn của lượt thực hành phụ thuộc mức sử dụng thực tế và thời gian giữ lab.
 

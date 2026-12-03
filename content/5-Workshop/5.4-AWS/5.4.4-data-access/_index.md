@@ -1,9 +1,10 @@
 ---
 title: "Read the lab resource names and URL"
 date: 2026-12-01T00:00:00+07:00
-weight: 5
+weight: 4
 chapter: false
-pre: " <b> 5.4.5. </b> "
+aliases: ["../5.4.5-data-access/"]
+pre: " <b> 5.4.4. </b> "
 ---
 
 In **CloudFormation → Stacks**, select your new application stack and open **Outputs**. Copy these entries from the **Value** column:
@@ -17,4 +18,4 @@ In **CloudFormation → Stacks**, select your new application stack and open **O
 
 ![Location of the Outputs tab and its keys](../../../images/jd-match-cv/workshop/annotated/5-4-3-b-app-stack-outputs.png)
 
-Keep this tab open and go to [5.4.6 — Load data and open the site]({{< relref "5-Workshop/5.4-AWS/5.4.6-application" >}}).
+Keep this tab open and go to [5.4.5 — Load data and open the site]({{< relref "5-Workshop/5.4-AWS/5.4.5-application" >}}).

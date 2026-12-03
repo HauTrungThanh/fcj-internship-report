@@ -1,14 +1,15 @@
 ---
 title: "Tạo luồng xử lý CV bất đồng bộ"
 date: 2026-11-30T00:00:00+07:00
-weight: 7
+weight: 6
 chapter: false
-pre: " <b> 5.4.7. </b> "
+aliases: ["../5.4.7-worker/"]
+pre: " <b> 5.4.6. </b> "
 ---
 
 ### 1. Bật luồng ngay khi tạo stack
 
-Ở [5.4.4]({{< relref "5-Workshop/5.4-AWS/5.4.4-deploy" >}}), tham số **EnableAsyncReview=true** yêu cầu CloudFormation tạo sẵn toàn bộ kết nối. Nếu quên bật và hai output **ReviewWorkerName**, **ReviewFailureQueueUrl** không xuất hiện, mở **CloudFormation → stack lab → Update stack**. Chọn cập nhật trực tiếp và **Use existing template**, đổi **EnableAsyncReview** thành **true**, kiểm tra phần thay đổi, bấm **Submit** và chờ **UPDATE_COMPLETE** trước khi nộp PDF.
+Ở [5.4.3]({{< relref "5-Workshop/5.4-AWS/5.4.3-deploy" >}}), tham số **EnableAsyncReview=true** yêu cầu CloudFormation tạo sẵn toàn bộ kết nối. Nếu quên bật và hai output **ReviewWorkerName**, **ReviewFailureQueueUrl** không xuất hiện, mở **CloudFormation → stack lab → Update stack**. Chọn cập nhật trực tiếp và **Use existing template**, đổi **EnableAsyncReview** thành **true**, kiểm tra phần thay đổi, bấm **Submit** và chờ **UPDATE_COMPLETE** trước khi nộp PDF.
 
 | Bước | Thành phần được nối tự động |
 | --- | --- |
@@ -23,4 +24,4 @@ Mở **CloudFormation → stack ứng dụng → Outputs → ReviewWorkerName**.
 
 ![Vị trí tab Triggers và cột trạng thái](../../../../images/jd-match-cv/workshop/annotated/5-4-5-lambda-trigger.png)
 
-Tiếp theo: [5.4.8 — Nộp PDF và thử luồng HR]({{< relref "5-Workshop/5.4-AWS/5.4.8-end-to-end" >}}).
+Tiếp theo: [5.4.7 — Nộp PDF và thử luồng HR]({{< relref "5-Workshop/5.4-AWS/5.4.7-end-to-end" >}}).

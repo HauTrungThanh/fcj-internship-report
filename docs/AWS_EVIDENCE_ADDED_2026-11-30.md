@@ -29,9 +29,9 @@ Ca thứ hai: Workshop Candidate E2E 2, application `7b69c028785591b1fc2b9fe4d6a
 
 ## Mở nội dung
 
-- [Luồng E2E tiếng Việt](../content/5-Workshop/5.4-AWS/5.4.8-end-to-end/_index.vi.md)
-- [Triển khai CloudFormation](../content/5-Workshop/5.4-AWS/5.4.4-deploy/_index.vi.md)
-- [Giám sát](../content/5-Workshop/5.4-AWS/5.4.9-operations/_index.vi.md)
+- [Luồng E2E tiếng Việt](../content/5-Workshop/5.4-AWS/5.4.7-end-to-end/_index.vi.md)
+- [Triển khai CloudFormation](../content/5-Workshop/5.4-AWS/5.4.3-deploy/_index.vi.md)
+- [Giám sát](../content/5-Workshop/5.4-AWS/5.4.8-operations/_index.vi.md)
 - [Checkpoint chi tiết](E2E_CAPTURE_2026-11-30.md)
 - [Manifest ảnh/checksum/kết quả](../static/images/jd-match-cv/e2e-2026-11-30/console-evidence-manifest.json)
 

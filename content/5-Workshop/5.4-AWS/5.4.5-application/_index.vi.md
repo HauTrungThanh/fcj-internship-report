@@ -1,9 +1,10 @@
 ---
 title: "Nạp dữ liệu mẫu và mở website AWS"
 date: 2026-11-30T00:00:00+07:00
-weight: 6
+weight: 5
 chapter: false
-pre: " <b> 5.4.6. </b> "
+aliases: ["../5.4.6-application/"]
+pre: " <b> 5.4.5. </b> "
 ---
 
 ### 1. Mở CloudShell trên trình duyệt
@@ -40,7 +41,7 @@ mkdir -p .local
 printf '[profile jdmatch-cloudshell]\ncredential_process = env -u AWS_PROFILE -u AWS_DEFAULT_PROFILE -u AWS_CONFIG_FILE aws configure export-credentials --format process\n' > .local/cloudshell-aws-config
 ```
 
-Trong lệnh dưới, thay **YOUR_TABLE_NAME**, **YOUR_CV_BUCKET_NAME** bằng giá trị trong **CloudFormation → Outputs**. Email phải khớp **AdminEmail** ở 5.4.4. Chỉ chạy vào tài nguyên thuộc lab của bạn.
+Trong lệnh dưới, thay **YOUR_TABLE_NAME**, **YOUR_CV_BUCKET_NAME** bằng giá trị trong **CloudFormation → Outputs**. Email phải khớp **AdminEmail** ở 5.4.3. Chỉ chạy vào tài nguyên thuộc lab của bạn.
 
 ```bash
 AWS_CONFIG_FILE="$PWD/.local/cloudshell-aws-config" AWS_PROFILE=jdmatch-cloudshell AWS_REGION=ap-southeast-1 node scripts/seed-aws.mjs --table 'YOUR_TABLE_NAME' --bucket 'YOUR_CV_BUCKET_NAME' --admin-email 'hr.admin@jdmatch.example' --seed-demo
@@ -56,4 +57,4 @@ Quay lại **CloudFormation → stack ứng dụng → Outputs**, bấm **Functi
 
 ![Vị trí ô tìm kiếm và danh sách việc làm](../../../../images/jd-match-cv/workshop/annotated/5-4-6-jobs.png)
 
-Tiếp theo: [5.4.7 — Xem luồng review]({{< relref "5-Workshop/5.4-AWS/5.4.7-worker" >}}) và [5.4.8 — Thử nộp CV]({{< relref "5-Workshop/5.4-AWS/5.4.8-end-to-end" >}}).
+Tiếp theo: [5.4.6 — Xem luồng review]({{< relref "5-Workshop/5.4-AWS/5.4.6-worker" >}}) và [5.4.7 — Thử nộp CV]({{< relref "5-Workshop/5.4-AWS/5.4.7-end-to-end" >}}).
