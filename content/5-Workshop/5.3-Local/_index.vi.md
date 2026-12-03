@@ -46,8 +46,21 @@ npm.cmd ci --ignore-scripts
 npm.cmd run demo
 ```
 
-Mở [http://127.0.0.1:4175/](http://127.0.0.1:4175/), chọn **Việc làm** rồi mở một tin mẫu. Nếu muốn đăng nhập, xem tệp **candidate-access.txt** hoặc **admin-access.txt** trong **.local → demo-ui**.
+Đợi PowerShell in địa chỉ [http://127.0.0.1:4175/](http://127.0.0.1:4175/). Giữ cửa sổ đó mở rồi mở địa chỉ trong trình duyệt. Chọn **Việc làm** để xem tin mẫu.
 
-### 3. Chuyển sang AWS
+### 3. Đăng nhập vào bản demo
+
+Trên website local, bấm **Đăng nhập** ở góc trên bên phải. Bên dưới form, tìm **Đăng nhập nhanh bản demo**, rồi chọn **Ứng viên demo** hoặc **Nhà tuyển dụng demo**. Cách này không cần mở tệp hoặc gõ mật khẩu.
+
+Nếu muốn đăng nhập bằng form, mở **File Explorer → thư mục Match-JD-CV bạn vừa clone → .local → demo-ui**. Nếu clone vào **D:\FCJ**, đường dẫn là **D:\FCJ\Match-JD-CV\.local\demo-ui**.
+
+| Tệp | Tài khoản |
+| --- | --- |
+| **candidate-access.txt** | Ứng viên demo |
+| **admin-access.txt** | Nhà tuyển dụng demo |
+
+Trong mỗi tệp, dòng đầu là email, dòng thứ hai là mật khẩu. Lệnh **npm.cmd run demo** tự tạo thư mục và các tệp trên máy bạn khi khởi động lần đầu. Chúng không có sẵn trong bản clone và không cần cài ChatGPT. Nếu chưa thấy thư mục hoặc nút đăng nhập nhanh, kiểm tra bạn đang ở đúng thư mục chứa **package.json**, demo đã khởi động thành công và trình duyệt đang mở đúng cổng **4175**.
+
+### 4. Chuyển sang AWS
 
 Ấn **Ctrl+C** để dừng demo. Giữ nguyên thư mục **Match-JD-CV** và sang [5.4.1 — Chuẩn bị AWS]({{< relref "5-Workshop/5.4-AWS/5.4.1-preparation" >}}). Bạn sẽ build lại từ cùng source và tạo dữ liệu mẫu riêng trên AWS.

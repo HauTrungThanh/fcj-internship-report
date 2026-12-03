@@ -46,8 +46,21 @@ npm.cmd ci --ignore-scripts
 npm.cmd run demo
 ```
 
-Open [http://127.0.0.1:4175/](http://127.0.0.1:4175/), choose **Việc làm** (Jobs), then open a sample listing. For local sign-in, see **candidate-access.txt** or **admin-access.txt** under **.local → demo-ui**.
+Wait until PowerShell prints [http://127.0.0.1:4175/](http://127.0.0.1:4175/). Keep that window open and open the address in your browser. Choose **Việc làm** (Jobs) to browse sample listings.
 
-### 3. Move on to AWS
+### 3. Sign in to the local demo
+
+On the local site, choose **Đăng nhập** (Sign in) in the top right. Below the form, find **Đăng nhập nhanh bản demo** (Quick demo sign-in), then choose **Ứng viên demo** (Demo candidate) or **Nhà tuyển dụng demo** (Demo recruiter). You do not need to open a file or type a password.
+
+To use the sign-in form instead, open **File Explorer → your Match-JD-CV clone → .local → demo-ui**. For example, if you cloned into **D:\FCJ**, the path is **D:\FCJ\Match-JD-CV\.local\demo-ui**.
+
+| File | Account |
+| --- | --- |
+| **candidate-access.txt** | Demo candidate |
+| **admin-access.txt** | Demo recruiter |
+
+The first line of either file is the email and the second is the password. **npm.cmd run demo** creates the directory and files on your own computer on first startup. They are not part of the Git clone, and you do not need ChatGPT installed. If the folder or quick sign-in buttons are missing, check that you ran the demo next to **package.json**, that it started successfully and that your browser is on port **4175**.
+
+### 4. Move on to AWS
 
 Press **Ctrl+C** to stop the demo. Stay in **Match-JD-CV**, then go to [5.4.1 — Prepare AWS]({{< relref "5-Workshop/5.4-AWS/5.4.1-preparation" >}}). You will rebuild the same source and create separate sample data on AWS.
