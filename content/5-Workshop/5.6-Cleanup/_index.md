@@ -88,6 +88,8 @@ On Windows, open **File Explorer → Downloads** and delete the `app-access.json
 
 ### 6. Verify cleanup
 
-In **CloudFormation → Stacks → Filter status**, select **Deleted** and confirm both lab stacks reached **DELETE_COMPLETE**. For S3, wait for the deletions from the previous steps to finish.
+In **CloudFormation → Stacks → Filter status**, select **Deleted**. Find both lab stacks by name and check the **Status** column: both should show **DELETE_COMPLETE**.
+
+![Deleted filter and DELETE_COMPLETE status for both lab stacks](../../images/jd-match-cv/workshop/annotated/5-6-verify-stacks-deleted.png)
 
 If you manually created resources outside the two stacks, such as log groups or backups, check them and remove only resources you can verify belong to this lab. Keep production and shared resources.

@@ -88,6 +88,8 @@ Trên Windows, mở **File Explorer → Downloads (Tải xuống)** và xóa `ap
 
 ### 6. Kiểm tra sau khi dọn
 
-Trong **CloudFormation → Stacks → Filter status**, chọn **Deleted** và đối chiếu tên hai stack với sự kiện **DELETE_COMPLETE**. Với S3, chờ thao tác xóa ở các bước trên hoàn tất.
+Trong **CloudFormation → Stacks → Filter status**, chọn **Deleted**. Tìm hai stack lab theo tên và kiểm tra cột **Status**: cả hai phải hiện **DELETE_COMPLETE**.
+
+![Bộ lọc Deleted và trạng thái DELETE_COMPLETE của hai stack lab](../../../images/jd-match-cv/workshop/annotated/5-6-verify-stacks-deleted.png)
 
 Nếu từng tạo tài nguyên thủ công ngoài hai stack, chẳng hạn nhóm log hoặc bản sao lưu, kiểm tra và chỉ dọn mục xác định được thuộc lab. Giữ nguyên tài nguyên production và tài nguyên dùng chung.
