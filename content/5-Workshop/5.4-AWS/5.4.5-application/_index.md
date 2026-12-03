@@ -66,8 +66,6 @@ Open the `app-access.json` file you just downloaded in the **Downloads** folder.
 
 When signing in to the website, enter those values in **Email** and **Mật khẩu** (Password) on the **Đăng nhập** (Sign in) form.
 
-Return to **CloudFormation → application stack → Outputs** and open **FunctionUrl**. Choose **Việc làm** (Jobs) and search for **Frontend Developer Intern** at **Mạch số Studio**.
+Return to **CloudFormation → application stack → Outputs** and click **FunctionUrl** to open the website. Check that the site loads and the sample data is visible.
 
-![Location of the search box and job listings](../../../images/jd-match-cv/workshop/annotated/5-4-6-jobs.png)
-
-Next: [5.4.6 — Review flow]({{< relref "5-Workshop/5.4-AWS/5.4.6-worker" >}}) and [5.4.7 — Submit a sample CV]({{< relref "5-Workshop/5.4-AWS/5.4.7-end-to-end" >}}).
+Optional reading: [5.4.6 — CV processing flow]({{< relref "5-Workshop/5.4-AWS/5.4.6-worker" >}}) and [5.4.7 — End-to-end testing]({{< relref "5-Workshop/5.4-AWS/5.4.7-end-to-end" >}}).

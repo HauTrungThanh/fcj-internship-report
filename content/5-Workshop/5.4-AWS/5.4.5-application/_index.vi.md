@@ -66,8 +66,6 @@ Mở tệp `app-access.json` vừa tải trong thư mục **Downloads (Tải xu�
 
 Khi cần đăng nhập trên website, điền hai giá trị đó vào ô **Email** và **Mật khẩu** trong form **Đăng nhập**.
 
-Quay lại **CloudFormation → stack ứng dụng → Outputs**, bấm **FunctionUrl**. Chọn **Việc làm** và tìm **Frontend Developer Intern** của **Mạch số Studio**.
+Quay lại **CloudFormation → stack ứng dụng → Outputs**, bấm **FunctionUrl** để mở website. Kiểm tra website tải được và dữ liệu mẫu đã hiển thị.
 
-![Vị trí ô tìm kiếm và danh sách việc làm](../../../../images/jd-match-cv/workshop/annotated/5-4-6-jobs.png)
-
-Tiếp theo: [5.4.6 — Xem luồng review]({{< relref "5-Workshop/5.4-AWS/5.4.6-worker" >}}) và [5.4.7 — Thử nộp CV]({{< relref "5-Workshop/5.4-AWS/5.4.7-end-to-end" >}}).
+Tham khảo nếu cần: [5.4.6 — Luồng xử lý CV]({{< relref "5-Workshop/5.4-AWS/5.4.6-worker" >}}) và [5.4.7 — Kiểm thử đầu cuối]({{< relref "5-Workshop/5.4-AWS/5.4.7-end-to-end" >}}).
