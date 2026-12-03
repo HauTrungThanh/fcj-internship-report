@@ -59,7 +59,12 @@ AWS_CONFIG_FILE="$PWD/.local/cloudshell-aws-config" AWS_PROFILE=jdmatch-cloudshe
 
 Trong kết quả nạp dữ liệu ở CloudShell, tìm trường **`accessFile`** và sao chép toàn bộ đường dẫn có dạng `.../app-access.json`. Sau đó, chọn **Actions → Download file**, dán đường dẫn vừa sao chép vào **ô nhập đường dẫn tệp** và bấm **Download**. Dùng đường dẫn thực tế từ kết quả, gồm cả thư mục phía trước `app-access.json`.
 
-Mở tệp vừa tải về. Dùng mục **candidate** cho ứng viên và **recruiter** cho HR.
+Trên Windows, vào **File Explorer → Downloads (Tải xuống)** hoặc thư mục bạn chọn khi tải. Bấm chuột phải vào `app-access.json`, chọn **Open with (Mở bằng) → Notepad**. Trong tệp JSON, lấy thông tin theo vai trò:
+
+- **Ứng viên:** tìm mục `candidate`, lấy giá trị `email` và `password`.
+- **HR:** tìm mục `recruiter`, lấy giá trị `email` và `password`.
+
+Khi cần đăng nhập trên website, điền hai giá trị đó vào ô **Email** và **Mật khẩu** trong form **Đăng nhập**.
 
 Quay lại **CloudFormation → stack ứng dụng → Outputs**, bấm **FunctionUrl**. Chọn **Việc làm** và tìm **Frontend Developer Intern** của **Mạch số Studio**.
 
