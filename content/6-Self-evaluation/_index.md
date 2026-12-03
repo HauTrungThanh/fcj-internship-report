@@ -6,11 +6,11 @@ chapter: false
 pre: " <b> 6. </b> "
 ---
 
-During my internship at **Amazon Web Services Viet Nam Company Limited**, in the **Workforce Bootcamp - First Cloud AI Journey** program, scheduled from **21 September 2026** to **21 December 2026**, I have had the opportunity to learn, practise, and apply my **Information Technology studies at University of Management and Technology Ho Chi Minh City - UMT** to building an application on AWS. This self-assessment reflects my work up to **30 November 2026**.
+During my internship at **Amazon Web Services Viet Nam Company Limited**, as part of the **Workforce Bootcamp - First Cloud AI Journey** program from **21 September 2026** to **21 December 2026**, I helped build **JD Match CV**, a recruitment system for publishing jobs, managing applications, and comparing CVs with job requirements. It gave me a chance to apply what I study in **Information Technology** at the **University of Management and Technology Ho Chi Minh City - UMT** to an application running on AWS. This assessment reflects my work through **3 December 2026**.
 
-I participated in **developing JD Match CV, a recruitment system for publishing jobs, managing candidate applications, and comparing CVs with job requirements using keywords and a scoring rubric**. Through this work, I practised **React/TypeScript and Node.js programming, business analysis, access control, Amazon S3, Amazon DynamoDB and AWS Lambda, testing, and technical documentation**.
+What I enjoyed most was following an application from the moment a candidate selected and submitted a CV to the moment a recruiter updated its status and the candidate saw the result. Reviewing that flow in the deployed interface while updating the evidence on 2 December helped me see why each technical decision mattered: CV files are stored privately in Amazon S3, while application records are kept in Amazon DynamoDB. Working on access control taught me why removing the company filter only simplifies the interface. The server still needs to check that recruiters can view applications only for the companies they manage.
 
-In terms of work ethic, I strive to complete assigned tasks, follow program requirements, and communicate with team members to agree on how to carry out the work. To reflect on my progress and identify skills that need further development, I assess myself against the following criteria:
+I am pleased with how the deployment guide takes readers from the source code to a working website on AWS, then shows them how to clean up the lab. Reviewing the steps uncovered an easy detail to miss: both stacks can show `DELETE_COMPLETE` while the artifact bucket still exists because of its retention policy. That taught me that responsibility for a system continues after it goes live. The table below records my assessment, including areas where I still need practice.
 
 | No. | Criteria | Description | Good | Fair | Average |
 | --- | ----------------------------------- | ------------------------------------------------------------------------------------------------ | ---- | ---- | ------- |
@@ -29,7 +29,6 @@ In terms of work ethic, I strive to complete assigned tasks, follow program requ
 
 ### Areas for Improvement
 
-- Strengthen AWS foundations through a structured learning path, regular practice, and explaining how each service works in my own words.
-- Take greater initiative in identifying next tasks, preparing questions, and proposing an approach before discussing it with the team.
-- Present issues, verification results, and progress clearly and concisely, with enough context for other members to continue the work.
-- Improve root-cause analysis, compare alternative solutions, and verify results before drawing conclusions or changing the system.
+- I need to verify each recruiter account's access more thoroughly. Screenshots show what users do in the interface; server checks show whether requests outside a recruiter's company are rejected.
+- When I run into a problem, I will document how to reproduce it, what I expected, and the relevant logs before asking mentors or discussing it with the team. This will also help me propose the next check myself.
+- When writing documentation, I want to ask someone new to the lab to read it. If they have to guess which screen to open, what to enter, or where to look for the result, that is what I will fix first.

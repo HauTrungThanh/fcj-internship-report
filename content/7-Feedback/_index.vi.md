@@ -10,7 +10,7 @@ pre: " <b> 7. </b> "
 
 **1. Môi trường làm việc**
 
-Mình đánh giá môi trường học tập của FCAJ phù hợp với sinh viên muốn tìm hiểu điện toán đám mây một cách chủ động. Tài liệu Cloud Journey, Portal và AWS Console tạo thành những phần việc cụ thể để người học tự tìm hiểu và thực hành. Khó khăn của mình là thông tin nằm ở nhiều website, nên thời gian đầu cần đọc và đối chiếu khá nhiều để hiểu quy trình tham gia và yêu cầu đầu ra.
+Điều em thích ở FCAJ là có thể đọc một bài trên Cloud Journey rồi mở AWS Console để thử ngay trên dự án. Khi học Amazon S3, câu hỏi khiến em muốn tìm hiểu sâu hơn là: làm sao để ứng viên gửi được CV mà tệp vẫn không công khai? Đến lúc đưa câu hỏi đó vào JD Match CV, em hiểu bài học rõ hơn vì mỗi lựa chọn cấu hình đều ảnh hưởng đến ai có thể mở tệp. Thời gian đầu, em mất công đối chiếu giữa Cloud Journey và Portal để biết nên học phần nào trước và cần nộp minh chứng gì.
 
 **2. Sự hỗ trợ của đội ngũ mentor và quản trị viên**
 
@@ -18,38 +18,38 @@ Em xin gửi lời cảm ơn chân thành đến anh Lữ Hoàn Thiện, anh Ngu
 
 Em trân trọng sự hướng dẫn và hỗ trợ của các anh chị trong suốt quá trình học tập và làm việc tại chương trình thực tập FCAJ. Sự đồng hành của các anh chị đã giúp em hiểu rõ hơn cách vận dụng kiến thức AWS vào dự án thực tế và tự tin hơn khi gặp vấn đề mới.
 
-Với người mới, hướng dẫn rõ về lộ trình, điều kiện hoàn thành và cách đặt câu hỏi sẽ giúp việc học hiệu quả hơn. Mình mong có đầu mối hỏi đáp dễ tìm trên Portal và các buổi trao đổi ngắn về những lỗi thường gặp khi sử dụng AWS. Khi gửi câu hỏi, bản thân mình cũng cần chuẩn bị thông báo lỗi, cấu hình liên quan và những bước đã thử để người hỗ trợ có đủ thông tin.
+Điều em muốn giữ lại sau kỳ thực tập là thói quen hỏi có ngữ cảnh. Khi nhờ anh chị hỗ trợ, em sẽ nói rõ đang ở màn hình nào, mong thấy kết quả gì và đã thử những bước nào. Một câu hỏi cụ thể giúp anh chị dễ góp ý và cũng giúp em nhìn lại phần mình còn chưa hiểu.
 
 **3. Sự phù hợp giữa công việc và chuyên ngành học**
 
-Nội dung AWS phù hợp với ngành Công nghệ Thông tin mình đang học tại UMT. Các kiến thức về mạng, cơ sở dữ liệu, lập trình và bảo mật có thể nối với những khái niệm như IAM, lưu trữ S3, DynamoDB và Lambda. Điều mình thấy cần bổ sung là khả năng giải thích vì sao chọn một dịch vụ, quyền truy cập nào thực sự cần thiết và hệ thống sẽ được theo dõi như thế nào sau khi triển khai.
+Trong ngành Công nghệ Thông tin tại UMT, em học cơ sở dữ liệu, lập trình và bảo mật như những môn riêng. Ở JD Match CV, ba phần đó gặp nhau trong một thao tác: ứng viên nộp CV, hệ thống lưu tệp và ghi nhận đơn, còn HR chỉ được xem hồ sơ trong phạm vi công ty. Em thấy hứng thú khi một kiến thức từng nằm trong bài học lại giúp giải quyết một quyết định cụ thể của sản phẩm.
 
 **4. Cơ hội học hỏi & phát triển kỹ năng**
 
-Qua việc tìm hiểu và sử dụng AWS, mình hiểu rõ hơn mối liên hệ giữa cấu hình, bảo mật, vận hành và chi phí. Mình cũng nhận ra cần đọc tài liệu chính thức kỹ hơn, giữ lại kết quả kiểm tra và phân biệt số liệu quan sát được với giả định. Kỹ năng mình muốn tiếp tục rèn luyện là đọc IAM policy, lần theo log để tìm nguyên nhân lỗi và trình bày kiến trúc sao cho người khác có thể kiểm tra lại.
+Khi viết phần chi phí, em nhận ra câu hỏi “500 hay 1.000 người truy cập cùng lúc thì tốn bao nhiêu?” chưa đủ để ra một con số. Em cần nói rõ mỗi người làm gì, thao tác đó tạo bao nhiêu yêu cầu và dịch vụ nào xử lý chúng. Bài học em mang theo là ghi rõ giả định trước khi đưa ra ước tính, rồi tách phần ước tính khỏi số liệu đã quan sát.
 
 **5. Văn hóa & tinh thần đồng đội**
 
-Mình coi trọng cách chia sẻ kiến thức có nguồn tham khảo và góp ý dựa trên vấn đề cụ thể trong cộng đồng AWS. Với công việc nhóm, thống nhất cách ghi tài liệu, phân chia trách nhiệm và rà kết quả của nhau giúp tránh hiểu khác về yêu cầu. Mình muốn cải thiện cách trình bày câu hỏi và báo cáo tiến độ để các thành viên có thể phối hợp thuận lợi hơn.
+Khi rà lại workshop, em nhận ra một ảnh chỉ cắt sát nút bấm có thể dễ nhìn với người viết nhưng lại khiến người mới phải tự tìm màn hình. Giữ thanh điều hướng và đặt ảnh ngay sau bước tương ứng giúp người đọc biết đang ở đâu. Đây cũng là cách em muốn phối hợp trong nhóm: góp ý vào đúng chỗ gây vướng và giải thích vì sao người thực hiện cần thêm thông tin.
 
 **6. Chính sách / phúc lợi cho thực tập sinh**
 
-Điều mình quan tâm ở điều kiện tham gia là sự rõ ràng về thời gian, yêu cầu báo cáo, hình thức hỗ trợ và chi phí khi thực hành trên AWS. Với sinh viên mới, hướng dẫn về Free Tier, cảnh báo ngân sách và dọn tài nguyên nên xuất hiện ngay trong phần nhập môn. Các thông tin này được trình bày tập trung sẽ giúp người học chủ động chuẩn bị và yên tâm hơn khi thực hành.
+Điều em mong chương trình làm rõ ngay từ buổi đầu là thời lượng cần dành mỗi tuần, minh chứng cần nộp và chi phí có thể phát sinh khi thực hành. Em đặc biệt muốn người mới được hướng dẫn đặt cảnh báo ngân sách trước lab đầu tiên và biết cách dọn tài nguyên khi làm xong, để các bạn yên tâm thử nghiệm trên tài khoản AWS đang sử dụng.
 
 ### Một số câu hỏi khác
 
-**Điều mình hài lòng nhất trong quá trình tìm hiểu chương trình**
+**Điều em hài lòng nhất trong kỳ thực tập**
 
-Lộ trình gắn kiến thức dịch vụ với yêu cầu thực hành và tài liệu đầu ra. Cách tiếp cận này giúp mình nhận ra những phần đã hiểu và những phần còn cần kiểm chứng, thay vì chỉ đọc qua tên dịch vụ.
+Em vui nhất khi JD Match CV có một luồng hoàn chỉnh để người khác có thể thử: mở tin tuyển dụng, chọn CV, nộp hồ sơ và theo dõi trạng thái. Nhìn lại từ phía ứng viên giúp em thấy ý nghĩa của sản phẩm: người nộp đơn có thể biết hồ sơ đang ở bước nào.
 
 **Điều chương trình có thể cải thiện**
 
-Mình đề xuất có một trang hướng dẫn bắt đầu, tập hợp thứ tự học, các đường dẫn Portal, quy định và checklist báo cáo. Một số ví dụ về minh chứng hợp lệ, kèm cách che thông tin nhạy cảm trong ảnh Console, cũng sẽ giúp sinh viên chuẩn bị đúng từ đầu.
+Em đề xuất một trang “Bắt đầu tại đây” trên Portal: mỗi tuần đọc bài nào trên Cloud Journey, thực hành gì và cần lưu minh chứng nào. Chỉ cần một ví dụ hoàn chỉnh cho tuần đầu, có cả ảnh Console đã che thông tin nhạy cảm, người mới sẽ biết ngay cách chuẩn bị báo cáo.
 
-**Mình có giới thiệu chương trình cho bạn bè không?**
+**Em có giới thiệu chương trình cho bạn bè không?**
 
-Mình sẽ giới thiệu FCAJ cho các bạn muốn học AWS và sẵn sàng dành thời gian tự học. Khi giới thiệu, mình cũng sẽ nói rõ việc đọc tài liệu, thực hành, ghi nhật ký và theo dõi tài nguyên cần được duy trì đều đặn trong suốt quá trình tham gia.
+Em sẽ giới thiệu FCAJ cho các bạn muốn học AWS qua một dự án mà các bạn thực sự quan tâm. Em sẽ khuyên các bạn bắt đầu từ một luồng nhỏ có thể chạy được, ghi lại điều đã thử mỗi tuần và dọn tài nguyên sau mỗi buổi thực hành.
 
 ### Đề xuất & mong muốn
 
-Mình mong chương trình có thêm các buổi trao đổi theo chủ đề như IAM cơ bản, đọc CloudWatch Logs và kiểm soát chi phí lab. Mỗi buổi có một tình huống, cách tìm nguyên nhân và phần tổng kết ngắn sẽ dễ theo dõi với người mới. Về phía mình, mình muốn tiếp tục củng cố nền tảng AWS, chủ động hỏi sớm khi chưa rõ và ghi lại quá trình học đầy đủ hơn.
+Em mong có một buổi thực hành ngắn với tình huống cụ thể, chẳng hạn Lambda chạy được nhưng không đọc được tệp trong S3. Anh chị có thể dẫn người học đọc CloudWatch Logs, đối chiếu quyền IAM và kiểm tra lại sau khi sửa. Em muốn rèn cách lần theo lỗi như vậy để khi gặp vấn đề mới, em biết bắt đầu từ đâu và có căn cứ để giải thích kết quả.

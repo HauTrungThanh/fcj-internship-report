@@ -10,7 +10,7 @@ pre: " <b> 7. </b> "
 
 **1. Working Environment**
 
-I find the FCAJ learning environment suitable for students who want to study cloud computing independently. Cloud Journey materials, the Portal, and the AWS Console provide concrete areas to explore and practise. My difficulty is that information is spread across several websites, so understanding the participation process and expected deliverables takes considerable reading and cross-checking at the beginning.
+What I like about FCAJ is that I can read a Cloud Journey lesson and then try it in the AWS Console on my project. While learning Amazon S3, one question made me want to dig deeper: how can candidates upload a CV and still keep the file private? Taking that question into JD Match CV made the lesson clearer because each configuration choice affected who could open the file. At first, I had to cross-check Cloud Journey and the Portal to work out what to study first and what evidence to submit.
 
 **2. Support from Mentors and Program Administrators**
 
@@ -18,38 +18,38 @@ I would like to express my sincere thanks to Lữ Hoàn Thiện, Nguyễn Gia H�
 
 I appreciate your guidance and support throughout my time learning and working in the FCAJ internship program. Your support helped me understand how to apply what I learned about AWS to a real project and gave me more confidence when facing unfamiliar problems.
 
-For newcomers, clear guidance on the learning path, completion requirements, and how to ask questions can make learning more effective. I would welcome an easy-to-find support contact on the Portal and short discussions of common AWS errors. When asking for help, I also need to prepare the error message, relevant configuration, and steps already attempted so that the person responding has enough context.
+One habit I want to keep after the internship is giving context when I ask for help. I will explain which screen I am on, what result I expected, and what I have already tried. A specific question makes it easier for mentors to advise me and helps me see what I still do not understand.
 
 **3. Alignment with My Major**
 
-AWS topics align with my Information Technology studies at UMT. Networking, databases, programming, and security connect with IAM, S3 storage, DynamoDB, and Lambda. I need to strengthen my ability to explain why a service is appropriate, which permissions are necessary, and how a deployed system will be monitored.
+In my Information Technology studies at UMT, databases, programming, and security are separate subjects. In JD Match CV, they come together in one action: the candidate submits a CV, the system stores it and records the application, and recruiters can only view applications within their company. I enjoyed seeing something I had studied help me make a concrete decision about the product.
 
 **4. Learning Opportunities & Skill Development**
 
-Studying and using AWS has helped me understand the relationship between configuration, security, operations, and cost. I also see the need to read official documentation carefully, retain verification results, and distinguish observations from assumptions. The skills I want to develop further include reading IAM policies, tracing logs to identify failures, and explaining architectures in a way that others can verify.
+While writing about costs, I realised that asking how much 500 or 1,000 concurrent users would cost was too broad. I needed to describe what each person would do, how many requests that action would generate, and which services would handle them. My takeaway was to state the assumptions before giving an estimate and keep the estimate separate from what I actually measured.
 
 **5. Culture & Team Spirit**
 
-I value knowledge sharing with references and feedback grounded in specific problems within the AWS community. In team activities, agreeing on documentation, responsibilities, and peer review helps avoid different interpretations of the requirements. I want to improve how I present questions and progress updates so that collaboration is easier.
+When reviewing the workshop, I noticed that a screenshot cropped tightly around a button could look clear to the writer but leave a newcomer guessing which screen to open. Keeping the navigation visible and placing the image right after the matching step helps readers know where they are. That is how I want to give feedback in a team: point to the exact place where someone gets stuck and explain what information they need.
 
 **6. Internship Policies / Benefits**
 
-The participation conditions I care about are clear schedules, reporting requirements, available support, and AWS practice costs. For students starting out, Free Tier, budget alerts, and resource cleanup should be introduced in the orientation materials. Presenting this information in one place would help learners prepare and practise with greater confidence.
+From the first session, I would like the program to explain how much time to set aside each week, what evidence to submit, and what costs might come up during practice. I would especially like newcomers to learn how to set a budget alert before their first lab and clean up resources afterwards, so they can experiment with more confidence on their AWS account.
 
 ### Other Questions
 
-**What has been most useful while exploring the program?**
+**What was most rewarding during the internship?**
 
-The learning path connects service concepts with practical tasks and documentation deliverables. This helps me identify what I understand and what still requires verification, rather than only becoming familiar with service names.
+I was happiest when JD Match CV had a complete flow someone else could try: open a job listing, select a CV, submit it, and track the application. Looking at it from the candidate's side helped me see the point of the product: applicants can tell where their application stands.
 
 **What could the program improve?**
 
-I suggest a single getting-started page with the recommended learning order, Portal links, rules, and a reporting checklist. Examples of acceptable evidence, including how to redact sensitive information from Console screenshots, would help students prepare correctly from the beginning.
+I suggest a “Start here” page on the Portal that shows what to read on Cloud Journey, what to practise, and what evidence to keep each week. One complete example for the first week, including a Console screenshot with sensitive details redacted, would give newcomers a clear idea of how to prepare their report.
 
 **Would I recommend the program to friends?**
 
-I would recommend FCAJ to friends interested in AWS who are willing to study independently. I would also explain that reading documentation, practising, maintaining a worklog, and monitoring resources require consistent attention throughout the program.
+I would recommend FCAJ to friends who want to learn AWS through a project they care about. I would suggest starting with one small flow that works, recording what they tried each week, and cleaning up resources after each practice session.
 
 ### Suggestions & Expectations
 
-I would welcome more focused discussions on topics such as IAM fundamentals, reading CloudWatch Logs, and controlling lab costs. A concrete scenario, a troubleshooting walkthrough, and a short recap would make each session accessible to newcomers. Personally, I want to strengthen my AWS foundations, ask earlier when requirements are unclear, and keep a more complete record of my learning.
+I would welcome a short practice session built around a specific problem, such as a Lambda function that runs but cannot read a file from S3. Mentors could guide learners through reading CloudWatch Logs, checking IAM permissions, and verifying the result after a fix. I want to get better at tracing problems this way so that when I run into something unfamiliar, I know where to start and can explain my findings with evidence.

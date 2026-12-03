@@ -6,11 +6,11 @@ chapter: false
 pre: " <b> 6. </b> "
 ---
 
-Trong suốt thời gian thực tập tại **Amazon Web Services Viet Nam Company Limited**, thuộc chương trình **Workforce Bootcamp - First Cloud AI Journey**, theo lịch từ **21/09/2026** đến **21/12/2026**, mình có cơ hội học hỏi, rèn luyện và vận dụng kiến thức ngành **Công nghệ Thông tin** tại **Đại học Quản lý và Công nghệ TP.HCM - UMT** vào việc xây dựng ứng dụng trên AWS. Nội dung tự đánh giá này phản ánh công việc đến ngày **30/11/2026**.
+Trong kỳ thực tập tại **Amazon Web Services Viet Nam Company Limited**, thuộc chương trình **Workforce Bootcamp - First Cloud AI Journey** từ **21/09/2026** đến **21/12/2026**, em tham gia phát triển **JD Match CV**, hệ thống hỗ trợ đăng tin tuyển dụng, quản lý hồ sơ ứng viên và đối chiếu CV với yêu cầu công việc. Đây là dịp để em vận dụng kiến thức ngành **Công nghệ Thông tin** tại **Đại học Quản lý và Công nghệ TP.HCM - UMT** vào một ứng dụng chạy trên AWS. Phần tự đánh giá ghi nhận công việc đến **03/12/2026**.
 
-Mình tham gia **phát triển JD Match CV, hệ thống tuyển dụng hỗ trợ đăng tin, quản lý hồ sơ ứng viên và đối chiếu CV với yêu cầu công việc bằng từ khóa và bộ tiêu chí**. Qua đó, mình rèn luyện kỹ năng **lập trình React/TypeScript và Node.js, phân tích nghiệp vụ, phân quyền truy cập, sử dụng Amazon S3, Amazon DynamoDB và AWS Lambda, kiểm thử và viết tài liệu kỹ thuật**.
+Điều khiến em hào hứng nhất là theo dõi một hồ sơ từ lúc ứng viên chọn CV và nộp đơn đến lúc HR cập nhật trạng thái và ứng viên nhìn thấy kết quả. Trong lần cập nhật minh chứng ngày 02/12, việc nhìn lại luồng này trên giao diện đang triển khai giúp em thấy ý nghĩa của từng quyết định kỹ thuật: CV được lưu riêng trong Amazon S3, còn dữ liệu đơn nằm trong Amazon DynamoDB. Khi làm phần phân quyền, em hiểu vì sao việc ẩn bộ lọc công ty trên giao diện chỉ giúp thao tác gọn hơn. Quyền xem hồ sơ của HR phải được kiểm tra ở máy chủ theo công ty phụ trách.
 
-Về tác phong, mình cố gắng hoàn thành nhiệm vụ được phân công, tuân thủ yêu cầu của chương trình và trao đổi với các thành viên trong nhóm để thống nhất cách thực hiện. Để nhìn nhận những điểm đã làm được và những kỹ năng cần tiếp tục cải thiện, mình tự đánh giá theo các tiêu chí dưới đây:
+Em hài lòng với phần hướng dẫn triển khai vì tài liệu đi từ mã nguồn đến website hoạt động trên AWS, rồi chỉ cách dọn tài nguyên của lab. Khi rà từng bước, em gặp một chi tiết dễ bỏ sót: hai stack có thể cùng báo `DELETE_COMPLETE` nhưng bucket artifact vẫn còn do chính sách giữ lại. Chi tiết đó nhắc em rằng trách nhiệm với hệ thống còn kéo dài sau lúc đưa nó lên chạy. Bảng dưới đây ghi lại cách em tự đánh giá, gồm cả những điểm em cần tiếp tục rèn luyện.
 
 | STT | Tiêu chí | Mô tả | Tốt | Khá | Trung bình |
 | --- | ----------------------------------- | ------------------------------------------------------------------------------------------------ | --- | --- | ---------- |
@@ -29,7 +29,6 @@ Về tác phong, mình cố gắng hoàn thành nhiệm vụ được phân côn
 
 ### Cần cải thiện
 
-- Củng cố kiến thức AWS theo lộ trình, dành thời gian thực hành và tự giải thích lại cách hoạt động của từng dịch vụ để tiếp thu kiến thức chắc hơn.
-- Chủ động xác định công việc tiếp theo, chuẩn bị câu hỏi và đề xuất cách thực hiện trước khi trao đổi với nhóm.
-- Trình bày vấn đề, kết quả kiểm tra và tiến độ ngắn gọn, rõ ràng; cung cấp đủ thông tin để thành viên khác có thể tiếp tục công việc.
-- Rèn cách phân tích nguyên nhân lỗi, so sánh các phương án và kiểm chứng kết quả trước khi kết luận hoặc thay đổi hệ thống.
+- Em cần kiểm chứng kỹ hơn phạm vi quyền của từng tài khoản HR. Ảnh giao diện cho thấy luồng thao tác; kết quả kiểm tra phía máy chủ mới cho biết yêu cầu ngoài phạm vi công ty có bị từ chối hay không.
+- Khi gặp lỗi, em sẽ ghi lại bước tái hiện, kết quả mong đợi và log liên quan trước khi hỏi anh chị hoặc trao đổi với nhóm. Cách này cũng giúp em chủ động đề xuất bước kiểm tra tiếp theo.
+- Khi viết tài liệu, em muốn nhờ một người chưa làm lab đọc thử. Những chỗ họ phải đoán đang ở màn hình nào, nhập gì hoặc xem kết quả ở đâu sẽ là phần em sửa trước.
