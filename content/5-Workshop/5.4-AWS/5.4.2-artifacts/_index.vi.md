@@ -57,6 +57,8 @@ Kéo xuống cuối trang **Configure stack options** rồi bấm **Next** ở g
 
 Tại **Review and create**, kiểm tra đuôi **Template → Template URL** là **artifacts.yaml**. Trong **Provide a stack name**, kiểm tra **Stack name** là **jd-match-cv-artifacts** hoặc tên có hậu tố bạn đã nhập.
 
+Ghi riêng tên bucket S3 và khóa đối tượng (đường dẫn đầy đủ trong bucket) từ **Template URL** để tìm lại đúng tệp khi dọn lab ở mục 5.6.
+
 ![Màn Review and create: đuôi artifacts.yaml trong Template URL và tên stack trong Provide a stack name](../../../../images/jd-match-cv/workshop/annotated/5-4-2-review-artifact-stack.png)
 
 Khi cả hai thông tin đã đúng, kéo xuống cuối trang **Review and create** và bấm **Submit** ở góc dưới bên phải để tạo stack và bucket.

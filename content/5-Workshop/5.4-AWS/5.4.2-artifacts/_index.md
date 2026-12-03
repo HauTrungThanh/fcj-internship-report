@@ -57,6 +57,8 @@ Scroll to the bottom of **Configure stack options** and click **Next** in the bo
 
 On **Review and create**, check that **Template → Template URL** ends in **artifacts.yaml**. Under **Provide a stack name**, check that **Stack name** is **jd-match-cv-artifacts** or the suffixed name you entered.
 
+Save the S3 bucket name and object key (the full path within the bucket) from **Template URL** privately so you can find the exact file during cleanup in section 5.6.
+
 ![Review and create: artifacts.yaml at the end of Template URL and the stack name under Provide a stack name](../../../images/jd-match-cv/workshop/annotated/5-4-2-review-artifact-stack.png)
 
 Once both values match, scroll to the bottom of **Review and create** and click **Submit** in the bottom right to create the stack and bucket.

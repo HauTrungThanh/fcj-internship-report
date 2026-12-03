@@ -24,9 +24,11 @@ In **CloudFormation → Stacks**, select your application stack. In the top acti
 
 ![Location of the delete button in the stack header](../../images/jd-match-cv/workshop/annotated/5-6-open-delete-guide.png)
 
-In the confirmation box, verify the name again, type the stack name if AWS asks, then select **Delete stack** at the bottom right. Monitor **Events** until **DELETE_COMPLETE**, or confirm the stack has disappeared from the Active list.
+In the confirmation box, verify the name again, type the stack name if AWS asks, then select **Delete stack** at the bottom right. Monitor **Events** until **DELETE_COMPLETE**. If you see **DELETE_FAILED**, read the reason in **Events**, resolve the blocker and retry. Do not retain resources if you intend to remove the entire lab.
 
 ![Location of the name field and Delete stack button](../../images/jd-match-cv/workshop/annotated/5-6-confirm-delete-guide.png)
+
+After a successful deletion, CloudFormation removes the emptied CV bucket and the resources it manages, including Lambda, the DynamoDB table and any enabled CV processing resources.
 
 ### 3. Delete the artifact stack and retained bucket
 
@@ -34,9 +36,9 @@ In **CloudFormation → Stacks**, select your **jd-match-cv-artifacts** stack (1
 
 ![Open the artifact stack Outputs and find the ArtifactBucketName value](../../images/jd-match-cv/workshop/annotated/5-6-artifact-stack-outputs.png)
 
-In the stack toolbar, choose **Delete stack** and confirm. The template sets **DeletionPolicy: Retain**, so the S3 bucket survives stack deletion.
+In the stack toolbar, choose **Delete stack**, confirm and wait for **DELETE_COMPLETE**. The template sets **DeletionPolicy: Retain**, so the S3 bucket survives stack deletion.
 
-If you no longer need the deployment package, go to **S3 → Buckets** and open the bucket matching **ArtifactBucketName**. The **Objects** tab shows **jd-match-cv-lambda.zip**, the package uploaded in section 5.4.3.
+To remove the entire lab, go to **S3 → Buckets** and open the bucket matching **ArtifactBucketName**. The **Objects** tab shows **jd-match-cv-lambda.zip**, the package uploaded in section 5.4.3. Download a copy first if you still need it.
 
 ![Artifact bucket containing jd-match-cv-lambda.zip](../../images/jd-match-cv/workshop/annotated/5-6-artifact-bucket-zip.png)
 
@@ -46,4 +48,36 @@ Return to **Buckets**, select the correct artifact bucket (1), and choose **Empt
 
 On the **Empty bucket** page, verify the bucket name, enter `permanently delete`, then choose **Empty** at the bottom right to delete all files. When the bucket is empty, return to **Buckets**, select the artifact bucket again, choose **Delete** in the toolbar, and confirm the bucket name to delete it.
 
-Confirm both stacks are gone from the Active list and both lab buckets have been cleaned up. Cloud cleanup does not affect your local **.local** files.
+### 4. Remove templates uploaded through CloudFormation
+
+Open **S3 → Buckets → your `cf-templates-*` bucket → Objects**. Use the bucket name and object key from the **Template URL** you noted during deployment to find the lab copies of **artifacts.yaml** and **template.console.yaml**. If you uploaded multiple copies, check which ones belong to this lab. Do not delete a file based on its name or upload date alone if you cannot confirm that it belongs to your lab.
+
+Select the matching files, choose **Delete** in the toolbar, review the list, enter the confirmation phrase shown by AWS and choose **Delete objects**. If the bucket has **Versioning** enabled, turn on **Show versions** to inspect and delete the relevant versions and delete markers for those exact object keys. Keep the `cf-templates-*` bucket and templates used by other stacks.
+
+### 5. Clean up CloudShell and local files
+
+If you used CloudShell in section 5.4.5, open **CloudShell** in the same region. Run each command separately. Return to your home directory and verify the lab path before deleting it:
+
+```bash
+cd "$HOME"
+```
+
+```bash
+ls -ld -- "$HOME/Match-JD-CV-lab"
+```
+
+If this is your dedicated lab clone and you have saved anything you need, delete it along with the temporary configuration in **.local** and the lab's `app-access.json`. Enter `y` only if the prompt refers to your lab folder:
+
+```bash
+rm -rI -- "$HOME/Match-JD-CV-lab"
+```
+
+Run `ls -ld -- "$HOME/Match-JD-CV-lab"` again. **No such file or directory** confirms the folder is gone. Keep the CloudShell environment and any other folders.
+
+On Windows, open **File Explorer → Downloads** and delete the `app-access.json` downloaded for this lab. If the file goes to the **Recycle Bin**, permanently delete only that file. To remove the local clone as well, delete it only if it was dedicated to the lab and you have saved anything you need. If you share the clone with other work, keep the source and remove only lab files such as **jd-match-cv-lambda.zip**, **.aws-build** and the copy of **infra → template.console.yaml**.
+
+### 6. Verify cleanup
+
+In **CloudFormation → Stacks → Filter status**, select **Deleted** and confirm both lab stacks reached **DELETE_COMPLETE**. In **S3 → Buckets**, search for **CvBucketName** and **ArtifactBucketName** to confirm both buckets are gone. Check that the exact template keys you recorded are no longer in the `cf-templates-*` bucket.
+
+If you manually created resources outside the two stacks, such as log groups or backups, check them and remove only resources you can verify belong to this lab. Keep production and shared resources.

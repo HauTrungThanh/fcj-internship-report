@@ -85,7 +85,7 @@ Open **CloudFormation → Stacks → Create stack → With new resources (standa
 
    ![Check the template status and stack name before submitting](../../../images/jd-match-cv/workshop/annotated/5-4-3-stack-review.png)
 
-   Scroll to the bottom and click **Submit**.
+   Save the S3 bucket name and object key for **template.console.yaml** from **Template URL** privately for cleanup in section 5.6. Then scroll to the bottom and click **Submit**.
 
 5. Wait for the **new application stack** to reach **CREATE_COMPLETE**.
 

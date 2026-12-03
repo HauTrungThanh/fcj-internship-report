@@ -85,7 +85,7 @@ Mở **CloudFormation → Stacks → Create stack → With new resources (standa
 
    ![Kiểm tra trạng thái template và tên stack trước khi gửi](../../../../images/jd-match-cv/workshop/annotated/5-4-3-stack-review.png)
 
-   Kéo xuống cuối trang và bấm **Submit**.
+   Ghi riêng tên bucket S3 và khóa đối tượng của **template.console.yaml** từ **Template URL** để dọn lab ở mục 5.6. Sau đó kéo xuống cuối trang và bấm **Submit**.
 
 5. Đợi trạng thái của **stack ứng dụng vừa tạo** chuyển sang **CREATE_COMPLETE**.
 
