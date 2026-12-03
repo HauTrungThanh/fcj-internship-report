@@ -35,4 +35,4 @@ Khi thấy **AWS artifact ready**, mở **Match-JD-CV → .aws-build** trong Fil
 2. Nhấp phải và chọn **Compress to ZIP file** trên Windows 11. Nếu không thấy, chọn **Show more options → Send to → Compressed (zipped) folder**.
 3. Đặt tên **jd-match-cv-lambda.zip**. Mở thử tệp ZIP trong File Explorer: **backend** và **dist** phải nằm ngay ở cấp đầu. Nếu mở ZIP thấy một thư mục **.aws-build** bọc ngoài, quay lại nén **nội dung** bên trong.
 
-Giữ tệp ZIP để tải qua giao diện S3 ở mục [5.4.3]({{< relref "5-Workshop/5.4-AWS/5.4.3-deploy" >}}). Trước hết, [tạo bucket nhận gói ở [5.4.2]({{< relref "5-Workshop/5.4-AWS/5.4.2-artifacts" >}})]({{< relref "5-Workshop/5.4-AWS/5.4.2-artifacts" >}}).
+Giữ lại tệp ZIP. Sang mục [5.4.2 — Tạo stack và bucket artifact]({{< relref "5-Workshop/5.4-AWS/5.4.2-artifacts" >}}) để tạo bucket, rồi tải tệp ZIP lên S3 theo hướng dẫn ở [mục 5.4.3]({{< relref "5-Workshop/5.4-AWS/5.4.3-deploy" >}}).

@@ -35,4 +35,4 @@ When you see **AWS artifact ready**, open **Match-JD-CV → .aws-build** in File
 2. Right-click and choose **Compress to ZIP file** in Windows 11. If absent, choose **Show more options → Send to → Compressed (zipped) folder**.
 3. Name it **jd-match-cv-lambda.zip**. Open the ZIP in File Explorer: **backend** and **dist** must be at the root. If the ZIP contains an outer **.aws-build** directory, recreate it from the **contents** of that folder.
 
-Keep the ZIP for the S3 upload in [5.4.3]({{< relref "5-Workshop/5.4-AWS/5.4.3-deploy" >}}). First, [create its bucket in [5.4.2]({{< relref "5-Workshop/5.4-AWS/5.4.2-artifacts" >}})]({{< relref "5-Workshop/5.4-AWS/5.4.2-artifacts" >}}).
+Keep the ZIP file. Create the artifact bucket in [section 5.4.2]({{< relref "5-Workshop/5.4-AWS/5.4.2-artifacts" >}}), then upload the ZIP to S3 as described in [section 5.4.3]({{< relref "5-Workshop/5.4-AWS/5.4.3-deploy" >}}).
