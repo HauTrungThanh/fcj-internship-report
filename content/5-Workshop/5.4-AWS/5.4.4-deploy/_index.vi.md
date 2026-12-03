@@ -33,7 +33,13 @@ Mở **CloudFormation → Stacks → Create stack → With new resources (standa
 ![Nút Create stack trên thanh thao tác phía trên](../../../../images/jd-match-cv/workshop/annotated/5-4-3-create-stack-menu.png)
 
 1. Trong **Specify template**, chọn **Choose an existing template → Upload a template file → Choose file**. Chọn **infra → template.console.yaml** rồi bấm **Next**.
-2. Trong **Specify stack details**, nhập **Stack name** đã chọn ở 5.4.1. Điền các tham số bên dưới rồi bấm **Next**.
+2. Tại **Specify stack details**, nhập **jd-match-cv-demo** vào ô **Stack name** của stack ứng dụng:
+
+   ```text
+   jd-match-cv-demo
+   ```
+
+   Nếu tên stack hoặc tên bảng đã được dùng, chọn tên riêng, ví dụ **jd-match-cv-demo-thuchanh01**, và nhập cùng tên đó vào **TableName**. Điền các tham số dưới đây rồi bấm **Next**.
 
 | Tham số | Giá trị cần nhập |
 | --- | --- |

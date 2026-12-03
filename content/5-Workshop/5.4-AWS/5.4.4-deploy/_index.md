@@ -33,7 +33,13 @@ Open **CloudFormation → Stacks → Create stack → With new resources (standa
 ![Create stack in the top action bar](../../../images/jd-match-cv/workshop/annotated/5-4-3-create-stack-menu.png)
 
 1. In **Specify template**, choose **Choose an existing template → Upload a template file → Choose file**. Select **infra → template.console.yaml** and click **Next**.
-2. In **Specify stack details**, enter the **Stack name** chosen in 5.4.1. Fill in the parameters below and click **Next**.
+2. On **Specify stack details**, enter **jd-match-cv-demo** in **Stack name** for the application stack:
+
+   ```text
+   jd-match-cv-demo
+   ```
+
+   If the stack or table name is in use, pick a unique name, such as **jd-match-cv-demo-practice01**, and use the same name for **TableName**. Fill in the parameters below, then click **Next**.
 
 | Parameter | Value |
 | --- | --- |

@@ -38,21 +38,19 @@ When CloudFormation shows **artifacts.yaml** as the selected file, click **Next 
 
 ![CloudFormation shows artifacts.yaml; click Next (4) to open stack details](../../../images/jd-match-cv/workshop/annotated/5-4-1-artifacts-template-selected.png)
 
-On **Specify stack details**, paste this into **Stack name** for the **artifact stack**:
+On **Specify stack details**, under **Provide a stack name**, enter **jd-match-cv-artifacts** in **Stack name**:
 
 ```text
 jd-match-cv-artifacts
 ```
 
-Keep this example name for the **application stack**. It is used for both **Stack name** and **TableName** in [5.4.4]({{< relref "5-Workshop/5.4-AWS/5.4.4-deploy" >}}):
+If **jd-match-cv-artifacts** is already in use, add a unique suffix, such as **jd-match-cv-artifacts-practice01**, and use that name in the following steps.
 
-```text
-jd-match-cv-demo
-```
+There are no parameters to enter for **artifacts.yaml**. Click **Next** in the bottom right.
 
-If either stack name or the table under **DynamoDB → Tables** already exists, give both stack names a unique suffix such as **-practice01** and reuse those names throughout.
+![Stack name field and Next button on Specify stack details](../../../images/jd-match-cv/workshop/annotated/5-4-1-specify-stack-name.png)
 
-After entering **Stack name** on **Specify stack details**, click **Next**. On **Configure stack options**, keep the default settings for the artifact stack.
+On **Configure stack options**, keep the default settings for the artifact stack.
 
 ![Configure stack options is active in the left sidebar](../../../images/jd-match-cv/workshop/annotated/5-4-1-configure-stack-options.png)
 

@@ -38,21 +38,19 @@ Khi CloudFormation hiển thị tên tệp **artifacts.yaml**, bấm **Next (4)*
 
 ![CloudFormation đã nhận artifacts.yaml; bấm Next (4) để sang màn nhập tên stack](../../../../images/jd-match-cv/workshop/annotated/5-4-1-artifacts-template-selected.png)
 
-Ở màn **Specify stack details**, dán tên dưới đây vào ô **Stack name** của **stack artifact**:
+Tại **Specify stack details**, ở phần **Provide a stack name**, nhập **jd-match-cv-artifacts** vào ô **Stack name**:
 
 ```text
 jd-match-cv-artifacts
 ```
 
-Ghi lại tên mẫu dành cho **stack ứng dụng**. Tên này dùng cho cả **Stack name** và **TableName** ở [5.4.4]({{< relref "5-Workshop/5.4-AWS/5.4.4-deploy" >}}):
+Nếu tên **jd-match-cv-artifacts** đã được dùng, thêm hậu tố riêng, ví dụ **jd-match-cv-artifacts-thuchanh01**, rồi dùng tên đó ở các bước sau.
 
-```text
-jd-match-cv-demo
-```
+Ở phần **Parameters**, không cần nhập thêm vì tệp **artifacts.yaml** không có tham số. Bấm **Next** ở góc dưới bên phải.
 
-Nếu một trong hai tên stack đã tồn tại hoặc tên bảng đã có trong **DynamoDB → Tables**, thêm hậu tố riêng cho cả hai tên, ví dụ **-thuchanh01**, rồi dùng cùng bộ tên ở các mục sau.
+![Ô Stack name và nút Next trên màn Specify stack details](../../../../images/jd-match-cv/workshop/annotated/5-4-1-specify-stack-name.png)
 
-Sau khi nhập **Stack name** ở **Specify stack details**, bấm **Next**. Tại **Configure stack options**, giữ nguyên các tùy chọn mặc định cho stack artifact.
+Tại **Configure stack options**, giữ nguyên các tùy chọn mặc định cho stack artifact.
 
 ![Mục Configure stack options đang mở trong thanh bên trái](../../../../images/jd-match-cv/workshop/annotated/5-4-1-configure-stack-options.png)
 
