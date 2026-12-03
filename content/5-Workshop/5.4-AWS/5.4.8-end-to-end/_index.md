@@ -46,21 +46,25 @@ Check **Hồ sơ đã nộp** (Application submitted) the **Đã nộp** (Submit
 
 Open **Đơn đã nộp** (Submitted applications); check the **Frontend Developer Intern — Mạch số Studio** row and its status.
 
-Sign in with the dedicated **Mạch số Studio** HR account. Open **Quản lý tuyển dụng** (Recruitment management), select the listing, and inspect the application queue.
+Sign in with the dedicated **Mạch số Studio** HR account. Select **Quản lý tuyển dụng** (Recruitment management) in the top navigation (1). Select **Frontend Developer Intern** in the left sidebar (2); the application queue is in **Bảng xếp hạng** (Ranking) in the center.
 
-![P10 — HR application queue](../../../images/jd-match-cv/workshop/annotated/5-4-8-p10-hr-company-queue.png)
+![P10 — HR application queue](../../../images/jd-match-cv/workshop/annotated/5-4-8-p10-hr-company-queue-context.png)
 
-Select **Tiêu chí JD** (Job criteria) to open the criteria dialog for the job.
+To the right of the job title, select **Tiêu chí JD** (Job criteria) to open the criteria dialog. In the screenshot it sits between **Quản lý HR** (Manage HR) and **Đăng tin** (Publish job).
 
-![P11 — Job criteria button](../../../images/jd-match-cv/workshop/annotated/5-4-8-p11-hr-rubric.png)
+![P11 — Job criteria button](../../../images/jd-match-cv/workshop/annotated/5-4-8-p11-hr-rubric-context.png)
 
 Close the criteria dialog, select the application, and find the review section in **Chi tiết hồ sơ** (Application details).
 
 Select **Tải CV gốc** (Download original CV), then check for the file in the browser’s **Downloads** panel.
 
-On that application, select **Đang xem xét** (Under review). Check the new stage in **Trạng thái tuyển dụng** (Recruitment status).
+In the right-hand **Chi tiết hồ sơ** (Application details) column, scroll past **Tải CV gốc** (Download original CV) to **Trạng thái tuyển dụng** (Recruitment status). Select **Đang xem xét** (Under review) and check that it becomes the active stage.
 
-![P12 — HR updates status](../../../images/jd-match-cv/workshop/annotated/5-4-8-p12-hr-status.png)
+![P12 — HR updates status](../../../images/jd-match-cv/workshop/annotated/5-4-8-p12-hr-status-context.png)
+
+Scroll below **Ghi chú nội bộ** (Internal notes) to find **Lịch sử trạng thái** (Status history). The screenshot below shows where to find these two stages on a separate application.
+
+![P12 — Location of the status history in application details](../../../images/jd-match-cv/workshop/annotated/5-4-8-p12-hr-status-history-example.png)
 
 Return to the candidate account, open **Đơn đã nộp** (Submitted applications), and check the status and notification for the same listing.
 

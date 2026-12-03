@@ -46,21 +46,25 @@ Kiểm tra thông báo **Hồ sơ đã nộp**, trạng thái **Đã nộp** và
 
 Mở **Đơn đã nộp**; kiểm tra dòng **Frontend Developer Intern — Mạch số Studio** và trạng thái.
 
-Đăng nhập bằng HR riêng của **Mạch số Studio**. Mở **Quản lý tuyển dụng**, chọn đúng tin và xem hàng đợi hồ sơ.
+Đăng nhập bằng HR riêng của **Mạch số Studio**. Trên thanh điều hướng, chọn **Quản lý tuyển dụng** (1). Chọn **Frontend Developer Intern** ở danh sách bên trái (2); hàng đợi hiện trong **Bảng xếp hạng** ở giữa.
 
-![P10 — Hàng đợi hồ sơ của HR](../../../../images/jd-match-cv/workshop/annotated/5-4-8-p10-hr-company-queue.png)
+![P10 — Hàng đợi hồ sơ của HR](../../../../images/jd-match-cv/workshop/annotated/5-4-8-p10-hr-company-queue-context.png)
 
-Chọn **Tiêu chí JD** để mở hộp tiêu chí của tin.
+Trong thanh công cụ bên phải tên vị trí, bấm **Tiêu chí JD** để mở bảng tiêu chí của tin. Nút nằm giữa **Quản lý HR** và **Đăng tin** trong ảnh.
 
-![P11 — Nút Tiêu chí JD](../../../../images/jd-match-cv/workshop/annotated/5-4-8-p11-hr-rubric.png)
+![P11 — Nút Tiêu chí JD](../../../../images/jd-match-cv/workshop/annotated/5-4-8-p11-hr-rubric-context.png)
 
 Đóng hộp tiêu chí, chọn hồ sơ trong bảng rồi xem vị trí phần đánh giá ở cột **Chi tiết hồ sơ**.
 
 Bấm **Tải CV gốc**, rồi kiểm tra tệp trong bảng **Downloads** của trình duyệt.
 
-Trên đúng hồ sơ, chọn trạng thái **Đang xem xét**. Kiểm tra mốc mới trong phần **Trạng thái tuyển dụng**.
+Trong cột **Chi tiết hồ sơ** bên phải, cuộn xuống qua **Tải CV gốc** đến **Trạng thái tuyển dụng**. Chọn **Đang xem xét**, rồi kiểm tra mốc này sáng trên thanh trạng thái.
 
-![P12 — HR cập nhật trạng thái](../../../../images/jd-match-cv/workshop/annotated/5-4-8-p12-hr-status.png)
+![P12 — HR cập nhật trạng thái](../../../../images/jd-match-cv/workshop/annotated/5-4-8-p12-hr-status-context.png)
+
+Cuộn tiếp xuống dưới **Ghi chú nội bộ** để xem **Lịch sử trạng thái**. Ảnh sau minh họa vị trí hai mốc trên một hồ sơ khác.
+
+![P12 — Vị trí lịch sử trạng thái trong cột chi tiết](../../../../images/jd-match-cv/workshop/annotated/5-4-8-p12-hr-status-history-example.png)
 
 Quay lại tài khoản ứng viên, mở **Đơn đã nộp** rồi xem trạng thái và thông báo của đúng tin.
 
