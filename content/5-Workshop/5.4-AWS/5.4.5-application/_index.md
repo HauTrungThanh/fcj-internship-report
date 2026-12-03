@@ -59,7 +59,7 @@ Wait for **seeded: true** and a positive **jobs** count. For DynamoDB permission
 
 In the CloudShell seed output, find **`accessFile`** and copy the full path shown there, in the form `.../app-access.json`. Then choose **Actions → Download file**, paste the copied path into the **file path field**, and click **Download**. Use the actual path from the output, including the folders before `app-access.json`.
 
-On Windows, open **File Explorer → Downloads** or the folder you chose when downloading. Right-click `app-access.json` and select **Open with → Notepad**. In the JSON file, find the credentials for your role:
+Open the `app-access.json` file you just downloaded in the **Downloads** folder. In the file, find the credentials for your role:
 
 - **Candidate:** find `candidate` and copy its `email` and `password` values.
 - **HR:** find `recruiter` and copy its `email` and `password` values.
