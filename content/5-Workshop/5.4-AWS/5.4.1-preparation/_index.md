@@ -10,6 +10,8 @@ pre: " <b> 5.4.1. </b> "
 
 Open the [AWS Management Console](https://console.aws.amazon.com/) and sign in to your assigned lab account. Check the account name in the top right. Open the Region menu next to it and choose **Asia Pacific (Singapore)**, **ap-southeast-1**. Use the same account and region in the console and CloudShell throughout the lab.
 
+![AWS Console region menu showing Asia Pacific (Singapore)](../../../images/jd-match-cv/workshop/annotated/5-4-1-console-singapore-region.png)
+
 ### 2. Choose names for your two stacks
 
 Find **CloudFormation** in the top search bar.

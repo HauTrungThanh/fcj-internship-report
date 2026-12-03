@@ -10,6 +10,8 @@ pre: " <b> 5.4.1. </b> "
 
 Mở [AWS Management Console](https://console.aws.amazon.com/), đăng nhập vào tài khoản lab được cấp. Kiểm tra tên tài khoản ở góc phải trên cùng. Mở menu Region ngay cạnh đó và chọn **Asia Pacific (Singapore)**, mã **ap-southeast-1**. Console và CloudShell ở các bước sau phải dùng cùng tài khoản và region.
 
+![Menu khu vực trên thanh công cụ AWS Console đang chọn Asia Pacific (Singapore)](../../../../images/jd-match-cv/workshop/annotated/5-4-1-console-singapore-region.png)
+
 ### 2. Chọn tên cho hai stack
 
 Tìm **CloudFormation** từ ô tìm kiếm trên cùng.
