@@ -20,4 +20,12 @@ $ArtifactBucket
 
 ### 2. Tìm tên bucket trên Console
 
-Mở **CloudFormation → Stacks**, chọn stack artifact vừa tạo. Đợi **CREATE_COMPLETE**. Vào **Outputs**, dòng **ArtifactBucketName** phải khớp giá trị **$ArtifactBucket**. CloudFormation đặt tên bucket và cấu hình quyền riêng tư, mã hóa cùng vòng đời gói. Bạn sẽ dùng bucket này ngay ở [5.4.4 — Tạo stack website]({{< relref "5-Workshop/5.4-AWS/5.4.4-deploy" >}}).
+Trong AWS Console, mở **CloudFormation → Stacks**. Tìm đúng tên **$ArtifactStack** và đợi dòng này hiện **CREATE_COMPLETE**, rồi bấm vào tên stack.
+
+![Ví dụ dòng stack artifact và trạng thái CREATE_COMPLETE trong CloudFormation](../../../../images/jd-match-cv/workshop/annotated/5-4-3-artifact-stack-row.png)
+
+Trong trang chi tiết stack, mở **Outputs**. Ở dòng **ArtifactBucketName**, đọc cột **Value** và đối chiếu với **$ArtifactBucket** trong PowerShell. Nếu cột bị khuất, kéo thanh cuộn ngang sang phải.
+
+![Tab Outputs và khóa ArtifactBucketName](../../../../images/jd-match-cv/workshop/annotated/5-4-3-artifact-output-key.png)
+
+Giữ lại giá trị bucket cho [5.4.4 — Tạo stack website]({{< relref "5-Workshop/5.4-AWS/5.4.4-deploy" >}}).

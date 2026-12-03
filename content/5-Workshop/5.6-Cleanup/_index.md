@@ -10,7 +10,11 @@ pre: " <b> 5.6. </b> "
 
 ### 1. Empty the lab CV bucket
 
-Under **CloudFormation → application stack → Outputs**, note **CvBucketName**. Open **S3 → Buckets**, select that bucket and choose **Empty**. Back up any sample files you want to keep. Enter the confirmation phrase AWS displays, then choose **Empty**.
+Under **CloudFormation → application stack → Outputs**, note **CvBucketName**.
+
+![Find the exact CV bucket name in the application stack Outputs](../../images/jd-match-cv/workshop/annotated/5-4-3-b-app-stack-outputs.png)
+
+Open **S3 → Buckets**, select that bucket and choose **Empty**. Back up any sample files you want to keep. Enter the confirmation phrase AWS displays, then choose **Empty**.
 
 ### 2. Delete the application stack
 

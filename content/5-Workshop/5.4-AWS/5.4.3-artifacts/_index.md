@@ -20,4 +20,12 @@ $ArtifactBucket
 
 ### 2. Locate the bucket in the console
 
-Go to **CloudFormation → Stacks** and select your new artifact stack. Wait for **CREATE_COMPLETE**. Under **Outputs**, **ArtifactBucketName** should match **$ArtifactBucket**. CloudFormation assigns the bucket name and sets private access, encryption and the package lifecycle. Reuse the bucket in [5.4.4 — Create the website stack]({{< relref "5-Workshop/5.4-AWS/5.4.4-deploy" >}}).
+In the AWS Console, open **CloudFormation → Stacks**. Find **$ArtifactStack** and wait for its row to show **CREATE_COMPLETE**, then click the stack name.
+
+![Example artifact stack row and CREATE_COMPLETE status in CloudFormation](../../../images/jd-match-cv/workshop/annotated/5-4-3-artifact-stack-row.png)
+
+On the stack details page, open **Outputs**. Read the **Value** column for **ArtifactBucketName** and match it to **$ArtifactBucket** in PowerShell. If the value is clipped, scroll the table to the right.
+
+![Outputs tab and ArtifactBucketName key](../../../images/jd-match-cv/workshop/annotated/5-4-3-artifact-output-key.png)
+
+Keep the bucket value for [5.4.4 — Create the website stack]({{< relref "5-Workshop/5.4-AWS/5.4.4-deploy" >}}).

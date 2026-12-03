@@ -10,7 +10,11 @@ pre: " <b> 5.6. </b> "
 
 ### 1. Làm trống bucket CV của lab
 
-Trong **CloudFormation → stack ứng dụng → Outputs**, ghi lại **CvBucketName**. Vào **S3 → Buckets**, chọn đúng bucket đó rồi bấm **Empty**. Nếu cần giữ tệp, lưu bản sao trước. Nhập cụm xác nhận AWS hiển thị rồi chọn **Empty**.
+Trong **CloudFormation → stack ứng dụng → Outputs**, ghi lại **CvBucketName**.
+
+![Lấy đúng tên bucket CV từ tab Outputs của stack ứng dụng](../../../images/jd-match-cv/workshop/annotated/5-4-3-b-app-stack-outputs.png)
+
+Vào **S3 → Buckets**, chọn đúng bucket đó rồi bấm **Empty**. Nếu cần giữ tệp, lưu bản sao trước. Nhập cụm xác nhận AWS hiển thị rồi chọn **Empty**.
 
 ### 2. Xóa stack ứng dụng
 
