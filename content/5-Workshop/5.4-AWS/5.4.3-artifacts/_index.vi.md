@@ -16,13 +16,17 @@ Chọn **Choose an existing template (1) → Upload a template file (2)**.
 
 ![(1) Chọn template có sẵn; (2) chọn tải tệp template](../../../../images/jd-match-cv/workshop/annotated/5-4-1-choose-stack-template.png)
 
-Bấm **Choose file**, mở **Match-JD-CV** trong cửa sổ chọn tệp và dán đường dẫn vào ô **File name**:
+Bấm **Choose file (3)**. Trong cửa sổ chọn tệp của Windows, vào nơi bạn đã lưu mã nguồn, mở lần lượt **Match-JD-CV → infra**, chọn **artifacts.yaml** rồi bấm **Open**. Nếu cửa sổ đang mở đúng thư mục **Match-JD-CV**, bạn có thể dán đường dẫn tương đối sau vào ô **File name**:
 
 ```text
 infra\artifacts.yaml
 ```
 
-Bấm **Open → Next**. Tại **Specify stack details → Stack name**, nhập tên stack artifact đã chọn ở 5.4.1, ví dụ:
+Khi CloudFormation hiển thị tên tệp **artifacts.yaml**, bấm **Next (4)** ở góc dưới bên phải.
+
+![(3) Mở cửa sổ chọn tệp; (4) sang màn nhập tên stack](../../../../images/jd-match-cv/workshop/annotated/5-4-1-upload-artifacts-template.png)
+
+Tại **Specify stack details → Stack name**, nhập tên stack artifact đã chọn ở 5.4.1, ví dụ:
 
 ```text
 jd-match-cv-artifacts

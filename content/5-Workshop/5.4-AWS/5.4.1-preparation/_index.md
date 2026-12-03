@@ -26,13 +26,17 @@ On **Create stack**, select **Choose an existing template (1)** under **Prepare 
 
 ![(1) Choose an existing template; (2) select Upload a template file](../../../images/jd-match-cv/workshop/annotated/5-4-1-choose-stack-template.png)
 
-When **Choose file** appears, click it. In the file picker, open your **Match-JD-CV** clone, paste the following path into **File name**, then click **Open**.
+Click **Choose file (3)**. In the Windows file picker, go to the folder where you cloned the project, then open **Match-JD-CV → infra**, select **artifacts.yaml**, and click **Open**. If you already have **Match-JD-CV** open in the picker, you can paste this relative path into **File name**:
 
 ```text
 infra\artifacts.yaml
 ```
 
-Once you see **artifacts.yaml**, click **Next**. On **Specify stack details**, paste this into **Stack name** for the **artifact stack**:
+When CloudFormation shows **artifacts.yaml** as the selected file, click **Next (4)** in the bottom right.
+
+![(3) Open the file picker; (4) continue to the stack details](../../../images/jd-match-cv/workshop/annotated/5-4-1-upload-artifacts-template.png)
+
+On **Specify stack details**, paste this into **Stack name** for the **artifact stack**:
 
 ```text
 jd-match-cv-artifacts

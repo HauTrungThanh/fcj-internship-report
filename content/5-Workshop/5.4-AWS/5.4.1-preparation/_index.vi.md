@@ -26,13 +26,17 @@ Trong **CloudFormation**, chọn **Stacks** ở menu trái. Bấm **Create stack
 
 ![(1) Chọn template có sẵn; (2) chọn tải tệp template](../../../../images/jd-match-cv/workshop/annotated/5-4-1-choose-stack-template.png)
 
-Khi nút **Choose file** hiện ra, bấm nút đó. Trong cửa sổ chọn tệp, mở thư mục **Match-JD-CV** vừa clone, dán đường dẫn dưới đây vào ô **File name**, rồi bấm **Open**.
+Bấm **Choose file (3)**. Trong cửa sổ chọn tệp của Windows, vào nơi bạn đã lưu mã nguồn, mở lần lượt **Match-JD-CV → infra**, chọn **artifacts.yaml** rồi bấm **Open**. Nếu cửa sổ đang mở đúng thư mục **Match-JD-CV**, bạn có thể dán đường dẫn tương đối sau vào ô **File name**:
 
 ```text
 infra\artifacts.yaml
 ```
 
-Khi thấy tên tệp **artifacts.yaml**, bấm **Next**. Ở màn **Specify stack details**, dán tên dưới đây vào ô **Stack name** của **stack artifact**:
+Khi CloudFormation hiển thị tên tệp **artifacts.yaml**, bấm **Next (4)** ở góc dưới bên phải.
+
+![(3) Mở cửa sổ chọn tệp; (4) sang màn nhập tên stack](../../../../images/jd-match-cv/workshop/annotated/5-4-1-upload-artifacts-template.png)
+
+Ở màn **Specify stack details**, dán tên dưới đây vào ô **Stack name** của **stack artifact**:
 
 ```text
 jd-match-cv-artifacts
