@@ -7,13 +7,31 @@ aliases: ["/5-workshop/5.4-aws/5.4.4-deploy/"]
 pre: " <b> 5.4.3. </b> "
 ---
 
-### 1. Upload the ZIP to the artifact bucket
+### 1. Upload the deployment ZIP to the artifact bucket
 
-In the AWS Console, open **S3 → Buckets**. Select the bucket named by **ArtifactBucketName** in [5.4.2]({{< relref "5-Workshop/5.4-AWS/5.4.2-artifacts" >}}).
+In the AWS Console, open **S3 → Buckets**. Select the bucket whose name appears in **ArtifactBucketName** from [5.4.2]({{< relref "5-Workshop/5.4-AWS/5.4.2-artifacts" >}}). CloudFormation generates the bucket name, so it differs from the example in the screenshot.
 
-![The bucket name comes from the Value for ArtifactBucketName](../../../images/jd-match-cv/workshop/annotated/5-4-3-artifact-output-key.png)
+![1. Select the bucket that matches ArtifactBucketName](../../../images/jd-match-cv/workshop/annotated/5-4-3-1-select-artifact-bucket.png)
 
-Open **Objects**, choose **Upload → Add files**, and select **jd-match-cv-lambda.zip**. Keep the defaults and choose **Upload** at the bottom. After upload succeeds, return to **Objects**, open the ZIP and find **S3 URI** in **Object overview**. At the bucket root, the URI ends in **/jd-match-cv-lambda.zip**.
+Open that bucket, select the **Objects** tab, then click **Upload** in the top right.
+
+![2. Open the upload page from the Objects tab](../../../images/jd-match-cv/workshop/annotated/5-4-3-2-open-upload.png)
+
+On the **Upload** page, click **Add files**. In the file picker, open **Match-JD-CV → .aws-build** and select **jd-match-cv-lambda.zip**. Check that **Destination** shows the artifact bucket you selected, then click **Upload** in the bottom right.
+
+![3. Check the ZIP file and destination before uploading](../../../images/jd-match-cv/workshop/annotated/5-4-3-3-confirm-and-upload-zip.png)
+
+Wait for **Upload succeeded**. Confirm **1 file, 23.1 MB (100.00%)** and **0 files failed**, then click **Close** to return to the bucket.
+
+![4. Confirm the upload succeeded and close the status page](../../../images/jd-match-cv/workshop/annotated/5-4-3-4-upload-succeeded.png)
+
+In the **Objects** tab, confirm that **jd-match-cv-lambda.zip** appears in the list. Click the file name to open its details.
+
+![5. Open the ZIP in the Objects list](../../../images/jd-match-cv/workshop/annotated/5-4-3-5-open-uploaded-zip.png)
+
+In **Object overview**, copy the **S3 URI** value. Use this URI for both **CodeUri** entries in the next step; do not use **Object URL**.
+
+![6. Copy the S3 URI from Object overview](../../../images/jd-match-cv/workshop/annotated/5-4-3-6-copy-s3-uri.png)
 
 ### 2. Point the template at the uploaded ZIP
 
@@ -55,3 +73,6 @@ Open **CloudFormation → Stacks → Create stack → With new resources (standa
 5. Open **Events** for your new stack. Wait for **CREATE_COMPLETE** on the **application stack** itself. If creation fails, read **Status reason** for the first failing resource; see [5.4.8 — Troubleshoot]({{< relref "5-Workshop/5.4-AWS/5.4.8-operations" >}}).
 
 Next: [5.4.4 — Read stack outputs]({{< relref "5-Workshop/5.4-AWS/5.4.4-data-access" >}}).
+
+
+\n

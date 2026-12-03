@@ -7,13 +7,31 @@ aliases: ["/vi/5-workshop/5.4-aws/5.4.4-deploy/"]
 pre: " <b> 5.4.3. </b> "
 ---
 
-### 1. Tải ZIP lên bucket artifact
+### 1. Tải gói triển khai lên bucket artifact
 
-Trong AWS Console, mở **S3 → Buckets**. Chọn bucket **ArtifactBucketName** lấy ở [5.4.2]({{< relref "5-Workshop/5.4-AWS/5.4.2-artifacts" >}}).
+Trong AWS Console, mở **S3 → Buckets**. Chọn bucket có tên ở giá trị **ArtifactBucketName** đã lấy trong [5.4.2]({{< relref "5-Workshop/5.4-AWS/5.4.2-artifacts" >}}). Tên bucket do CloudFormation tạo nên sẽ khác ví dụ trong ảnh.
 
-![Tên bucket nằm trong Value của khóa ArtifactBucketName](../../../../images/jd-match-cv/workshop/annotated/5-4-3-artifact-output-key.png)
+![1. Chọn bucket tương ứng với ArtifactBucketName](../../../../images/jd-match-cv/workshop/annotated/5-4-3-1-select-artifact-bucket.png)
 
-Mở tab **Objects**, bấm **Upload → Add files**, chọn **jd-match-cv-lambda.zip**. Giữ cấu hình mặc định, bấm **Upload** ở cuối trang. Sau khi báo tải lên thành công, quay lại **Objects**, mở tệp ZIP vừa tải và xem **S3 URI** trong **Object overview**. Nếu bạn tải ở gốc bucket, URI kết thúc bằng **/jd-match-cv-lambda.zip**.
+Mở bucket đó, chọn tab **Objects**, rồi bấm **Upload** ở góc trên bên phải.
+
+![2. Mở trang tải tệp từ tab Objects](../../../../images/jd-match-cv/workshop/annotated/5-4-3-2-open-upload.png)
+
+Tại trang **Upload**, bấm **Add files**. Trong cửa sổ chọn tệp, mở **Match-JD-CV → .aws-build**, chọn **jd-match-cv-lambda.zip**. Kiểm tra **Destination** là bucket artifact vừa chọn, rồi bấm **Upload** ở góc dưới bên phải.
+
+![3. Kiểm tra tệp ZIP và nơi nhận trước khi tải lên](../../../../images/jd-match-cv/workshop/annotated/5-4-3-3-confirm-and-upload-zip.png)
+
+Chờ thông báo **Upload succeeded**. Xác nhận có **1 file, 23.1 MB (100.00%)** và **0 files failed**, rồi bấm **Close** để quay lại bucket.
+
+![4. Xác nhận tải lên thành công rồi đóng trang trạng thái](../../../../images/jd-match-cv/workshop/annotated/5-4-3-4-upload-succeeded.png)
+
+Trong tab **Objects**, xác nhận danh sách có **jd-match-cv-lambda.zip**. Bấm tên tệp để mở chi tiết.
+
+![5. Mở tệp ZIP trong danh sách Objects](../../../../images/jd-match-cv/workshop/annotated/5-4-3-5-open-uploaded-zip.png)
+
+Trong **Object overview**, sao chép giá trị **S3 URI**. Dùng URI này cho cả hai dòng **CodeUri** ở bước tiếp theo; không dùng **Object URL**.
+
+![6. Sao chép S3 URI trong Object overview](../../../../images/jd-match-cv/workshop/annotated/5-4-3-6-copy-s3-uri.png)
 
 ### 2. Nối template với ZIP vừa tải
 
@@ -55,3 +73,6 @@ Mở **CloudFormation → Stacks → Create stack → With new resources (standa
 5. Mở tab **Events** của stack mới. Đợi **CREATE_COMPLETE** trên sự kiện của **stack ứng dụng**. Nếu thấy **CREATE_FAILED**, mở dòng tài nguyên lỗi đầu tiên và xem **Status reason**; xem thêm [5.4.8 — Xử lý sự cố]({{< relref "5-Workshop/5.4-AWS/5.4.8-operations" >}}).
 
 Tiếp theo: [5.4.4 — Lấy thông tin trong Outputs]({{< relref "5-Workshop/5.4-AWS/5.4.4-data-access" >}}).
+
+
+\n
