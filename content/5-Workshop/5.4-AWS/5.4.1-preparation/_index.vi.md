@@ -32,9 +32,11 @@ Bấm **Choose file (3)**. Trong cửa sổ chọn tệp của Windows, vào nơ
 infra\artifacts.yaml
 ```
 
+![(3) Bấm Choose file để mở cửa sổ chọn tệp](../../../../images/jd-match-cv/workshop/annotated/5-4-1-upload-artifacts-template.png)
+
 Khi CloudFormation hiển thị tên tệp **artifacts.yaml**, bấm **Next (4)** ở góc dưới bên phải.
 
-![(3) Mở cửa sổ chọn tệp; (4) sang màn nhập tên stack](../../../../images/jd-match-cv/workshop/annotated/5-4-1-upload-artifacts-template.png)
+![CloudFormation đã nhận artifacts.yaml; bấm Next (4) để sang màn nhập tên stack](../../../../images/jd-match-cv/workshop/annotated/5-4-1-artifacts-template-selected.png)
 
 Ở màn **Specify stack details**, dán tên dưới đây vào ô **Stack name** của **stack artifact**:
 

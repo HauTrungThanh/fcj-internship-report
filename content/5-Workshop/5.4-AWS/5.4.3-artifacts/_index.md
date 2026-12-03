@@ -22,9 +22,11 @@ Click **Choose file (3)**. In the Windows file picker, go to the folder where yo
 infra\artifacts.yaml
 ```
 
+![(3) Click Choose file to open the file picker](../../../images/jd-match-cv/workshop/annotated/5-4-1-upload-artifacts-template.png)
+
 When CloudFormation shows **artifacts.yaml** as the selected file, click **Next (4)** in the bottom right.
 
-![(3) Open the file picker; (4) continue to the stack details](../../../images/jd-match-cv/workshop/annotated/5-4-1-upload-artifacts-template.png)
+![CloudFormation shows artifacts.yaml; click Next (4) to open stack details](../../../images/jd-match-cv/workshop/annotated/5-4-1-artifacts-template-selected.png)
 
 Under **Specify stack details → Stack name**, enter your artifact stack name from 5.4.1, for example:
 
