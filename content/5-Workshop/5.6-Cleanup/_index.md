@@ -14,7 +14,9 @@ Under **CloudFormation → application stack → Outputs**, note **CvBucketName*
 
 ![Find the exact CV bucket name in the application stack Outputs](../../images/jd-match-cv/workshop/annotated/5-4-3-b-app-stack-outputs.png)
 
-Open **S3 → Buckets**, select that bucket and choose **Empty**. Back up any sample files you want to keep. Enter the confirmation phrase AWS displays, then choose **Empty**.
+Open **S3 → Buckets**, open the bucket matching **CvBucketName**, and check the **Objects** tab. If you have not uploaded a CV to the lab, the bucket may already be empty. If you selected **Empty** and see **No objects found in bucket**, choose **Cancel** and continue to section 2.
+
+If the CV bucket contains files, back up anything you want to keep and return to **Buckets**. Select the correct CV bucket, choose **Empty**, enter `permanently delete`, and choose **Empty** to confirm.
 
 ### 2. Delete the application stack
 
@@ -28,6 +30,16 @@ In the confirmation box, verify the name again, type the stack name if AWS asks,
 
 ### 3. Delete the artifact stack and retained bucket
 
-Before deleting the artifact stack, copy **Outputs → ArtifactBucketName**. Return to **Stacks → your artifact stack → Delete** and confirm. The template sets **DeletionPolicy: Retain**, so the S3 bucket survives stack deletion. In **S3 → Buckets**, select that exact bucket, choose **Empty** and confirm. Return to the list and choose **Delete** if you no longer need the packages.
+Before deleting the artifact stack, copy **Outputs → ArtifactBucketName**. Return to **Stacks → your artifact stack → Delete** and confirm. The template sets **DeletionPolicy: Retain**, so the S3 bucket survives stack deletion.
+
+If you no longer need the deployment package, go to **S3 → Buckets** and open the bucket matching **ArtifactBucketName**. The **Objects** tab shows **jd-match-cv-lambda.zip**, the package uploaded in section 5.4.3.
+
+![Artifact bucket containing jd-match-cv-lambda.zip](../../images/jd-match-cv/workshop/annotated/5-6-artifact-bucket-zip.png)
+
+Return to **Buckets**, select the correct artifact bucket (1), and choose **Empty** in the toolbar (2).
+
+![Select the artifact bucket and choose Empty](../../images/jd-match-cv/workshop/annotated/5-6-artifact-bucket-empty.png)
+
+On the **Empty bucket** page, verify the bucket name, enter `permanently delete`, then choose **Empty** at the bottom right to delete all files. When the bucket is empty, return to **Buckets**, select the artifact bucket again, choose **Delete** in the toolbar, and confirm the bucket name to delete it.
 
 Confirm both stacks are gone from the Active list and both lab buckets have been cleaned up. Cloud cleanup does not affect your local **.local** files.

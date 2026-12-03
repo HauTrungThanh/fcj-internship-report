@@ -14,7 +14,9 @@ Trong **CloudFormation → stack ứng dụng → Outputs**, ghi lại **CvBucke
 
 ![Lấy đúng tên bucket CV từ tab Outputs của stack ứng dụng](../../../images/jd-match-cv/workshop/annotated/5-4-3-b-app-stack-outputs.png)
 
-Vào **S3 → Buckets**, chọn đúng bucket đó rồi bấm **Empty**. Nếu cần giữ tệp, lưu bản sao trước. Nhập cụm xác nhận AWS hiển thị rồi chọn **Empty**.
+Vào **S3 → Buckets**, mở bucket khớp **CvBucketName** và xem tab **Objects**. Nếu chưa tải CV lên lab, bucket có thể đã trống. Nếu đã bấm **Empty** và thấy **No objects found in bucket**, chọn **Cancel** rồi chuyển sang mục 2.
+
+Nếu bucket CV còn tệp, sao lưu tệp cần giữ rồi quay lại **Buckets**. Chọn đúng bucket CV, bấm **Empty**, nhập `permanently delete` và bấm **Empty** để xác nhận.
 
 ### 2. Xóa stack ứng dụng
 
@@ -28,6 +30,16 @@ Trong hộp thoại, kiểm tra lại tên, nhập tên stack nếu AWS yêu c�
 
 ### 3. Xóa stack artifact và bucket được giữ lại
 
-Trước khi xóa stack artifact, sao chép **Outputs → ArtifactBucketName**. Quay lại **Stacks → stack artifact của lab → Delete** rồi xác nhận. Template đặt **DeletionPolicy: Retain**, nên bucket vẫn tồn tại sau khi stack biến mất. Trong **S3 → Buckets**, chọn đúng bucket đó, bấm **Empty**, xác nhận, rồi quay lại danh sách và chọn **Delete** để xóa bucket nếu không cần giữ gói.
+Trước khi xóa stack artifact, sao chép **Outputs → ArtifactBucketName**. Quay lại **Stacks → stack artifact của lab → Delete** rồi xác nhận. Template đặt **DeletionPolicy: Retain**, nên bucket vẫn tồn tại sau khi xóa stack.
+
+Nếu không cần giữ gói triển khai, vào **S3 → Buckets**, mở bucket khớp **ArtifactBucketName**. Tab **Objects** hiển thị gói **jd-match-cv-lambda.zip** đã tải lên ở mục 5.4.3.
+
+![Bucket artifact chứa gói jd-match-cv-lambda.zip](../../../images/jd-match-cv/workshop/annotated/5-6-artifact-bucket-zip.png)
+
+Quay lại **Buckets**, chọn đúng bucket artifact (1), rồi bấm **Empty** trên thanh công cụ (2).
+
+![Chọn bucket artifact rồi bấm Empty](../../../images/jd-match-cv/workshop/annotated/5-6-artifact-bucket-empty.png)
+
+Trên trang **Empty bucket**, kiểm tra lại tên bucket, nhập `permanently delete`, rồi bấm **Empty** ở góc dưới bên phải để xóa toàn bộ tệp. Khi bucket đã trống, quay lại **Buckets**, chọn lại bucket artifact, bấm **Delete** trên thanh công cụ và xác nhận tên bucket để xóa.
 
 Kiểm tra cả hai stack không còn trong danh sách Active và hai bucket lab đã được dọn. Tệp local trong **.local** không bị cloud cleanup tác động.
