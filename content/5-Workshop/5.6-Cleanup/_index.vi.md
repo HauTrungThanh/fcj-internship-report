@@ -46,13 +46,23 @@ Quay lại **Buckets**, chọn đúng bucket artifact (1), rồi bấm **Empty**
 
 ![Chọn bucket artifact rồi bấm Empty](../../../images/jd-match-cv/workshop/annotated/5-6-artifact-bucket-select-empty.png)
 
-Trên trang **Empty bucket**, kiểm tra lại tên bucket, nhập `permanently delete`, rồi bấm **Empty** ở góc dưới bên phải để xóa toàn bộ tệp. Khi bucket đã trống, quay lại **Buckets**, chọn lại bucket artifact, bấm **Delete** trên thanh công cụ và xác nhận tên bucket để xóa.
+Trên trang **Empty bucket**, kiểm tra lại tên bucket, nhập `permanently delete`, rồi bấm **Empty** ở góc dưới bên phải để xóa toàn bộ tệp. Khi bucket đã trống, quay lại **Buckets**, chọn đúng tên bucket artifact, bấm **Delete** trên thanh công cụ và xác nhận tên bucket. Chờ S3 xử lý xong.
 
 ### 4. Dọn tệp template đã tải lên CloudFormation
 
-Mở **S3 → Buckets → bucket `cf-templates-*` → Objects**. Dùng tên bucket và khóa đối tượng từ **Template URL** đã ghi ở bước triển khai để tìm đúng bản sao của **artifacts.yaml** và **template.console.yaml**. Nếu đã tải lên nhiều lần, kiểm tra từng bản thuộc lab. Không xóa dựa vào tên tệp hoặc ngày tải lên nếu chưa xác định được tệp thuộc lab của bạn.
+Mở **S3 → Buckets → General purpose buckets**. Nhãn **All AWS Regions** cho biết danh sách hiển thị các bucket của tài khoản qua nhiều region. Đối chiếu tên đầy đủ đã ghi từ **Template URL**, rồi bấm vào **tên bucket** `cf-templates-*` khớp với lab.
 
-Đánh dấu đúng các tệp, chọn **Delete** trên thanh công cụ, kiểm tra lại danh sách rồi nhập cụm từ xác nhận mà AWS hiển thị và bấm **Delete objects**. Nếu bucket bật **Versioning**, bật **Show versions** để kiểm tra và xóa các phiên bản cùng dấu đánh dấu xóa của đúng các khóa thuộc lab. Giữ nguyên bucket `cf-templates-*` và các tệp của stack khác.
+![Danh sách General purpose buckets và tên bucket template cần mở](../../../images/jd-match-cv/workshop/annotated/5-6-template-bucket-open.png)
+
+Trong tab **Objects**, đối chiếu khóa đối tượng đầy đủ từ **Template URL** rồi đánh dấu từng bản **artifacts.yaml** và **template.console.yaml** thuộc lab (1). Bấm **Delete** trên thanh công cụ (2). Nếu đã tải lên nhiều lần, kiểm tra từng bản trước khi chọn.
+
+![Chọn từng tệp template thuộc lab rồi bấm Delete](../../../images/jd-match-cv/workshop/annotated/5-6-template-objects-select.png)
+
+Trên màn **Delete objects**, kiểm tra lại danh sách **Specified objects** (1), nhập `permanently delete` khi AWS yêu cầu (2), rồi bấm **Delete objects** (3).
+
+![Kiểm tra tệp, nhập cụm từ xác nhận và bấm Delete objects](../../../images/jd-match-cv/workshop/annotated/5-6-template-objects-confirm.png)
+
+Chờ S3 xử lý xong. Nếu bucket bật **Versioning**, dùng **Show versions** để kiểm tra và xóa các phiên bản cùng dấu đánh dấu xóa của đúng các khóa thuộc lab. Giữ nguyên bucket `cf-templates-*` và các tệp của stack khác.
 
 ### 5. Dọn CloudShell và tệp trên máy
 
@@ -74,10 +84,10 @@ rm -rI -- "$HOME/Match-JD-CV-lab"
 
 Chạy lại `ls -ld -- "$HOME/Match-JD-CV-lab"`. Nếu thấy **No such file or directory**, thư mục đã được dọn. Giữ nguyên môi trường CloudShell và các thư mục khác.
 
-Trên Windows, mở **File Explorer → Downloads (Tải xuống)** và xóa đúng bản `app-access.json` vừa tải. Nếu tệp vào **Thùng rác**, chỉ xóa vĩnh viễn đúng tệp đó. Nếu muốn dọn cả bản clone trên máy, chỉ xóa thư mục riêng dùng cho lab sau khi đã lưu phần cần giữ. Nếu dùng chung bản clone, giữ mã nguồn và chỉ dọn các tệp tạo riêng cho lab như **jd-match-cv-lambda.zip**, **.aws-build** và bản sao **infra → template.console.yaml**.
+Trên Windows, mở **File Explorer → Downloads (Tải xuống)** và xóa `app-access.json` đã tải cho lab.
 
 ### 6. Kiểm tra sau khi dọn
 
-Trong **CloudFormation → Stacks → Filter status**, chọn **Deleted** và đối chiếu tên hai stack với sự kiện **DELETE_COMPLETE**. Trong **S3 → Buckets**, tìm lại theo tên **CvBucketName** và **ArtifactBucketName** để xác nhận cả hai bucket đã biến mất. Kiểm tra các tệp template khớp khóa đã ghi không còn trong bucket `cf-templates-*`.
+Trong **CloudFormation → Stacks → Filter status**, chọn **Deleted** và đối chiếu tên hai stack với sự kiện **DELETE_COMPLETE**. Với S3, chờ thao tác xóa ở các bước trên hoàn tất.
 
 Nếu từng tạo tài nguyên thủ công ngoài hai stack, chẳng hạn nhóm log hoặc bản sao lưu, kiểm tra và chỉ dọn mục xác định được thuộc lab. Giữ nguyên tài nguyên production và tài nguyên dùng chung.

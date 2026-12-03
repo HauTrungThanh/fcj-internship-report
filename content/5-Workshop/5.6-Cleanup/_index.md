@@ -46,13 +46,23 @@ Return to **Buckets**, select the correct artifact bucket (1), and choose **Empt
 
 ![Select the artifact bucket and choose Empty](../../images/jd-match-cv/workshop/annotated/5-6-artifact-bucket-select-empty.png)
 
-On the **Empty bucket** page, verify the bucket name, enter `permanently delete`, then choose **Empty** at the bottom right to delete all files. When the bucket is empty, return to **Buckets**, select the artifact bucket again, choose **Delete** in the toolbar, and confirm the bucket name to delete it.
+On the **Empty bucket** page, verify the bucket name, enter `permanently delete`, then choose **Empty** at the bottom right to delete all files. When the bucket is empty, return to **Buckets**, select the matching artifact bucket, choose **Delete** in the toolbar, and confirm the bucket name. Wait for S3 to finish.
 
 ### 4. Remove templates uploaded through CloudFormation
 
-Open **S3 → Buckets → your `cf-templates-*` bucket → Objects**. Use the bucket name and object key from the **Template URL** you noted during deployment to find the lab copies of **artifacts.yaml** and **template.console.yaml**. If you uploaded multiple copies, check which ones belong to this lab. Do not delete a file based on its name or upload date alone if you cannot confirm that it belongs to your lab.
+Open **S3 → Buckets → General purpose buckets**. The **All AWS Regions** label means this list includes the account's buckets across regions. Match the full bucket name you recorded from **Template URL**, then click the **name** of the `cf-templates-*` bucket that matches your lab.
 
-Select the matching files, choose **Delete** in the toolbar, review the list, enter the confirmation phrase shown by AWS and choose **Delete objects**. If the bucket has **Versioning** enabled, turn on **Show versions** to inspect and delete the relevant versions and delete markers for those exact object keys. Keep the `cf-templates-*` bucket and templates used by other stacks.
+![General purpose buckets list and the template bucket to open](../../images/jd-match-cv/workshop/annotated/5-6-template-bucket-open.png)
+
+On the **Objects** tab, match the full object keys from **Template URL** and select each lab copy of **artifacts.yaml** and **template.console.yaml** (1). Choose **Delete** in the toolbar (2). If you uploaded several copies, check each one before selecting it.
+
+![Select the individual lab template files, then choose Delete](../../images/jd-match-cv/workshop/annotated/5-6-template-objects-select.png)
+
+On the **Delete objects** page, review the **Specified objects** list (1), enter `permanently delete` when AWS asks for confirmation (2), then choose **Delete objects** (3).
+
+![Review the files, enter the confirmation phrase, and choose Delete objects](../../images/jd-match-cv/workshop/annotated/5-6-template-objects-confirm.png)
+
+Wait for S3 to finish. If the bucket has **Versioning** enabled, use **Show versions** to inspect and delete the relevant versions and delete markers for those exact object keys. Keep the `cf-templates-*` bucket and templates used by other stacks.
 
 ### 5. Clean up CloudShell and local files
 
@@ -74,10 +84,10 @@ rm -rI -- "$HOME/Match-JD-CV-lab"
 
 Run `ls -ld -- "$HOME/Match-JD-CV-lab"` again. **No such file or directory** confirms the folder is gone. Keep the CloudShell environment and any other folders.
 
-On Windows, open **File Explorer → Downloads** and delete the `app-access.json` downloaded for this lab. If the file goes to the **Recycle Bin**, permanently delete only that file. To remove the local clone as well, delete it only if it was dedicated to the lab and you have saved anything you need. If you share the clone with other work, keep the source and remove only lab files such as **jd-match-cv-lambda.zip**, **.aws-build** and the copy of **infra → template.console.yaml**.
+On Windows, open **File Explorer → Downloads** and delete the `app-access.json` downloaded for this lab.
 
 ### 6. Verify cleanup
 
-In **CloudFormation → Stacks → Filter status**, select **Deleted** and confirm both lab stacks reached **DELETE_COMPLETE**. In **S3 → Buckets**, search for **CvBucketName** and **ArtifactBucketName** to confirm both buckets are gone. Check that the exact template keys you recorded are no longer in the `cf-templates-*` bucket.
+In **CloudFormation → Stacks → Filter status**, select **Deleted** and confirm both lab stacks reached **DELETE_COMPLETE**. For S3, wait for the deletions from the previous steps to finish.
 
 If you manually created resources outside the two stacks, such as log groups or backups, check them and remove only resources you can verify belong to this lab. Keep production and shared resources.
