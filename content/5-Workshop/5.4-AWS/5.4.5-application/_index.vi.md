@@ -11,14 +11,20 @@ pre: " <b> 5.4.5. </b> "
 
 AWS Console không có form nạp dữ liệu riêng cho ứng dụng. Dùng script dự án trong **AWS CloudShell** để tạo tin, công ty và hai tài khoản mẫu trước khi mở website.
 
-Trong cùng tài khoản **Asia Pacific (Singapore)**, bấm biểu tượng **CloudShell (>_)** trên thanh công cụ Console. Mở tab CloudShell và chạy từng khung riêng. Nếu thư mục **Match-JD-CV-lab** đã dùng cho stack khác, đổi tên thư mục ở cả lệnh clone và lệnh cd.
+Trong **AWS Console**, dùng cùng tài khoản đã tạo stack và chọn vùng **Asia Pacific (Singapore)**. Bấm biểu tượng **CloudShell (>_)** ở góc trên bên phải thanh công cụ.
+
+![Vị trí biểu tượng CloudShell trên thanh công cụ AWS Console](../../../../images/jd-match-cv/workshop/annotated/5-4-5-open-cloudshell.png)
+
+CloudShell chạy trên AWS và không truy cập được thư mục trên máy Windows, ví dụ `D:\FCJ\Match-JD-CV`. Giữ nguyên bản clone trên ổ D:. `~/Match-JD-CV-lab` là thư mục riêng trong CloudShell, dùng để chạy script nạp dữ liệu.
+
+Chạy từng lệnh dưới đây trong **CloudShell**. Nếu đã clone đúng repo **Match-JD-CV** vào `~/Match-JD-CV-lab` trong CloudShell, bỏ qua lệnh `git clone` và bắt đầu từ lệnh `cd`.
 
 ```bash
-git clone https://github.com/HauTrungThanh/Match-JD-CV.git Match-JD-CV-lab
+git clone https://github.com/HauTrungThanh/Match-JD-CV.git ~/Match-JD-CV-lab
 ```
 
 ```bash
-cd Match-JD-CV-lab
+cd ~/Match-JD-CV-lab
 ```
 
 ```bash

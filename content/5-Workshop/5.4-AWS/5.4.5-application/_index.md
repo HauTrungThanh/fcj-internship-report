@@ -11,14 +11,20 @@ pre: " <b> 5.4.5. </b> "
 
 The AWS Console does not have an application-specific seed form. Use the project script in **AWS CloudShell** to create sample jobs, companies and two test accounts before opening the website.
 
-In the same account and **Asia Pacific (Singapore)**, select **CloudShell (>_)** in the console toolbar. In CloudShell, run one block at a time. If **Match-JD-CV-lab** belongs to another stack, choose another directory name in both clone and cd.
+In the **AWS Console**, use the same account you used to create the stack and select the **Asia Pacific (Singapore)** Region. Click the **CloudShell (>_)** icon at the top right of the toolbar.
+
+![CloudShell icon on the AWS Console toolbar](../../../images/jd-match-cv/workshop/annotated/5-4-5-open-cloudshell.png)
+
+CloudShell runs on AWS and cannot access folders on your Windows machine, such as `D:\FCJ\Match-JD-CV`. Keep your existing clone on the D: drive. `~/Match-JD-CV-lab` is a separate directory in CloudShell for running the seed script.
+
+Run the commands below one at a time in **CloudShell**. If you already cloned **Match-JD-CV** to `~/Match-JD-CV-lab` in CloudShell, skip `git clone` and start with `cd`.
 
 ```bash
-git clone https://github.com/HauTrungThanh/Match-JD-CV.git Match-JD-CV-lab
+git clone https://github.com/HauTrungThanh/Match-JD-CV.git ~/Match-JD-CV-lab
 ```
 
 ```bash
-cd Match-JD-CV-lab
+cd ~/Match-JD-CV-lab
 ```
 
 ```bash
