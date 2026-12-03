@@ -55,7 +55,11 @@ Scroll to the bottom of **Configure stack options** and click **Next** in the bo
 
 ![Next in the bottom right of Configure stack options](../../../images/jd-match-cv/workshop/annotated/5-4-1-configure-stack-options-next.png)
 
-On **Review and create**, confirm that **Stack name** is **jd-match-cv-artifacts** or the suffixed name you entered, and that the uploaded template is **artifacts.yaml**. Click **Submit** at the bottom to create the stack and bucket.
+On **Review and create**, check that **Template → Template URL** ends in **artifacts.yaml**. Under **Provide a stack name**, check that **Stack name** is **jd-match-cv-artifacts** or the suffixed name you entered.
+
+![Review and create: artifacts.yaml at the end of Template URL and the stack name under Provide a stack name](../../../images/jd-match-cv/workshop/annotated/5-4-2-review-artifact-stack.png)
+
+Once both values match, scroll to the bottom of **Review and create** and click **Submit** in the bottom right to create the stack and bucket.
 
 ### 2. Read the bucket name from the stack
 

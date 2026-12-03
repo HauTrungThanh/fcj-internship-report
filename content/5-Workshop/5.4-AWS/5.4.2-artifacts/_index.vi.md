@@ -55,7 +55,11 @@ Kéo xuống cuối trang **Configure stack options** rồi bấm **Next** ở g
 
 ![Nút Next ở góc dưới bên phải của Configure stack options](../../../../images/jd-match-cv/workshop/annotated/5-4-1-configure-stack-options-next.png)
 
-Tại **Review and create**, kiểm tra **Stack name** là **jd-match-cv-artifacts** hoặc tên có hậu tố đã nhập, và template đã tải là **artifacts.yaml**. Bấm **Submit** ở cuối trang để tạo stack và bucket.
+Tại **Review and create**, kiểm tra đuôi **Template → Template URL** là **artifacts.yaml**. Trong **Provide a stack name**, kiểm tra **Stack name** là **jd-match-cv-artifacts** hoặc tên có hậu tố bạn đã nhập.
+
+![Màn Review and create: đuôi artifacts.yaml trong Template URL và tên stack trong Provide a stack name](../../../../images/jd-match-cv/workshop/annotated/5-4-2-review-artifact-stack.png)
+
+Khi cả hai thông tin đã đúng, kéo xuống cuối trang **Review and create** và bấm **Submit** ở góc dưới bên phải để tạo stack và bucket.
 
 ### 2. Lấy tên bucket do stack tạo
 
