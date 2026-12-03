@@ -55,7 +55,10 @@ Mở **CloudFormation → Stacks → Create stack → With new resources (standa
 
 ![Nút Create stack trên thanh thao tác phía trên](../../../../images/jd-match-cv/workshop/annotated/5-4-3-create-stack-menu.png)
 
-1. Trong **Specify template**, chọn **Choose an existing template → Upload a template file → Choose file**. Chọn **infra → template.console.yaml** rồi bấm **Next**.
+1. Trên màn hình **Create stack**, chọn **Choose an existing template**, rồi chọn **Upload a template file**. Bấm **Choose file**, mở **Match-JD-CV → infra** và chọn **template.console.yaml** đã lưu ở mục 2. Kiểm tra tên tệp rồi bấm **Next**.
+
+   ![Các thao tác chọn và tải template.console.yaml trong CloudFormation](../../../../images/jd-match-cv/workshop/annotated/5-4-3-stack-upload-template.png)
+
 2. Tại **Specify stack details**, nhập **jd-match-cv-demo** vào ô **Stack name** của stack ứng dụng:
 
    ```text
@@ -64,16 +67,26 @@ Mở **CloudFormation → Stacks → Create stack → With new resources (standa
 
    Nếu tên stack hoặc tên bảng đã được dùng, chọn tên riêng, ví dụ **jd-match-cv-demo-thuchanh01**, và nhập cùng tên đó vào **TableName**. Điền các tham số dưới đây rồi bấm **Next**.
 
-| Tham số | Giá trị cần nhập |
-| --- | --- |
-| **TableName** | Cùng tên stack ứng dụng, ví dụ **jd-match-cv-demo**. |
-| **AdminEmail** | **hr.admin@jdmatch.example**, hoặc email HR mẫu bạn chọn. Ghi lại để dùng ở [5.4.5]({{< relref "5-Workshop/5.4-AWS/5.4.5-application" >}}). |
-| **EnableAsyncReview** | Chọn **true** để tạo worker, stream, hàng đợi lỗi và alarm. |
-| **CvBucketName** | Để trống để CloudFormation tự đặt tên bucket CV. |
-| Tham số khác | Giữ mặc định. |
+   | Tham số | Giá trị cần nhập |
+   | --- | --- |
+   | **TableName** | Cùng tên stack ứng dụng, ví dụ **jd-match-cv-demo**. |
+   | **AdminEmail** | **hr.admin@jdmatch.example**, hoặc email HR mẫu bạn chọn. Ghi lại để dùng ở [5.4.5]({{< relref "5-Workshop/5.4-AWS/5.4.5-application" >}}). |
+   | **EnableAsyncReview** | Chọn **true** để tạo worker, stream, hàng đợi lỗi và alarm. |
+   | **CvBucketName** | Để trống để CloudFormation tự đặt tên bucket CV. |
+   | Tham số khác | Giữ mặc định. |
 
-3. Trên **Configure stack options**, giữ cấu hình mặc định và bấm **Next**. Đánh dấu ô **I acknowledge that AWS CloudFormation might create IAM resources** khi Console hiển thị ở phần **Capabilities**.
-4. Ở **Review and create**, kiểm tra tên stack, template và tham số. Bấm **Submit** để tạo tài nguyên.
-5. Mở tab **Events** của stack mới. Đợi **CREATE_COMPLETE** trên sự kiện của **stack ứng dụng**. Nếu thấy **CREATE_FAILED**, mở dòng tài nguyên lỗi đầu tiên và xem **Status reason**; xem thêm [5.4.8 — Xử lý sự cố]({{< relref "5-Workshop/5.4-AWS/5.4.8-operations" >}}).
+   ![Tên stack, các ô tham số và nút Next trên Specify stack details](../../../../images/jd-match-cv/workshop/annotated/5-4-3-stack-details.png)
+
+3. Trên **Configure stack options**, giữ mặc định cho các tùy chọn khác và kéo xuống **Capabilities and transforms**. Đánh dấu **cả ba ô xác nhận**: tạo tài nguyên IAM, tạo tài nguyên IAM có tên tùy chỉnh và **CAPABILITY_AUTO_EXPAND**. Sau đó bấm **Next**.
+
+   ![Đánh dấu cả ba ô Capabilities and transforms rồi bấm Next](../../../../images/jd-match-cv/workshop/annotated/5-4-3-stack-capabilities.png)
+
+4. Ở **Review and create**, kiểm tra **Template is ready**, tên stack và các tham số đã nhập.
+
+   ![Kiểm tra trạng thái template và tên stack trước khi gửi](../../../../images/jd-match-cv/workshop/annotated/5-4-3-stack-review.png)
+
+   Kéo xuống cuối trang và bấm **Submit**.
+
+5. Đợi trạng thái của **stack ứng dụng vừa tạo** chuyển sang **CREATE_COMPLETE**.
 
 Tiếp theo: [5.4.4 — Lấy thông tin trong Outputs]({{< relref "5-Workshop/5.4-AWS/5.4.4-data-access" >}}).

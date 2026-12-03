@@ -55,7 +55,10 @@ Open **CloudFormation → Stacks → Create stack → With new resources (standa
 
 ![Create stack in the top action bar](../../../images/jd-match-cv/workshop/annotated/5-4-3-create-stack-menu.png)
 
-1. In **Specify template**, choose **Choose an existing template → Upload a template file → Choose file**. Select **infra → template.console.yaml** and click **Next**.
+1. On the **Create stack** screen, select **Choose an existing template**, then select **Upload a template file**. Click **Choose file**, open **Match-JD-CV → infra**, and select **template.console.yaml** saved in section 2. Check the file name, then click **Next**.
+
+   ![Select and upload template.console.yaml in CloudFormation](../../../images/jd-match-cv/workshop/annotated/5-4-3-stack-upload-template.png)
+
 2. On **Specify stack details**, enter **jd-match-cv-demo** in **Stack name** for the application stack:
 
    ```text
@@ -64,16 +67,26 @@ Open **CloudFormation → Stacks → Create stack → With new resources (standa
 
    If the stack or table name is in use, pick a unique name, such as **jd-match-cv-demo-practice01**, and use the same name for **TableName**. Fill in the parameters below, then click **Next**.
 
-| Parameter | Value |
-| --- | --- |
-| **TableName** | Same as the application stack name, for example **jd-match-cv-demo**. |
-| **AdminEmail** | **hr.admin@jdmatch.example** or your chosen sample recruiter email. Keep it for 5.4.5. |
-| **EnableAsyncReview** | Select **true** to create the worker, stream, failure queue and alarms. |
-| **CvBucketName** | Leave blank so CloudFormation assigns the CV bucket name. |
-| Other parameters | Keep the defaults. |
+   | Parameter | Value |
+   | --- | --- |
+   | **TableName** | Same as the application stack name, for example **jd-match-cv-demo**. |
+   | **AdminEmail** | **hr.admin@jdmatch.example** or your chosen sample recruiter email. Keep it for [5.4.5]({{< relref "5-Workshop/5.4-AWS/5.4.5-application" >}}). |
+   | **EnableAsyncReview** | Select **true** to create the worker, stream, failure queue and alarms. |
+   | **CvBucketName** | Leave blank so CloudFormation assigns the CV bucket name. |
+   | Other parameters | Keep the defaults. |
 
-3. On **Configure stack options**, keep the defaults and choose **Next**. Select **I acknowledge that AWS CloudFormation might create IAM resources** wherever the console displays **Capabilities**.
-4. On **Review and create**, check the name, template and parameters. Select **Submit** to create the resources.
-5. Open **Events** for your new stack. Wait for **CREATE_COMPLETE** on the **application stack** itself. If creation fails, read **Status reason** for the first failing resource; see [5.4.8 — Troubleshoot]({{< relref "5-Workshop/5.4-AWS/5.4.8-operations" >}}).
+   ![Stack name, parameter fields and Next on Specify stack details](../../../images/jd-match-cv/workshop/annotated/5-4-3-stack-details.png)
+
+3. On **Configure stack options**, keep the defaults for the other options and scroll down to **Capabilities and transforms**. Select **all three checkboxes**: IAM resources, IAM resources with custom names, and **CAPABILITY_AUTO_EXPAND**. Then click **Next**.
+
+   ![Select all three Capabilities and transforms checkboxes, then click Next](../../../images/jd-match-cv/workshop/annotated/5-4-3-stack-capabilities.png)
+
+4. On **Review and create**, check **Template is ready**, the stack name, and the parameters you entered.
+
+   ![Check the template status and stack name before submitting](../../../images/jd-match-cv/workshop/annotated/5-4-3-stack-review.png)
+
+   Scroll to the bottom and click **Submit**.
+
+5. Wait for the **new application stack** to reach **CREATE_COMPLETE**.
 
 Next: [5.4.4 — Read stack outputs]({{< relref "5-Workshop/5.4-AWS/5.4.4-data-access" >}}).
