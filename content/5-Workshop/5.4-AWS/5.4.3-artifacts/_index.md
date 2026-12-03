@@ -8,13 +8,27 @@ pre: " <b> 5.4.3. </b> "
 
 ### 1. Create the artifact stack in the CloudFormation console
 
-In **AWS Console → CloudFormation → Stacks**, choose **Create stack → With new resources (standard)** at the top right.
+If you reached **Specify stack details** in [5.4.1]({{< relref "5-Workshop/5.4-AWS/5.4.1-preparation" >}}), skip to **Stack name** below. Otherwise, open **CloudFormation → Stacks** and click **Create stack → With new resources (standard)**.
 
-![Create stack in the top action bar](../../../images/jd-match-cv/workshop/annotated/5-4-3-create-stack-menu.png)
+![Create stack in the top right of the Stacks page](../../../images/jd-match-cv/workshop/annotated/5-4-1-open-create-stack.png)
 
-In **Specify template**, choose **Choose an existing template → Upload a template file → Choose file**. Select **Match-JD-CV → infra → artifacts.yaml** and click **Next**.
+Select **Choose an existing template (1) → Upload a template file (2)**.
 
-In **Specify stack details**, enter the artifact stack name chosen in 5.4.1. Keep the defaults on **Configure stack options** and choose **Next**. On **Review and create**, check the name and choose **Submit**.
+![(1) Choose an existing template; (2) select Upload a template file](../../../images/jd-match-cv/workshop/annotated/5-4-1-choose-stack-template.png)
+
+Click **Choose file**, open **Match-JD-CV** in the file picker and paste this path into **File name**:
+
+```text
+infra\artifacts.yaml
+```
+
+Click **Open → Next**. Under **Specify stack details → Stack name**, enter your artifact stack name from 5.4.1, for example:
+
+```text
+jd-match-cv-artifacts
+```
+
+Click **Next**, keep the defaults on **Configure stack options**, then click **Next**. On **Review and create**, check the stack name and template file, then click **Submit**.
 
 ### 2. Read the bucket name from the stack
 

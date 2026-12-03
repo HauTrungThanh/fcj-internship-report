@@ -8,13 +8,27 @@ pre: " <b> 5.4.3. </b> "
 
 ### 1. Tạo stack artifact bằng CloudFormation Console
 
-Trong **AWS Console → CloudFormation → Stacks**, ở góc phải phía trên, chọn **Create stack → With new resources (standard)**.
+Nếu đã đến **Specify stack details** từ [5.4.1]({{< relref "5-Workshop/5.4-AWS/5.4.1-preparation" >}}), chuyển xuống đoạn **Stack name** bên dưới. Nếu chưa mở form, vào **CloudFormation → Stacks**, bấm **Create stack → With new resources (standard)**.
 
-![Nút Create stack trên thanh thao tác phía trên](../../../../images/jd-match-cv/workshop/annotated/5-4-3-create-stack-menu.png)
+![Nút Create stack ở góc trên bên phải trang Stacks](../../../../images/jd-match-cv/workshop/annotated/5-4-1-open-create-stack.png)
 
-Ở **Specify template**, chọn **Choose an existing template → Upload a template file → Choose file**. Chọn **Match-JD-CV → infra → artifacts.yaml** rồi bấm **Next**.
+Chọn **Choose an existing template (1) → Upload a template file (2)**.
 
-Ở **Specify stack details**, nhập tên stack artifact đã chọn ở 5.4.1. Giữ mặc định trên **Configure stack options** và chọn **Next**. Tới **Review and create**, kiểm tra tên stack rồi bấm **Submit**.
+![(1) Chọn template có sẵn; (2) chọn tải tệp template](../../../../images/jd-match-cv/workshop/annotated/5-4-1-choose-stack-template.png)
+
+Bấm **Choose file**, mở **Match-JD-CV** trong cửa sổ chọn tệp và dán đường dẫn vào ô **File name**:
+
+```text
+infra\artifacts.yaml
+```
+
+Bấm **Open → Next**. Tại **Specify stack details → Stack name**, nhập tên stack artifact đã chọn ở 5.4.1, ví dụ:
+
+```text
+jd-match-cv-artifacts
+```
+
+Bấm **Next**, giữ mặc định ở **Configure stack options** và bấm **Next**. Đến **Review and create**, kiểm tra tên stack và tệp template rồi bấm **Submit**.
 
 ### 2. Lấy tên bucket do stack tạo
 

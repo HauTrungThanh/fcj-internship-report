@@ -12,19 +12,36 @@ Mở [AWS Management Console](https://console.aws.amazon.com/), đăng nhập v�
 
 ![Menu khu vực trên thanh công cụ AWS Console đang chọn Asia Pacific (Singapore)](../../../../images/jd-match-cv/workshop/annotated/5-4-1-console-singapore-region.png)
 
-### 2. Chọn tên cho hai stack
+### 2. Mở màn tạo stack và chọn template
 
-Tìm **CloudFormation** từ ô tìm kiếm trên cùng.
+Tìm **CloudFormation** bằng ô tìm kiếm trên thanh công cụ AWS.
 
 ![Chọn dịch vụ CloudFormation](../../../../images/jd-match-cv/workshop/annotated/5-4-4-1-cloudformation-search.png)
 
-Vào **Stacks** ở menu trái. Ghi lại hai tên bạn sẽ dùng:
+Trong **CloudFormation**, chọn **Stacks** ở menu trái. Bấm **Create stack** ở góc trên bên phải rồi chọn **With new resources (standard)**.
 
-| Tài nguyên | Tên mẫu |
-| --- | --- |
-| Stack artifact | **jd-match-cv-artifacts** |
-| Stack ứng dụng và bảng DynamoDB | **jd-match-cv-demo** |
+![Nút Create stack ở góc trên bên phải trang Stacks](../../../../images/jd-match-cv/workshop/annotated/5-4-1-open-create-stack.png)
 
-Nếu một trong hai stack đã tồn tại hoặc bảng **jd-match-cv-demo** đã có trong **DynamoDB → Tables**, chọn hậu tố cho cả hai tên, ví dụ **-thuchanh01**. Dùng đúng hai tên đó trong các bước tiếp theo.
+Ở màn **Create stack**, tại **Prepare template** chọn **Choose an existing template (1)**. Kéo xuống **Template source**, chọn **Upload a template file (2)**.
 
-Tiếp theo: [5.4.2 — Build và đóng gói trên máy]({{< relref "5-Workshop/5.4-AWS/5.4.2-package" >}}).
+![(1) Chọn template có sẵn; (2) chọn tải tệp template](../../../../images/jd-match-cv/workshop/annotated/5-4-1-choose-stack-template.png)
+
+Khi nút **Choose file** hiện ra, bấm nút đó. Trong cửa sổ chọn tệp, mở thư mục **Match-JD-CV** vừa clone, dán đường dẫn dưới đây vào ô **File name**, rồi bấm **Open**.
+
+```text
+infra\artifacts.yaml
+```
+
+Khi thấy tên tệp **artifacts.yaml**, bấm **Next**. Ở màn **Specify stack details**, dán tên dưới đây vào ô **Stack name** của **stack artifact**:
+
+```text
+jd-match-cv-artifacts
+```
+
+Ghi lại tên mẫu dành cho **stack ứng dụng**. Tên này dùng cho cả **Stack name** và **TableName** ở [5.4.4]({{< relref "5-Workshop/5.4-AWS/5.4.4-deploy" >}}):
+
+```text
+jd-match-cv-demo
+```
+
+Nếu một trong hai tên stack đã tồn tại hoặc tên bảng đã có trong **DynamoDB → Tables**, thêm hậu tố riêng cho cả hai tên, ví dụ **-thuchanh01**, rồi dùng cùng bộ tên ở các mục sau. Bạn có thể giữ tab CloudFormation ở màn **Specify stack details**, làm [5.4.2 — Build và đóng gói trên máy]({{< relref "5-Workshop/5.4-AWS/5.4.2-package" >}}), rồi quay lại [5.4.3 — Tạo stack artifact]({{< relref "5-Workshop/5.4-AWS/5.4.3-artifacts" >}}) để bấm **Submit**.

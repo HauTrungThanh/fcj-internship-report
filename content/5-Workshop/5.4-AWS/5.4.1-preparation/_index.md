@@ -12,19 +12,36 @@ Open the [AWS Management Console](https://console.aws.amazon.com/) and sign in t
 
 ![AWS Console region menu showing Asia Pacific (Singapore)](../../../images/jd-match-cv/workshop/annotated/5-4-1-console-singapore-region.png)
 
-### 2. Choose names for your two stacks
+### 2. Open the stack wizard and select a template
 
-Find **CloudFormation** in the top search bar.
+Find **CloudFormation** using the search box in the AWS toolbar.
 
-![Select CloudFormation in the search results](../../../images/jd-match-cv/workshop/annotated/5-4-4-1-cloudformation-search.png)
+![Select the CloudFormation service](../../../images/jd-match-cv/workshop/annotated/5-4-4-1-cloudformation-search.png)
 
-Open **Stacks** in the left menu. Note the two names you will use:
+In **CloudFormation**, select **Stacks** in the left menu. Click **Create stack** in the top right, then select **With new resources (standard)**.
 
-| Resource | Example name |
-| --- | --- |
-| Artifact stack | **jd-match-cv-artifacts** |
-| Application stack and DynamoDB table | **jd-match-cv-demo** |
+![Create stack in the top right of the Stacks page](../../../images/jd-match-cv/workshop/annotated/5-4-1-open-create-stack.png)
 
-If either stack exists or **DynamoDB → Tables** already contains **jd-match-cv-demo**, give both names a suffix such as **-practice01**. Reuse those exact names in the following steps.
+On **Create stack**, select **Choose an existing template (1)** under **Prepare template**. Scroll to **Template source** and select **Upload a template file (2)**.
 
-Next: [5.4.2 — Build and package locally]({{< relref "5-Workshop/5.4-AWS/5.4.2-package" >}}).
+![(1) Choose an existing template; (2) select Upload a template file](../../../images/jd-match-cv/workshop/annotated/5-4-1-choose-stack-template.png)
+
+When **Choose file** appears, click it. In the file picker, open your **Match-JD-CV** clone, paste the following path into **File name**, then click **Open**.
+
+```text
+infra\artifacts.yaml
+```
+
+Once you see **artifacts.yaml**, click **Next**. On **Specify stack details**, paste this into **Stack name** for the **artifact stack**:
+
+```text
+jd-match-cv-artifacts
+```
+
+Keep this example name for the **application stack**. It is used for both **Stack name** and **TableName** in [5.4.4]({{< relref "5-Workshop/5.4-AWS/5.4.4-deploy" >}}):
+
+```text
+jd-match-cv-demo
+```
+
+If either stack name or the table under **DynamoDB → Tables** already exists, give both stack names a unique suffix such as **-practice01** and reuse those names throughout. You can leave the CloudFormation tab on **Specify stack details**, complete [5.4.2 — Build and package locally]({{< relref "5-Workshop/5.4-AWS/5.4.2-package" >}}), then return to [5.4.3 — Create the artifact stack]({{< relref "5-Workshop/5.4-AWS/5.4.3-artifacts" >}}) to choose **Submit**.
