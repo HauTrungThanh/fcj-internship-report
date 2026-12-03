@@ -6,7 +6,7 @@ chapter: false
 pre: " <b> 6. </b> "
 ---
 
-Trong suốt thời gian thực tập tại **Amazon Web Services Viet Nam Company Limited**, thuộc chương trình **Workforce Bootcamp - First Cloud AI Journey**, theo lịch từ **21/09/2026** đến **21/12/2026**, mình có cơ hội học hỏi, rèn luyện và vận dụng kiến thức ngành **Information Technology tại University of Management and Technology Ho Chi Minh City - UMT** vào việc xây dựng ứng dụng trên AWS. Nội dung tự đánh giá này phản ánh công việc đến ngày **30/11/2026**.
+Trong suốt thời gian thực tập tại **Amazon Web Services Viet Nam Company Limited**, thuộc chương trình **Workforce Bootcamp - First Cloud AI Journey**, theo lịch từ **21/09/2026** đến **21/12/2026**, mình có cơ hội học hỏi, rèn luyện và vận dụng kiến thức ngành **Công nghệ Thông tin** tại **Đại học Quản lý và Công nghệ TP.HCM - UMT** vào việc xây dựng ứng dụng trên AWS. Nội dung tự đánh giá này phản ánh công việc đến ngày **30/11/2026**.
 
 Mình tham gia **phát triển JD Match CV, hệ thống tuyển dụng hỗ trợ đăng tin, quản lý hồ sơ ứng viên và đối chiếu CV với yêu cầu công việc bằng từ khóa và bộ tiêu chí**. Qua đó, mình rèn luyện kỹ năng **lập trình React/TypeScript và Node.js, phân tích nghiệp vụ, phân quyền truy cập, sử dụng Amazon S3, Amazon DynamoDB và AWS Lambda, kiểm thử và viết tài liệu kỹ thuật**.
 

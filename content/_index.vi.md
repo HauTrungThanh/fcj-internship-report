@@ -16,9 +16,9 @@ chapter: false
 
 &emsp; **Email:** trungthanhh0410@gmail.com
 
-&emsp; **Trường đại học:** University of Management and Technology Ho Chi Minh City - UMT
+&emsp; **Trường đại học:** Đại học Quản lý và Công nghệ TP.HCM - UMT
 
-&emsp; **Chuyên ngành:** Information Technology
+&emsp; **Chuyên ngành:** Công nghệ Thông tin
 
 &emsp; **Lớp:** AWS082025
 
@@ -28,7 +28,7 @@ chapter: false
 
 &emsp; **Thời gian thực tập:** 21/09/2026–21/12/2026
 
-<img src="/fcj-internship-report/images/jd-match-cv/student-avatar.png" alt="Ảnh chân dung Hấu Trung Thành" width="594" style="display:block;margin:0 auto;max-width:100%">
+<img src="/fcj-internship-report/images/jd-match-cv/student-avatar.png?v=2" alt="Ảnh chân dung Hấu Trung Thành" width="594" style="display:block;margin:0 auto;max-width:100%">
 
 
 ### Nội dung báo cáo

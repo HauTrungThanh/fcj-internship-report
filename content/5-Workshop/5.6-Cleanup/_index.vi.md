@@ -30,7 +30,11 @@ Trong hộp thoại, kiểm tra lại tên, nhập tên stack nếu AWS yêu c�
 
 ### 3. Xóa stack artifact và bucket được giữ lại
 
-Trước khi xóa stack artifact, sao chép **Outputs → ArtifactBucketName**. Quay lại **Stacks → stack artifact của lab → Delete** rồi xác nhận. Template đặt **DeletionPolicy: Retain**, nên bucket vẫn tồn tại sau khi xóa stack.
+Trong **CloudFormation → Stacks**, chọn stack **jd-match-cv-artifacts** của bạn (1) rồi mở tab **Outputs** (2). Sao chép tên bucket ở cột **Value** của dòng **ArtifactBucketName**.
+
+![Mở Outputs của stack artifact và tìm giá trị ArtifactBucketName](../../../images/jd-match-cv/workshop/annotated/5-6-artifact-stack-outputs.png)
+
+Trên thanh công cụ của stack, bấm **Delete stack** rồi xác nhận. Template đặt **DeletionPolicy: Retain**, nên bucket vẫn tồn tại sau khi xóa stack.
 
 Nếu không cần giữ gói triển khai, vào **S3 → Buckets**, mở bucket khớp **ArtifactBucketName**. Tab **Objects** hiển thị gói **jd-match-cv-lambda.zip** đã tải lên ở mục 5.4.3.
 
@@ -38,7 +42,7 @@ Nếu không cần giữ gói triển khai, vào **S3 → Buckets**, mở bucket
 
 Quay lại **Buckets**, chọn đúng bucket artifact (1), rồi bấm **Empty** trên thanh công cụ (2).
 
-![Chọn bucket artifact rồi bấm Empty](../../../images/jd-match-cv/workshop/annotated/5-6-artifact-bucket-empty.png)
+![Chọn bucket artifact rồi bấm Empty](../../../images/jd-match-cv/workshop/annotated/5-6-artifact-bucket-select-empty.png)
 
 Trên trang **Empty bucket**, kiểm tra lại tên bucket, nhập `permanently delete`, rồi bấm **Empty** ở góc dưới bên phải để xóa toàn bộ tệp. Khi bucket đã trống, quay lại **Buckets**, chọn lại bucket artifact, bấm **Delete** trên thanh công cụ và xác nhận tên bucket để xóa.
 

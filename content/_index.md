@@ -28,7 +28,7 @@ chapter: false
 
 &emsp; **Internship Duration:** 21/09/2026–21/12/2026
 
-<img src="/fcj-internship-report/images/jd-match-cv/student-avatar.png" alt="Portrait of Hấu Trung Thành" width="594" style="display:block;margin:0 auto;max-width:100%">
+<img src="/fcj-internship-report/images/jd-match-cv/student-avatar.png?v=2" alt="Portrait of Hấu Trung Thành" width="594" style="display:block;margin:0 auto;max-width:100%">
 
 
 ### Report Content

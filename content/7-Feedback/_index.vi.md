@@ -18,7 +18,7 @@ Với người mới, hướng dẫn rõ về lộ trình, điều kiện hoàn 
 
 **3. Sự phù hợp giữa công việc và chuyên ngành học**
 
-Nội dung AWS phù hợp với ngành Information Technology mình đang học tại UMT. Các kiến thức về mạng, cơ sở dữ liệu, lập trình và bảo mật có thể nối với những khái niệm như IAM, lưu trữ S3, DynamoDB và Lambda. Điều mình thấy cần bổ sung là khả năng giải thích vì sao chọn một dịch vụ, quyền truy cập nào thực sự cần thiết và hệ thống sẽ được theo dõi như thế nào sau khi triển khai.
+Nội dung AWS phù hợp với ngành Công nghệ Thông tin mình đang học tại UMT. Các kiến thức về mạng, cơ sở dữ liệu, lập trình và bảo mật có thể nối với những khái niệm như IAM, lưu trữ S3, DynamoDB và Lambda. Điều mình thấy cần bổ sung là khả năng giải thích vì sao chọn một dịch vụ, quyền truy cập nào thực sự cần thiết và hệ thống sẽ được theo dõi như thế nào sau khi triển khai.
 
 **4. Cơ hội học hỏi & phát triển kỹ năng**
 

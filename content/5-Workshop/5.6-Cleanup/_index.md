@@ -30,7 +30,11 @@ In the confirmation box, verify the name again, type the stack name if AWS asks,
 
 ### 3. Delete the artifact stack and retained bucket
 
-Before deleting the artifact stack, copy **Outputs → ArtifactBucketName**. Return to **Stacks → your artifact stack → Delete** and confirm. The template sets **DeletionPolicy: Retain**, so the S3 bucket survives stack deletion.
+In **CloudFormation → Stacks**, select your **jd-match-cv-artifacts** stack (1), then open the **Outputs** tab (2). Copy the bucket name from the **Value** column in the **ArtifactBucketName** row.
+
+![Open the artifact stack Outputs and find the ArtifactBucketName value](../../images/jd-match-cv/workshop/annotated/5-6-artifact-stack-outputs.png)
+
+In the stack toolbar, choose **Delete stack** and confirm. The template sets **DeletionPolicy: Retain**, so the S3 bucket survives stack deletion.
 
 If you no longer need the deployment package, go to **S3 → Buckets** and open the bucket matching **ArtifactBucketName**. The **Objects** tab shows **jd-match-cv-lambda.zip**, the package uploaded in section 5.4.3.
 
@@ -38,7 +42,7 @@ If you no longer need the deployment package, go to **S3 → Buckets** and open 
 
 Return to **Buckets**, select the correct artifact bucket (1), and choose **Empty** in the toolbar (2).
 
-![Select the artifact bucket and choose Empty](../../images/jd-match-cv/workshop/annotated/5-6-artifact-bucket-empty.png)
+![Select the artifact bucket and choose Empty](../../images/jd-match-cv/workshop/annotated/5-6-artifact-bucket-select-empty.png)
 
 On the **Empty bucket** page, verify the bucket name, enter `permanently delete`, then choose **Empty** at the bottom right to delete all files. When the bucket is empty, return to **Buckets**, select the artifact bucket again, choose **Delete** in the toolbar, and confirm the bucket name to delete it.
 
