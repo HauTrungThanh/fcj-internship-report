@@ -63,7 +63,15 @@ Khi cả hai thông tin đã đúng, kéo xuống cuối trang **Review and crea
 
 ### 2. Lấy tên bucket do stack tạo
 
-Trong **CloudFormation → Stacks**, mở stack vừa tạo. Ở **Events**, chờ dòng mang tên stack hiện **CREATE_COMPLETE**. Nếu stack không tạo được, mở sự kiện lỗi đầu tiên và xem **Status reason**.
+Trong **CloudFormation → Stacks**, tìm dòng **jd-match-cv-artifacts** (hoặc tên có hậu tố bạn đã chọn), rồi bấm tên stack để mở. Ban đầu, trạng thái có thể là **CREATE_IN_PROGRESS**.
+
+![Dòng stack jd-match-cv-artifacts đang được tạo trong CloudFormation → Stacks](../../../../images/jd-match-cv/workshop/annotated/5-4-2-artifact-stack-in-progress.png)
+
+Trong trang chi tiết stack, chọn tab **Events**. Chờ sự kiện có **Logical ID** là tên stack chuyển sang **CREATE_COMPLETE**. Ảnh dưới cho thấy vị trí tab và trạng thái cần kiểm tra.
+
+![Tab Events và trạng thái CREATE_COMPLETE của stack jd-match-cv-artifacts](../../../../images/jd-match-cv/workshop/annotated/5-4-2-artifact-stack-events-complete.png)
+
+Nếu stack không tạo được, mở sự kiện lỗi đầu tiên và xem **Status reason**.
 
 Chọn tab **Outputs** của stack đó. Tìm dòng có khóa **ArtifactBucketName** và sao chép cột **Value** để dùng khi tải tệp ZIP lên S3 ở bước sau.
 

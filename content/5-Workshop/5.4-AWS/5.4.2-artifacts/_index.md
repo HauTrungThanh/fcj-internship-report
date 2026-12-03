@@ -63,7 +63,15 @@ Once both values match, scroll to the bottom of **Review and create** and click 
 
 ### 2. Read the bucket name from the stack
 
-In **CloudFormation → Stacks**, open the stack you created. In **Events**, wait for the row with the stack name to show **CREATE_COMPLETE**. If creation fails, open the first failed event and read **Status reason**.
+In **CloudFormation → Stacks**, find **jd-match-cv-artifacts** (or the suffixed name you chose), then click the stack name to open its details. Its status may initially show **CREATE_IN_PROGRESS**.
+
+![jd-match-cv-artifacts being created in CloudFormation → Stacks](../../../images/jd-match-cv/workshop/annotated/5-4-2-artifact-stack-in-progress.png)
+
+On the stack details page, select **Events**. Wait for the event whose **Logical ID** is the stack name to show **CREATE_COMPLETE**. The image below shows the tab and status to check.
+
+![Events tab and CREATE_COMPLETE status for jd-match-cv-artifacts](../../../images/jd-match-cv/workshop/annotated/5-4-2-artifact-stack-events-complete.png)
+
+If creation fails, open the first failed event and read **Status reason**.
 
 Open **Outputs** for that stack. Find the row with the **ArtifactBucketName** key and copy its **Value** for the S3 upload in the next step.
 
