@@ -29,21 +29,15 @@ In the **Objects** tab, confirm that **jd-match-cv-lambda.zip** appears in the l
 
 ![5. Open the ZIP in the Objects list](../../../images/jd-match-cv/workshop/annotated/5-4-3-5-open-uploaded-zip.png)
 
-In **Object overview**, copy the **S3 URI** value. Use this URI for both **CodeUri** entries in the next step; do not use **Object URL**.
+On the ZIP details page, click **Copy S3 URI**. Use this URI for both **CodeUri** entries in step 2; do not use **Object URL**.
 
-![6. Copy the S3 URI from Object overview](../../../images/jd-match-cv/workshop/annotated/5-4-3-6-copy-s3-uri.png)
+![6. Copy S3 URI button and URI value on the object details page](../../../images/jd-match-cv/workshop/annotated/5-4-3-6-copy-s3-uri.png)
 
-### 2. Point the template at the uploaded ZIP
+### 2. Paste the S3 URI into the template
 
-In File Explorer, open **Match-JD-CV → infra**. Open **template.yaml** in Notepad or VS Code and **Save As** **template.console.yaml** in the same folder. In Notepad, choose **Save as type: All files** to avoid a **.txt** extension.
+In File Explorer, open **Match-JD-CV → infra**. Open **template.yaml** in Notepad or VS Code, then save a copy in the same folder as **template.console.yaml**. In Notepad, choose **Save as type: All files** so the file does not get a **.txt** extension.
 
-In the copy, search for **CodeUri: ../.aws-build/**. There are **two lines**, one for **ApiFunction** and one for **ReviewWorker**. Keep the indentation and replace both values with the URI you just copied. For example:
-
-```yaml
-CodeUri: s3://YOUR_ARTIFACT_BUCKET/jd-match-cv-lambda.zip
-```
-
-Replace **YOUR_ARTIFACT_BUCKET** with the actual bucket name. If you uploaded into a folder, use the exact S3 URI from the console. Save **template.console.yaml**.
+Use the S3 URI copied in step 1. In **template.console.yaml**, find **ApiFunction → Properties → CodeUri** and paste the URI after **CodeUri:**, replacing the existing value. Repeat for **ReviewWorker → Properties → CodeUri**, using the same copied URI. Keep **CodeUri:** and the indentation unchanged, then save the file.
 
 ### 3. Create the website stack
 
@@ -73,6 +67,3 @@ Open **CloudFormation → Stacks → Create stack → With new resources (standa
 5. Open **Events** for your new stack. Wait for **CREATE_COMPLETE** on the **application stack** itself. If creation fails, read **Status reason** for the first failing resource; see [5.4.8 — Troubleshoot]({{< relref "5-Workshop/5.4-AWS/5.4.8-operations" >}}).
 
 Next: [5.4.4 — Read stack outputs]({{< relref "5-Workshop/5.4-AWS/5.4.4-data-access" >}}).
-
-
-\n

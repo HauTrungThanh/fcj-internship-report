@@ -29,21 +29,15 @@ Trong tab **Objects**, xác nhận danh sách có **jd-match-cv-lambda.zip**. B�
 
 ![5. Mở tệp ZIP trong danh sách Objects](../../../../images/jd-match-cv/workshop/annotated/5-4-3-5-open-uploaded-zip.png)
 
-Trong **Object overview**, sao chép giá trị **S3 URI**. Dùng URI này cho cả hai dòng **CodeUri** ở bước tiếp theo; không dùng **Object URL**.
+Trên trang chi tiết tệp ZIP, bấm **Copy S3 URI** để sao chép URI. Dùng URI này cho cả hai dòng **CodeUri** ở bước 2; không dùng **Object URL**.
 
-![6. Sao chép S3 URI trong Object overview](../../../../images/jd-match-cv/workshop/annotated/5-4-3-6-copy-s3-uri.png)
+![6. Nút Copy S3 URI và giá trị S3 URI trên trang chi tiết tệp](../../../../images/jd-match-cv/workshop/annotated/5-4-3-6-copy-s3-uri.png)
 
-### 2. Nối template với ZIP vừa tải
+### 2. Dán S3 URI vào template
 
-Trong File Explorer, mở **Match-JD-CV → infra**. Mở **template.yaml** bằng Notepad hoặc VS Code rồi **Save As** thành **template.console.yaml** trong cùng thư mục. Nếu dùng Notepad, chọn **Save as type: All files** để không thêm đuôi **.txt**.
+Trong File Explorer, mở **Match-JD-CV → infra**. Mở **template.yaml** bằng Notepad hoặc VS Code, rồi lưu bản sao cùng thư mục với tên **template.console.yaml**. Nếu dùng Notepad, chọn **Save as type: All files** để tệp không bị thêm đuôi **.txt**.
 
-Trong bản sao, tìm **CodeUri: ../.aws-build/**. Có **hai dòng**, của **ApiFunction** và **ReviewWorker**. Giữ nguyên khoảng trắng đầu dòng, đổi cả hai thành URI vừa xem. Ví dụ:
-
-```yaml
-CodeUri: s3://YOUR_ARTIFACT_BUCKET/jd-match-cv-lambda.zip
-```
-
-Thay **YOUR_ARTIFACT_BUCKET** bằng tên bucket thật; nếu ZIP nằm trong thư mục con, dùng đúng S3 URI do Console hiển thị. Lưu **template.console.yaml**.
+Dùng S3 URI đã sao chép ở bước 1. Trong **template.console.yaml**, tìm **ApiFunction → Properties → CodeUri** và dán URI vào sau **CodeUri:**, thay giá trị hiện có. Làm tương tự với **ReviewWorker → Properties → CodeUri**, dùng cùng URI đã sao chép. Giữ nguyên **CodeUri:** và khoảng trắng đầu dòng, rồi lưu tệp.
 
 ### 3. Tạo stack website
 
@@ -73,6 +67,3 @@ Mở **CloudFormation → Stacks → Create stack → With new resources (standa
 5. Mở tab **Events** của stack mới. Đợi **CREATE_COMPLETE** trên sự kiện của **stack ứng dụng**. Nếu thấy **CREATE_FAILED**, mở dòng tài nguyên lỗi đầu tiên và xem **Status reason**; xem thêm [5.4.8 — Xử lý sự cố]({{< relref "5-Workshop/5.4-AWS/5.4.8-operations" >}}).
 
 Tiếp theo: [5.4.4 — Lấy thông tin trong Outputs]({{< relref "5-Workshop/5.4-AWS/5.4.4-data-access" >}}).
-
-
-\n
