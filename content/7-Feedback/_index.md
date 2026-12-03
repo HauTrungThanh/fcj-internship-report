@@ -12,7 +12,11 @@ pre: " <b> 7. </b> "
 
 I find the FCAJ learning environment suitable for students who want to study cloud computing independently. Cloud Journey materials, the Portal, and the AWS Console provide concrete areas to explore and practise. My difficulty is that information is spread across several websites, so understanding the participation process and expected deliverables takes considerable reading and cross-checking at the beginning.
 
-**2. Mentor / Team Admin Support**
+**2. Support from Mentors and Program Administrators**
+
+I would like to express my sincere thanks to Lữ Hoàn Thiện, Nguyễn Gia Hưng (Mr. Hưng), Đạt Nguyễn (Alex), Triệu Quốc Hào, Phúc Khang, Xuân An, Đỗ Hoàng Hiếu, Kiều Thành Phát, Lê Lực, Nguyễn Quốc Bảo, Nguyễn Công Minh, and Thịnh Nguyễn.
+
+I appreciate your guidance and support throughout my time learning and working in the FCAJ internship program. Your support helped me understand how to apply what I learned about AWS to a real project and gave me more confidence when facing unfamiliar problems.
 
 For newcomers, clear guidance on the learning path, completion requirements, and how to ask questions can make learning more effective. I would welcome an easy-to-find support contact on the Portal and short discussions of common AWS errors. When asking for help, I also need to prepare the error message, relevant configuration, and steps already attempted so that the person responding has enough context.
 

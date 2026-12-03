@@ -12,7 +12,11 @@ pre: " <b> 7. </b> "
 
 Mình đánh giá môi trường học tập của FCAJ phù hợp với sinh viên muốn tìm hiểu điện toán đám mây một cách chủ động. Tài liệu Cloud Journey, Portal và AWS Console tạo thành những phần việc cụ thể để người học tự tìm hiểu và thực hành. Khó khăn của mình là thông tin nằm ở nhiều website, nên thời gian đầu cần đọc và đối chiếu khá nhiều để hiểu quy trình tham gia và yêu cầu đầu ra.
 
-**2. Sự hỗ trợ của mentor / team admin**
+**2. Sự hỗ trợ của đội ngũ mentor và quản trị viên**
+
+Em xin gửi lời cảm ơn chân thành đến anh Lữ Hoàn Thiện, anh Nguyễn Gia Hưng (Mr. Hưng), anh Đạt Nguyễn (Alex), anh Triệu Quốc Hào, chị Phúc Khang, anh Xuân An, anh Đỗ Hoàng Hiếu, anh Kiều Thành Phát, anh Lê Lực, anh Nguyễn Quốc Bảo, anh Nguyễn Công Minh và anh Thịnh Nguyễn.
+
+Em trân trọng sự hướng dẫn và hỗ trợ của các anh chị trong suốt quá trình học tập và làm việc tại chương trình thực tập FCAJ. Sự đồng hành của các anh chị đã giúp em hiểu rõ hơn cách vận dụng kiến thức AWS vào dự án thực tế và tự tin hơn khi gặp vấn đề mới.
 
 Với người mới, hướng dẫn rõ về lộ trình, điều kiện hoàn thành và cách đặt câu hỏi sẽ giúp việc học hiệu quả hơn. Mình mong có đầu mối hỏi đáp dễ tìm trên Portal và các buổi trao đổi ngắn về những lỗi thường gặp khi sử dụng AWS. Khi gửi câu hỏi, bản thân mình cũng cần chuẩn bị thông báo lỗi, cấu hình liên quan và những bước đã thử để người hỗ trợ có đủ thông tin.
 
