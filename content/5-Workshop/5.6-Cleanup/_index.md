@@ -6,7 +6,10 @@ chapter: false
 pre: " <b> 5.6. </b> "
 ---
 
-⚠️ **Confirm the account, region and names of the two stacks you created in 5.4.** Cross-check their **Outputs** before deleting. In a shared account, do not select resources created by other people.
+<aside class="cleanup-warning" aria-labelledby="cleanup-warning-title">
+  <p class="cleanup-warning__title" id="cleanup-warning-title">Warning before deleting resources</p>
+  <p><strong>Confirm the AWS account, Region and names of the two stacks you created in section 5.4.</strong> Cross-check resource names in the <strong>Outputs</strong> tab before deleting. In a shared account, do not delete resources created by other people.</p>
+</aside>
 
 ### 1. Empty the lab CV bucket
 

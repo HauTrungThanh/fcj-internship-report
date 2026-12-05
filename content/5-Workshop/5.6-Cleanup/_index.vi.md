@@ -6,7 +6,10 @@ chapter: false
 pre: " <b> 5.6. </b> "
 ---
 
-⚠️ **Xác nhận đúng tài khoản, region và tên hai stack do chính bạn tạo ở 5.4.** Đối chiếu **Outputs** trước khi xóa. Nếu đang dùng tài khoản chia sẻ, không chọn tài nguyên do người khác tạo.
+<aside class="cleanup-warning" aria-labelledby="cleanup-warning-title">
+  <p class="cleanup-warning__title" id="cleanup-warning-title">Cảnh báo trước khi xóa</p>
+  <p><strong>Xác nhận đúng tài khoản AWS, khu vực và tên hai stack bạn đã tạo ở mục 5.4.</strong> Đối chiếu tên tài nguyên trong tab <strong>Outputs</strong> trước khi xóa. Nếu dùng tài khoản chia sẻ, không xóa tài nguyên do người khác tạo.</p>
+</aside>
 
 ### 1. Làm trống bucket CV của lab
 
