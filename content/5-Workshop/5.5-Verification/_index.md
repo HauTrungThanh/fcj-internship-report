@@ -61,6 +61,8 @@ The [Cost Explorer export saved on 30 November 2026](https://github.com/HauTrung
 | Internet data transfer | 0.60 |
 | **Calculator total** | **2.08** |
 
+The costs in the **Monthly Cost** column of the AWS Pricing Calculator estimate add up to **USD 2.08 per month**. For example, Internet data transfer costs **5 GB × USD 0.12/GB = USD 0.60 per month**.
+
 ![AWS Pricing Calculator: USD 2.08 monthly and USD 24.96 over 12 months](../../images/jd-match-cv/cost/calculator-estimate-totals-2026-11-30.png)
 
 [Service cost column in Calculator](../../images/jd-match-cv/cost/calculator-monthly-cost-column-2026-11-30.png) · [Original CSV](../../images/jd-match-cv/cost/2026-11-30-calculator-export.csv) · [Estimate configuration and assumptions](https://github.com/HauTrungThanh/fcj-internship-report/blob/main/docs/COST_ESTIMATION_2026-11-30.md).
@@ -77,7 +79,7 @@ The model assumes one burst of job browsing per day for **30 days**. One visit g
 | CloudWatch | 0.70 per GB of ingested logs; 0.03 per GB-month retained; 0.10 per standard alarm metric per month | [AWS Price List — CloudWatch](https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonCloudWatch/current/ap-southeast-1/index.json) |
 | Internet data transfer | 0.12 per GB (USD 0.60 for 5 GB) | [30 November AWS Pricing Calculator estimate](https://calculator.aws/#/estimate?id=29d1ac87c73803a97c602642ba601f9f97988ba8) |
 
-Price List rates were checked on **5 December 2026**. The model uses the first paid rates before Free Tier, credits and tax. Each visit adds Lambda request and runtime charges, DynamoDB reads, Internet transfer and CloudWatch Logs with seven days of retention. **Monthly total = baseline cost + cost per visit × visits per burst × 30**.
+The estimate uses the rates in the table above. Service rates come from the **AWS Price List** as of **5 December 2026**. The Internet data transfer rate comes from the **AWS Pricing Calculator** estimate: **USD 0.60 divided by 5 GB**. The model uses the first paid rates before Free Tier, credits and tax. Each visit adds Lambda request and runtime charges, DynamoDB reads, Internet transfer and CloudWatch Logs with seven days of retention. **Monthly total = baseline cost + cost per visit × visits per burst × 30**.
 
 | Visits per burst | Lambda requests/month | Added per burst (USD) | Added per month vs. idle (USD) | Monthly total (USD) |
 |---:|---:|---:|---:|---:|

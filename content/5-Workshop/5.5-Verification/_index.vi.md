@@ -61,6 +61,8 @@ Lệnh `npm.cmd run check:security` quét **173 tệp**, không phát hiện m�
 | Truyền dữ liệu ra Internet | 0,60 |
 | **Tổng theo Calculator** | **2,08** |
 
+Lấy chi phí từng dịch vụ từ cột **Monthly Cost** của bảng dự toán AWS Pricing Calculator rồi cộng lại để tính tổng **2,08 USD/tháng**. Ví dụ, chi phí truyền dữ liệu là **5 GB × 0,12 USD/GB = 0,60 USD/tháng**.
+
 ![AWS Pricing Calculator: 2,08 USD/tháng và 24,96 USD trong 12 tháng](../../../images/jd-match-cv/cost/calculator-estimate-totals-2026-11-30.png)
 
 [Cột chi phí theo dịch vụ trên Calculator](../../../images/jd-match-cv/cost/calculator-monthly-cost-column-2026-11-30.png) · [CSV gốc](../../../images/jd-match-cv/cost/2026-11-30-calculator-export.csv) · [Cấu hình và giả định của dự toán](https://github.com/HauTrungThanh/fcj-internship-report/blob/main/docs/COST_ESTIMATION_2026-11-30.md).
@@ -77,7 +79,7 @@ Mô hình giả định một đợt người dùng vào xem việc làm mỗi n
 | CloudWatch | 0,70/GB nhật ký nạp; 0,03/GB-tháng lưu; 0,10/chỉ số cảnh báo tiêu chuẩn/tháng | [AWS Price List — CloudWatch](https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonCloudWatch/current/ap-southeast-1/index.json) |
 | Truyền dữ liệu ra Internet | 0,12/GB (0,60 USD cho 5 GB) | [Bản lưu AWS Pricing Calculator 30/11](https://calculator.aws/#/estimate?id=29d1ac87c73803a97c602642ba601f9f97988ba8) |
 
-Đơn giá Price List được đối chiếu ngày **05/12/2026**; bảng tính dùng bậc trả phí trước Free Tier, credit và thuế. Chi phí mỗi lượt gồm Lambda (số yêu cầu và thời gian chạy), DynamoDB đọc, dữ liệu ra Internet và CloudWatch Logs (lưu 7 ngày). Từ đó, **tổng tháng = chi phí nền + chi phí mỗi lượt × số lượt mỗi đợt × 30**.
+Chi phí được tính từ các đơn giá trong bảng trên. Đơn giá dịch vụ lấy từ **AWS Price List** ngày **05/12/2026**; đơn giá truyền dữ liệu lấy từ bản dự toán **AWS Pricing Calculator** bằng cách chia **0,60 USD cho 5 GB**. Bảng tính dùng bậc trả phí trước Free Tier, credit và thuế. Chi phí mỗi lượt gồm Lambda (số yêu cầu và thời gian chạy), lượt đọc DynamoDB, dữ liệu ra Internet và CloudWatch Logs (lưu 7 ngày). Từ đó, **tổng tháng = chi phí nền + chi phí mỗi lượt × số lượt mỗi đợt × 30**.
 
 | Lượt vào mỗi đợt | Yêu cầu Lambda/tháng | Phát sinh/đợt (USD) | Tăng/tháng so với không tải (USD) | Tổng/tháng (USD) |
 |---:|---:|---:|---:|---:|
