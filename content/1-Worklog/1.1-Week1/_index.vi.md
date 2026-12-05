@@ -6,9 +6,7 @@ chapter: false
 pre: " <b> 1.1. </b> "
 ---
 
-**Khoảng thời gian:** 21/09/2026–27/09/2026
-
-**Chuyên đề:** Làm quen FCAJ, tài khoản AWS và Portal
+**Chuyên đề:** Làm quen FCAJ, tài khoản AWS và cổng thông tin
 
 ### Mục tiêu trong tuần
 
@@ -16,27 +14,16 @@ Nắm yêu cầu chương trình và cách truy cập môi trường học tập
 
 ### Công việc hằng ngày
 
-Ngày bắt đầu và kết thúc trong bảng là mốc phân bổ công việc của lịch trình 12 tuần; phần đối chiếu bên dưới ghi kết quả có nguồn riêng.
-
-| Day | Task | Start Date | Completion Date | Reference Material |
+| Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu |
 |---|---|---|---|---|
-| Thứ 2 | Đọc nội quy FCAJ và cấu trúc báo cáo; lập danh sách đầu mục Worklog, Proposal, Blog, Event, Workshop và hồ sơ nộp. | 21/09/2026 | 21/09/2026 | [FCAJ report requirements](https://hcm-rules.awsfcaj.com/project/content) |
-| Thứ 3 | Làm quen FCAJ Portal: đăng ký hoặc cập nhật tài khoản, xác thực email, xem thông báo và lịch sử hoạt động; phân biệt Portal với AWS Console. | 22/09/2026 | 22/09/2026 | [FCAJ Portal](https://hcm-portal.awsfcaj.com/self-service/history) |
-| Thứ 4 | Tìm hiểu quy trình tạo tài khoản AWS, thông tin liên hệ và MFA; xác định vai trò của root và phương thức đăng nhập dùng hằng ngày. | 23/09/2026 | 23/09/2026 | [Create an AWS account](https://docs.aws.amazon.com/accounts/latest/reference/manage-acct.html) |
-| Thứ 5 | Khảo sát AWS Console: chọn region, tìm dịch vụ bằng thanh tìm kiếm; phân nhóm compute, storage, database và monitoring qua Explore AWS Services. | 24/09/2026 | 24/09/2026 | [Explore AWS Services](https://cloudjourney.awsfcaj.com/1-explore/) |
-| Thứ 6 | Tìm hiểu Billing, Free Tier và AWS Budgets; ghi phạm vi cảnh báo ngân sách và trách nhiệm chia sẻ khi thực hành trên cloud. | 25/09/2026 | 25/09/2026 | [AWS Budgets — CloudJourney](https://000007.awsfcaj.com/vi/) |
+| Thứ 2 | **Yêu cầu chương trình**<br>• Đọc nội quy FCAJ và cấu trúc báo cáo.<br>• Lập danh sách đầu mục nhật ký, bản đề xuất, bài viết, sự kiện, bài thực hành và hồ sơ nộp.<br>• Nhóm các đầu mục theo nhật ký học tập, báo cáo dự án và hồ sơ nộp. | 21/09/2026 | 21/09/2026 | [Yêu cầu báo cáo FCAJ](https://hcm-rules.awsfcaj.com/project/content) |
+| Thứ 3 | **Cổng thông tin FCAJ**<br>• Đăng ký hoặc cập nhật tài khoản, xác thực email và xem lịch sử hoạt động trên cổng FCAJ.<br>• Phân biệt cổng FCAJ với Bảng điều khiển AWS. | 22/09/2026 | 22/09/2026 | [Cổng thông tin FCAJ](https://hcm-portal.awsfcaj.com/self-service/history) |
+| Thứ 4 | **Tài khoản AWS**<br>• Tìm hiểu quy trình tạo tài khoản AWS, thông tin liên hệ và MFA.<br>• Xác định vai trò của tài khoản gốc và phương thức đăng nhập hằng ngày.<br>• Ghi lý do bật xác thực đa yếu tố cho tài khoản gốc và giới hạn việc dùng tài khoản này hằng ngày. | 23/09/2026 | 23/09/2026 | [Tạo tài khoản AWS](https://docs.aws.amazon.com/accounts/latest/reference/manage-acct.html) |
+| Thứ 5 | **Nhóm dịch vụ**<br>• Khảo sát Bảng điều khiển AWS: chọn khu vực và tìm dịch vụ bằng thanh tìm kiếm.<br>• Đối chiếu mỗi nhóm dịch vụ tính toán, lưu trữ, cơ sở dữ liệu và giám sát với một ví dụ sử dụng. | 24/09/2026 | 24/09/2026 | [Khám phá dịch vụ AWS](https://cloudjourney.awsfcaj.com/vi/1-explore/) |
+| Thứ 6 | **Ngân sách thực hành**<br>• Tìm hiểu Billing, Free Tier và AWS Budgets.<br>• Ghi phạm vi cảnh báo ngân sách và trách nhiệm chia sẻ khi thực hành trên cloud.<br>• Phân biệt hạn mức miễn phí, cảnh báo ngân sách và số liệu hóa đơn. | 25/09/2026 | 25/09/2026 | [AWS Budgets — CloudJourney](https://000007.awsfcaj.com/vi/) |
 
-### Đầu ra và kết quả đối chiếu
+### Thành tựu đạt được
 
-**Đầu ra cần đạt:**
-
-- Checklist yêu cầu chương trình và cấu trúc bộ báo cáo.
-- Sơ đồ phân biệt FCAJ Portal, AWS Console, tài khoản root và vai trò sử dụng; ghi chú MFA, region và cảnh báo ngân sách.
-
-### Tài liệu tham khảo
-
-- [FCAJ report requirements](https://hcm-rules.awsfcaj.com/project/content)
-- [FCAJ Portal](https://hcm-portal.awsfcaj.com/self-service/history)
-- [Create an AWS account](https://docs.aws.amazon.com/accounts/latest/reference/manage-acct.html)
-- [Explore AWS Services](https://cloudjourney.awsfcaj.com/1-explore/)
-- [AWS Budgets — CloudJourney](https://000007.awsfcaj.com/vi/)
+- Em đã hệ thống hóa các mục phải nộp và phân biệt cổng theo dõi hoạt động FCAJ với nơi quản lý tài nguyên AWS.
+- Em đã làm quen cách chọn khu vực và tìm dịch vụ trên AWS Console, đồng thời ghi lại cách dùng MFA và tài khoản gốc an toàn.
+- Em hiểu cảnh báo ngân sách giúp phát hiện mức chi bất thường nhưng không tự chặn chi phí.

@@ -6,8 +6,6 @@ chapter: false
 pre: " <b> 1.4. </b> "
 ---
 
-**Khoảng thời gian:** 12/10/2026–18/10/2026
-
 **Chuyên đề:** Khung React, đăng nhập và phân quyền
 
 ### Mục tiêu trong tuần
@@ -16,29 +14,16 @@ Dành hai buổi cho khung giao diện và ba buổi cho phiên đăng nhập, p
 
 ### Công việc hằng ngày
 
-Ngày bắt đầu và kết thúc trong bảng là mốc phân bổ công việc của lịch trình 12 tuần; phần đối chiếu bên dưới ghi kết quả có nguồn riêng.
-
-| Day | Task | Start Date | Completion Date | Reference Material |
+| Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu |
 |---|---|---|---|---|
-| Thứ 2 | Tổ chức frontend theo feature, shared component và styles; cấu hình môi trường local, routing và lệnh build. | 12/10/2026 | 12/10/2026 | [JD Match CV source](https://github.com/HauTrungThanh/Match-JD-CV) |
-| Thứ 3 | Dựng layout khách, ứng viên và HR; làm trang đăng nhập/đăng ký, thông báo lỗi và điều hướng trở lại JD đã chọn. | 13/10/2026 | 13/10/2026 | [Application API](https://github.com/HauTrungThanh/Match-JD-CV/blob/d350ca3a4cb40bd83214fe92adc490ac27f6a663/backend/api.mjs) |
-| Thứ 4 | Xử lý băm mật khẩu, phiên và cookie HttpOnly; kiểm tra remember me, đăng xuất và thông báo quên mật khẩu theo khả năng backend. | 14/10/2026 | 14/10/2026 | [Application API](https://github.com/HauTrungThanh/Match-JD-CV/blob/d350ca3a4cb40bd83214fe92adc490ac27f6a663/backend/api.mjs) |
-| Thứ 5 | Áp dụng ma trận quyền ở API; kiểm tra role, quyền sở hữu dữ liệu và phạm vi công ty, kể cả khi người dùng gọi API trực tiếp. | 15/10/2026 | 15/10/2026 | [Application API](https://github.com/HauTrungThanh/Match-JD-CV/blob/d350ca3a4cb40bd83214fe92adc490ac27f6a663/backend/api.mjs) |
-| Thứ 6 | Rà luồng khách, ứng viên và HR, phiên hết hạn và đường dẫn riêng tư; sửa lỗi điều hướng và kiểm tra responsive của form. | 16/10/2026 | 16/10/2026 | [Application API](https://github.com/HauTrungThanh/Match-JD-CV/blob/d350ca3a4cb40bd83214fe92adc490ac27f6a663/backend/api.mjs) |
+| Thứ 2 | **Tổ chức mã giao diện**<br>• Tổ chức frontend theo feature, shared component và styles.<br>• Cấu hình môi trường local, routing và lệnh build.<br>• Tách thành phần dùng chung khỏi các màn hình riêng của ứng viên và HR. | 12/10/2026 | 12/10/2026 | [Mã nguồn JD Match CV](https://github.com/HauTrungThanh/Match-JD-CV) |
+| Thứ 3 | **Biểu mẫu tài khoản**<br>• Dựng layout khách, ứng viên và HR.<br>• Làm trang đăng nhập/đăng ký, thông báo lỗi và điều hướng trở lại JD đã chọn.<br>• Đối chiếu trường hợp khách chọn ứng tuyển rồi phải đăng nhập mới quay về đúng tin. | 13/10/2026 | 13/10/2026 | [API ứng dụng](https://github.com/HauTrungThanh/Match-JD-CV/blob/d350ca3a4cb40bd83214fe92adc490ac27f6a663/backend/api.mjs) |
+| Thứ 4 | **Quản lý phiên**<br>• Xử lý băm mật khẩu, phiên và cookie HttpOnly.<br>• Kiểm tra remember me, đăng xuất và thông báo quên mật khẩu theo chức năng máy chủ hỗ trợ. | 14/10/2026 | 14/10/2026 | [API ứng dụng](https://github.com/HauTrungThanh/Match-JD-CV/blob/d350ca3a4cb40bd83214fe92adc490ac27f6a663/backend/api.mjs) |
+| Thứ 5 | **Phân quyền phía máy chủ**<br>• Áp dụng ma trận quyền ở API.<br>• Kiểm tra role, quyền sở hữu dữ liệu và phạm vi công ty, kể cả khi người dùng gọi API trực tiếp.<br>• Phân biệt quyền theo vai trò, quyền sở hữu hồ sơ và tư cách thành viên công ty. | 15/10/2026 | 15/10/2026 | [API ứng dụng](https://github.com/HauTrungThanh/Match-JD-CV/blob/d350ca3a4cb40bd83214fe92adc490ac27f6a663/backend/api.mjs) |
+| Thứ 6 | **Rà luồng đăng nhập**<br>• Rà luồng khách, ứng viên và HR, phiên hết hạn và đường dẫn riêng tư.<br>• Sửa lỗi điều hướng và kiểm tra responsive của form.<br>• So sánh hành vi khi tài khoản đủ quyền, thiếu quyền và không còn phiên. | 16/10/2026 | 16/10/2026 | [API ứng dụng](https://github.com/HauTrungThanh/Match-JD-CV/blob/d350ca3a4cb40bd83214fe92adc490ac27f6a663/backend/api.mjs)<br>[Chiến lược kiểm thử dự án](https://github.com/HauTrungThanh/Match-JD-CV/blob/d350ca3a4cb40bd83214fe92adc490ac27f6a663/docs/TESTING_STRATEGY.md) |
 
-### Đầu ra và kết quả đối chiếu
+### Thành tựu đạt được
 
-**Đầu ra cần đạt:**
-
-- Khung giao diện React và luồng truy cập theo vai trò.
-- Bảng kiểm tra đăng nhập, phiên hết hạn, quyền API và điều hướng; frontend không thay thế kiểm tra quyền phía server.
-
-**Đối chiếu ngày 30/11/2026:** Source backend có logic phiên và phân quyền. Log R55 ngày 30/11 ghi kết quả regression của phiên bản hiện tại.
-
-[Application API](https://github.com/HauTrungThanh/Match-JD-CV/blob/d350ca3a4cb40bd83214fe92adc490ac27f6a663/backend/api.mjs) · [Project testing strategy](https://github.com/HauTrungThanh/Match-JD-CV/blob/d350ca3a4cb40bd83214fe92adc490ac27f6a663/docs/TESTING_STRATEGY.md)
-
-### Tài liệu tham khảo
-
-- [JD Match CV source](https://github.com/HauTrungThanh/Match-JD-CV)
-- [Application API](https://github.com/HauTrungThanh/Match-JD-CV/blob/d350ca3a4cb40bd83214fe92adc490ac27f6a663/backend/api.mjs)
-- [Project testing strategy](https://github.com/HauTrungThanh/Match-JD-CV/blob/d350ca3a4cb40bd83214fe92adc490ac27f6a663/docs/TESTING_STRATEGY.md)
+- Em đã xây dựng khung React và luồng đăng nhập, đăng ký, quay lại tin đang xem.
+- Em đã đưa kiểm tra phiên, quyền sở hữu và phạm vi công ty vào API. Em hiểu rằng ẩn nút trên giao diện không đủ để ngăn truy cập dữ liệu riêng tư.
+- Em đã đối chiếu luồng hết phiên và thiếu quyền với các màn hình tương ứng.

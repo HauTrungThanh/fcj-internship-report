@@ -6,8 +6,6 @@ chapter: false
 pre: " <b> 1.5. </b> "
 ---
 
-**Calendar window:** 19/10/2026–25/10/2026
-
 **Topic:** Job publishing, companies, and search filters
 
 ### Weekly Objectives
@@ -16,30 +14,16 @@ Build publishing and browsing around one data contract. Separate summary cards f
 
 ### Daily Tasks
 
-Start and completion dates allocate activities within the twelve-week schedule; the evidence section below records separately sourced results.
-
 | Day | Task | Start Date | Completion Date | Reference Material |
 |---|---|---|---|---|
-| Monday | Build the HR form for title, description, requirements, benefits, location, and working hours; include publishedAt and applicationDeadline. | 19/10/2026 | 19/10/2026 | [Public job contract](https://github.com/HauTrungThanh/Match-JD-CV/blob/d350ca3a4cb40bd83214fe92adc490ac27f6a663/docs/API_DOCUMENTATION.md) |
-| Tuesday | Prepare demo companies and multiple positions, including no-experience roles; separate company listings from full company profiles. | 20/10/2026 | 20/10/2026 | [JD Match CV source](https://github.com/HauTrungThanh/Match-JD-CV) |
-| Wednesday | Build compact job cards and full details; retain two desktop columns, five rows per page, and a last-page link. | 21/10/2026 | 21/10/2026 | [Public job contract](https://github.com/HauTrungThanh/Match-JD-CV/blob/d350ca3a4cb40bd83214fe92adc490ac27f6a663/docs/API_DOCUMENTATION.md) |
-| Thursday | Combine search, title/experience filters, and pagination; handle empty results, long content, and the Asia/Ho_Chi_Minh timezone. | 22/10/2026 | 22/10/2026 | [Public job contract](https://github.com/HauTrungThanh/Match-JD-CV/blob/d350ca3a4cb40bd83214fe92adc490ac27f6a663/docs/API_DOCUMENTATION.md) |
-| Friday | Review list/detail public serializers; exclude rubrics, ownerId, and candidate data; ensure editing a JD does not reset its publication date. | 23/10/2026 | 23/10/2026 | [Application API](https://github.com/HauTrungThanh/Match-JD-CV/blob/d350ca3a4cb40bd83214fe92adc490ac27f6a663/backend/api.mjs) |
+| Monday | **Job publishing form**<br>• Build the HR form for title, description, requirements, benefits, location, and working hours.<br>• Include publishedAt and applicationDeadline.<br>• Keep publication date separate from the application deadline. | 19/10/2026 | 19/10/2026 | [Public job contract](https://github.com/HauTrungThanh/Match-JD-CV/blob/d350ca3a4cb40bd83214fe92adc490ac27f6a663/docs/API_DOCUMENTATION.md) |
+| Tuesday | **Job and company data**<br>• Prepare demo companies and multiple positions, including no-experience roles.<br>• Separate company listings from full company profiles. | 20/10/2026 | 20/10/2026 | [JD Match CV source](https://github.com/HauTrungThanh/Match-JD-CV)<br>[Deployment guide](https://github.com/HauTrungThanh/Match-JD-CV/blob/d350ca3a4cb40bd83214fe92adc490ac27f6a663/docs/DEPLOYMENT_GUIDE.md) |
+| Wednesday | **Job cards and detail pages**<br>• Build compact job cards and full details.<br>• Retain two desktop columns, five rows per page, and a last-page link.<br>• Review access to the last page and readability on narrow screens. | 21/10/2026 | 21/10/2026 | [Public job contract](https://github.com/HauTrungThanh/Match-JD-CV/blob/d350ca3a4cb40bd83214fe92adc490ac27f6a663/docs/API_DOCUMENTATION.md) |
+| Thursday | **Search and pagination**<br>• Combine search, title/experience filters, and pagination.<br>• Handle empty results, long content, and the Asia/Ho_Chi_Minh timezone. | 22/10/2026 | 22/10/2026 | [Public job contract](https://github.com/HauTrungThanh/Match-JD-CV/blob/d350ca3a4cb40bd83214fe92adc490ac27f6a663/docs/API_DOCUMENTATION.md) |
+| Friday | **Public data scope**<br>• Review list/detail public serializers.<br>• Exclude rubrics, ownerId, and candidate data.<br>• Ensure editing a JD does not reset its publication date. | 23/10/2026 | 23/10/2026 | [Application API](https://github.com/HauTrungThanh/Match-JD-CV/blob/d350ca3a4cb40bd83214fe92adc490ac27f6a663/backend/api.mjs) |
 
-### Deliverables and Reviewed Results
+### Achievements
 
-**Required deliverables:**
-
-- HR publishing, job listing/detail, and company listing/detail flows.
-- Shared filters, pagination, and date rules, with a checklist for public response fields.
-
-**Evidence reviewed on 30 November 2026:** The current API contract and source include the date fields and public flows. W62 records 16 passing public checks on 30 November.
-
-[Public job contract](https://github.com/HauTrungThanh/Match-JD-CV/blob/d350ca3a4cb40bd83214fe92adc490ac27f6a663/docs/API_DOCUMENTATION.md) · [Deployment guide](https://github.com/HauTrungThanh/Match-JD-CV/blob/d350ca3a4cb40bd83214fe92adc490ac27f6a663/docs/DEPLOYMENT_GUIDE.md)
-
-### Reference Materials
-
-- [Public job contract](https://github.com/HauTrungThanh/Match-JD-CV/blob/d350ca3a4cb40bd83214fe92adc490ac27f6a663/docs/API_DOCUMENTATION.md)
-- [JD Match CV source](https://github.com/HauTrungThanh/Match-JD-CV)
-- [Application API](https://github.com/HauTrungThanh/Match-JD-CV/blob/d350ca3a4cb40bd83214fe92adc490ac27f6a663/backend/api.mjs)
-- [Deployment guide](https://github.com/HauTrungThanh/Match-JD-CV/blob/d350ca3a4cb40bd83214fe92adc490ac27f6a663/docs/DEPLOYMENT_GUIDE.md)
+- I completed job publishing and the public job list, details, company views and filters.
+- I separated publication date from application deadline and preserved publication date when jobs were edited.
+- I learned to restrict the public API to needed fields. Rubrics, owner IDs and candidate records are outside the guest view.

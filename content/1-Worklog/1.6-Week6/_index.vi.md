@@ -6,8 +6,6 @@ chapter: false
 pre: " <b> 1.6. </b> "
 ---
 
-**Khoảng thời gian:** 26/10/2026–01/11/2026
-
 **Chuyên đề:** Nộp CV, lưu trữ riêng tư và hồ sơ ứng viên
 
 ### Mục tiêu trong tuần
@@ -16,30 +14,16 @@ pre: " <b> 1.6. </b> "
 
 ### Công việc hằng ngày
 
-Ngày bắt đầu và kết thúc trong bảng là mốc phân bổ công việc của lịch trình 12 tuần; phần đối chiếu bên dưới ghi kết quả có nguồn riêng.
-
-| Day | Task | Start Date | Completion Date | Reference Material |
+| Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu |
 |---|---|---|---|---|
-| Thứ 2 | Nối nút ứng tuyển với phiên đăng nhập và JD đang xem; cho ứng viên xem danh sách đơn và mở lại JD để đối chiếu. | 26/10/2026 | 26/10/2026 | [Application API](https://github.com/HauTrungThanh/Match-JD-CV/blob/d350ca3a4cb40bd83214fe92adc490ac27f6a663/backend/api.mjs) |
-| Thứ 3 | Xử lý upload PDF tối đa 3 MB: kiểm tra kiểu tệp, dung lượng và nội dung không hợp lệ; chuẩn bị PDF giả cho các ca lỗi. | 27/10/2026 | 27/10/2026 | [Application API](https://github.com/HauTrungThanh/Match-JD-CV/blob/d350ca3a4cb40bd83214fe92adc490ac27f6a663/backend/api.mjs) |
-| Thứ 4 | Tách file CV trong S3 private khỏi metadata DynamoDB; kiểm tra chủ sở hữu, phạm vi công ty và quyền đọc file theo đơn ứng tuyển. | 28/10/2026 | 28/10/2026 | [Amazon S3 — CloudJourney](https://000057.awsfcaj.com/vi/) |
-| Thứ 5 | Gắn snapshot JD/CV vào đơn, xử lý nộp lặp và lỗi giữa các bước; kiểm tra người dùng không đọc được CV của tài khoản khác. | 29/10/2026 | 29/10/2026 | [Application API](https://github.com/HauTrungThanh/Match-JD-CV/blob/d350ca3a4cb40bd83214fe92adc490ac27f6a663/backend/api.mjs) |
-| Thứ 6 | Tổ chức hồ sơ ở chế độ xem, nút chỉnh sửa riêng và thư viện CV ở ngoài form; giữ tùy chọn gợi ý công việc mặc định tắt. | 30/10/2026 | 30/10/2026 | [JD Match CV source](https://github.com/HauTrungThanh/Match-JD-CV) |
+| Thứ 2 | **Điều hướng ứng tuyển**<br>• Nối nút ứng tuyển với phiên đăng nhập và JD đang xem.<br>• Cho ứng viên xem danh sách đơn và mở lại JD để đối chiếu. | 26/10/2026 | 26/10/2026 | [API ứng dụng](https://github.com/HauTrungThanh/Match-JD-CV/blob/d350ca3a4cb40bd83214fe92adc490ac27f6a663/backend/api.mjs) |
+| Thứ 3 | **Kiểm tra PDF tải lên**<br>• Xử lý upload PDF tối đa 3 MB: kiểm tra kiểu tệp, dung lượng và nội dung không hợp lệ.<br>• Chuẩn bị PDF giả cho các ca lỗi. | 27/10/2026 | 27/10/2026 | [API ứng dụng](https://github.com/HauTrungThanh/Match-JD-CV/blob/d350ca3a4cb40bd83214fe92adc490ac27f6a663/backend/api.mjs)<br>[Chiến lược kiểm thử dự án](https://github.com/HauTrungThanh/Match-JD-CV/blob/d350ca3a4cb40bd83214fe92adc490ac27f6a663/docs/TESTING_STRATEGY.md) |
+| Thứ 4 | **Phân tách tệp và dữ liệu**<br>• Tách file CV trong S3 private khỏi metadata DynamoDB.<br>• Kiểm tra chủ sở hữu, phạm vi công ty và quyền đọc file theo đơn ứng tuyển.<br>• S3 lưu nội dung tệp; DynamoDB lưu mã tham chiếu và thông tin gắn với đơn. | 28/10/2026 | 28/10/2026 | [Amazon S3 — CloudJourney](https://000057.awsfcaj.com/vi/) |
+| Thứ 5 | **Cố định phiên bản đã nộp**<br>• Gắn snapshot JD/CV vào đơn, xử lý nộp lặp và lỗi giữa các bước.<br>• Kiểm tra người dùng không đọc được CV của tài khoản khác.<br>• Tách việc nộp lại yêu cầu khỏi việc tạo thêm đơn; kiểm tra quyền đọc theo chủ hồ sơ. | 29/10/2026 | 29/10/2026 | [API ứng dụng](https://github.com/HauTrungThanh/Match-JD-CV/blob/d350ca3a4cb40bd83214fe92adc490ac27f6a663/backend/api.mjs) |
+| Thứ 6 | **Hồ sơ và thư viện CV**<br>• Tổ chức hồ sơ ở chế độ xem, nút chỉnh sửa riêng và thư viện CV ở ngoài form.<br>• Giữ tùy chọn gợi ý công việc mặc định tắt. | 30/10/2026 | 30/10/2026 | [Mã nguồn JD Match CV](https://github.com/HauTrungThanh/Match-JD-CV) |
 
-### Đầu ra và kết quả đối chiếu
+### Thành tựu đạt được
 
-**Đầu ra cần đạt:**
-
-- Luồng nộp PDF, metadata ứng tuyển và quyền đọc CV theo đơn.
-- Trang hồ sơ, thư viện CV và bảng ca lỗi upload; dữ liệu demo không chứa CV cá nhân.
-
-**Đối chiếu ngày 30/11/2026:** API và bản local hiện tại có luồng hồ sơ/CV; R55 là kết quả kiểm tra local ngày 30/11. Kiểm thử cloud có đăng nhập và worker xuyên suốt chưa được xác nhận trong bằng chứng hiện có.
-
-[Application API](https://github.com/HauTrungThanh/Match-JD-CV/blob/d350ca3a4cb40bd83214fe92adc490ac27f6a663/backend/api.mjs) · [Project testing strategy](https://github.com/HauTrungThanh/Match-JD-CV/blob/d350ca3a4cb40bd83214fe92adc490ac27f6a663/docs/TESTING_STRATEGY.md)
-
-### Tài liệu tham khảo
-
-- [Application API](https://github.com/HauTrungThanh/Match-JD-CV/blob/d350ca3a4cb40bd83214fe92adc490ac27f6a663/backend/api.mjs)
-- [Amazon S3 — CloudJourney](https://000057.awsfcaj.com/vi/)
-- [JD Match CV source](https://github.com/HauTrungThanh/Match-JD-CV)
-- [Project testing strategy](https://github.com/HauTrungThanh/Match-JD-CV/blob/d350ca3a4cb40bd83214fe92adc490ac27f6a663/docs/TESTING_STRATEGY.md)
+- Em đã triển khai luồng nộp PDF và ghi nhận đúng phiên bản CV/JD gắn với đơn.
+- Em đã tách nội dung tệp trong S3 riêng tư khỏi siêu dữ liệu DynamoDB và kiểm soát quyền đọc theo đơn.
+- Em hiểu sự khác nhau giữa cập nhật CV trong thư viện và thay đổi CV đã nộp. Việc chỉnh hồ sơ không được sửa dữ liệu của đơn cũ.

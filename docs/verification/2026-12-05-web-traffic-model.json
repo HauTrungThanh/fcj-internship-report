@@ -1,0 +1,114 @@
+{
+  "region": "ap-southeast-1",
+  "currency": "USD",
+  "priceListCheckedOn": "2026-12-05",
+  "sources": {
+    "AWSLambda": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AWSLambda/current/ap-southeast-1/index.json",
+    "AmazonDynamoDB": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonDynamoDB/current/ap-southeast-1/index.json",
+    "AmazonS3": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonS3/current/ap-southeast-1/index.json",
+    "AmazonCloudWatch": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonCloudWatch/current/ap-southeast-1/index.json",
+    "internetOutbound": "https://calculator.aws/#/estimate?id=29d1ac87c73803a97c602642ba601f9f97988ba8"
+  },
+  "basis": "First paid on-demand rates, without free allowances, credits or tax.",
+  "rateUsd": {
+    "lambdaRequest": "2E-7",
+    "lambdaX86GbSecond": "0.0000166667",
+    "dynamoReadUnit": "1.425E-7",
+    "dynamoStandardGbMonth": "0.285",
+    "s3StandardGbMonth": "0.025",
+    "cloudWatchStandardIngestGb": "0.70",
+    "cloudWatchArchiveGbMonth": "0.03",
+    "cloudWatchStandardAlarmMetricMonth": "0.10",
+    "internetOutboundGb": "0.12"
+  },
+  "workload": {
+    "daysPerMonth": 30,
+    "burstsPerDay": 1,
+    "secondsPerBurst": 1,
+    "requestsPerBrowseVisit": 5,
+    "dynamoReadUnitsPerVisit": 2,
+    "averageSecondsPerRequest": "0.2",
+    "lambdaMemoryGb": "0.5",
+    "internetGbPerVisit": "0.00025",
+    "ingestedLogGbPerVisit": "0.000025",
+    "logRetentionDays": 7,
+    "logStoredFraction": "0.15",
+    "monthlyDynamoStorageGb": 1,
+    "monthlyS3StorageGb": "2.1",
+    "standardAlarmMetrics": 3,
+    "excluded": "CV submission and review, writes, retries, extra S3 requests, monitoring queries and account-shared fees."
+  },
+  "fixedMonthlyUsdByService": {
+    "DynamoDB": "0.285",
+    "S3": "0.0525",
+    "CloudWatch alarms": "0.30"
+  },
+  "fixedMonthlyUsd": "0.6375",
+  "incrementalUsdPerBrowseVisit": "0.000057144600",
+  "scenarios": [
+    {
+      "visitsPerDailyBurst": 0,
+      "requestsPerMonth": 0,
+      "requestRateOverOneSecond": 0,
+      "averageLambdaConcurrencyAt200ms": "0.0",
+      "readUnitsOverOneSecond": 0,
+      "incrementalUsdPerBurst": "0E-12",
+      "incrementalMonthlyUsdByService": {
+        "Lambda API": "0E-12",
+        "DynamoDB reads": "0E-10",
+        "Internet outbound": "0E-7",
+        "CloudWatch logs": "0E-10"
+      },
+      "incrementalMonthlyUsd": "0E-12",
+      "totalMonthlyUsd": "0.637500000000"
+    },
+    {
+      "visitsPerDailyBurst": 500,
+      "requestsPerMonth": 75000,
+      "requestRateOverOneSecond": 2500,
+      "averageLambdaConcurrencyAt200ms": "500.0",
+      "readUnitsOverOneSecond": 1000,
+      "incrementalUsdPerBurst": "0.028572300000",
+      "incrementalMonthlyUsdByService": {
+        "Lambda API": "0.140000250000",
+        "DynamoDB reads": "0.0042750000",
+        "Internet outbound": "0.4500000",
+        "CloudWatch logs": "0.2628937500"
+      },
+      "incrementalMonthlyUsd": "0.857169000000",
+      "totalMonthlyUsd": "1.494669000000"
+    },
+    {
+      "visitsPerDailyBurst": 1000,
+      "requestsPerMonth": 150000,
+      "requestRateOverOneSecond": 5000,
+      "averageLambdaConcurrencyAt200ms": "1000.0",
+      "readUnitsOverOneSecond": 2000,
+      "incrementalUsdPerBurst": "0.057144600000",
+      "incrementalMonthlyUsdByService": {
+        "Lambda API": "0.280000500000",
+        "DynamoDB reads": "0.0085500000",
+        "Internet outbound": "0.9000000",
+        "CloudWatch logs": "0.5257875000"
+      },
+      "incrementalMonthlyUsd": "1.714338000000",
+      "totalMonthlyUsd": "2.351838000000"
+    },
+    {
+      "visitsPerDailyBurst": 5000,
+      "requestsPerMonth": 750000,
+      "requestRateOverOneSecond": 25000,
+      "averageLambdaConcurrencyAt200ms": "5000.0",
+      "readUnitsOverOneSecond": 10000,
+      "incrementalUsdPerBurst": "0.285723000000",
+      "incrementalMonthlyUsdByService": {
+        "Lambda API": "1.400002500000",
+        "DynamoDB reads": "0.0427500000",
+        "Internet outbound": "4.5000000",
+        "CloudWatch logs": "2.6289375000"
+      },
+      "incrementalMonthlyUsd": "8.571690000000",
+      "totalMonthlyUsd": "9.209190000000"
+    }
+  ]
+}

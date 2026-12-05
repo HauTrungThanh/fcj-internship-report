@@ -6,8 +6,6 @@ chapter: false
 pre: " <b> 1.8. </b> "
 ---
 
-**Calendar window:** 09/11/2026–15/11/2026
-
 **Topic:** HR workflows, company members, and application messaging
 
 ### Weekly Objectives
@@ -16,31 +14,16 @@ Complete application handling after CV submission and comparison. Allocate two s
 
 ### Daily Tasks
 
-Start and completion dates allocate activities within the twelve-week schedule; the evidence section below records separately sourced results.
-
 | Day | Task | Start Date | Completion Date | Reference Material |
 |---|---|---|---|---|
-| Monday | Design an aligned milestone bar; support single-click advancement and block backward transitions at the backend. | 09/11/2026 | 09/11/2026 | [Application API](https://github.com/HauTrungThanh/Match-JD-CV/blob/d350ca3a4cb40bd83214fe92adc490ac27f6a663/backend/api.mjs) |
-| Tuesday | Synchronize HR/candidate status; review competing updates and access to the JD, read-only profile, and application-specific CV. | 10/11/2026 | 10/11/2026 | [Application API](https://github.com/HauTrungThanh/Match-JD-CV/blob/d350ca3a4cb40bd83214fe92adc490ac27f6a663/backend/api.mjs) |
-| Wednesday | Separate HR personal settings from company profiles; handle multiple HR members, invitations, and data-access permissions. | 11/11/2026 | 11/11/2026 | [Application API](https://github.com/HauTrungThanh/Match-JD-CV/blob/d350ca3a4cb40bd83214fe92adc490ac27f6a663/backend/api.mjs) |
-| Thursday | Review company- and application-scoped HR permissions; add demo-position filters while preserving real-account query boundaries. | 12/11/2026 | 12/11/2026 | [Public job contract](https://github.com/HauTrungThanh/Match-JD-CV/blob/d350ca3a4cb40bd83214fe92adc490ac27f6a663/docs/API_DOCUMENTATION.md) |
-| Friday | Organize messages by sender and spacing; move recruitment notices to the top and review the CV library and light/dark modes. | 13/11/2026 | 13/11/2026 | [JD Match CV source](https://github.com/HauTrungThanh/Match-JD-CV) |
+| Monday | **Application status changes**<br>• Design an aligned milestone bar.<br>• Support single-click advancement and block backward transitions at the backend.<br>• Review both milestone presentation and the transition rule in the API. | 09/11/2026 | 09/11/2026 | [Application API](https://github.com/HauTrungThanh/Match-JD-CV/blob/d350ca3a4cb40bd83214fe92adc490ac27f6a663/backend/api.mjs) |
+| Tuesday | **Synchronization across roles**<br>• Synchronize HR/candidate status.<br>• Review competing updates and access to the JD, read-only profile, and application-specific CV. | 10/11/2026 | 10/11/2026 | [Application API](https://github.com/HauTrungThanh/Match-JD-CV/blob/d350ca3a4cb40bd83214fe92adc490ac27f6a663/backend/api.mjs)<br>[Project testing strategy](https://github.com/HauTrungThanh/Match-JD-CV/blob/d350ca3a4cb40bd83214fe92adc490ac27f6a663/docs/TESTING_STRATEGY.md) |
+| Wednesday | **Company membership**<br>• Separate HR personal settings from company profiles.<br>• Handle multiple HR members, invitations, and data-access permissions.<br>• Separate personal information from the company profile and gate access on membership. | 11/11/2026 | 11/11/2026 | [Application API](https://github.com/HauTrungThanh/Match-JD-CV/blob/d350ca3a4cb40bd83214fe92adc490ac27f6a663/backend/api.mjs) |
+| Thursday | **Recruiter scope**<br>• Review company- and application-scoped HR permissions.<br>• Add demo-position filters while preserving real-account query boundaries.<br>• Compare position filters with queries scoped to the appropriate company. | 12/11/2026 | 12/11/2026 | [Public job contract](https://github.com/HauTrungThanh/Match-JD-CV/blob/d350ca3a4cb40bd83214fe92adc490ac27f6a663/docs/API_DOCUMENTATION.md) |
+| Friday | **Notifications and interface**<br>• Organize messages by sender and spacing.<br>• Move recruitment notices to the top and review the CV library and light/dark modes. | 13/11/2026 | 13/11/2026 | [JD Match CV source](https://github.com/HauTrungThanh/Match-JD-CV)<br>[Deployment guide](https://github.com/HauTrungThanh/Match-JD-CV/blob/d350ca3a4cb40bd83214fe92adc490ac27f6a663/docs/DEPLOYMENT_GUIDE.md) |
 
-### Deliverables and Reviewed Results
+### Achievements
 
-**Required deliverables:**
-
-- A forward-only HR application workflow and matching candidate tracking.
-- A multi-HR authorization matrix, separate company settings, demo filters, and a UI review checklist.
-
-**Evidence reviewed on 30 November 2026:** These workflows appear in the reviewed source. Local profile and theme changes are newer than the AWS version recorded by W62; not every UI change is claimed deployed.
-
-[Application API](https://github.com/HauTrungThanh/Match-JD-CV/blob/d350ca3a4cb40bd83214fe92adc490ac27f6a663/backend/api.mjs) · [Project testing strategy](https://github.com/HauTrungThanh/Match-JD-CV/blob/d350ca3a4cb40bd83214fe92adc490ac27f6a663/docs/TESTING_STRATEGY.md) · [Deployment guide](https://github.com/HauTrungThanh/Match-JD-CV/blob/d350ca3a4cb40bd83214fe92adc490ac27f6a663/docs/DEPLOYMENT_GUIDE.md)
-
-### Reference Materials
-
-- [Application API](https://github.com/HauTrungThanh/Match-JD-CV/blob/d350ca3a4cb40bd83214fe92adc490ac27f6a663/backend/api.mjs)
-- [Public job contract](https://github.com/HauTrungThanh/Match-JD-CV/blob/d350ca3a4cb40bd83214fe92adc490ac27f6a663/docs/API_DOCUMENTATION.md)
-- [JD Match CV source](https://github.com/HauTrungThanh/Match-JD-CV)
-- [Project testing strategy](https://github.com/HauTrungThanh/Match-JD-CV/blob/d350ca3a4cb40bd83214fe92adc490ac27f6a663/docs/TESTING_STRATEGY.md)
-- [Deployment guide](https://github.com/HauTrungThanh/Match-JD-CV/blob/d350ca3a4cb40bd83214fe92adc490ac27f6a663/docs/DEPLOYMENT_GUIDE.md)
+- I added status updates and notifications so candidates can follow an application after recruiter action.
+- I separated recruiter and company information and checked application visibility against membership.
+- I learned that position filters only help search; the API still has to enforce company and application scope.

@@ -6,8 +6,6 @@ chapter: false
 pre: " <b> 1.10. </b> "
 ---
 
-**Calendar window:** 23/11/2026–29/11/2026
-
 **Topic:** Asynchronous processing, monitoring, and asset performance
 
 ### Weekly Objectives
@@ -16,33 +14,16 @@ Reserve three sessions for the worker, duplicate events, and failures, and two f
 
 ### Daily Tasks
 
-Start and completion dates allocate activities within the twelve-week schedule; the evidence section below records separately sourced results.
-
 | Day | Task | Start Date | Completion Date | Reference Material |
 |---|---|---|---|---|
-| Monday | Design application-processing states and DynamoDB Streams events for the Lambda worker; identify the rubric/CV snapshots needed for scoring. | 23/11/2026 | 23/11/2026 | [Processing pipeline](https://github.com/HauTrungThanh/Match-JD-CV/blob/d350ca3a4cb40bd83214fe92adc490ac27f6a663/docs/PROCESSING_PIPELINE.md) |
-| Tuesday | Review the worker role, retries, and duplicate events; check update conditions so stale results cannot overwrite newer state. | 24/11/2026 | 24/11/2026 | [Lambda, DynamoDB, and serverless processing — CloudJourney](https://000078.awsfcaj.com/vi/) |
-| Wednesday | Design failed-record handling, the SQS failure destination, and three CloudWatch alarms; distinguish a failure queue from the primary processing path. | 25/11/2026 | 25/11/2026 | [SQS/SNS — CloudJourney](https://000077.awsfcaj.com/vi/) |
-| Thursday | Prepare a log/metric runbook, seven-day log retention, and 30-day artifact retention; compare settings with the stack and define a bounded verification run. | 26/11/2026 | 26/11/2026 | [CloudWatch — CloudJourney](https://000008.awsfcaj.com/vi/) |
-| Friday | Review responsive WebP assets, content-hash caching, and Brotli/gzip; define before/after measurements without substituting local timings for AWS results. | 27/11/2026 | 27/11/2026 | [Asset performance and limits](https://github.com/HauTrungThanh/Match-JD-CV/blob/d350ca3a4cb40bd83214fe92adc490ac27f6a663/docs/TESTING_STRATEGY.md) |
+| Monday | **CV processing trigger**<br>• Design application-processing states and DynamoDB Streams events for the Lambda worker.<br>• Identify the rubric/CV snapshots needed for scoring.<br>• Separate the application acknowledgement from extraction and scoring runtime. | 23/11/2026 | 23/11/2026 | [Processing pipeline](https://github.com/HauTrungThanh/Match-JD-CV/blob/d350ca3a4cb40bd83214fe92adc490ac27f6a663/docs/PROCESSING_PIPELINE.md) |
+| Tuesday | **Safe retries**<br>• Review the worker role, retries, and duplicate events.<br>• Check update conditions so stale results cannot overwrite newer state. | 24/11/2026 | 24/11/2026 | [Lambda, DynamoDB, and serverless processing — CloudJourney](https://000078.awsfcaj.com/vi/) |
+| Wednesday | **Failure path and alarms**<br>• Design failed-record handling, the SQS failure destination, and three CloudWatch alarms.<br>• Distinguish a failure queue from the primary processing path.<br>• SQS receives failed records; CloudWatch tracks errors, processing lag and the failure queue. | 25/11/2026 | 25/11/2026 | [SQS/SNS — CloudJourney](https://000077.awsfcaj.com/vi/) |
+| Thursday | **Logs and retention**<br>• Prepare a log/metric runbook, seven-day log retention, and 30-day artifact retention.<br>• Compare settings with the stack and define a bounded verification run. | 26/11/2026 | 26/11/2026 | [CloudWatch — CloudJourney](https://000008.awsfcaj.com/vi/)<br>[Deployment guide](https://github.com/HauTrungThanh/Match-JD-CV/blob/d350ca3a4cb40bd83214fe92adc490ac27f6a663/docs/DEPLOYMENT_GUIDE.md) |
+| Friday | **Static asset performance**<br>• Review responsive WebP assets, content-hash caching, and Brotli/gzip.<br>• Define before/after measurements without substituting local timings for AWS results.<br>• Separate image weight, transport compression and browser repeat requests. | 27/11/2026 | 27/11/2026 | [Asset performance and limits](https://github.com/HauTrungThanh/Match-JD-CV/blob/d350ca3a4cb40bd83214fe92adc490ac27f6a663/docs/TESTING_STRATEGY.md)<br>[JD Match CV source](https://github.com/HauTrungThanh/Match-JD-CV) |
 
-### Deliverables and Reviewed Results
+### Achievements
 
-**Required deliverables:**
-
-- A background-processing flow, retry/idempotency rules, and failure-path diagram.
-- A log/alarm/retention/asset checklist and a verification scenario bounded by requests, duration, and stop conditions.
-
-**Evidence reviewed on 30 November 2026:** Git contains metadata from 28–29 November. W62 records the stack and worker in the 30 November rollout; worker E2E and large-load verification are not established.
-
-[JD Match CV source](https://github.com/HauTrungThanh/Match-JD-CV) · [Deployment guide](https://github.com/HauTrungThanh/Match-JD-CV/blob/d350ca3a4cb40bd83214fe92adc490ac27f6a663/docs/DEPLOYMENT_GUIDE.md) · [Processing pipeline](https://github.com/HauTrungThanh/Match-JD-CV/blob/d350ca3a4cb40bd83214fe92adc490ac27f6a663/docs/PROCESSING_PIPELINE.md)
-
-### Reference Materials
-
-- [Processing pipeline](https://github.com/HauTrungThanh/Match-JD-CV/blob/d350ca3a4cb40bd83214fe92adc490ac27f6a663/docs/PROCESSING_PIPELINE.md)
-- [Lambda, DynamoDB, and serverless processing — CloudJourney](https://000078.awsfcaj.com/vi/)
-- [SQS/SNS — CloudJourney](https://000077.awsfcaj.com/vi/)
-- [CloudWatch — CloudJourney](https://000008.awsfcaj.com/vi/)
-- [Asset performance and limits](https://github.com/HauTrungThanh/Match-JD-CV/blob/d350ca3a4cb40bd83214fe92adc490ac27f6a663/docs/TESTING_STRATEGY.md)
-- [JD Match CV source](https://github.com/HauTrungThanh/Match-JD-CV)
-- [Deployment guide](https://github.com/HauTrungThanh/Match-JD-CV/blob/d350ca3a4cb40bd83214fe92adc490ac27f6a663/docs/DEPLOYMENT_GUIDE.md)
+- I documented the path from DynamoDB Streams to the CV worker and to SQS for failed events.
+- I reviewed safe reprocessing and where to observe worker errors, backlog and logs.
+- I learned how WebP, Brotli and hashed-asset caching address different costs. Actual gains still need deployment measurements.

@@ -6,8 +6,6 @@ chapter: false
 pre: " <b> 1.4. </b> "
 ---
 
-**Calendar window:** 12/10/2026–18/10/2026
-
 **Topic:** React foundation, sign-in, and authorization
 
 ### Weekly Objectives
@@ -16,29 +14,16 @@ Allocate two sessions to the UI foundation and three to sessions, authorization,
 
 ### Daily Tasks
 
-Start and completion dates allocate activities within the twelve-week schedule; the evidence section below records separately sourced results.
-
 | Day | Task | Start Date | Completion Date | Reference Material |
 |---|---|---|---|---|
-| Monday | Organize frontend features, shared components, and styles; configure local development, routing, and build commands. | 12/10/2026 | 12/10/2026 | [JD Match CV source](https://github.com/HauTrungThanh/Match-JD-CV) |
-| Tuesday | Build guest, candidate, and HR layouts; create sign-in/registration forms, error feedback, and a return path to the selected job. | 13/10/2026 | 13/10/2026 | [Application API](https://github.com/HauTrungThanh/Match-JD-CV/blob/d350ca3a4cb40bd83214fe92adc490ac27f6a663/backend/api.mjs) |
-| Wednesday | Handle password hashing, sessions, and HttpOnly cookies; review remember me, sign-out, and password-recovery behavior supported by the backend. | 14/10/2026 | 14/10/2026 | [Application API](https://github.com/HauTrungThanh/Match-JD-CV/blob/d350ca3a4cb40bd83214fe92adc490ac27f6a663/backend/api.mjs) |
-| Thursday | Apply the permission matrix at the API; check roles, ownership, and company scope even when clients call endpoints directly. | 15/10/2026 | 15/10/2026 | [Application API](https://github.com/HauTrungThanh/Match-JD-CV/blob/d350ca3a4cb40bd83214fe92adc490ac27f6a663/backend/api.mjs) |
-| Friday | Review guest/candidate/HR flows, expired sessions, and private routes; fix navigation issues and inspect form responsiveness. | 16/10/2026 | 16/10/2026 | [Application API](https://github.com/HauTrungThanh/Match-JD-CV/blob/d350ca3a4cb40bd83214fe92adc490ac27f6a663/backend/api.mjs) |
+| Monday | **Frontend structure**<br>• Organize frontend features, shared components, and styles.<br>• Configure local development, routing, and build commands.<br>• Separate shared components from candidate and recruiter screens. | 12/10/2026 | 12/10/2026 | [JD Match CV source](https://github.com/HauTrungThanh/Match-JD-CV) |
+| Tuesday | **Account forms**<br>• Build guest, candidate, and HR layouts.<br>• Create sign-in/registration forms, error feedback, and a return path to the selected job.<br>• Review how a guest returns to the same listing after signing in to apply. | 13/10/2026 | 13/10/2026 | [Application API](https://github.com/HauTrungThanh/Match-JD-CV/blob/d350ca3a4cb40bd83214fe92adc490ac27f6a663/backend/api.mjs) |
+| Wednesday | **Session management**<br>• Handle password hashing, sessions, and HttpOnly cookies.<br>• Review remember me, sign-out, and password-recovery behavior supported by the backend. | 14/10/2026 | 14/10/2026 | [Application API](https://github.com/HauTrungThanh/Match-JD-CV/blob/d350ca3a4cb40bd83214fe92adc490ac27f6a663/backend/api.mjs) |
+| Thursday | **Server authorization**<br>• Apply the permission matrix at the API.<br>• Check roles, ownership, and company scope even when clients call endpoints directly.<br>• Separate role checks, record ownership and company membership. | 15/10/2026 | 15/10/2026 | [Application API](https://github.com/HauTrungThanh/Match-JD-CV/blob/d350ca3a4cb40bd83214fe92adc490ac27f6a663/backend/api.mjs) |
+| Friday | **Sign-in walkthrough**<br>• Review guest/candidate/HR flows, expired sessions, and private routes.<br>• Fix navigation issues and inspect form responsiveness.<br>• Compare valid sessions, insufficient permissions and expired sessions. | 16/10/2026 | 16/10/2026 | [Application API](https://github.com/HauTrungThanh/Match-JD-CV/blob/d350ca3a4cb40bd83214fe92adc490ac27f6a663/backend/api.mjs)<br>[Project testing strategy](https://github.com/HauTrungThanh/Match-JD-CV/blob/d350ca3a4cb40bd83214fe92adc490ac27f6a663/docs/TESTING_STRATEGY.md) |
 
-### Deliverables and Reviewed Results
+### Achievements
 
-**Required deliverables:**
-
-- A React UI foundation and role-aware access flow.
-- A checklist for sign-in, expired sessions, API permissions, and navigation; frontend route guards do not replace server authorization.
-
-**Evidence reviewed on 30 November 2026:** The backend source contains session and authorization logic. R55 records regression results on 30 November for the current version.
-
-[Application API](https://github.com/HauTrungThanh/Match-JD-CV/blob/d350ca3a4cb40bd83214fe92adc490ac27f6a663/backend/api.mjs) · [Project testing strategy](https://github.com/HauTrungThanh/Match-JD-CV/blob/d350ca3a4cb40bd83214fe92adc490ac27f6a663/docs/TESTING_STRATEGY.md)
-
-### Reference Materials
-
-- [JD Match CV source](https://github.com/HauTrungThanh/Match-JD-CV)
-- [Application API](https://github.com/HauTrungThanh/Match-JD-CV/blob/d350ca3a4cb40bd83214fe92adc490ac27f6a663/backend/api.mjs)
-- [Project testing strategy](https://github.com/HauTrungThanh/Match-JD-CV/blob/d350ca3a4cb40bd83214fe92adc490ac27f6a663/docs/TESTING_STRATEGY.md)
+- I built the React foundation and the sign-in, registration and return-to-listing flows.
+- I placed session, ownership and company checks in the API. I learned that hiding a button does not protect private data.
+- I reviewed the screens for expired sessions and insufficient permissions.

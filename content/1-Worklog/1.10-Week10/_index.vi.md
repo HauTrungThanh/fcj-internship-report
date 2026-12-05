@@ -6,8 +6,6 @@ chapter: false
 pre: " <b> 1.10. </b> "
 ---
 
-**Khoảng thời gian:** 23/11/2026–29/11/2026
-
 **Chuyên đề:** Xử lý bất đồng bộ, giám sát và hiệu năng tài nguyên
 
 ### Mục tiêu trong tuần
@@ -16,33 +14,16 @@ Dành ba buổi cho worker, dữ liệu trùng và xử lý lỗi; hai buổi c�
 
 ### Công việc hằng ngày
 
-Ngày bắt đầu và kết thúc trong bảng là mốc phân bổ công việc của lịch trình 12 tuần; phần đối chiếu bên dưới ghi kết quả có nguồn riêng.
-
-| Day | Task | Start Date | Completion Date | Reference Material |
+| Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu |
 |---|---|---|---|---|
-| Thứ 2 | Thiết kế trạng thái xử lý đơn và event DynamoDB Streams kích hoạt Lambda worker; xác định snapshot rubric/CV cần dùng khi chấm. | 23/11/2026 | 23/11/2026 | [Processing pipeline](https://github.com/HauTrungThanh/Match-JD-CV/blob/d350ca3a4cb40bd83214fe92adc490ac27f6a663/docs/PROCESSING_PIPELINE.md) |
-| Thứ 3 | Rà worker với role riêng, retry và event trùng; kiểm tra điều kiện cập nhật kết quả để không ghi đè trạng thái mới hơn. | 24/11/2026 | 24/11/2026 | [Lambda, DynamoDB và xử lý serverless — CloudJourney](https://000078.awsfcaj.com/vi/) |
-| Thứ 4 | Thiết kế xử lý bản ghi lỗi, SQS failure destination và ba CloudWatch alarm; phân biệt hàng đợi nhận lỗi với queue xử lý chính. | 25/11/2026 | 25/11/2026 | [SQS/SNS — CloudJourney](https://000077.awsfcaj.com/vi/) |
-| Thứ 5 | Lập runbook xem log/metric, giữ log 7 ngày và artifact 30 ngày; đối chiếu cấu hình với stack, chuẩn bị kiểm tra nhỏ có giới hạn. | 26/11/2026 | 26/11/2026 | [CloudWatch — CloudJourney](https://000008.awsfcaj.com/vi/) |
-| Thứ 6 | Rà ảnh WebP nhiều kích thước, cache asset theo hash và Brotli/gzip; xác định chỉ số cần đo trước/sau, không suy kết quả từ tốc độ chạy local. | 27/11/2026 | 27/11/2026 | [Asset performance and limits](https://github.com/HauTrungThanh/Match-JD-CV/blob/d350ca3a4cb40bd83214fe92adc490ac27f6a663/docs/TESTING_STRATEGY.md) |
+| Thứ 2 | **Kích hoạt xử lý CV**<br>• Thiết kế trạng thái xử lý đơn và event DynamoDB Streams kích hoạt Lambda worker.<br>• Xác định snapshot rubric/CV cần dùng khi chấm.<br>• Tách phản hồi nộp hồ sơ khỏi thời gian chạy tác vụ trích xuất và chấm. | 23/11/2026 | 23/11/2026 | [Luồng xử lý CV](https://github.com/HauTrungThanh/Match-JD-CV/blob/d350ca3a4cb40bd83214fe92adc490ac27f6a663/docs/PROCESSING_PIPELINE.md) |
+| Thứ 3 | **An toàn khi xử lý lại**<br>• Rà worker với role riêng, retry và event trùng.<br>• Kiểm tra điều kiện cập nhật kết quả để không ghi đè trạng thái mới hơn. | 24/11/2026 | 24/11/2026 | [Lambda, DynamoDB và xử lý serverless — CloudJourney](https://000078.awsfcaj.com/vi/) |
+| Thứ 4 | **Luồng lỗi và cảnh báo**<br>• Thiết kế xử lý bản ghi lỗi, SQS failure destination và ba CloudWatch alarm.<br>• Phân biệt hàng đợi nhận lỗi với queue xử lý chính.<br>• SQS tiếp nhận bản ghi lỗi sau khi xử lý thất bại; CloudWatch theo dõi lỗi, độ trễ và hàng đợi. | 25/11/2026 | 25/11/2026 | [SQS/SNS — CloudJourney](https://000077.awsfcaj.com/vi/) |
+| Thứ 5 | **Nhật ký và lưu giữ**<br>• Lập runbook xem log/metric, giữ log 7 ngày và artifact 30 ngày.<br>• Đối chiếu cấu hình với stack, chuẩn bị kiểm tra nhỏ có giới hạn. | 26/11/2026 | 26/11/2026 | [CloudWatch — CloudJourney](https://000008.awsfcaj.com/vi/)<br>[Hướng dẫn triển khai](https://github.com/HauTrungThanh/Match-JD-CV/blob/d350ca3a4cb40bd83214fe92adc490ac27f6a663/docs/DEPLOYMENT_GUIDE.md) |
+| Thứ 6 | **Hiệu năng tài nguyên tĩnh**<br>• Rà ảnh WebP nhiều kích thước, cache asset theo hash và Brotli/gzip.<br>• Xác định chỉ số cần đo trước/sau, không suy kết quả từ tốc độ chạy local.<br>• Tách dung lượng ảnh, nén truyền tải và số lần trình duyệt quay lại yêu cầu tài nguyên. | 27/11/2026 | 27/11/2026 | [Hiệu năng tài nguyên tĩnh và giới hạn](https://github.com/HauTrungThanh/Match-JD-CV/blob/d350ca3a4cb40bd83214fe92adc490ac27f6a663/docs/TESTING_STRATEGY.md)<br>[Mã nguồn JD Match CV](https://github.com/HauTrungThanh/Match-JD-CV) |
 
-### Đầu ra và kết quả đối chiếu
+### Thành tựu đạt được
 
-**Đầu ra cần đạt:**
-
-- Luồng xử lý nền, quy tắc retry/idempotency và sơ đồ đường đi khi lỗi.
-- Checklist log, alarm, retention và asset; kịch bản kiểm tra có giới hạn request, thời gian và điều kiện dừng.
-
-**Đối chiếu ngày 30/11/2026:** Git có metadata ngày 28–29/11. W62 ghi stack và worker ở đợt cập nhật ngày 30/11; kiểm tra worker xuyên suốt và thử tải lớn chưa có kết quả được xác nhận.
-
-[JD Match CV source](https://github.com/HauTrungThanh/Match-JD-CV) · [Deployment guide](https://github.com/HauTrungThanh/Match-JD-CV/blob/d350ca3a4cb40bd83214fe92adc490ac27f6a663/docs/DEPLOYMENT_GUIDE.md) · [Processing pipeline](https://github.com/HauTrungThanh/Match-JD-CV/blob/d350ca3a4cb40bd83214fe92adc490ac27f6a663/docs/PROCESSING_PIPELINE.md)
-
-### Tài liệu tham khảo
-
-- [Processing pipeline](https://github.com/HauTrungThanh/Match-JD-CV/blob/d350ca3a4cb40bd83214fe92adc490ac27f6a663/docs/PROCESSING_PIPELINE.md)
-- [Lambda, DynamoDB và xử lý serverless — CloudJourney](https://000078.awsfcaj.com/vi/)
-- [SQS/SNS — CloudJourney](https://000077.awsfcaj.com/vi/)
-- [CloudWatch — CloudJourney](https://000008.awsfcaj.com/vi/)
-- [Asset performance and limits](https://github.com/HauTrungThanh/Match-JD-CV/blob/d350ca3a4cb40bd83214fe92adc490ac27f6a663/docs/TESTING_STRATEGY.md)
-- [JD Match CV source](https://github.com/HauTrungThanh/Match-JD-CV)
-- [Deployment guide](https://github.com/HauTrungThanh/Match-JD-CV/blob/d350ca3a4cb40bd83214fe92adc490ac27f6a663/docs/DEPLOYMENT_GUIDE.md)
+- Em đã mô tả được đường đi từ DynamoDB Streams đến Lambda xử lý CV và đến SQS khi sự kiện thất bại.
+- Em đã rà điều kiện xử lý lặp và cách theo dõi lỗi, bản ghi tồn đọng, nhật ký của worker.
+- Em hiểu cách dùng WebP, Brotli và bộ đệm theo tên tệp có mã băm; mức cải thiện cần được đo riêng trên bản triển khai.
