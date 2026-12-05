@@ -12,7 +12,7 @@ import json
 from decimal import Decimal, getcontext
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -21,29 +21,15 @@ OUTPUT = ROOT / "docs/verification/2026-12-01-concurrent-cost-estimates.json"
 BLUE = "#2563A6"
 
 
-def font(size: int) -> ImageFont.ImageFont:
-    for name in ("arial.ttf", "C:/Windows/Fonts/arial.ttf"):
-        try:
-            return ImageFont.truetype(name, size)
-        except OSError:
-            continue
-    return ImageFont.load_default()
+Rect = tuple[int, int, int, int]
 
 
-def ring(draw: ImageDraw.ImageDraw, number: str, x: int, y: int, size: int = 34) -> None:
-    draw.ellipse((x, y, x + size, y + size), outline=BLUE, width=3)
-    box = draw.textbbox((0, 0), number, font=font(18))
-    tx = x + (size - (box[2] - box[0])) / 2 - box[0]
-    ty = y + (size - (box[3] - box[1])) / 2 - box[1]
-    draw.text((tx, ty), number, fill=BLUE, font=font(18))
-
-
-def crop_and_mark(source: Path, destination: Path, box: tuple[int, int, int, int], marks: list[tuple[str, tuple[int, int, int, int], tuple[int, int]]]) -> None:
-    image = Image.open(source).convert("RGB").crop(box)
+def crop_and_mark(source: Path, destination: Path, box: Rect, marks: list[Rect]) -> None:
+    with Image.open(source) as original:
+        image = original.convert("RGB").crop(box)
     draw = ImageDraw.Draw(image)
-    for number, rect, marker in marks:
+    for rect in marks:
         draw.rectangle(rect, outline=BLUE, width=3)
-        ring(draw, number, marker[0], marker[1])
     destination.parent.mkdir(parents=True, exist_ok=True)
     image.save(destination, format="PNG", optimize=True)
 
@@ -150,28 +136,25 @@ def main() -> None:
 
     crop_and_mark(
         ASSET / "calculator-summary-2026-11-30.jpg",
-        ASSET / "cost/calculator-summary-cropped-annotated-2026-11-30.png",
-        (40, 240, 1055, 525),
-        [
-            ("1", (340, 95, 670, 200), (315, 96)),
-            ("2", (685, 95, 1000, 200), (660, 96)),
-        ],
+        ASSET / "cost/calculator-estimate-totals-2026-11-30.png",
+        (36, 84, 1066, 531),
+        [(353, 279, 472, 348), (691, 276, 866, 356)],
     )
     crop_and_mark(
         ASSET / "calculator-services-2026-11-30.jpg",
-        ASSET / "cost/calculator-services-cropped-annotated-2026-11-30.png",
-        (40, 145, 1570, 680),
-        [("3", (745, 0, 1000, 525), (710, 8))],
+        ASSET / "cost/calculator-monthly-cost-column-2026-11-30.png",
+        (38, 145, 1501, 681),
+        [(772, 8, 901, 500)],
     )
 
     if args.billing_screenshot:
         crop_and_mark(
             args.billing_screenshot,
-            ASSET / "cost/billing-cost-summary-cropped-annotated-2026-12-01.png",
+            ASSET / "cost/billing-summary-values-2026-12-01.png",
             (400, 465, 1055, 882),
             [
-                ("1", (68, 65, 316, 170), (0, 65)),
-                ("2", (345, 205, 622, 325), (578, 169)),
+                (51, 78, 222, 137),
+                (351, 213, 549, 276),
             ],
         )
 

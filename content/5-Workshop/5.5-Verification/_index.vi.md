@@ -131,9 +131,9 @@ Template repo mới dùng Lambda Function URL và DynamoDB On-Demand: tính theo
 
 Ảnh thẻ tổng quan Billing chụp ngày **01/12/2026** hiển thị chi phí từ đầu tháng **0,00 USD** và thẻ “last month's total cost” là **0,03 USD**. Khi kiểm tra trực tiếp trang **Bills** lúc **16:53 GMT+7**, kỳ tháng 11 có trạng thái **Pending**, tổng ước tính **0,00 USD**; AWS thông báo credit của Free Plan chi trả chi phí trong gói. Trên cùng trang Bills, thẻ riêng “Highest AWS Region spend” hiển thị **0,03 USD** tại **US East (N. Virginia)**. Đây là các góc nhìn cấp tài khoản khác nhau; hóa đơn tháng 11 chưa chốt và chưa có số nào được phân bổ riêng cho JD Match CV.
 
-![Tóm tắt Billing đã cắt vùng nhạy cảm: (1) tháng hiện tại, (2) tổng tháng trước](../../../images/jd-match-cv/cost/billing-cost-summary-cropped-annotated-2026-12-01.png)
+![Tóm tắt AWS Billing: chi phí từ đầu tháng 0,00 USD và tổng tháng trước 0,03 USD](../../../images/jd-match-cv/cost/billing-summary-values-2026-12-01.png)
 
-**Đọc ảnh:** (1) **Month-to-date cost: 0,00 USD**; (2) thẻ tổng tháng trước của dashboard: **0,03 USD**. Khung viền rỗng đánh dấu hai giá trị. Trang Bills kiểm tra sau đó hiển thị ước tính tháng 11 là 0,00 USD và trạng thái Pending; không xem thẻ dashboard là khoản phải trả đã chốt. Tên tài khoản, số tài khoản và danh tính đăng nhập không nằm trong ảnh.
+Hai khung đánh dấu **Month-to-date cost** và **Last month's total cost**. Tổng trên thẻ Billing chưa phải khoản phải trả cuối cùng.
 
 Snapshot AWS Cost Explorer lưu ngày **30/11/2026** truy vấn từ 29/11 đến trước 01/12 theo UTC, lọc region **ap-southeast-1**. Phản hồi có dữ liệu ngày **29/11/2026** (07:00 ngày 29/11 đến 07:00 ngày 30/11 giờ Việt Nam), được AWS đánh dấu **Estimated**; chưa phải kỳ đã chốt. Ảnh Billing và snapshot Cost Explorer đều ở phạm vi tài khoản, không chứng minh chi phí riêng của ứng dụng.
 
@@ -175,17 +175,24 @@ Mẫu kiểm tra triển khai có 16 request được ghép với đúng 16 dòn
 | Hạng mục | Ngày ghi nhận | Kết quả |
 |---|---|---|
 | Kiểm tra local: lint, TypeScript, test và build | 01/12/2026 | Đạt trên nhánh `feat/auth-profile-docs`, revision `f606681`; 78 tests thành công. Lần kiểm tra này không chạy GitHub CI. |
+| Đóng gói Lambda và kiểm tra SAM | 01/12/2026 | `npm.cmd run package:aws` tạo thư mục `.aws-build`; `sam validate --lint --template-file infra/template.yaml` xác thực template thành công trên cùng revision. |
 | Triển khai AWS | 30/11/2026 | Stack jd-match-cv-demo ở trạng thái UPDATE_COMPLETE; hai gói Lambda khớp hash triển khai. |
 | Kiểm tra API công khai và quyền khách | 30/11/2026 | 16/16 checks đạt: trang web, assets, danh sách/chi tiết việc làm, ngày đăng/hạn nộp, dữ liệu công khai và chặn API riêng tư. |
 | Lambda của mẫu kiểm tra | 30/11/2026 | 16 REPORT; tổng billed duration 1.245 ms, cấu hình 512 MB; Max Memory Used lớn nhất 133 MB. |
 
-Website: [JD Match CV](https://rzknkxhn4fzh7jyinbmeckhtba0mwxmp.lambda-url.ap-southeast-1.on.aws/). Đợt kiểm tra AWS trên chỉ dùng request đọc. Luồng có đăng nhập và worker xử lý CV chưa được kiểm thử end-to-end trong đợt này; chưa có kết quả thử tải 500 hoặc 10.000 người đồng thời. Giao diện hồ sơ và sáng/tối ở bản local mới hơn phiên bản AWS.
+Website: [JD Match CV](https://rzknkxhn4fzh7jyinbmeckhtba0mwxmp.lambda-url.ap-southeast-1.on.aws/). Đợt kiểm tra AWS ngày 30/11 chỉ dùng request đọc. Luồng có đăng nhập và worker xử lý CV chưa được kiểm thử end-to-end trong đợt này. Mẫu trên cũng không đo tải đồng thời.
 
-Kết quả cũ thuộc riêng revision **f606681**. Xem [biên bản ngày 01/12/2026](https://github.com/HauTrungThanh/fcj-internship-report/blob/main/docs/verification/2026-12-01-local-check-record.txt) để biết lệnh và phạm vi.
+Xem [biên bản kiểm tra local ngày 01/12/2026](https://github.com/HauTrungThanh/fcj-internship-report/blob/main/docs/verification/2026-12-01-local-check-record.txt) để đối chiếu lệnh, kết quả và phạm vi trên revision **f606681**.
 
-![Tóm tắt lint, TypeScript, 78 tests đạt, build và kiểm tra một số mẫu rủi ro trên feat/auth-profile-docs tại f606681](../../images/jd-match-cv/workshop/5-4-2-a-local-checks-2026-12-01.svg)
+**Ảnh 5.5-C — Kết quả test trong `npm.cmd run check`, chụp PowerShell ngày 02/12/2026.** Lần chạy này có **77 bài đạt, 0 bài lỗi**.
 
-![Tóm tắt nội dung gói Lambda và SAM template validation thành công; kiểm tra gói không có nghĩa là đã deploy](../../images/jd-match-cv/workshop/5-4-2-b-package-sam-2026-12-01.svg)
+![PowerShell hiển thị tests 77, pass 77 và fail 0](../../../images/jd-match-cv/workshop/5-5-powershell-test-results-2026-12-02.png)
+
+**Ảnh 5.5-D — Kết quả `npm.cmd run check:security` trong PowerShell, ngày 02/12/2026.** Công cụ quét **173 tệp** và không phát hiện mẫu rủi ro nào trong phạm vi kiểm tra.
+
+![PowerShell hiển thị checked 173 và findings rỗng](../../../images/jd-match-cv/workshop/5-5-powershell-source-scan-2026-12-02.png)
+
+Hai ảnh ghi lại lần chạy khác với biên bản ngày 01/12. Quét theo mẫu mã nguồn không thay thế kiểm toán bảo mật.
 
 ### 5.5.5. Căn cứ từ AWS Pricing Calculator
 
@@ -198,11 +205,11 @@ Kết quả cũ thuộc riêng revision **f606681**. Xem [biên bản ngày 01/1
 
 **Ảnh 5.5-A — Tổng dự toán trong AWS Pricing Calculator, chụp ngày 30/11/2026.**
 
-![Tổng dự toán: (1) 2,08 USD/tháng, (2) 24,96 USD/12 tháng](../../../images/jd-match-cv/cost/calculator-summary-cropped-annotated-2026-11-30.png)
+![Tổng dự toán: 2,08 USD mỗi tháng và 24,96 USD cho 12 tháng](../../../images/jd-match-cv/cost/calculator-estimate-totals-2026-11-30.png)
 
 **Ảnh 5.5-B — Cột chi phí/tháng của bảy dịch vụ tại Singapore.**
 
-![AWS Pricing Calculator: (3) chi phí từng dịch vụ mỗi tháng](../../../images/jd-match-cv/cost/calculator-services-cropped-annotated-2026-11-30.png)
+![AWS Pricing Calculator: cột Monthly cost và đủ bảy dòng dịch vụ tại Singapore](../../../images/jd-match-cv/cost/calculator-monthly-cost-column-2026-11-30.png)
 
 CSV giữ nguyên độ chính xác do Calculator xuất, ví dụ DynamoDB là `0.42000000000000004`; báo cáo trình bày **0,42 USD** như trên giao diện. Các input và công thức đầy đủ nằm trong hồ sơ dự toán và JSON kịch bản, để người đọc có thể kiểm tra lại. Ảnh bảng dịch vụ chỉ làm rõ cột tổng theo tháng; nó không thay thế bằng chứng ứng dụng đang chạy. Ca thứ hai xác minh ứng viên thấy trạng thái và thông báo trong ứng dụng; tải CV gốc của HR gặp lỗi xác thực nên toàn E2E vẫn PARTIAL.
 

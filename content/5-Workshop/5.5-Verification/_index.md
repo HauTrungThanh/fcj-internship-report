@@ -131,9 +131,9 @@ The new repository template uses Lambda Function URL and DynamoDB On-Demand: cha
 
 The Billing cost-summary screenshot captured on **1 December 2026** shows **USD 0.00** month-to-date and **USD 0.03** in the “last month's total cost” card. A live **Bills** check at **4:53 PM GMT+7** for November showed bill status **Pending** and estimated grand total **USD 0.00**; AWS stated that Free Plan credits cover costs. On that Bills page, a separate “Highest AWS Region spend” card showed **USD 0.03** for **US East (N. Virginia)**. These are different account-level views. The November bill is not final, and none of these figures isolates JD Match CV.
 
-![Billing summary with sensitive account header cropped out: (1) current month, (2) last month's total](../../images/jd-match-cv/cost/billing-cost-summary-cropped-annotated-2026-12-01.png)
+![AWS Billing summary showing USD 0.00 month to date and USD 0.03 in last month's total](../../images/jd-match-cv/cost/billing-summary-values-2026-12-01.png)
 
-**Read the image:** (1) **Month-to-date cost: USD 0.00**; (2) the dashboard’s **last-month cost card: USD 0.03**. Hollow boxes mark both values. The live Bills page showed a pending November estimate of USD 0.00; do not treat the dashboard card as a finalized payable amount. Account name, account number, and sign-in identity are not included.
+The boxes mark **Month-to-date cost** and **Last month's total cost**. The dashboard total is provisional.
 
 The saved Cost Explorer snapshot from **30 November 2026** queried 29 November to before 1 December UTC, filtered to **ap-southeast-1**. It contains 29 November usage (07:00 on 29 November–07:00 on 30 November in Vietnam) and `Estimated=true`; it is not a closed billing period. Both the Billing screenshot and Cost Explorer snapshot are account-level evidence, not a project-only cost allocation.
 
@@ -175,17 +175,24 @@ This calculation covers the sample, not an invoice line item. Do not add it agai
 | Item | Recorded date | Result |
 |---|---|---|
 | Local lint, TypeScript, tests and build | 1 December 2026 | Passed on `feat/auth-profile-docs` at `f606681`; 78 tests succeeded. GitHub CI was not run for this verification. |
+| Lambda packaging and SAM validation | 1 December 2026 | `npm.cmd run package:aws` created the `.aws-build` directory; `sam validate --lint --template-file infra/template.yaml` passed on the same revision. |
 | AWS deployment | 30 November 2026 | jd-match-cv-demo is UPDATE_COMPLETE; both Lambda package hashes match the release. |
 | Public API and guest access checks | 30 November 2026 | 16/16 checks passed: website, assets, job list/detail, publication/deadline dates, public projection and private API protection. |
 | Lambda deployment-check sample | 30 November 2026 | 16 REPORT entries; total billed duration 1,245 ms at 512 MB; highest Max Memory Used 133 MB. |
 
-Website: [JD Match CV](https://rzknkxhn4fzh7jyinbmeckhtba0mwxmp.lambda-url.ap-southeast-1.on.aws/). These AWS checks used read requests only. Authenticated application and CV-worker flows were not tested end-to-end in this run. There are no cloud load-test results for 500 or 10,000 concurrent users. The latest local profile/theme UI is newer than the AWS release.
+Website: [JD Match CV](https://rzknkxhn4fzh7jyinbmeckhtba0mwxmp.lambda-url.ap-southeast-1.on.aws/). The 30 November AWS checks used read requests only. This run did not cover authenticated application and CV worker flows end to end, or measure concurrent load.
 
-The historic results apply to revision **f606681**. See the [1 December 2026 verification record](https://github.com/HauTrungThanh/fcj-internship-report/blob/main/docs/verification/2026-12-01-local-check-record.txt) for commands and scope.
+See the [1 December 2026 local verification record](https://github.com/HauTrungThanh/fcj-internship-report/blob/main/docs/verification/2026-12-01-local-check-record.txt) for commands, results and scope on revision **f606681**.
 
-![Summary of lint, TypeScript, 78 passing tests, build, and limited source-pattern security check on feat/auth-profile-docs at f606681](../../images/jd-match-cv/workshop/5-4-2-a-local-checks-2026-12-01.svg)
+**Image 5.5-C — Test results from `npm.cmd run check`, captured in PowerShell on 2 December 2026.** This run had **77 passes and 0 failures**.
 
-![Summary of Lambda package contents and successful SAM template validation; package checks do not indicate deployment](../../images/jd-match-cv/workshop/5-4-2-b-package-sam-2026-12-01.svg)
+![PowerShell showing tests 77, pass 77 and fail 0](../../images/jd-match-cv/workshop/5-5-powershell-test-results-2026-12-02.png)
+
+**Image 5.5-D — `npm.cmd run check:security` results in PowerShell, 2 December 2026.** The source scan checked **173 files** and returned no findings within its scope.
+
+![PowerShell showing checked 173 and an empty findings list](../../images/jd-match-cv/workshop/5-5-powershell-source-scan-2026-12-02.png)
+
+The screenshots document a separate run from the 1 December record. A source pattern scan does not replace a security audit.
 
 ### 5.5.5. AWS Pricing Calculator evidence
 
@@ -198,11 +205,11 @@ The historic results apply to revision **f606681**. See the [1 December 2026 ver
 
 **Image 5.5-A — Estimate summary in AWS Pricing Calculator, captured on 30 November 2026.**
 
-![Estimate total: (1) USD 2.08/month, (2) USD 24.96/12 months](../../images/jd-match-cv/cost/calculator-summary-cropped-annotated-2026-11-30.png)
+![Estimate totals: USD 2.08 per month and USD 24.96 over 12 months](../../images/jd-match-cv/cost/calculator-estimate-totals-2026-11-30.png)
 
 **Image 5.5-B — Monthly cost column for seven services in Singapore.**
 
-![AWS Pricing Calculator: (3) monthly cost by service](../../images/jd-match-cv/cost/calculator-services-cropped-annotated-2026-11-30.png)
+![AWS Pricing Calculator: Monthly cost column with all seven service rows in Singapore](../../images/jd-match-cv/cost/calculator-monthly-cost-column-2026-11-30.png)
 
 The CSV keeps Calculator's original precision, such as `0.42000000000000004` for DynamoDB; the report displays **USD 0.42** as shown in the UI. Full inputs and formulas are available in the estimate ledger and scenario JSON. The service image focuses on monthly totals; it does not replace evidence that the application is running. Run 2 in [5.4.7]({{< relref "5-Workshop/5.4-AWS/5.4.7-end-to-end" >}}) verifies the candidate status and in-app notification. HR CV download encountered an authentication error, so full E2E remains PARTIAL.
 
