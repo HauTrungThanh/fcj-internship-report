@@ -12,6 +12,8 @@ chapter: false
 
 &emsp; **Họ và tên:** Hấu Trung Thành
 
+&emsp; **MSSV:** 2302700234
+
 &emsp; **Số điện thoại:** 0382654367
 
 &emsp; **Email:** trungthanhh0410@gmail.com
