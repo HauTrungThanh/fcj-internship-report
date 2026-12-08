@@ -26,7 +26,7 @@ The volunteering program introduces children to basic programming concepts throu
 2. **Program the audio responses:** Configure the chip to detect four actions: shaking the bear, letting it fall, laying it on its back, and nodding its head. Assign an audio clip so the program plays the corresponding response when it receives each signal.
 3. **Assemble the device:** Place the chip and battery in the backpack, glue the flap closed, and fit the backpack onto the bear for testing in its assembled state.
 4. **Test each action:** Perform each action separately and compare the sound with the assigned clip. Test a fall and a face-up position in separate trials to distinguish their responses.
-5. **Follow the guidebook:** Refer to each entry for instructions and the expected sound. For example, let the bear fall and compare the sound with the corresponding description in the guide.
+5. **Write the guidebook:** After assembly and testing, record how to perform each action and what sound it produces in the accompanying guidebook. For example, the shaking entry describes how to shake the bear and what it will play so children can try it and check the result.
 
 ### Knowledge and lessons
 

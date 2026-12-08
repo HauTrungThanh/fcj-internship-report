@@ -26,7 +26,7 @@ Chương trình tình nguyện giới thiệu kiến thức lập trình cơ b�
 2. **Lập trình phản hồi âm thanh:** Cấu hình chip nhận diện bốn thao tác: lắc gấu, để gấu ngã, đặt gấu nằm ngửa và gật đầu gấu. Gán đoạn âm thanh tương ứng để chương trình phát đúng phản hồi khi nhận tín hiệu của từng thao tác.
 3. **Lắp ráp thiết bị:** Đặt chip và pin vào cặp đeo, dán nắp cặp, sau đó cho gấu đeo cặp để kiểm tra ở trạng thái hoàn chỉnh.
 4. **Kiểm thử từng thao tác:** Thực hiện từng động tác riêng và so sánh âm thanh phát ra với đoạn đã gán. Kiểm tra động tác ngã và tư thế nằm ngửa ở hai lượt riêng để phân biệt phản hồi của hai trường hợp.
-5. **Thực hành theo sổ hướng dẫn:** Xem cách thực hiện và âm thanh dự kiến trong từng mục của sổ. Ví dụ, thực hiện động tác cho gấu ngã rồi đối chiếu âm thanh nghe được với phần mô tả tương ứng.
+5. **Ghi sổ hướng dẫn:** Sau khi lắp ráp và kiểm thử, ghi vào sổ đi kèm cách thực hiện từng động tác và âm thanh tương ứng. Ví dụ, mục lắc gấu mô tả cách lắc và âm thanh gấu sẽ phát để các em tự thao tác và đối chiếu kết quả.
 
 ### Kiến thức và bài học
 
