@@ -34,6 +34,8 @@ This volunteering program introduces children to programming through an interact
 
 ### Personal experience
 
+I practiced assembling and testing the bear and learned how to guide children through each action and help them check the program’s response.
+
 Gia Huy and I helped participants who had not brought laptops program the chips. At first, we were still learning the procedure while helping others. Several requests came in at the same time, which made them difficult to coordinate. Once we understood the sequence, we were able to help each participant more quickly.
 
 ### Participation photos

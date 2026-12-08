@@ -34,6 +34,8 @@ Chương trình tình nguyện giúp trẻ làm quen với lập trình qua gấ
 
 ### Trải nghiệm cá nhân
 
+Qua hoạt động, em thực hành lắp ráp và kiểm thử gấu bông, đồng thời hiểu cách hướng dẫn trẻ thao tác và đối chiếu phản hồi của chương trình.
+
 Em và Gia Huy hỗ trợ các anh chị không mang theo laptop thực hiện phần lập trình chip. Ban đầu, nhóm chưa quen quy trình nên phải vừa tìm hiểu vừa thao tác. Khi nhiều người nhờ hỗ trợ cùng lúc, nhóm gặp khó khăn trong việc sắp xếp các yêu cầu. Sau khi nắm được trình tự thực hiện, nhóm xử lý từng lượt nhanh hơn.
 
 ### Hình ảnh tham gia
