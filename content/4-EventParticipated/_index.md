@@ -20,12 +20,12 @@ During my FCAJ internship, I volunteered in an activity that introduced children
 
 ---
 
-### [Event 2](4.2-event2/)
+### Event 2
 
 No details available yet.
 
 ---
 
-### [Event 3](4.3-event3/)
+### Event 3
 
 No details available yet.

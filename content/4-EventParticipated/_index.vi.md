@@ -20,12 +20,12 @@ Trong kỳ thực tập FCAJ, em tham gia hoạt động tình nguyện giúp tr
 
 ---
 
-### [Sự kiện 2](4.2-event2/)
+### Sự kiện 2
 
 Chưa có thông tin.
 
 ---
 
-### [Sự kiện 3](4.3-event3/)
+### Sự kiện 3
 
 Chưa có thông tin.
