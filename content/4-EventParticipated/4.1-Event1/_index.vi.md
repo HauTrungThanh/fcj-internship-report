@@ -36,7 +36,7 @@ Chương trình tình nguyện giới thiệu kiến thức lập trình cơ b�
 
 Phần thực hành gồm lắp ráp, kiểm thử gấu bông và tìm hiểu cách hướng dẫn trẻ thao tác, đối chiếu phản hồi của chương trình.
 
-- **Phối hợp hỗ trợ:** Em và Gia Huy hỗ trợ các anh chị không mang theo laptop thực hiện phần lập trình chip.
+- **Phối hợp hỗ trợ:** Em và Gia Huy hỗ trợ người tham gia thực hành lập trình chip.
 - **Khó khăn:** Nhóm chưa quen quy trình và gặp khó khăn khi phải sắp xếp nhiều yêu cầu hỗ trợ cùng lúc.
 - **Kết quả:** Sau khi nắm được trình tự lập trình và kiểm tra, nhóm xử lý từng lượt hỗ trợ nhanh hơn.
 

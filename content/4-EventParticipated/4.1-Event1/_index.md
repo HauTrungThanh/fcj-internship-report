@@ -36,7 +36,7 @@ The volunteering program introduces children to basic programming concepts throu
 
 The practical session covered assembly, testing, and how to guide children through each action and help them check the program’s response.
 
-- **Participant support:** Gia Huy and I helped participants who had not brought laptops complete the chip programming step.
+- **Participant support:** Gia Huy and I helped participants with the chip programming exercise.
 - **Challenge:** The team was still learning the procedure and found it difficult to coordinate several requests at once.
 - **Outcome:** Once the team understood the programming and testing sequence, it handled individual requests more quickly.
 
