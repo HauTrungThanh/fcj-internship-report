@@ -22,10 +22,11 @@ Chương trình tình nguyện giới thiệu kiến thức lập trình cơ b�
 
 ### Nội dung và hoạt động
 
-1. **Chuẩn bị gấu bông và cặp đeo:** Nhồi bông gòn vào vỏ gấu, gấp và dán cặp đeo thủ công.
-2. **Lập trình phản hồi âm thanh:** Cấu hình chip nhận diện bốn thao tác: lắc gấu, để gấu ngã, đặt gấu nằm ngửa và gật đầu gấu. Gán đoạn âm thanh tương ứng cho từng thao tác.
-3. **Lắp ráp và kiểm thử:** Đặt chip và pin vào cặp đeo của gấu. Thử từng thao tác và đối chiếu âm thanh phát ra với kết quả dự kiến.
-4. **Thực hành theo sổ hướng dẫn:** Thực hiện động tác theo từng mục trong sổ và kiểm tra phản hồi. Ví dụ, để gấu ngã rồi đối chiếu âm thanh phát ra với mô tả trong sổ.
+1. **Tạo hình gấu bông và chuẩn bị cặp đeo:** Phân bố đều bông gòn trong vỏ để gấu giữ dáng. Gấp và dán cặp đeo thủ công để chứa chip và pin.
+2. **Lập trình phản hồi âm thanh:** Cấu hình chip nhận diện bốn thao tác: lắc gấu, để gấu ngã, đặt gấu nằm ngửa và gật đầu gấu. Gán đoạn âm thanh tương ứng để chương trình phát đúng phản hồi khi nhận tín hiệu của từng thao tác.
+3. **Lắp ráp thiết bị:** Đặt chip và pin vào cặp đeo, dán nắp cặp, sau đó cho gấu đeo cặp để kiểm tra ở trạng thái hoàn chỉnh.
+4. **Kiểm thử từng thao tác:** Thực hiện từng động tác riêng và so sánh âm thanh phát ra với đoạn đã gán. Kiểm tra động tác ngã và tư thế nằm ngửa ở hai lượt riêng để phân biệt phản hồi của hai trường hợp.
+5. **Thực hành theo sổ hướng dẫn:** Xem cách thực hiện và âm thanh dự kiến trong từng mục của sổ. Ví dụ, thực hiện động tác cho gấu ngã rồi đối chiếu âm thanh nghe được với phần mô tả tương ứng.
 
 ### Kiến thức và bài học
 
@@ -36,7 +37,7 @@ Chương trình tình nguyện giới thiệu kiến thức lập trình cơ b�
 
 Phần thực hành gồm lắp ráp, kiểm thử gấu bông và tìm hiểu cách hướng dẫn trẻ thao tác, đối chiếu phản hồi của chương trình.
 
-- **Phối hợp hỗ trợ:** Em và Gia Huy hỗ trợ người tham gia thực hành lập trình chip.
+- **Phối hợp hỗ trợ:** Em và Gia Huy hỗ trợ các anh chị tham gia thực hành lập trình chip.
 - **Khó khăn:** Nhóm chưa quen quy trình và gặp khó khăn khi phải sắp xếp nhiều yêu cầu hỗ trợ cùng lúc.
 - **Kết quả:** Sau khi nắm được trình tự lập trình và kiểm tra, nhóm xử lý từng lượt hỗ trợ nhanh hơn.
 

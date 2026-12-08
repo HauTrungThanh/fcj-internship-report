@@ -22,10 +22,11 @@ The volunteering program introduces children to basic programming concepts throu
 
 ### Content and activities
 
-1. **Prepare the bear and backpack:** Stuff the bear’s shell, then fold and glue the backpack by hand.
-2. **Program the audio responses:** Configure the chip to detect four actions: shaking the bear, letting it fall, laying it on its back, and nodding its head. Assign an audio clip to each action.
-3. **Assemble and test:** Place the chip and battery in the bear’s backpack. Test each action and compare the sound with the expected result.
-4. **Follow the guidebook:** Perform each action as described and check its response. For example, let the bear fall and compare the sound with the corresponding entry in the guide.
+1. **Shape the bear and prepare the backpack:** Distribute the stuffing evenly inside the shell so the bear holds its shape. Fold and glue the backpack by hand to hold the chip and battery.
+2. **Program the audio responses:** Configure the chip to detect four actions: shaking the bear, letting it fall, laying it on its back, and nodding its head. Assign an audio clip so the program plays the corresponding response when it receives each signal.
+3. **Assemble the device:** Place the chip and battery in the backpack, glue the flap closed, and fit the backpack onto the bear for testing in its assembled state.
+4. **Test each action:** Perform each action separately and compare the sound with the assigned clip. Test a fall and a face-up position in separate trials to distinguish their responses.
+5. **Follow the guidebook:** Refer to each entry for instructions and the expected sound. For example, let the bear fall and compare the sound with the corresponding description in the guide.
 
 ### Knowledge and lessons
 
@@ -36,7 +37,7 @@ The volunteering program introduces children to basic programming concepts throu
 
 The practical session covered assembly, testing, and how to guide children through each action and help them check the program’s response.
 
-- **Participant support:** Gia Huy and I helped participants with the chip programming exercise.
+- **Participant support:** Gia Huy and I helped fellow participants with the chip programming exercise.
 - **Challenge:** The team was still learning the procedure and found it difficult to coordinate several requests at once.
 - **Outcome:** Once the team understood the programming and testing sequence, it handled individual requests more quickly.
 
