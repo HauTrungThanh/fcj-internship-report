@@ -6,6 +6,8 @@ chapter: false
 pre: " <b> 4. </b> "
 ---
 
+Trong kỳ thực tập FCAJ, em tham gia hoạt động tình nguyện giúp trẻ làm quen với lập trình qua gấu bông tương tác.
+
 ### [Sự kiện 1](4.1-event1/)
 
 &emsp;**Tên sự kiện:** Smart Plushies for Children – Làm gấu bông tương tác cho trẻ em

@@ -6,6 +6,8 @@ chapter: false
 pre: " <b> 4. </b> "
 ---
 
+During my FCAJ internship, I volunteered in an activity that introduced children to programming through interactive plush bears.
+
 ### [Event 1](4.1-event1/)
 
 &emsp;**Event name:** Smart Plushies for Children
