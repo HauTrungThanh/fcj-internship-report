@@ -18,25 +18,27 @@ pre: " <b> 4.1. </b> "
 
 ### Mục tiêu sự kiện
 
-Chương trình tình nguyện giúp trẻ làm quen với lập trình qua gấu bông tương tác. Sổ hướng dẫn giúp trẻ thực hiện từng động tác và quan sát cách chương trình chuyển tín hiệu chuyển động thành phản hồi âm thanh.
+Chương trình tình nguyện giới thiệu kiến thức lập trình cơ bản cho trẻ em thông qua gấu bông tương tác. Gấu bông và sổ hướng dẫn minh họa mối liên hệ giữa động tác, tín hiệu đầu vào và phản hồi âm thanh.
 
 ### Nội dung và hoạt động
 
-1. **Chuẩn bị vật liệu và tạo hình.** Em nhồi đều bông gòn vào vỏ gấu và chừa vị trí lắp mô-đun điện tử.
-2. **Lập trình phản hồi.** Em cấu hình chip nhận biết bốn thao tác (lắc, ngã, nằm ngửa và gật đầu) và gán âm thanh tương ứng cho từng thao tác.
-3. **Lắp ráp và kiểm tra.** Em lắp chip vào thân gấu, thử riêng từng thao tác và đối chiếu âm thanh thực tế với phản hồi dự kiến.
-4. **Hướng dẫn thao tác.** Sổ đi kèm ghi cách thực hiện và âm thanh dự kiến cho từng động tác. Ví dụ, khi để gấu ngã, trẻ nghe và đối chiếu âm thanh với mục tương ứng trong sổ.
+1. **Chuẩn bị vật liệu và tạo hình:** Nhồi bông gòn vào vỏ gấu, phân bố bông đều và chừa vị trí lắp mô-đun điện tử.
+2. **Lập trình phản hồi âm thanh:** Cấu hình chip nhận diện bốn thao tác: lắc gấu, để gấu ngã, đặt gấu nằm ngửa và gật đầu gấu. Gán đoạn âm thanh tương ứng cho từng thao tác.
+3. **Lắp ráp và kiểm thử:** Lắp mô-đun vào thân gấu, thử từng thao tác riêng và so sánh âm thanh phát ra với kết quả dự kiến.
+4. **Thực hành theo sổ hướng dẫn:** Thực hiện động tác theo từng mục trong sổ và kiểm tra phản hồi. Ví dụ, để gấu ngã rồi đối chiếu âm thanh phát ra với mô tả trong sổ.
 
 ### Kiến thức và bài học
 
-- **Kiểm thử hành vi:** Em học cách xác định đầu vào, điều kiện và kết quả mong đợi, rồi kiểm tra từng thao tác riêng.
-- **Xử lý vấn đề:** Nếu gấu không phát âm thanh, em có thể thử một động tác khác để xác định phạm vi lỗi. Nếu gấu phát sai âm thanh, em rà lại quy tắc gán âm thanh và kiểm tra lại sau khi điều chỉnh.
+- **Kiểm thử chức năng:** Xác định tín hiệu đầu vào và phản hồi mong đợi cho từng thao tác. Thử riêng từng trường hợp để phát hiện phản hồi sai hoặc không có phản hồi.
+- **Khoanh vùng lỗi:** Thử thêm thao tác để xác định lỗi xảy ra ở một thao tác hay nhiều thao tác. Nếu phát sai âm thanh, rà lại cấu hình gán âm thanh và kiểm thử lại sau khi điều chỉnh.
 
 ### Trải nghiệm cá nhân
 
-Qua hoạt động, em thực hành lắp ráp và kiểm thử gấu bông, đồng thời hiểu cách hướng dẫn trẻ thao tác và đối chiếu phản hồi của chương trình.
+Phần thực hành gồm lắp ráp, kiểm thử gấu bông và tìm hiểu cách hướng dẫn trẻ thao tác, đối chiếu phản hồi của chương trình.
 
-Em và Gia Huy hỗ trợ các anh chị không mang theo laptop thực hiện phần lập trình chip. Ban đầu, nhóm chưa quen quy trình nên phải vừa tìm hiểu vừa thao tác. Khi nhiều người nhờ hỗ trợ cùng lúc, nhóm gặp khó khăn trong việc sắp xếp các yêu cầu. Sau khi nắm được trình tự thực hiện, nhóm xử lý từng lượt nhanh hơn.
+- **Phối hợp hỗ trợ:** Em và Gia Huy hỗ trợ các anh chị không mang theo laptop thực hiện phần lập trình chip.
+- **Khó khăn:** Nhóm chưa quen quy trình và gặp khó khăn khi phải sắp xếp nhiều yêu cầu hỗ trợ cùng lúc.
+- **Kết quả:** Sau khi nắm được trình tự lập trình và kiểm tra, nhóm xử lý từng lượt hỗ trợ nhanh hơn.
 
 ### Hình ảnh tham gia
 
