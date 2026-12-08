@@ -22,9 +22,9 @@ The volunteering program introduces children to basic programming concepts throu
 
 ### Content and activities
 
-1. **Prepare the materials and shape the bear:** Distribute the stuffing evenly inside the shell and leave space for the electronic module.
+1. **Prepare the bear and backpack:** Stuff the bear’s shell, then fold and glue the backpack by hand.
 2. **Program the audio responses:** Configure the chip to detect four actions: shaking the bear, letting it fall, laying it on its back, and nodding its head. Assign an audio clip to each action.
-3. **Assemble and test:** Install the module inside the bear, test each action separately, and compare the sound with the expected result.
+3. **Assemble and test:** Place the chip and battery in the bear’s backpack. Test each action and compare the sound with the expected result.
 4. **Follow the guidebook:** Perform each action as described and check its response. For example, let the bear fall and compare the sound with the corresponding entry in the guide.
 
 ### Knowledge and lessons

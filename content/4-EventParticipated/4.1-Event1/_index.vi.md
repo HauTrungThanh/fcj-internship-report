@@ -22,9 +22,9 @@ Chương trình tình nguyện giới thiệu kiến thức lập trình cơ b�
 
 ### Nội dung và hoạt động
 
-1. **Chuẩn bị vật liệu và tạo hình:** Nhồi bông gòn vào vỏ gấu, phân bố bông đều và chừa vị trí lắp mô-đun điện tử.
+1. **Chuẩn bị gấu bông và cặp đeo:** Nhồi bông gòn vào vỏ gấu, gấp và dán cặp đeo thủ công.
 2. **Lập trình phản hồi âm thanh:** Cấu hình chip nhận diện bốn thao tác: lắc gấu, để gấu ngã, đặt gấu nằm ngửa và gật đầu gấu. Gán đoạn âm thanh tương ứng cho từng thao tác.
-3. **Lắp ráp và kiểm thử:** Lắp mô-đun vào thân gấu, thử từng thao tác riêng và so sánh âm thanh phát ra với kết quả dự kiến.
+3. **Lắp ráp và kiểm thử:** Đặt chip và pin vào cặp đeo của gấu. Thử từng thao tác và đối chiếu âm thanh phát ra với kết quả dự kiến.
 4. **Thực hành theo sổ hướng dẫn:** Thực hiện động tác theo từng mục trong sổ và kiểm tra phản hồi. Ví dụ, để gấu ngã rồi đối chiếu âm thanh phát ra với mô tả trong sổ.
 
 ### Kiến thức và bài học
