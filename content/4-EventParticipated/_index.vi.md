@@ -6,7 +6,7 @@ chapter: false
 pre: " <b> 4. </b> "
 ---
 
-Trong kỳ thực tập FCAJ, em tham gia hoạt động tình nguyện làm gấu bông tương tác cho trẻ em. Phần dưới tóm tắt sự kiện; chọn tiêu đề để xem bài báo cáo chi tiết và ảnh hoạt động.
+Trong kỳ thực tập FCAJ, em tham gia hoạt động tình nguyện làm gấu bông tương tác để giúp các em nhỏ làm quen với lập trình. Chọn tiêu đề sự kiện để xem bài báo cáo chi tiết và ảnh hoạt động.
 
 ### [Sự kiện 1](4.1-event1/)
 
@@ -20,9 +20,9 @@ Trong kỳ thực tập FCAJ, em tham gia hoạt động tình nguyện làm g�
 
 &emsp;**Vai trò:** Tình nguyện viên
 
-&emsp;**Hoạt động chính:** Em chuẩn bị bông gòn, nhồi gấu, lập trình và lắp chip điện tử. Sau đó, em thử phản hồi âm thanh khi lắc gấu, để gấu ngã, đặt gấu nằm ngửa và gật đầu gấu.
+&emsp;**Hoạt động chính:** Em tạo hình gấu, lập trình chip và kiểm tra phản hồi âm thanh cho bốn thao tác: lắc, ngã, nằm ngửa và gật đầu. Sổ hướng dẫn đi kèm giúp các em nhỏ tự thao tác và đối chiếu âm thanh dự kiến với kết quả nghe được.
 
-&emsp;**Bài học:** Em hiểu cách chuyển tín hiệu chuyển động thành phản hồi âm thanh và vì sao nên thử riêng từng cử chỉ.
+&emsp;**Bài học:** Em học cách giải thích quy tắc đầu vào, điều kiện và đầu ra; thiết kế lượt kiểm thử; và khoanh vùng nguyên nhân khi gấu không phát âm thanh hoặc phát sai.
 
 ---
 

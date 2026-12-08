@@ -18,22 +18,23 @@ pre: " <b> 4.1. </b> "
 
 ### Mục tiêu sự kiện
 
-Hoạt động hướng đến việc làm gấu bông có thể phản hồi bằng âm thanh khi trẻ cầm chơi. Qua một món đồ chơi quen thuộc, trẻ có thể khám phá mối liên hệ giữa chuyển động và phản hồi, từ đó khơi gợi sự tò mò về khoa học và công nghệ.
+Chương trình tình nguyện giúp trẻ làm quen với lập trình qua gấu bông tương tác. Sổ hướng dẫn giúp trẻ thực hiện từng động tác và quan sát cách chương trình chuyển tín hiệu chuyển động thành phản hồi âm thanh.
 
 ### Nội dung và hoạt động
 
-1. **Chuẩn bị bông gòn và vỏ gấu.** Em bắt đầu bằng việc lấy bông gòn, tách bông thành từng phần nhỏ rồi nhồi vào vỏ gấu. Em dàn bông để thân gấu giữ dáng, đồng thời chừa chỗ đặt chip điện tử.
-2. **Lập trình chip nhận biết chuyển động.** Em thiết lập tín hiệu cho từng cử chỉ: lắc gấu, để gấu ngã, đặt gấu nằm ngửa và gật đầu gấu. Mỗi cử chỉ được gắn với một phản hồi âm thanh để có thể nhận biết phản hồi khi thử.
-3. **Lắp chip và thử từng cử chỉ.** Em đặt chip vào túi giấy bảo vệ, đưa vào thân gấu rồi thử lần lượt bốn cử chỉ. Khi thử, em đối chiếu âm thanh phát ra với cử chỉ vừa thực hiện.
+1. **Chuẩn bị vật liệu và tạo hình.** Em nhồi đều bông gòn vào vỏ gấu và chừa vị trí lắp mô-đun điện tử.
+2. **Lập trình phản hồi.** Em cấu hình chip nhận biết bốn thao tác (lắc, ngã, nằm ngửa và gật đầu) và gán âm thanh tương ứng cho từng thao tác.
+3. **Lắp ráp và kiểm tra.** Em lắp chip vào thân gấu, thử riêng từng thao tác và đối chiếu âm thanh thực tế với phản hồi dự kiến.
+4. **Hướng dẫn thao tác.** Sổ đi kèm ghi cách thực hiện và âm thanh dự kiến cho từng động tác. Ví dụ, khi để gấu ngã, trẻ nghe và đối chiếu âm thanh với mục tương ứng trong sổ.
 
 ### Kiến thức và bài học
 
-- Em hiểu rõ hơn cách chip nhận tín hiệu từ chuyển động và dùng tín hiệu đó để kích hoạt phản hồi âm thanh.
-- Em rút ra rằng nên kiểm tra từng cử chỉ riêng. Chẳng hạn, thử gấu ngã và gấu nằm ngửa ở hai lượt giúp dễ nhận ra khi hai thao tác tạo cùng phản hồi.
+- **Kiểm thử hành vi:** Em học cách xác định đầu vào, điều kiện và kết quả mong đợi, rồi kiểm tra từng thao tác riêng.
+- **Xử lý vấn đề:** Nếu gấu không phát âm thanh, em có thể thử một động tác khác để xác định phạm vi lỗi. Nếu gấu phát sai âm thanh, em rà lại quy tắc gán âm thanh và kiểm tra lại sau khi điều chỉnh.
 
 ### Trải nghiệm cá nhân
 
-Phần em nhớ nhất là thử lại các cử chỉ sau khi đặt chip vào thân gấu. Lúc nhồi bông, em chú ý đến hình dáng và độ mềm; khi thử gấu gật đầu hay nằm ngửa, em lại phải quan sát xem âm thanh có khớp với chuyển động vừa làm không. Việc đi từ chuẩn bị vật liệu đến kiểm tra phản hồi giúp em hình dung rõ hơn cách một ý tưởng kỹ thuật trở thành món đồ chơi mà trẻ có thể khám phá bằng tay.
+Qua hoạt động, em thực hành lắp ráp và kiểm tra thiết bị, đồng thời hiểu cách trình bày quy tắc lập trình thành các bước để trẻ tự thực hiện và kiểm tra kết quả.
 
 ### Hình ảnh tham gia
 

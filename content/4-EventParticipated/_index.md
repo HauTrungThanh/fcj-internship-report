@@ -6,7 +6,7 @@ chapter: false
 pre: " <b> 4. </b> "
 ---
 
-During my FCAJ internship, I volunteered to make interactive plush bears for children. The overview below summarizes the event. Open the event title to read the full report and see the photo.
+During my FCAJ internship, I volunteered to make interactive plush bears that introduce children to programming. Open the event title to read the full report and see the photo.
 
 ### [Event 1](4.1-event1/)
 
@@ -20,9 +20,9 @@ During my FCAJ internship, I volunteered to make interactive plush bears for chi
 
 &emsp;**Role:** Volunteer
 
-&emsp;**Main activities:** I prepared the stuffing, filled the bear, and programmed and installed its electronic chip. I then checked the audio response when I shook the bear, let it fall, laid it on its back, and nodded its head.
+&emsp;**Main activities:** I assembled the bear, programmed the chip, and checked the audio responses for shaking, falling, lying face-up, and nodding. The guidebook helps children try each action and compare what they hear with the expected sound.
 
-&emsp;**Takeaway:** I learned how a motion signal triggers an audio response and why each gesture should be tested separately.
+&emsp;**Takeaway:** I learned to explain inputs, conditions, and outputs; design test cases; and isolate possible causes when the bear makes no sound or plays the wrong clip.
 
 ---
 
